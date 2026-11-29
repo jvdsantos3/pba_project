@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: inline (no architectural decisions: one recovery run plus small scripts and fixes)
-**Status**: In Progress
+**Status**: Done
 **Approved**: 2026-11-29 - user: "Aprovo tudo, pode seguir com o recomendado"
 **Build**: none - a recovered Godot project has no compiler or linter; each task's check script is its gate
 
