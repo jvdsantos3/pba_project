@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: inline (no architectural decisions: one recovery run plus small scripts and fixes)
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-11-29 - user: "Aprovo tudo, pode seguir com o recomendado"
 **Build**: none - a recovered Godot project has no compiler or linter; each task's check script is its gate
 
@@ -324,10 +324,10 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `RECOVERY_REPORT.md` has a `How to run` section with the steps
-- [ ] The walk confirms F5, new game and the first map
-- [ ] `bash tools/checks/run_all.sh` passes
-- [ ] Test count: all checks pass
+- [x] `RECOVERY_REPORT.md` has a `How to run` section with the steps
+- [x] The walk confirms F5, new game and the first map
+- [x] `bash tools/checks/run_all.sh` passes
+- [x] Test count: all checks pass
 
 **Tests**: integration
 **Gate**: full
@@ -404,7 +404,7 @@ Proof: `bash tools/checks/check_git.sh ignore`
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
+**Walked:** RECON-04 AC 2 - `check_walk.sh` on 2026-11-29: title in 5.0 s, NEW GAME in slot 0, intro skipped, first overworld map (Pallet Town, player in front of the house at x -8.3, z -4.2), screenshot `2_overworld.png` shows the town. RECON-03 AC 4 - the viewer scene in a window drew pikachu from `Idle-Anim.png`.
 
 ---
 

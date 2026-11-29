@@ -33,3 +33,11 @@ Failed conversions:                     1
 
 <!-- manual sections -->
 
+## How to run
+
+1. Open `C:\dev\pba_project` in Godot 4.7.2 (`godot --path C:\dev\pba_project -e`). The first open imports the assets.
+2. Press F5. The title screen appears, then the menu; choose NEW GAME, skip the intro with the back key and the player appears in front of the house in Pallet Town (`res://scenes/world/overworld.tscn`).
+3. The project saves to its own folder, `%APPDATA%\Godot\app_userdata\PBA_dev\`. The real game's save folder is never touched.
+4. Automated version of these steps: `bash tools/checks/check_walk.sh` (windowed, writes screenshots).
+5. Sprite viewer: open `tools/sprite_viewer.tscn` and press F6; pick a species, then press Idle or Attack.
+6. All headless checks: `bash tools/checks/run_all.sh`.
