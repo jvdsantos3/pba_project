@@ -146,10 +146,10 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `project.godot` sets a custom user dir named `PBA_dev`
-- [ ] A headless run leaves `%APPDATA%\Godot\app_userdata\Pokémon Battle Advanced\` unchanged (file list and modified times)
-- [ ] `bash tools/checks/check_userdir.sh` passes
-- [ ] Test count: 2 checks pass
+- [x] `project.godot` sets a custom user dir named `PBA_dev`
+- [x] A headless run leaves `%APPDATA%\Godot\app_userdata\Pokémon Battle Advanced\` unchanged (file list and modified times)
+- [x] `bash tools/checks/check_userdir.sh` passes
+- [x] Test count: 2 checks pass
 
 **Tests**: integration
 **Gate**: quick
