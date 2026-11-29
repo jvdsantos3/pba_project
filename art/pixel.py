@@ -3,8 +3,8 @@ Everything here is plain Pillow, so every icon is rebuilt with one command."""
 import math
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-S = 64          # grid size
-SCALE = 8       # 64 * 8 = 512, the size of icon.png
+S = 256         # grid size: 256 cells of 2px give much rounder shapes than the old 64 x 8px
+SCALE = 2       # 256 * 2 = 512, the size of icon.png
 INK = (5, 13, 49, 255)        # outline colour used by the current icon
 RED = (205, 60, 51, 255)
 RED_HI = (236, 104, 92, 255)
@@ -51,8 +51,8 @@ def outline(img, color=INK, thick=1):
 
 
 def disc(img, cx, cy, r, color):
-    for y in range(img.height):
-        for x in range(img.width):
+    for y in range(max(0, int(cy - r) - 1), min(img.height, int(cy + r) + 2)):
+        for x in range(max(0, int(cx - r) - 1), min(img.width, int(cx + r) + 2)):
             if math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= r:
                 img.putpixel((x, y), color)
 
@@ -124,12 +124,12 @@ def feather_wing(img, sx, sy, side=-1, fill=WHITE, shade=SHADE, lift=0.0):
     img.alpha_composite(outline(layer))
 
 
-def sparkle(img, x, y, color=WHITE, big=False):
-    for dx, dy in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)]:
-        px(img, x + dx, y + dy, color)
-    if big:
-        for dx, dy in [(2, 0), (-2, 0), (0, 2), (0, -2)]:
-            px(img, x + dx, y + dy, color)
+def sparkle(img, x, y, color=WHITE, arm=3, width=1):
+    """A plus-shaped twinkle: arms `arm` cells long, `width` cells thick."""
+    for i in range(-arm, arm + 1):
+        for w in range(width):
+            px(img, x + i, y + w, color)
+            px(img, x + w, y + i, color)
 
 
 def rounded(img512, radius=64):
@@ -146,14 +146,14 @@ def finish(img64):
     return rounded(big)
 
 
-def puffy_cloud(img, x, y, w, h, light, mid, shadow, seed=1):
+def puffy_cloud(img, x, y, w, h, light, mid, shadow, seed=1, unit=1):
     """A scalloped, three-tone cloud: bright top edge, soft mid body, shadowed underside.
     (x, y) is the top-left of its bounding box, flat bottom at y + h."""
     import random
     rnd = random.Random(seed)
     layer = new(img.width)
     base = y + h
-    n = max(3, int(w // 8))
+    n = max(3, int(w // (8 * unit)))
     for i in range(n):
         cx = x + (i + 0.5) * w / n
         bump = math.sin(math.pi * (i + 0.5) / n)
@@ -170,9 +170,9 @@ def puffy_cloud(img, x, y, w, h, light, mid, shadow, seed=1):
         for yy in range(ty, min(int(base) + 1, layer.height)):
             if layer.getpixel((xx, yy))[3] == 0:
                 continue
-            if yy <= ty + 1:
+            if yy < ty + unit:
                 layer.putpixel((xx, yy), light)
-            elif yy >= base - 1:
+            elif yy >= base - unit:
                 layer.putpixel((xx, yy), shadow)
     for yy in range(int(base) + 1, layer.height):
         for xx in range(layer.width):
