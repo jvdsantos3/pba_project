@@ -4,8 +4,11 @@ extends Control
 
 
 const TitleSky: = preload("res://scripts/front/title_sky.gd")
+const LOGO: = "res://assets/title/logo.png"
+const LOGO_WIDTH: = 520.0
+const LOGO_POS: = Vector2(66, 36)
 
-var _logo: VBoxContainer
+var _logo: TextureRect
 var _press: Label
 var _t: = 0.0
 var _press_on: = false
@@ -15,21 +18,15 @@ func _init() -> void :
 	theme = UiKit.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(TitleSky.new())
-	_logo = VBoxContainer.new()
-	_logo.position = Vector2(90, 120)
-	_logo.add_theme_constant_override("separation", -6)
-	var l1: = Label.new()
-	l1.theme_type_variation = "TitleLabel"
-	l1.text = "POKéMON"
-	l1.add_theme_font_size_override("font_size", 96)
-	l1.add_theme_color_override("font_color", Color("ffd84a"))
-	l1.add_theme_color_override("font_outline_color", Color("2a3a8a"))
-	_logo.add_child(l1)
-	var l2: = Label.new()
-	l2.theme_type_variation = "TitleLabel"
-	l2.text = "SKY GUARDIANS"
-	l2.add_theme_font_size_override("font_size", 44)
-	_logo.add_child(l2)
+	# the POKeMON / SKY GUARDIANS logo of the splash (made by art/title_logo.py)
+	var tex: Texture2D = load(LOGO)
+	_logo = TextureRect.new()
+	_logo.texture = tex
+	_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_logo.size = Vector2(LOGO_WIDTH, LOGO_WIDTH * tex.get_height() / tex.get_width())
+	_logo.position = LOGO_POS
+	_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_logo.modulate.a = 0.0
 	add_child(_logo)
 	_press = Label.new()
@@ -59,7 +56,7 @@ func _refresh_press(_device: String = "") -> void :
 
 
 func play_intro() -> void :
-	_logo.pivot_offset = Vector2(260, 80)
+	_logo.pivot_offset = _logo.size / 2.0
 	_logo.scale = Vector2(1.3, 1.3)
 	var tw: = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_logo, "modulate:a", 1.0, 0.25)
