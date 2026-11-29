@@ -168,9 +168,9 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Import exits 0 and prints zero `ERROR` lines
-- [ ] `bash tools/checks/check_import.sh` passes
-- [ ] Test count: 1 check passes
+- [x] Import exits 0 and prints zero `ERROR` lines
+- [x] `bash tools/checks/check_import.sh` passes
+- [x] Test count: 1 check passes
 
 **Tests**: integration
 **Gate**: quick
