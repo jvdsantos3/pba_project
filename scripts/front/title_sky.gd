@@ -11,14 +11,23 @@ const MAX_FLYERS := 8
 # cloud layers from far to near: name, scroll speed in px/s
 const CLOUDS := [["clouds_far", 5.0], ["clouds_mid", 12.0], ["clouds_near", 24.0]]
 
-# species, animation, row. PMD row 2 faces right and row 6 faces left, so each flyer simply moves the way it faces.
+# Each flyer uses the PMD animation that actually beats its wings, played slower than in battle
+# ("rate" < 1). PMD row 2 faces right and row 6 faces left; a flyer moves the way it faces.
+# "glide" is for a species whose sheets hold no wing beat at all (Charizard has a single gliding
+# frame): it soars on that frame, tilting more with the bob instead of flapping.
 const FLYERS := [
-	["moltres", "Hover", 2], ["moltres", "Hover", 6], ["articuno", "Charge", 2], ["articuno", "Charge", 6],
-	["zapdos", "Charge", 2], ["zapdos", "Charge", 6], ["dragonite", "Special0", 2], ["dragonite", "Special0", 6],
-	["charizard", "Charge", 2], ["charizard", "Charge", 6], ["pidgeot", "Charge", 2], ["pidgeot", "Charge", 6],
-	["aerodactyl", "Hover", 2], ["aerodactyl", "Hover", 6], ["fearow", "Hover", 2], ["fearow", "Hover", 6],
-	["dragonair", "Charge", 2], ["dragonair", "Charge", 6], ["pidgeotto", "Fly", 2], ["pidgeotto", "Fly", 6],
-	["golbat", "Hover", 2], ["golbat", "Hover", 6], ["spearow", "Hover", 2], ["spearow", "Hover", 6],
+	{"sp": "moltres", "anim": "Walk", "rate": 0.8},
+	{"sp": "articuno", "anim": "Walk", "rate": 0.8},
+	{"sp": "zapdos", "anim": "Walk", "rate": 0.6},
+	{"sp": "dragonite", "anim": "Fly", "rate": 0.8},
+	{"sp": "charizard", "anim": "Charge", "glide": true},
+	{"sp": "pidgeot", "anim": "Fly", "rate": 0.35},
+	{"sp": "pidgeotto", "anim": "Fly", "rate": 0.35},
+	{"sp": "aerodactyl", "anim": "Idle", "rate": 1.0},
+	{"sp": "fearow", "anim": "Walk", "rate": 0.6},
+	{"sp": "dragonair", "anim": "Walk", "rate": 0.8},
+	{"sp": "golbat", "anim": "Walk", "rate": 0.8},
+	{"sp": "spearow", "anim": "Hover", "rate": 0.5},
 ]
 
 # depth tiers: pixel scale, speed range (px/s), colour fade towards the haze, height band (min y, max y)
@@ -36,7 +45,6 @@ var _next_spawn := 1.0
 var _meta_cache := {}
 var _tex_cache := {}
 var _rng := RandomNumberGenerator.new()
-var _last := ""
 
 
 func _init() -> void:
@@ -116,28 +124,45 @@ func _clear_of_others(x: float, y: float) -> bool:
 
 
 func _spawn(anywhere: bool, at_x: float = -1.0) -> void:
-	var pick: Array = FLYERS[_rng.randi() % FLYERS.size()]
-	while String(pick[0]) == _last:
-		pick = FLYERS[_rng.randi() % FLYERS.size()]
-	_last = String(pick[0])
+	# one of each species on screen at a time
+	var on_screen := {}
+	for f in _flyers:
+		on_screen[f.sp] = true
+	var free: Array = FLYERS.filter(func(e): return not on_screen.has(e.sp))
+	if free.is_empty():
+		return
+	var pick: Dictionary = free[_rng.randi() % free.size()]
+	var row := 2 if _rng.randf() < 0.5 else 6
 	var tier_i: int = [0, 0, 1, 1, 1, 2][_rng.randi() % 6]
 	var tier: Dictionary = TIERS[tier_i]
-	var meta := _meta(String(pick[0]), String(pick[1]))
+	var meta := _meta(String(pick.sp), String(pick.anim))
 	if meta.is_empty():
 		return
+	# the frame loop and how long each frame stays, in seconds
+	var seq: Array = []
+	var secs: Array = []
+	if pick.get("glide", false):
+		seq.append(0)
+		secs.append(1.0)
+	else:
+		var rate: float = float(pick.get("rate", 1.0))
+		for i in meta.durations.size():
+			seq.append(i)
+			secs.append(float(meta.durations[i]) / 60.0 / rate)
 	var sc: int = tier.scale
 	var node := TextureRect.new()
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.size = Vector2(meta.w, meta.h) * sc
+	node.pivot_offset = node.size / 2.0
 	var atlas := AtlasTexture.new()
 	atlas.atlas = meta.tex
-	atlas.region = Rect2(0, int(pick[2]) * meta.h, meta.w, meta.h)
+	atlas.region = Rect2(int(seq[0]) * meta.w, row * meta.h, meta.w, meta.h)
 	node.texture = atlas
 	if float(tier.haze) > 0.0:
 		node.self_modulate = Color(1, 1, 1).lerp(HAZE, float(tier.haze))
-	var dir := 1 if int(pick[2]) == 2 else -1
+	var dir := 1 if row == 2 else -1
 	var x := at_x if anywhere else (-node.size.x - 20.0 if dir > 0 else VIEW.x + 20.0)
 	var y := _rng.randf_range(tier.band.x, tier.band.y)
 	for attempt in 10:                       # keep flyers from stacking on top of each other
@@ -146,9 +171,10 @@ func _spawn(anywhere: bool, at_x: float = -1.0) -> void:
 		y = _rng.randf_range(tier.band.x, tier.band.y)
 	node.position = Vector2(x, y)
 	_flyer_layers[tier_i].add_child(node)
-	_flyers.append({"node": node, "atlas": atlas, "meta": meta, "row": int(pick[2]), "dir": dir, "base_y": y,
-			"speed": _rng.randf_range(tier.speed.x, tier.speed.y), "t": _rng.randf() * 3.0, "frame": 0, "ft": 0.0,
-			"bob": _rng.randf_range(4.0, 10.0) * sc / 3.0})
+	_flyers.append({"sp": String(pick.sp), "node": node, "atlas": atlas, "meta": meta, "row": row, "dir": dir, "base_y": y,
+			"speed": _rng.randf_range(tier.speed.x, tier.speed.y), "t": _rng.randf() * 3.0,
+			"seq": seq, "secs": secs, "i": _rng.randi() % seq.size(), "ft": 0.0,
+			"bob": _rng.randf_range(4.0, 10.0) * sc / 3.0, "tilt": 0.10 if pick.get("glide", false) else 0.04})
 
 
 func _step(f: Dictionary, delta: float) -> void:
@@ -156,14 +182,16 @@ func _step(f: Dictionary, delta: float) -> void:
 	f.t += delta
 	node.position.x += float(f.dir) * float(f.speed) * delta
 	node.position.y = float(f.base_y) + sin(float(f.t) * 1.6) * float(f.bob)
+	# nose follows the bob: down while sinking, up while rising
+	node.rotation = float(f.dir) * cos(float(f.t) * 1.6) * float(f.tilt)
 	f.ft += delta
+	var seq: Array = f.seq
+	var secs: Array = f.secs
+	while float(f.ft) >= float(secs[f.i]):
+		f.ft -= float(secs[f.i])
+		f.i = (int(f.i) + 1) % seq.size()
 	var meta: Dictionary = f.meta
-	var secs: float = float(meta.durations[f.frame]) / 60.0
-	while f.ft >= secs:
-		f.ft -= secs
-		f.frame = (int(f.frame) + 1) % int(meta.durations.size())
-		secs = float(meta.durations[f.frame]) / 60.0
-	(f.atlas as AtlasTexture).region = Rect2(int(f.frame) * int(meta.w), int(f.row) * int(meta.h), int(meta.w), int(meta.h))
+	(f.atlas as AtlasTexture).region = Rect2(int(seq[f.i]) * int(meta.w), int(f.row) * int(meta.h), int(meta.w), int(meta.h))
 
 
 func _meta(species: String, anim: String) -> Dictionary:
