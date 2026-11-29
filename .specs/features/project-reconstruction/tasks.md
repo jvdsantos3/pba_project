@@ -235,10 +235,10 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Headless run with `pikachu` prints `viewer ok pikachu Idle Attack`
-- [ ] A species without `Attack` falls back to the first animation of the `attack` chain in `pmd_anims.json` or prints a clear message
-- [ ] `bash tools/checks/check_viewer.sh` passes
-- [ ] Test count: 2 checks pass
+- [x] Headless run with `pikachu` prints `viewer ok pikachu Idle Attack`
+- [x] A species without `Attack` falls back to the first animation of the `attack` chain in `pmd_anims.json` or prints a clear message
+- [x] `bash tools/checks/check_viewer.sh` passes
+- [x] Test count: 2 checks pass
 
 **Tests**: integration
 **Gate**: quick
