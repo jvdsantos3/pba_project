@@ -123,11 +123,11 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `RECOVERY_REPORT.md` exists in the project root
-- [ ] It lists each unconverted file, or states `none`
-- [ ] It records `Godot 4.7.2` against the project's `4.7.1`
-- [ ] `bash tools/checks/check_report.sh` passes
-- [ ] Test count: 3 checks pass
+- [x] `RECOVERY_REPORT.md` exists in the project root
+- [x] It lists each unconverted file, or states `none`
+- [x] It records `Godot 4.7.2` against the project's `4.7.1`
+- [x] `bash tools/checks/check_report.sh` passes
+- [x] Test count: 3 checks pass
 
 **Tests**: integration
 **Gate**: quick
