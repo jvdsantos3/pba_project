@@ -16,7 +16,6 @@ const SIDE_ITEMS: = [
 	{"id": "options", "label": "OPTIONS"}, 
 	{"id": "credits", "label": "CREDITS"}, 
 	{"id": "gift", "label": "MYSTERY GIFT"}, 
-	{"id": "discord", "label": "DISCORD"}, 
 	{"id": "quit", "label": "QUIT"}, 
 ]
 

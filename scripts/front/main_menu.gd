@@ -7,7 +7,7 @@ signal chosen(id: String)
 
 
 
-const LINK_ITEMS: = [{"id": "community", "label": "COMMUNITY (DISCORD)"}, {"id": "credits", "label": "CREDITS"}]
+const LINK_ITEMS: = [{"id": "credits", "label": "CREDITS"}]
 
 var list: PkMenuList
 var card: PkInfoCard

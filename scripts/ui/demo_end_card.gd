@@ -65,7 +65,7 @@ func _init() -> void :
 
 	var sub: = Label.new()
 	sub.theme_type_variation = "SmallLabel"
-	sub.text = "POKéMON · BATTLE ADVANCED"
+	sub.text = "POKéMON · SKY GUARDIANS"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_color_override("font_color", UiKit.DIM)
 	root.add_child(sub)

@@ -3,7 +3,6 @@ extends RefCounted
 
 
 
-const DISCORD: = "https://discord.gg/3NkqtGPAPP"
 
 
 

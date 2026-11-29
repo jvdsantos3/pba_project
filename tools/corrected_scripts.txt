@@ -2,9 +2,12 @@ res://scripts/tests/test_kit.gd | new stub: the tests/ folder was not exported; 
 res://scripts/ui/trainer_card.gd | added TrainerCard.BadgeSlot, which demo_end_card.gd needs
 res://addons/discord-rpc-gd | removed: its native library is not in the package and Discord stays off
 res://scripts/front/splash.gd | branding: the studio splash reads "Ares Games presents"
-res://scripts/front/game_links.gd | branding: Patreon link removed
-res://scripts/front/front_end.gd | branding: Patreon menu action removed
-res://scripts/front/save_slots_menu.gd | branding: Patreon menu entry removed
-res://scripts/front/main_menu.gd | branding: Patreon devlog entry removed
+res://scripts/front/game_links.gd | branding: Patreon and Discord links removed
+res://scripts/front/front_end.gd | branding: Patreon and Discord menu actions removed
+res://scripts/front/save_slots_menu.gd | branding: Patreon and Discord menu entries removed
+res://scripts/front/main_menu.gd | branding: Patreon and Discord link entries removed
 res://scripts/challenges/crowd.gd | branding: arena banner reads @AresGames
-res://scripts/ui/daily_share_card.gd | branding: share card handle reads @aresgames
+res://scripts/ui/daily_share_card.gd | branding: share card reads @aresgames and SKY GUARDIANS
+res://scripts/front/title_screen.gd | branding: the subtitle reads SKY GUARDIANS
+res://scripts/ui/demo_end_card.gd | branding: the end card reads SKY GUARDIANS
+res://scripts/state/shared_paths.gd | branding: the shared data folder is named SkyGuardians

@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Pokémon Battle Advanced"
-config/description="Pokémon Battle Advanced — a private, non-commercial HD-2D Pokémon demo."
+config/name="Pokémon Sky Guardians"
+config/description="Pokémon Sky Guardians — a private, non-commercial HD-2D Pokémon demo."
 config/version="0.6.2a"
 run/main_scene="res://scenes/front/boot.tscn"
 config/use_custom_user_dir=true
@@ -22,7 +22,7 @@ boot_splash/image="res://splash.png"
 config/icon="res://icon.png"
 run/main_scene.daily_tower_build="res://scenes/front/daily_boot.tscn"
 config/use_custom_user_dir.daily_tower_build=true
-config/custom_user_dir_name.daily_tower_build="PokemonBattleAdvanced-Daily"
+config/custom_user_dir_name.daily_tower_build="SkyGuardians-Daily"
 
 [autoload]
 

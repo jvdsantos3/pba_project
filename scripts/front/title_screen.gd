@@ -80,7 +80,7 @@ func _init() -> void :
 	_logo.add_child(l1)
 	var l2: = Label.new()
 	l2.theme_type_variation = "TitleLabel"
-	l2.text = "BATTLE ADVANCED"
+	l2.text = "SKY GUARDIANS"
 	l2.add_theme_font_size_override("font_size", 44)
 	_logo.add_child(l2)
 	_logo.modulate.a = 0.0
