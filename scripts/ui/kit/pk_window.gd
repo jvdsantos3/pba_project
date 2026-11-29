@@ -20,6 +20,11 @@ func _on_version() -> void :
 	queue_redraw()
 
 
+func _notification(what: int) -> void :
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		queue_redraw()
+
+
 
 func _apply_title_margin() -> void :
 	if title == "":
@@ -35,9 +40,10 @@ func _draw() -> void :
 		return
 	var f: = UiKit.header_font()
 	var fs: = UiKit.SIZE_SMALL
-	var w: = f.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 34.0
+	var shown: = tr(title)
+	var w: = f.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 34.0
 	var tab: = Rect2(Vector2(20, - fs * 0.9), Vector2(w, fs + 14))
 	UiKit.skew_rect(self, tab, UiKit.accent(), UiKit.accent_border())
 
 	draw_string(f, tab.position + Vector2(17 + UiKit.skew_dx(tab.size.y) * 0.5, fs + 5), 
-		title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.WHITE)
+		shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.WHITE)

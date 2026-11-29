@@ -29,6 +29,10 @@ class ValueView extends Control:
 
 	func _init(r: PkOptionRow) -> void :
 		row = r
+
+	func _notification(what: int) -> void :
+		if what == NOTIFICATION_TRANSLATION_CHANGED:
+			queue_redraw()
 		custom_minimum_size = Vector2(240, 34)
 
 	func _draw() -> void :
@@ -39,7 +43,7 @@ class ValueView extends Control:
 		var accent: = UiKit.accent()
 		match row.kind:
 			PkOptionRow.Kind.CHOICE:
-				var text: = String(row.choices[int(row.value)]) if not row.choices.is_empty() else ""
+				var text: = tr(String(row.choices[int(row.value)])) if not row.choices.is_empty() else ""
 				draw_string(f, Vector2(0, cy + fs * 0.36), text, HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, fg)
 				var col: = UiKit.WHITE if row.selected else UiKit.DIM
 				draw_colored_polygon(PackedVector2Array([Vector2(8, cy), Vector2(18, cy - 8), Vector2(18, cy + 8)]), col)
@@ -48,7 +52,7 @@ class ValueView extends Control:
 				var on: = bool(row.value)
 				var r: = Rect2(Vector2(size.x * 0.5 - 40, cy - 14), Vector2(80, 28))
 				draw_style_box(UiKit.pill(accent if on else UiKit.SLATE_700, accent if on else UiKit.DIM, 14), r)
-				draw_string(f, Vector2(r.position.x, cy + 7), "ON" if on else "OFF", 
+				draw_string(f, Vector2(r.position.x, cy + 7), tr("ON") if on else tr("OFF"), 
 					HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 18, UiKit.WHITE)
 			PkOptionRow.Kind.VOLUME:
 				var w: = (size.x - 9 * 4.0) / 10.0

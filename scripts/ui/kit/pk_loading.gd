@@ -98,9 +98,9 @@ func _draw() -> void :
 	draw_set_transform(ball, _spin, Vector2.ONE)
 	UiDraw.item_icon(self, "poke_ball", Rect2(-11.0, -11.0, 22.0, 22.0))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	var label: = "Loading…"
+	var label: = tr("Loading…")
 	if determined:
-		label = "Loading… %d%%" % int(round(progress * 100.0))
+		label = tr("Loading… %d%%") % int(round(progress * 100.0))
 	UiDraw.text(self, Vector2(48.0, ball.y + 6.5), label, UiKit.SIZE_SMALL, UiKit.SLATE_100, 3)
 	if determined:
 		UiDraw.bar(self, Rect2(48.0, size.y - 15.0, size.x - 66.0, 5.0), progress, UiKit.accent())

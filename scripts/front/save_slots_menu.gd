@@ -15,7 +15,6 @@ const SLOTS: = 3
 const SIDE_ITEMS: = [
 	{"id": "options", "label": "OPTIONS"}, 
 	{"id": "credits", "label": "CREDITS"}, 
-	{"id": "gift", "label": "MYSTERY GIFT"}, 
 	{"id": "quit", "label": "QUIT"}, 
 ]
 
@@ -60,12 +59,24 @@ func open(peeks: Array) -> void :
 	var rows: Array = []
 	for i in SLOTS:
 		rows.append({"id": str(i), "label": _row_label(i, peeks[i] if i < peeks.size() else {})})
-	rows.append({"id": "cancel", "label": "CLOSE"})
+	rows.append({"id": "cancel", "label": tr("CLOSE")})
 	slots.set_items(rows)
 	slots.index = 0
 	side.index = 0
 	visible = true
 	_set_pane(0)
+
+
+func _notification(what: int) -> void :
+	# rebuild the slot rows in the new language, keeping the cursor where it was
+	if what == NOTIFICATION_TRANSLATION_CHANGED and visible and slots != null:
+		var keep: = slots.index
+		var rows: Array = []
+		for i in SLOTS:
+			rows.append({"id": str(i), "label": _row_label(i, _saves[i] if i < _saves.size() else {})})
+		rows.append({"id": "cancel", "label": tr("CLOSE")})
+		slots.set_items(rows)
+		slots.index = keep
 
 
 func close() -> void :
@@ -78,7 +89,7 @@ func close() -> void :
 static func _row_label(i: int, d: Dictionary) -> String:
 	var num: = "%d" % (i + 1)
 	if d.is_empty():
-		return "%s  — EMPTY —      NEW GAME STARTS HERE" % num
+		return "%s  %s      %s" % [num, TranslationServer.translate("— EMPTY —"), TranslationServer.translate("NEW GAME STARTS HERE")]
 	var st: Dictionary = d.get("state", {})
 	var who: = str(st.get("player_name", GameState.DEFAULT_PLAYER_NAME)).to_upper().substr(0, 9)
 	var time: = GameState.format_time(float(st.get("play_time", 0.0)))

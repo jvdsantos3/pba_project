@@ -3,12 +3,18 @@ res://scripts/ui/trainer_card.gd | added TrainerCard.BadgeSlot, which demo_end_c
 res://addons/discord-rpc-gd | removed: its native library is not in the package and Discord stays off
 res://scripts/front/splash.gd | branding: the studio splash reads "Ares Games presents"
 res://scripts/front/game_links.gd | branding: Patreon and Discord links removed
-res://scripts/front/front_end.gd | branding: Patreon and Discord menu actions removed
-res://scripts/front/save_slots_menu.gd | branding: Patreon and Discord menu entries removed
+res://scripts/front/front_end.gd | branding: Patreon, Discord and Mystery Gift actions removed; i18n: new-game warning and load errors translated
+res://scripts/front/save_slots_menu.gd | branding: Patreon, Discord and Mystery Gift entries removed; i18n: slot rows translated
 res://scripts/front/main_menu.gd | branding: Patreon and Discord link entries removed
 res://scripts/challenges/crowd.gd | branding: arena banner reads @AresGames
 res://scripts/ui/daily_share_card.gd | branding: share card reads @aresgames and SKY GUARDIANS
-res://scripts/front/title_screen.gd | branding: subtitle SKY GUARDIANS; Charizard and embers replaced by the animated sunset (title_sky.gd)
+res://scripts/front/title_screen.gd | branding: splash logo, animated sunset (title_sky.gd); i18n: start prompt translated
 res://scripts/ui/demo_end_card.gd | branding: the end card reads SKY GUARDIANS
 res://scripts/state/shared_paths.gd | branding: the shared data folder is named SkyGuardians
 res://scripts/front/title_sky.gd | new: animated sunset sky, parallax clouds and flying Pokemon behind the title
+res://scripts/i18n.gd | new: game languages (English, Brazilian Portuguese) from data/i18n
+res://scripts/settings.gd | i18n: LANGUAGE setting, saved and applied at start
+res://scripts/ui/kit/pk_option_row.gd | i18n: option values translated and redrawn on a language change
+res://scripts/ui/kit/pk_window.gd | i18n: window titles translated and redrawn on a language change
+res://scripts/ui/kit/pk_hint_bar.gd | i18n: hint labels translated and rebuilt on a language change
+res://scripts/ui/kit/pk_loading.gd | i18n: loading label translated

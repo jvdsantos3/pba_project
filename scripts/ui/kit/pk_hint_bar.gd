@@ -101,6 +101,11 @@ func _on_version() -> void :
 	queue_redraw()
 
 
+func _notification(what: int) -> void :
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_inside_tree():
+		_rebuild()
+
+
 func set_hints(list: Array) -> void :
 	_spec = list.duplicate(true)
 	_rebuild()
@@ -153,7 +158,8 @@ func _rebuild() -> void :
 		if h.size() > 2 and String(h[2]) == "ball":
 			add_child(BallIcon.new())
 		var l: = Label.new()
-		l.text = String(h[1]).to_upper() + "   "
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		l.text = tr(String(h[1])).to_upper() + "   "
 		l.add_theme_font_override("font", UiKit.header_font())
 		l.add_theme_font_size_override("font_size", 15)
 		l.add_theme_color_override("font_color", UiKit.SLATE_300)

@@ -37,6 +37,7 @@ const AI_DIFFICULTY_MULT: = [1.6, 1.25, 1.0]
 const ANALYTICS_MAX: = 2
 
 
+const I18n: = preload("res://scripts/i18n.gd")
 const LEGACY_PATH: = "user://settings.cfg"
 
 var path: = LEGACY_PATH
@@ -55,6 +56,7 @@ var resolution: = 0
 var battle_speed: = 0
 var ai_difficulty: = 1
 var analytics: = 1
+var language: = 0
 
 
 
@@ -187,6 +189,9 @@ func set_value(key: String, v) -> void :
 			apply_ai_difficulty()
 		"analytics":
 			analytics = clampi(int(v), 0, ANALYTICS_MAX)
+		"language":
+			language = clampi(int(v), 0, I18n.LOCALES.size() - 1)
+			I18n.apply(language)
 		_:
 			push_warning("[settings] unknown key '%s'" % key)
 			return
@@ -238,10 +243,12 @@ func load_cfg() -> void :
 	battle_speed = 0
 	ai_difficulty = 1
 	analytics = 1
+	language = I18n.default_index()
 	_resolve_path()
 	var cfg: = ConfigFile.new()
 	if cfg.load(read_path()) != OK:
 		apply_ai_difficulty()
+		I18n.apply(language)
 		return
 	text_speed = clampi(int(cfg.get_value("options", "text_speed", 1)), 0, TEXT_SPEEDS.size() - 1)
 	window_mode = clampi(int(cfg.get_value("options", "window_mode", 0)), 0, WINDOW_MODES.size() - 1)
@@ -255,6 +262,8 @@ func load_cfg() -> void :
 	ai_difficulty = clampi(int(cfg.get_value("options", "ai_difficulty", 1)), 0, AI_DIFFICULTY_MULT.size() - 1)
 	apply_ai_difficulty()
 	analytics = clampi(int(cfg.get_value("options", "analytics", 1)), 0, ANALYTICS_MAX)
+	language = clampi(int(cfg.get_value("options", "language", language)), 0, I18n.LOCALES.size() - 1)
+	I18n.apply(language)
 
 
 func save_cfg() -> void :
@@ -270,6 +279,7 @@ func save_cfg() -> void :
 	cfg.set_value("options", "battle_speed", battle_speed)
 	cfg.set_value("options", "ai_difficulty", ai_difficulty)
 	cfg.set_value("options", "analytics", analytics)
+	cfg.set_value("options", "language", language)
 	cfg.save(path)
 
 

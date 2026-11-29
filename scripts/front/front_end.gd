@@ -209,8 +209,6 @@ func _on_menu(id: String, slot: int) -> void :
 			_open_options()
 		"credits":
 			_open_credits()
-		"gift":
-			_open_gift()
 		"quit":
 			Analytics.quit_game()
 
@@ -243,13 +241,13 @@ func new_game(slot: = 0) -> void :
 
 
 func _confirm_erase(slot: = 0) -> bool:
-	var what: = "a saved game"
+	var what: = tr("a saved game")
 	var d: = SaveGame.peek_slot(slot)
 	if not d.is_empty():
 		var rows: = SaveGame.summary_rows(d)
-		what = "%s's saved game (%s played)" % [rows[0][1], rows[1][1]]
-	var id: String = await _dialog.ask_choice("", "WARNING! There is already %s.\nStarting a new game ERASES it for good. Erase it and start over?" % what, 
-		[{"id": "no", "label": "NO, KEEP MY GAME"}, {"id": "yes", "label": "YES, ERASE IT"}])
+		what = tr("%s's saved game (%s played)") % [rows[0][1], rows[1][1]]
+	var id: String = await _dialog.ask_choice("", tr("WARNING! There is already %s.\nStarting a new game ERASES it for good. Erase it and start over?") % what, 
+		[{"id": "no", "label": tr("NO, KEEP MY GAME")}, {"id": "yes", "label": tr("YES, ERASE IT")}])
 	return id == "yes"
 
 
@@ -325,7 +323,7 @@ func continue_game(slot: = 0) -> void :
 	_menu.side.active = false
 	if SaveGame.peek().is_empty():
 		_hints.visible = false
-		await _dialog.say("", ["This save is from an older version and can't be loaded. Start a new game." if SaveGame.too_old() else "The save file could not be loaded."])
+		await _dialog.say("", [tr("This save is from an older version and can't be loaded. Start a new game.") if SaveGame.too_old() else tr("The save file could not be loaded.")])
 		_hints.visible = true
 		_open_menu()
 		return

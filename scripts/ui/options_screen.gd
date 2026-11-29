@@ -13,6 +13,7 @@ const ControlsScreenScript: = preload("res://scripts/ui/controls_screen.gd")
 
 var _win: PkWindow
 var _list: PkOptionList
+var _language: PkOptionRow
 var _speed: PkOptionRow
 var _battle_speed: PkOptionRow
 var _ai_diff: PkOptionRow
@@ -56,6 +57,8 @@ func _init() -> void :
 	_win.add_child(col)
 	_list = PkOptionList.new()
 	col.add_child(_list)
+	_language = PkOptionRow.make("LANGUAGE", PkOptionRow.Kind.CHOICE, Settings.language, Settings.I18n.NAMES)
+	_language.changed.connect( func(v): Settings.set_value("language", v))
 	_speed = PkOptionRow.make("TEXT SPEED", PkOptionRow.Kind.CHOICE, Settings.text_speed, Settings.TEXT_SPEEDS)
 	_speed.changed.connect( func(v): Settings.set_value("text_speed", v))
 	_battle_speed = PkOptionRow.make("BATTLE SPEED", PkOptionRow.Kind.CHOICE, Settings.battle_speed, Settings.BATTLE_SPEED_NAMES)
@@ -89,7 +92,7 @@ func _init() -> void :
 	_bindings_row.activated.connect(_open_bindings)
 	_controls_row = PkOptionRow.make("CONTROLS", PkOptionRow.Kind.ACTION, 0)
 	_controls_row.activated.connect(_open_controls)
-	var rows: = [_speed, _battle_speed, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
+	var rows: = [_language, _speed, _battle_speed, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
 	if DiscordPresence.available:
 		rows.insert(rows.find(_analytics) + 1, _discord)
 

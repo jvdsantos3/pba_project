@@ -43,6 +43,11 @@ func _ready() -> void :
 	Controls.on_device_changed(_refresh_press)
 
 
+func _notification(what: int) -> void :
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _press != null:
+		_refresh_press()
+
+
 func _exit_tree() -> void :
 	Controls.off_device_changed(_refresh_press)
 
@@ -50,8 +55,8 @@ func _exit_tree() -> void :
 
 
 func _refresh_press(_device: String = "") -> void :
-	_press.text = "TAP TO START" if Controls.device() == "touch"\
-	else "PRESS %s" % Controls.key_label("pk_ok")
+	_press.text = tr("TAP TO START") if Controls.device() == "touch"\
+	else tr("PRESS %s") % Controls.key_label("pk_ok")
 
 
 
