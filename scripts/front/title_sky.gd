@@ -66,6 +66,7 @@ var _rare_seen := {}                   # rare species already shown in the curre
 var _last_rare := ""                   # never the same rare twice in a row, even across rounds
 var _next_spawn := 1.0
 var _hero: TextureRect
+var _hero_layer: Control
 var _hero_atlas: AtlasTexture
 var _hero_clock := HERO_EVERY - HERO_FIRST    # the first show starts HERO_FIRST seconds in
 var _hero_phase := -1
@@ -86,9 +87,14 @@ func _init() -> void:
 		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(layer)
 		_flyer_layers.append(layer)
+		if i == CLOUDS.size() - 1:
+			# Dragonite's own layer: above every other flyer, still behind the near clouds it rises from
+			_hero_layer = Control.new()
+			_hero_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			_hero_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(_hero_layer)
 		_add_texture(DIR + String(CLOUDS[i][0]) + ".png", float(CLOUDS[i][1]))
 	_populate()
-	# the hero flies behind the near clouds, so it rises out of them
 	_hero_atlas = AtlasTexture.new()
 	_hero = TextureRect.new()
 	_hero.texture = _hero_atlas
@@ -96,7 +102,7 @@ func _init() -> void:
 	_hero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hero.visible = false
-	_flyer_layers[CLOUDS.size() - 1].add_child(_hero)
+	_hero_layer.add_child(_hero)
 
 
 func _add_texture(path: String, speed: float) -> void:
@@ -172,7 +178,7 @@ func _spawn(anywhere: bool, at_x: float = -1.0) -> void:
 		rare_out = rare_out or bool(f.rare)
 	var rare_ok := _rare_wait <= 0.0 and not rare_out and not anywhere
 	var free: Array = FLYERS.filter(func(e): return not on_screen.has(e.sp) and not e.get("rare", false))
-	var rares: Array = FLYERS.filter(func(e): return e.get("rare", false) and not _rare_seen.has(e.sp))
+	var rares: Array = FLYERS.filter(func(e): return e.get("rare", false) and not _rare_seen.has(e.sp) and e.sp != _last_rare)
 	if rares.is_empty():
 		_rare_seen.clear()
 		rares = FLYERS.filter(func(e): return e.get("rare", false) and e.sp != _last_rare)
