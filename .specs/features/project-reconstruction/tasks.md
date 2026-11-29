@@ -303,9 +303,9 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Headless boot prints zero `SCRIPT ERROR` lines
-- [ ] `bash tools/checks/check_boot.sh` passes
-- [ ] Test count: 1 check passes
+- [x] Headless boot prints zero `SCRIPT ERROR` lines
+- [x] `bash tools/checks/check_boot.sh` passes
+- [x] Test count: 1 check passes
 
 **Tests**: integration
 **Gate**: quick
