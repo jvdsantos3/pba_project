@@ -1,7 +1,7 @@
 # project-reconstruction proofs
 
-**HEAD**: 194560d
-**Tree**: clean
+**HEAD**: b6a101a
+**Tree**: dirty - tools/checks/network_harness.gd.uid
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 20 pass, 0 fail
 
@@ -131,7 +131,7 @@ PASS discord: addon removed and discord_presence.gd offline
 `bash tools/checks/check_privacy.sh network` - exit 0
 
 ```
-PASS network: trade-only net.gd; tower, daily upload, gift and league offline
+PASS network: trade-only net.gd; tower, daily upload, gift and league offline (markers and behaviour)
 ```
 
 `bash tools/checks/check_git.sh remote` - exit 0
