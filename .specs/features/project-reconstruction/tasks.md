@@ -257,10 +257,10 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] The scene loads headless with no errors
-- [ ] Running it in the editor with `pikachu` shows `Idle` and `Attack` animating
-- [ ] `bash tools/checks/check_viewer_scene.sh` passes
-- [ ] Test count: 1 check passes
+- [x] The scene loads headless with no errors
+- [x] Running it in the editor with `pikachu` shows `Idle` and `Attack` animating (frames captured in the walk)
+- [x] `bash tools/checks/check_viewer_scene.sh` passes
+- [x] Test count: 1 check passes
 
 **Tests**: integration
 **Gate**: quick
