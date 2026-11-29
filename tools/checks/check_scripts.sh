@@ -24,7 +24,7 @@ listed() {
     case "$path" in scripts/analytics.gd|scripts/ui/options_screen.gd|scripts/net/net.gd|scripts/ui/cable_club/cable_club_panel.gd) continue;; esac
     local hit=0 entry; while IFS= read -r line; do entry="${line%% | *}"; [[ "res://$path" == "$entry"* ]] && hit=1; done < "$PROJECT_DIR/tools/corrected_scripts.txt"
     [ $hit -eq 1 ] || { echo "FAIL listed: $path changed since recovery but is not in corrected_scripts.txt"; missing=1; }
-  done < <(git -C "$PROJECT_DIR" diff --name-only "$base" -- '*.gd')
+  done < <(git -C "$PROJECT_DIR" diff --name-only "$base" -- scripts addons/duckpanel addons/discord-rpc-gd)
   [ $missing -eq 0 ] && echo "PASS listed: every corrected script ($(grep -c . "$PROJECT_DIR/tools/corrected_scripts.txt")) is in the report"; return $missing
 }
 case "${1:-all}" in
