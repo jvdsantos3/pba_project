@@ -7,7 +7,10 @@ REPORT="$PROJECT_DIR/RECOVERY_REPORT.md"
 [ -f "$LOG" ] || { echo "report: $LOG not found (run tools/recover.sh first)" >&2; exit 1; }
 manual=""
 [ -f "$REPORT" ] && manual="$(sed -n '/<!-- manual sections -->/,$p' "$REPORT")"
-[ -n "$manual" ] || manual=$'<!-- manual sections -->\n\n## Corrected scripts\n\nnone'
+corrected="$(awk -F ' [|] ' 'NF>=2 {printf "- `%s`: %s\n", $1, $2}' "$PROJECT_DIR/tools/corrected_scripts.txt" 2>/dev/null)"
+[ -n "$corrected" ] || corrected="none"
+howto=""
+[ -n "$manual" ] && howto="$(sed -n '/^## How to run/,$p' "$REPORT")"
 failed="$(grep -E '^\* res://' "$LOG" | sed -E 's/^\* /- `/; s/$/`/')"
 [ -n "$failed" ] || failed="none"
 {
@@ -30,6 +33,12 @@ failed="$(grep -E '^\* res://' "$LOG" | sed -E 's/^\* /- `/; s/$/`/')"
   echo
   echo "$failed"
   echo
-  echo "$manual"
+  echo "## Corrected scripts"
+  echo
+  echo "$corrected"
+  echo
+  echo "<!-- manual sections -->"
+  echo
+  [ -n "$howto" ] && echo "$howto"
 } > "$REPORT"
 echo "report: wrote $REPORT"

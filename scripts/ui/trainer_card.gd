@@ -88,6 +88,18 @@ var _tab_rects: Array[Rect2] = []
 
 
 
+# RECOVERY_FIX: demo_end_card.gd uses TrainerCard.BadgeSlot, which the recovered script lacks. Minimal slot: a ring, filled when earned.
+class BadgeSlot extends Control:
+	var badge_id: String = ""
+	var earned: bool = false
+	func _draw() -> void:
+		var c: = size / 2.0
+		var r: = minf(size.x, size.y) / 2.0 - 2.0
+		if earned:
+			draw_circle(c, r, Color("fbbf24"))
+		draw_arc(c, r, 0.0, TAU, 32, Color("94a3b8"), 2.0)
+
+
 class Chrome extends Control:
 	var card: Node
 

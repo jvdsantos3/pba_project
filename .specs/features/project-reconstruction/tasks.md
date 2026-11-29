@@ -189,10 +189,10 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Zero parse errors across all scripts
-- [ ] Every corrected script appears in `RECOVERY_REPORT.md`
-- [ ] `bash tools/checks/check_scripts.sh` passes
-- [ ] Test count: 2 checks pass
+- [x] Zero parse errors across all scripts
+- [x] Every corrected script appears in `RECOVERY_REPORT.md`
+- [x] `bash tools/checks/check_scripts.sh` passes
+- [x] Test count: 2 checks pass
 
 **Tests**: integration
 **Gate**: quick

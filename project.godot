@@ -14,13 +14,13 @@ config/name="Pokémon Battle Advanced"
 config/description="Pokémon Battle Advanced — a private, non-commercial HD-2D Pokémon demo."
 config/version="0.6.2a"
 run/main_scene="res://scenes/front/boot.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="PBA_dev"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.0941, 0.1412, 0.3137, 1)
 boot_splash/stretch_mode=0
 boot_splash/image="res://splash.png"
 config/icon="res://icon.png"
-config/use_custom_user_dir=true
-config/custom_user_dir_name="PBA_dev"
 run/main_scene.daily_tower_build="res://scenes/front/daily_boot.tscn"
 config/use_custom_user_dir.daily_tower_build=true
 config/custom_user_dir_name.daily_tower_build="PokemonBattleAdvanced-Daily"
@@ -54,10 +54,6 @@ DiscordPresence="*res://scripts/discord_presence.gd"
 effort_schema=2
 dock_revealed=true
 auto_reload_scenes=true
-
-[discord_rpc_gd]
-
-auto_enabled_plugin=true
 
 [display]
 
