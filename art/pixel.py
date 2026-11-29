@@ -144,3 +144,37 @@ def rounded(img512, radius=64):
 def finish(img64):
     big = img64.resize((S * SCALE, S * SCALE), Image.NEAREST)
     return rounded(big)
+
+
+def puffy_cloud(img, x, y, w, h, light, mid, shadow, seed=1):
+    """A scalloped, three-tone cloud: bright top edge, soft mid body, shadowed underside.
+    (x, y) is the top-left of its bounding box, flat bottom at y + h."""
+    import random
+    rnd = random.Random(seed)
+    layer = new(img.width)
+    base = y + h
+    n = max(3, int(w // 8))
+    for i in range(n):
+        cx = x + (i + 0.5) * w / n
+        bump = math.sin(math.pi * (i + 0.5) / n)
+        r = h * (0.28 + 0.34 * bump) * rnd.uniform(0.85, 1.1)
+        disc(layer, cx, base - r * 0.62, r, mid)
+    ImageDraw.Draw(layer).rectangle([x + w * 0.06, base - h * 0.26, x + w * 0.94, base], fill=mid)
+    top = {}
+    for xx in range(layer.width):
+        for yy in range(layer.height):
+            if layer.getpixel((xx, yy))[3]:
+                top[xx] = yy
+                break
+    for xx, ty in top.items():
+        for yy in range(ty, min(int(base) + 1, layer.height)):
+            if layer.getpixel((xx, yy))[3] == 0:
+                continue
+            if yy <= ty + 1:
+                layer.putpixel((xx, yy), light)
+            elif yy >= base - 1:
+                layer.putpixel((xx, yy), shadow)
+    for yy in range(int(base) + 1, layer.height):
+        for xx in range(layer.width):
+            layer.putpixel((xx, yy), (0, 0, 0, 0))
+    img.alpha_composite(layer)

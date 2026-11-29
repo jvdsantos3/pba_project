@@ -17,3 +17,4 @@ gdre_export.log
 *.dylib
 *.TMP
 .mcp.json
+!art/src/*.png
