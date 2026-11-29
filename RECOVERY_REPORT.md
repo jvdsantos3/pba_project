@@ -37,9 +37,10 @@ Failed conversions:                     1
 - `res://scripts/front/main_menu.gd`: branding: Patreon and Discord link entries removed
 - `res://scripts/challenges/crowd.gd`: branding: arena banner reads @AresGames
 - `res://scripts/ui/daily_share_card.gd`: branding: share card reads @aresgames and SKY GUARDIANS
-- `res://scripts/front/title_screen.gd`: branding: the subtitle reads SKY GUARDIANS
+- `res://scripts/front/title_screen.gd`: branding: subtitle SKY GUARDIANS; Charizard and embers replaced by the animated sunset (title_sky.gd)
 - `res://scripts/ui/demo_end_card.gd`: branding: the end card reads SKY GUARDIANS
 - `res://scripts/state/shared_paths.gd`: branding: the shared data folder is named SkyGuardians
+- `res://scripts/front/title_sky.gd`: new: animated sunset sky, parallax clouds and flying Pokemon behind the title
 
 <!-- manual sections -->
 
