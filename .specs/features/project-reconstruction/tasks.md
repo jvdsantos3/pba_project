@@ -214,7 +214,7 @@ T9 → T10 → T11 → T12
 - [x] Every species has readable `pmd/*-Anim.png` files
 - [x] `assets/vfx/pmd/` holds 180 PNGs
 - [x] Every `.json` flipbook in `assets/vfx/moves/` has its PNG
-- [x] `assets/pokemon/pikachu/pmd/Idle-Anim.png` has a valid PNG header
+- [x] assets/pokemon/pikachu/pmd/Idle-Anim.png (path, not a screen capture) has a valid PNG header
 - [x] `bash tools/checks/check_assets.sh` passes
 - [x] Test count: 4 checks pass
 

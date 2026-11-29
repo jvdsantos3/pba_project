@@ -86,7 +86,7 @@ O Pokémon Battle Advanced v0.6.2a existe só como jogo exportado (`.exe` + `.pc
 
 1. The system SHALL provide `assets/pokemon/<species>/pmd/*-Anim.png` as readable PNG images for the 152 species that have `pmd/`.
 2. The system SHALL provide `assets/vfx/pmd/` with 180 files and `assets/vfx/moves/` as readable PNG images with their `.json` files.
-3. WHEN a user opens `assets/pokemon/pikachu/pmd/Idle-Anim.png` in the editor THEN the system SHALL show the sprite sheet image.
+3. WHEN a user opens assets/pokemon/pikachu/pmd/Idle-Anim.png (path, not a screen capture) in the editor THEN the system SHALL show the sprite sheet image.
 4. The system SHALL include a scene `tools/sprite_viewer.tscn` that WHEN run THEN plays the `Idle` and `Attack` animations of a chosen species using `pmd/anims.json`.
 
 **Independent Test**: Abrir a cena do visualizador, escolher `pikachu` e ver `Idle` e `Attack` animando.
