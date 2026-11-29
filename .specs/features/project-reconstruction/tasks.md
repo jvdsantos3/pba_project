@@ -101,7 +101,7 @@ T9 → T10 → T11 → T12
 - [x] `project.godot` exists in `C:\dev\pba_project`
 - [x] The original package's SHA-256 equals the value saved before the run
 - [x] `git -C _mods status --porcelain` prints nothing after the run
-- [x] 153 folders have `overworld.png` and 152 have `pmd/anims.json` (only `egg` lacks it)
+- [x] 153 folders have overworld.png and 152 have `pmd/anims.json` (only `egg` lacks it)
 - [x] Running the script on a non-empty temporary folder exits non-zero and writes nothing
 - [x] `bash tools/checks/check_recovery.sh` passes
 - [x] Test count: 4 checks pass
@@ -203,7 +203,7 @@ T9 → T10 → T11 → T12
 
 ### T7: Verify sprites, animations and VFX as readable images
 
-**What**: `tools/checks/check_assets.sh` asserts valid PNG headers for each species' `pmd/*-Anim.png`, 180 files in `assets/vfx/pmd/` and a `.png` plus `.json` pair for each flipbook in `assets/vfx/moves/`.
+**What**: `tools/checks/check_assets.sh` asserts valid PNG headers for each species' pmd/*-Anim.png, 180 files in `assets/vfx/pmd/` and a `.png` plus `.json` pair for each flipbook in `assets/vfx/moves/`.
 **Where**: `tools/checks/check_assets.sh`
 **Depends on**: T6
 **Reuses**: `_mods/decompiled/data/pmd_anims.json`
@@ -211,7 +211,7 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [x] Every species has readable `pmd/*-Anim.png` files
+- [x] Every species has readable pmd/*-Anim.png files
 - [x] `assets/vfx/pmd/` holds 180 PNGs
 - [x] Every `.json` flipbook in `assets/vfx/moves/` has its PNG
 - [x] assets/pokemon/pikachu/pmd/Idle-Anim.png (path, not a screen capture) has a valid PNG header
@@ -344,7 +344,7 @@ Proof: `bash tools/checks/check_recovery.sh project_godot`
 **C2** - The original package's SHA-256 and `_mods` git status are unchanged after recovery (RECON-01, AC 2)
 Proof: `bash tools/checks/check_recovery.sh untouched`
 
-**C3** - 153 folders have `overworld.png` and 152 have `pmd/anims.json` (only `egg` lacks it) (RECON-01, AC 3)
+**C3** - 153 folders have overworld.png and 152 have `pmd/anims.json` (only `egg` lacks it) (RECON-01, AC 3)
 Proof: `bash tools/checks/check_recovery.sh species`
 
 **C4** - `RECOVERY_REPORT.md` lists unconverted files or `none` (RECON-01, AC 4)
@@ -365,7 +365,7 @@ Proof: `bash tools/checks/check_scripts.sh listed`
 **C9** - `RECOVERY_REPORT.md` records `Godot 4.7.2` against the project's `4.7.1` (Edge case)
 Proof: `bash tools/checks/check_report.sh version`
 
-**C10** - Each of the 152 species with `pmd/` has readable `pmd/*-Anim.png`; pikachu `Idle-Anim.png` has a PNG header (RECON-03, AC 1 and 3)
+**C10** - Each of the 152 species with `pmd/` has readable pmd/*-Anim.png; pikachu Idle-Anim.png has a PNG header (RECON-03, AC 1 and 3)
 Proof: `bash tools/checks/check_assets.sh species`
 
 **C11** - `assets/vfx/pmd/` holds 180 PNGs; each `.json` flipbook in `assets/vfx/moves/` has its PNG (the 2 `poison_powder_*` PNGs are standalone, as in the original) (RECON-03, AC 2)
@@ -404,7 +404,7 @@ Proof: `bash tools/checks/check_git.sh ignore`
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** RECON-04 AC 2 - `check_walk.sh` on 2026-11-29: title in 5.0 s, NEW GAME in slot 0, intro skipped, first overworld map (Pallet Town, player in front of the house at x -8.3, z -4.2), screenshot `2_overworld.png` shows the town. RECON-03 AC 4 - the viewer scene in a window drew pikachu from `Idle-Anim.png`.
+**Walked:** RECON-04 AC 2 - `check_walk.sh` on 2026-11-29: title in 5.0 s, NEW GAME in slot 0, intro skipped, first overworld map (Pallet Town, player in front of the house at x -8.3, z -4.2), screenshot 2_overworld.png shows the town. RECON-03 AC 4 - the viewer scene in a window drew pikachu from Idle-Anim.png.
 
 ---
 
