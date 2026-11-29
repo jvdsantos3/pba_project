@@ -1,0 +1,70 @@
+{
+  "area": "Viridian City",
+  "rate": 10,
+  "_doc": "FireRed/LeafGreen Viridian City has NO land encounters — this table is ours, the same calm-street life Pallet Town has, so the city is not dead between the buildings. Per the N15 Content table: Pidgey and Rattata by day, Oddish, Meowth and the rare Tangela by night. Low levels and passive behaviour on purpose: these are the town's residents, not a route, and they sit at or below Route 1's own (Pidgey 2-5, Rattata 2-4). The grove holds the same birds and rats (data/encounters/viridian_grove.json); Viridian's real wild Pokémon are the water species at the pond (data/encounters/viridian_pond.json).",
+  "entries": [
+    {
+      "species": "Pidgey",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 45,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive",
+      "herd": [
+        2,
+        3
+      ]
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 50,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive",
+      "herd": [
+        2,
+        3
+      ]
+    },
+    {
+      "species": "Meowth",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 50,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tangela",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 0.2,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

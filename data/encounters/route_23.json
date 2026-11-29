@@ -1,0 +1,107 @@
+{
+  "area": "Route 23",
+  "_doc": "FRLG Route 23 grass (pret src/data/wild_encounters.json sRoute23_FireRed / _LeafGreen, Bulbapedia Kanto_Route_23): Mankey 30, Fearow 25, Spearow 15, Ekans 20 (FR) / Sandshrew 20 (LG), Arbok 5 (FR) / Sandslash 5 (LG), Primeape 5; Lv 32-44. Version exclusives as time rows: FireRed's snakes by day, LeafGreen's sand moles by night. mode 'both': they roam the meadows and ambush from the grass pockets. Herds (0.6): Mankey and Spearow 2-3 by day, Sandshrew 2 by night. Rate 20 = FRLG land encounter_rate.",
+  "rate": 20,
+  "entries": [
+    {
+      "species": "Mankey",
+      "level_range": [
+        32,
+        34
+      ],
+      "weight": 30,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "aggressive",
+      "herd": [
+        2,
+        3
+      ]
+    },
+    {
+      "species": "Fearow",
+      "level_range": [
+        40,
+        44
+      ],
+      "weight": 25,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Spearow",
+      "level_range": [
+        32,
+        34
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive",
+      "herd": [
+        2,
+        3
+      ]
+    },
+    {
+      "species": "Ekans",
+      "level_range": [
+        32,
+        34
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Arbok",
+      "level_range": [
+        44,
+        44
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Sandshrew",
+      "level_range": [
+        32,
+        34
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "night",
+      "behaviour": "flee",
+      "herd": [
+        2,
+        2
+      ]
+    },
+    {
+      "species": "Sandslash",
+      "level_range": [
+        44,
+        44
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Primeape",
+      "level_range": [
+        42,
+        42
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "aggressive"
+    }
+  ]
+}

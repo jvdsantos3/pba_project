@@ -1,0 +1,84 @@
+{
+  "area": "Cinnabar Volcano \u2014 the lava chamber",
+  "_doc": "The platform's flanks: the heat's strongest; Graveler and Onix, Magmar only now and then (the boss is the real one).",
+  "rate": 12,
+  "entries": [
+    {
+      "species": "Growlithe",
+      "level_range": [
+        40,
+        44
+      ],
+      "weight": 28,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Vulpix",
+      "level_range": [
+        40,
+        44
+      ],
+      "weight": 22,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Graveler",
+      "level_range": [
+        41,
+        45
+      ],
+      "weight": 12,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Onix",
+      "level_range": [
+        42,
+        46
+      ],
+      "weight": 10,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Ninetales",
+      "level_range": [
+        42,
+        45
+      ],
+      "weight": 10,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Arcanine",
+      "level_range": [
+        43,
+        46
+      ],
+      "weight": 8,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Magmar",
+      "level_range": [
+        42,
+        45
+      ],
+      "weight": 3,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    }
+  ]
+}

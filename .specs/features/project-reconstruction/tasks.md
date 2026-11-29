@@ -98,13 +98,13 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `project.godot` exists in `C:\dev\pba_project`
-- [ ] The original package's SHA-256 equals the value saved before the run
-- [ ] `git -C _mods status --porcelain` prints nothing after the run
-- [ ] 153 species folders have `overworld.png` and `pmd/anims.json`
-- [ ] Running the script on a non-empty temporary folder exits non-zero and writes nothing
-- [ ] `bash tools/checks/check_recovery.sh` passes
-- [ ] Test count: 4 checks pass
+- [x] `project.godot` exists in `C:\dev\pba_project`
+- [x] The original package's SHA-256 equals the value saved before the run
+- [x] `git -C _mods status --porcelain` prints nothing after the run
+- [x] 153 folders have `overworld.png` and 152 have `pmd/anims.json` (only `egg` lacks it)
+- [x] Running the script on a non-empty temporary folder exits non-zero and writes nothing
+- [x] `bash tools/checks/check_recovery.sh` passes
+- [x] Test count: 4 checks pass
 
 **Tests**: integration
 **Gate**: quick
@@ -344,7 +344,7 @@ Proof: `bash tools/checks/check_recovery.sh project_godot`
 **C2** - The original package's SHA-256 and `_mods` git status are unchanged after recovery (RECON-01, AC 2)
 Proof: `bash tools/checks/check_recovery.sh untouched`
 
-**C3** - 153 species folders have `overworld.png` and `pmd/anims.json` (RECON-01, AC 3)
+**C3** - 153 folders have `overworld.png` and 152 have `pmd/anims.json` (only `egg` lacks it) (RECON-01, AC 3)
 Proof: `bash tools/checks/check_recovery.sh species`
 
 **C4** - `RECOVERY_REPORT.md` lists unconverted files or `none` (RECON-01, AC 4)
@@ -365,7 +365,7 @@ Proof: `bash tools/checks/check_scripts.sh listed`
 **C9** - `RECOVERY_REPORT.md` records `Godot 4.7.2` against the project's `4.7.1` (Edge case)
 Proof: `bash tools/checks/check_report.sh version`
 
-**C10** - Each species has readable `pmd/*-Anim.png`; pikachu `Idle-Anim.png` has a PNG header (RECON-03, AC 1 and 3)
+**C10** - Each of the 152 species with `pmd/` has readable `pmd/*-Anim.png`; pikachu `Idle-Anim.png` has a PNG header (RECON-03, AC 1 and 3)
 Proof: `bash tools/checks/check_assets.sh species`
 
 **C11** - `assets/vfx/pmd/` holds 180 files; each flipbook has its `.json` (RECON-03, AC 2)

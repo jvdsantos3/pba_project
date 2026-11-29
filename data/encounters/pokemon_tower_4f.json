@@ -1,0 +1,40 @@
+{
+ "area": "Pokémon Tower 4F",
+ "_doc": "FireRed/LeafGreen Pokémon Tower 4F land_mons (pret src/data/wild_encounters.json MAP_POKEMON_TOWER_4F): the 12 FRLG slots with rates 20/20/10/10/10/10/5/5/4/4/1/1, aggregated by species (fireRed table; LeafGreen is identical in pret). Visible roamers only — no tall grass in the tower.",
+ "rate": 4,
+ "entries": [
+  {
+   "species": "Gastly",
+   "level_range": [
+    13,
+    19
+   ],
+   "weight": 86,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Haunter",
+   "level_range": [
+    20,
+    20
+   ],
+   "weight": 5,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Cubone",
+   "level_range": [
+    15,
+    17
+   ],
+   "weight": 9,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

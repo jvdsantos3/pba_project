@@ -1,0 +1,29 @@
+{
+ "area": "Celadon City pond",
+ "rate": 20,
+ "_doc": "Visible swimmers for the two Celadon ponds (Pond Park and Erika's garden pond). FRLG Celadon has water only (pret sCeladonCity_FireRed/LeafGreen, PokemonDB Gen 3): Surf rows Psyduck Lv 5-40 (FireRed), Slowpoke Lv 5-40 (LeafGreen), Koffing Lv 30-40 (both), and fishing rows Magikarp Lv 5-35 + Grimer Lv 30-40. Those Surf/rod rows stay method rows until Surf/fishing lands, like Route 11's. The visible-swimmer system only uses the demo rod roster at Lv <= 15, day only (test_water_data), so these ponds show Magikarp, the species FRLG's Celadon rod rows give.",
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    10
+   ],
+   "weight": 60,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    10,
+    15
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

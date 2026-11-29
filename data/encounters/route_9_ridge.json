@@ -1,0 +1,40 @@
+{
+ "area": "Route 9 ridge",
+ "_doc": "Invented habitat table (ours, not FRLG): the rock garden, the ridge foot and the boss pocket.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Geodude",
+   "level_range": [
+    14,
+    17
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Sandshrew",
+   "level_range": [
+    12,
+    16
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Spearow",
+   "level_range": [
+    13,
+    17
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

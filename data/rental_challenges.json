@@ -1,0 +1,872 @@
+{
+  "revision": 1,
+  "pool": [
+    {
+      "id": "ivysaur",
+      "species": "Ivysaur",
+      "moves": [
+        "tackle",
+        "growl",
+        "leech_seed",
+        "razor_leaf"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "charmeleon",
+      "species": "Charmeleon",
+      "moves": [
+        "scratch",
+        "growl",
+        "ember",
+        "flamethrower"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "wartortle",
+      "species": "Wartortle",
+      "moves": [
+        "tackle",
+        "tail_whip",
+        "water_gun",
+        "harden"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "pikachu",
+      "species": "Pikachu",
+      "moves": [
+        "thunder_shock",
+        "growl",
+        "quick_attack",
+        "swift"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "sandshrew",
+      "species": "Sandshrew",
+      "moves": [
+        "scratch",
+        "defense_curl",
+        "sand_attack",
+        "poison_sting"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "nidorino",
+      "species": "Nidorino",
+      "moves": [
+        "peck",
+        "horn_attack",
+        "double_kick",
+        "focus_energy"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "butterfree",
+      "species": "Butterfree",
+      "moves": [
+        "gust",
+        "harden",
+        "sleep_powder",
+        "poison_powder"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "pidgeotto",
+      "species": "Pidgeotto",
+      "moves": [
+        "tackle",
+        "gust",
+        "quick_attack",
+        "double_team"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "kadabra",
+      "species": "Kadabra",
+      "moves": [
+        "confusion",
+        "psybeam",
+        "disable",
+        "teleport"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "machop",
+      "species": "Machop",
+      "moves": [
+        "low_kick",
+        "karate_chop",
+        "leer",
+        "focus_energy"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "geodude",
+      "species": "Geodude",
+      "moves": [
+        "tackle",
+        "defense_curl",
+        "rock_throw",
+        "magnitude"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "poliwag",
+      "species": "Poliwag",
+      "moves": [
+        "tackle",
+        "water_gun",
+        "swift"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "raticate",
+      "species": "Raticate",
+      "moves": [
+        "tackle",
+        "tail_whip",
+        "quick_attack",
+        "bite"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "fearow",
+      "species": "Fearow",
+      "moves": [
+        "gust",
+        "growl",
+        "fury_swipes",
+        "swift"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "raichu",
+      "species": "Raichu",
+      "moves": [
+        "thunder_shock",
+        "quick_attack",
+        "swift",
+        "thunder"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "nidorina",
+      "species": "Nidorina",
+      "moves": [
+        "scratch",
+        "poison_sting",
+        "bite",
+        "double_kick"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "clefairy",
+      "species": "Clefairy",
+      "moves": [
+        "pound",
+        "sing",
+        "defense_curl",
+        "minimize"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "vulpix",
+      "species": "Vulpix",
+      "moves": [
+        "ember",
+        "tail_whip",
+        "quick_attack",
+        "will_o_wisp"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "jigglypuff",
+      "species": "Jigglypuff",
+      "moves": [
+        "sing",
+        "pound",
+        "disable",
+        "defense_curl"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "golbat",
+      "species": "Golbat",
+      "moves": [
+        "leech_life",
+        "astonish",
+        "wing_attack",
+        "bite"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "parasect",
+      "species": "Parasect",
+      "moves": [
+        "scratch",
+        "stun_spore",
+        "leech_life",
+        "poison_powder"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "venonat",
+      "species": "Venonat",
+      "moves": [
+        "tackle",
+        "disable",
+        "foresight",
+        "supersonic"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "persian",
+      "species": "Persian",
+      "moves": [
+        "scratch",
+        "bite",
+        "pay_day",
+        "feint_attack"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "psyduck",
+      "species": "Psyduck",
+      "moves": [
+        "scratch",
+        "tail_whip",
+        "water_gun",
+        "swift"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "growlithe",
+      "species": "Growlithe",
+      "moves": [
+        "bite",
+        "ember",
+        "leer",
+        "take_down"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "poliwhirl",
+      "species": "Poliwhirl",
+      "moves": [
+        "tackle",
+        "water_gun",
+        "swift",
+        "hyper_beam"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "staryu",
+      "species": "Staryu",
+      "moves": [
+        "tackle",
+        "water_gun",
+        "rapid_spin",
+        "harden"
+      ],
+      "attack_stat": "spa"
+    },
+    {
+      "id": "graveler",
+      "species": "Graveler",
+      "moves": [
+        "tackle",
+        "defense_curl",
+        "rock_throw",
+        "magnitude"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "ponyta",
+      "species": "Ponyta",
+      "moves": [
+        "quick_attack",
+        "ember",
+        "tail_whip",
+        "fire_spin"
+      ],
+      "attack_stat": "atk"
+    },
+    {
+      "id": "slowpoke",
+      "species": "Slowpoke",
+      "moves": [
+        "tackle",
+        "growl",
+        "water_gun",
+        "swift"
+      ],
+      "attack_stat": "atk"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "rental_youngster",
+      "revision": 1,
+      "pool_revision": 1,
+      "mode": "rental",
+      "name": "Youngster",
+      "trainer_class": "youngster",
+      "level": 20,
+      "arena_id": "neutral",
+      "arena_revision": 1,
+      "teams": {
+        "easy": [
+          {
+            "species": "Rattata",
+            "moves": [
+              "tackle",
+              "tail_whip",
+              "quick_attack",
+              "bite"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Pidgey",
+            "moves": [
+              "tackle",
+              "gust",
+              "quick_attack",
+              "double_team"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Spearow",
+            "moves": [
+              "gust",
+              "growl",
+              "quick_attack",
+              "fury_swipes"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "medium": [
+          {
+            "species": "Raticate",
+            "moves": [
+              "tackle",
+              "tail_whip",
+              "quick_attack",
+              "bite"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Pidgeotto",
+            "moves": [
+              "tackle",
+              "gust",
+              "quick_attack",
+              "double_team"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Meowth",
+            "moves": [
+              "scratch",
+              "growl",
+              "bite",
+              "pay_day"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "hard": [
+          {
+            "species": "Persian",
+            "moves": [
+              "scratch",
+              "bite",
+              "pay_day",
+              "feint_attack"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Fearow",
+            "moves": [
+              "gust",
+              "growl",
+              "fury_swipes",
+              "swift"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Primeape",
+            "moves": [
+              "scratch",
+              "growl",
+              "fury_swipes",
+              "swift"
+            ],
+            "attack_stat": "atk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rental_bug_catcher",
+      "revision": 1,
+      "pool_revision": 1,
+      "mode": "rental",
+      "name": "Bug Catcher",
+      "trainer_class": "bug_catcher",
+      "level": 20,
+      "arena_id": "grass",
+      "arena_revision": 1,
+      "teams": {
+        "easy": [
+          {
+            "species": "Caterpie",
+            "moves": [
+              "tackle",
+              "harden"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Weedle",
+            "moves": [
+              "tackle",
+              "poison_powder"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Metapod",
+            "moves": [
+              "harden",
+              "tackle"
+            ],
+            "attack_stat": "spa"
+          }
+        ],
+        "medium": [
+          {
+            "species": "Butterfree",
+            "moves": [
+              "gust",
+              "harden",
+              "sleep_powder",
+              "poison_powder"
+            ],
+            "attack_stat": "spa"
+          },
+          {
+            "species": "Beedrill",
+            "moves": [
+              "fury_swipes",
+              "harden",
+              "poison_powder",
+              "swift"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Paras",
+            "moves": [
+              "scratch",
+              "stun_spore",
+              "poison_powder",
+              "leech_life"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "hard": [
+          {
+            "species": "Parasect",
+            "moves": [
+              "scratch",
+              "stun_spore",
+              "leech_life",
+              "poison_powder"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Venomoth",
+            "moves": [
+              "tackle",
+              "supersonic",
+              "disable",
+              "foresight"
+            ],
+            "attack_stat": "spa"
+          },
+          {
+            "species": "Butterfree",
+            "moves": [
+              "gust",
+              "harden",
+              "sleep_powder",
+              "poison_powder"
+            ],
+            "attack_stat": "spa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rental_lass",
+      "revision": 1,
+      "pool_revision": 1,
+      "mode": "rental",
+      "name": "Lass",
+      "trainer_class": "lass",
+      "level": 20,
+      "arena_id": "neutral",
+      "arena_revision": 1,
+      "teams": {
+        "easy": [
+          {
+            "species": "Jigglypuff",
+            "moves": [
+              "sing",
+              "pound",
+              "disable",
+              "defense_curl"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Clefairy",
+            "moves": [
+              "pound",
+              "sing",
+              "defense_curl",
+              "minimize"
+            ],
+            "attack_stat": "spa"
+          },
+          {
+            "species": "Nidoran F",
+            "moves": [
+              "scratch",
+              "poison_sting",
+              "bite",
+              "double_kick"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "medium": [
+          {
+            "species": "Nidorina",
+            "moves": [
+              "scratch",
+              "poison_sting",
+              "bite",
+              "double_kick"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Jigglypuff",
+            "moves": [
+              "sing",
+              "pound",
+              "disable",
+              "defense_curl"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Pikachu",
+            "moves": [
+              "thunder_shock",
+              "growl",
+              "quick_attack",
+              "swift"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "hard": [
+          {
+            "species": "Nidoqueen",
+            "moves": [
+              "poison_sting",
+              "double_kick",
+              "body_slam",
+              "bite"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Clefable",
+            "moves": [
+              "double_slap",
+              "sing",
+              "minimize",
+              "defense_curl"
+            ],
+            "attack_stat": "spa"
+          },
+          {
+            "species": "Wigglytuff",
+            "moves": [
+              "double_slap",
+              "sing",
+              "disable",
+              "defense_curl"
+            ],
+            "attack_stat": "spa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rental_hiker",
+      "revision": 1,
+      "pool_revision": 1,
+      "mode": "rental",
+      "name": "Hiker",
+      "trainer_class": "hiker",
+      "level": 20,
+      "arena_id": "rock",
+      "arena_revision": 1,
+      "teams": {
+        "easy": [
+          {
+            "species": "Geodude",
+            "moves": [
+              "tackle",
+              "defense_curl",
+              "rock_throw",
+              "magnitude"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Sandshrew",
+            "moves": [
+              "scratch",
+              "defense_curl",
+              "sand_attack",
+              "poison_sting"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Machop",
+            "moves": [
+              "low_kick",
+              "karate_chop",
+              "leer",
+              "focus_energy"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "medium": [
+          {
+            "species": "Graveler",
+            "moves": [
+              "tackle",
+              "defense_curl",
+              "rock_throw",
+              "magnitude"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Onix",
+            "moves": [
+              "tackle",
+              "screech",
+              "rock_throw"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Machoke",
+            "moves": [
+              "low_kick",
+              "karate_chop",
+              "leer",
+              "focus_energy"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "hard": [
+          {
+            "species": "Onix",
+            "moves": [
+              "tackle",
+              "screech",
+              "rock_throw"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Sandslash",
+            "moves": [
+              "scratch",
+              "sand_attack",
+              "slash",
+              "poison_sting"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Primeape",
+            "moves": [
+              "scratch",
+              "growl",
+              "fury_swipes",
+              "swift"
+            ],
+            "attack_stat": "atk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rental_sailor",
+      "revision": 1,
+      "pool_revision": 1,
+      "mode": "rental",
+      "name": "Sailor",
+      "trainer_class": "sailor",
+      "level": 20,
+      "arena_id": "water",
+      "arena_revision": 1,
+      "teams": {
+        "easy": [
+          {
+            "species": "Poliwag",
+            "moves": [
+              "tackle",
+              "water_gun",
+              "swift"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Horsea",
+            "moves": [
+              "bubble",
+              "smokescreen",
+              "leer",
+              "water_gun"
+            ],
+            "attack_stat": "spa"
+          },
+          {
+            "species": "Machop",
+            "moves": [
+              "low_kick",
+              "karate_chop",
+              "leer",
+              "focus_energy"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "medium": [
+          {
+            "species": "Poliwhirl",
+            "moves": [
+              "tackle",
+              "water_gun",
+              "swift",
+              "hyper_beam"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Seadra",
+            "moves": [
+              "water_gun",
+              "bubble",
+              "smokescreen",
+              "twister"
+            ],
+            "attack_stat": "spa"
+          },
+          {
+            "species": "Machoke",
+            "moves": [
+              "low_kick",
+              "karate_chop",
+              "leer",
+              "focus_energy"
+            ],
+            "attack_stat": "atk"
+          }
+        ],
+        "hard": [
+          {
+            "species": "Poliwrath",
+            "moves": [
+              "tackle",
+              "water_gun",
+              "swift",
+              "hyper_beam"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Gyarados",
+            "moves": [
+              "bite",
+              "tackle",
+              "swift",
+              "hyper_beam"
+            ],
+            "attack_stat": "atk"
+          },
+          {
+            "species": "Starmie",
+            "moves": [
+              "water_gun",
+              "rapid_spin",
+              "swift",
+              "bubble_beam"
+            ],
+            "attack_stat": "spa"
+          }
+        ]
+      }
+    }
+  ]
+}

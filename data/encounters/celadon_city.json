@@ -1,0 +1,94 @@
+{
+ "area": "Celadon City",
+ "_doc": "Not in FireRed/LeafGreen: ours, the user's brief (2026-10-25): the city streets, plazas and parks are buzzing with city Pokemon, Pidgey, Rattata and Meowth. FRLG's Celadon has water only. Levels sit with Route 7 (Meowth 17-20) so a city Pidgey is a Route 7 Pidgey. mode visible: they roam the pavement and the parks, they never ambush. Night: the street cats and rats come out, the pigeons roost.",
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    15,
+    19
+   ],
+   "weight": 50,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Rattata",
+   "level_range": [
+    15,
+    19
+   ],
+   "weight": 40,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    16,
+    20
+   ],
+   "weight": 30,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgeotto",
+   "level_range": [
+    21,
+    23
+   ],
+   "weight": 4,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Rattata",
+   "level_range": [
+    15,
+    19
+   ],
+   "weight": 50,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    16,
+    20
+   ],
+   "weight": 50,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Raticate",
+   "level_range": [
+    20,
+    22
+   ],
+   "weight": 6,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Persian",
+   "level_range": [
+    22,
+    24
+   ],
+   "weight": 2,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

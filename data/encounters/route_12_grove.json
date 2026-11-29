@@ -1,0 +1,51 @@
+{
+ "area": "Route 12 woods and shingle",
+ "_doc": "N19 wild-friend table (ours): the behaviour-only layer on the same species. A passive friend can walk up to the player in the north woods and the honeymoon lawn. Shipped as mode visible (the N19 friend pass reads behaviour, and the encounter checker only knows visible/grass/water/swim/both).",
+ "rate": 14,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    23,
+    25
+   ],
+   "weight": 40,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    22,
+    26
+   ],
+   "weight": 35,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    22,
+    26
+   ],
+   "weight": 35,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Venonat",
+   "level_range": [
+    24,
+    26
+   ],
+   "weight": 25,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

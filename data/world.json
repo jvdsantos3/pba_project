@@ -1,0 +1,1478 @@
+{
+ "start": {
+  "zone": "pallet_town",
+  "spawn": "start"
+ },
+ "zones": [
+  {
+   "id": "pallet_town",
+   "name": "PALLET TOWN",
+   "rect": [
+    -22,
+    -19.5,
+    44,
+    40
+   ],
+   "neighbors": [
+    "route_1",
+    "pallet_woods",
+    "route_21"
+   ],
+   "scene": "res://scenes/world/zones/pallet_town.tscn",
+   "spawns": [
+    "start",
+    "player_house_door",
+    "rival_house_door",
+    "lab_door"
+   ],
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps"
+   }
+  },
+  {
+   "id": "route_1",
+   "name": "ROUTE 1",
+   "rect": [
+    -33,
+    -105,
+    66,
+    85.5
+   ],
+   "neighbors": [
+    "pallet_town",
+    "viridian_city"
+   ],
+   "scene": "res://scenes/world/zones/route_1.tscn",
+   "spawns": [
+    "r1_south",
+    "r1_hill_foot",
+    "r1_band1",
+    "r1_road",
+    "r1_hill",
+    "r1_hilltop",
+    "r1_boss_approach"
+   ],
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps"
+   }
+  },
+  {
+   "id": "celadon_city",
+   "name": "CELADON CITY",
+   "rect": [
+    264,
+    -306,
+    120,
+    80
+   ],
+   "neighbors": [
+    "route_7",
+    "route_16"
+   ],
+   "scene": "res://scenes/world/zones/celadon_city.tscn",
+   "spawns": [
+    "cc_east",
+    "cc_store",
+    "cc_mansion",
+    "cc_center",
+    "cc_west",
+    "cc_gym",
+    "cc_game_corner",
+    "cc_hotel",
+    "cc_garden",
+    "cc_east_park",
+    "cc_park",
+    "cd_1f_door",
+    "cm_1f_door",
+    "cl_center_door",
+    "cl_gamecorner_door",
+    "cl_prize_door",
+    "cl_restaurant_door",
+    "cl_house_door",
+    "cl_hotel_door",
+    "cg_gym_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.5,
+    "path_tint": "#c9bfa6",
+    "path_mix": 0.8,
+    "paving_tint": "#d9d2c0",
+    "ground": {
+     "tint_a": "#a9b894",
+     "tint_b": "#8fa383",
+     "tint_c": "#c3c9a6",
+     "desaturate": 0.06
+    },
+    "rock_palette": {
+     "dirt": "#8d8a80",
+     "grass": "#8a9279"
+    },
+    "tree_palette": {
+     "leafsGreen": "#5d8f55",
+     "leafsDark": "#3d6a3f"
+    }
+   }
+  },
+  {
+   "id": "cerulean_city",
+   "name": "CERULEAN CITY",
+   "rect": [
+    432,
+    -466,
+    126,
+    80
+   ],
+   "neighbors": [
+    "route_4",
+    "route_24",
+    "route_5",
+    "route_9"
+   ],
+   "scene": "res://scenes/world/zones/cerulean_city.tscn",
+   "spawns": [
+    "ce_cave_shelf",
+    "ce_camp",
+    "ce_west",
+    "ce_center",
+    "ce_gym_front",
+    "ce_center_front",
+    "ce_house2_front",
+    "ce_pocket",
+    "ce_mart",
+    "ce_south",
+    "ce_north",
+    "ce_rival",
+    "ce_cave",
+    "ce_house1_door",
+    "ce_house5_door",
+    "ce_house2_door",
+    "ce_house3_door",
+    "ce_center_door",
+    "ce_gym_door",
+    "ce_bike_door",
+    "ce_house4_door",
+    "ce_mart_door",
+    "ce_house7_door",
+    "ce_house6_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#dfe4e8",
+    "paving_scale": 0.72,
+    "paving_contrast": 0.74,
+    "paving_brightness": 1.22,
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false,
+    "bank_palette": true,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    }
+   }
+  },
+  {
+   "id": "cinnabar_island",
+   "name": "CINNABAR ISLAND",
+   "rect": [
+    40,
+    214,
+    48,
+    40
+   ],
+   "neighbors": [
+    "route_20",
+    "route_21"
+   ],
+   "scene": "res://scenes/world/zones/cinnabar_island.tscn",
+   "spawns": [
+    "cn_center",
+    "cn_south",
+    "cn_landing",
+    "cn_beach",
+    "cn_volcano",
+    "cn_gym_door",
+    "cn_lab_door",
+    "cn_center_door",
+    "cn_mart_door"
+   ],
+   "look": {}
+  },
+  {
+   "id": "fuchsia_city",
+   "name": "FUCHSIA CITY",
+   "rect": [
+    288,
+    54,
+    152,
+    80
+   ],
+   "neighbors": [
+    "route_18",
+    "route_15",
+    "route_19",
+    "safari_zone"
+   ],
+   "scene": "res://scenes/world/zones/fuchsia_city.tscn",
+   "spawns": [
+    "fc_shore",
+    "fc_west",
+    "fc_center",
+    "fc_pens",
+    "fc_south",
+    "fc_east",
+    "fc_gym_door",
+    "fc_house1_door",
+    "fc_house3_door",
+    "fc_center_door",
+    "fc_warden_door",
+    "fc_house2_door",
+    "fc_mart_door",
+    "fc_safari_office_door",
+    "fc_safari_door",
+    "fc_house2_back_door",
+    "sz_gate"
+   ],
+   "look": {}
+  },
+  {
+   "id": "indigo_plateau",
+   "name": "INDIGO PLATEAU",
+   "rect": [
+    -170.0,
+    -470.0,
+    68.0,
+    76.0
+   ],
+   "neighbors": [],
+   "scene": "res://scenes/world/zones/indigo_plateau.tscn",
+   "spawns": [
+    "ip_vr_exit",
+    "ip_arch",
+    "ip_plaza",
+    "ip_west",
+    "ip_east",
+    "ip_colosseum",
+    "ip_platform",
+    "ip_mart_door",
+    "ip_center_door",
+    "ip_battle_gear_door",
+    "ip_tm_house_door",
+    "ip_balls_door",
+    "ip_berries_door",
+    "ip_stones_door",
+    "ip_ingredients_door",
+    "ip_league_door",
+    "ip_vr_door"
+   ],
+   "look": {
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#ece4d4",
+    "paving_scale": 0.68,
+    "paving_contrast": 0.78,
+    "paving_brightness": 1.3,
+    "env": "res://resources/look/viridian_env.tres",
+    "sun_energy": 1.7
+   }
+  },
+  {
+   "id": "lavender_town",
+   "name": "LAVENDER TOWN",
+   "rect": [
+    712,
+    -286,
+    48,
+    40
+   ],
+   "neighbors": [
+    "route_10",
+    "route_8",
+    "route_12"
+   ],
+   "scene": "res://scenes/world/zones/lavender_town.tscn",
+   "spawns": [
+    "lv_north",
+    "lv_west",
+    "lv_south",
+    "lv_tower",
+    "lv_center_door",
+    "lv_tower_door",
+    "lv_volunteer_door",
+    "lv_house1_door",
+    "lv_house2_door",
+    "lv_mart_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.45,
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#d6d1de",
+    "paving_scale": 0.72,
+    "paving_contrast": 0.76,
+    "paving_brightness": 1.15,
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -246,
+     "end_z": -256,
+     "strength": 1.0
+    },
+    "cliff_lip": false,
+    "tree_palette": {
+     "leafsGreen": "#3f5440",
+     "leafsDark": "#2c3b2e"
+    },
+    "fog_density": 0.004
+   }
+  },
+  {
+   "id": "pallet_woods",
+   "name": "PALLET WOODS",
+   "rect": [
+    -82,
+    -19.5,
+    60,
+    40
+   ],
+   "neighbors": [
+    "pallet_town"
+   ],
+   "scene": "res://scenes/world/zones/pallet_woods.tscn",
+   "spawns": [
+    "woods_east",
+    "woods_clearing",
+    "woods_secret_entry"
+   ],
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps"
+   }
+  },
+  {
+   "id": "pewter_city",
+   "name": "PEWTER CITY",
+   "rect": [
+    -48,
+    -463,
+    96,
+    80
+   ],
+   "neighbors": [
+    "route_2",
+    "route_3"
+   ],
+   "scene": "res://scenes/world/zones/pewter_city.tscn",
+   "spawns": [
+    "pw_south",
+    "pw_lamps",
+    "pw_center_front",
+    "pw_gym_front",
+    "pw_museum",
+    "pw_mart",
+    "pw_east",
+    "pw_camp",
+    "pw_residences",
+    "pw_square",
+    "pw_museum_door",
+    "pw_house2_door",
+    "pw_gym_door",
+    "pw_mart_door",
+    "pw_house1_door",
+    "pw_center_door",
+    "pw_stone_house_0_0_door",
+    "pw_stone_house_0_1_door",
+    "pw_stone_house_0_2_door",
+    "pw_stone_house_1_0_door",
+    "pw_stone_house_1_1_door",
+    "pw_stone_house_1_2_door",
+    "pw_stone_house_2_0_door",
+    "pw_stone_house_2_1_door",
+    "pw_stone_house_2_2_door",
+    "pw_stone_house_4_0_door",
+    "pw_stone_house_4_1_door",
+    "pw_stone_house_4_2_door",
+    "pw_stone_house_3_0_door"
+   ],
+   "look": {
+    "env": "res://resources/look/pewter_env.tres",
+    "sun_energy": 1.55,
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#c9cbd0",
+    "paving_scale": 0.72,
+    "paving_contrast": 0.74,
+    "paving_brightness": 1.16,
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -348,
+     "end_z": -383,
+     "strength": 1.0
+    },
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    },
+    "cliff_lip": false,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18
+   }
+  },
+  {
+   "id": "route_10",
+   "name": "ROUTE 10",
+   "rect": [
+    702,
+    -446,
+    96,
+    160
+   ],
+   "neighbors": [
+    "route_9",
+    "lavender_town"
+   ],
+   "scene": "res://scenes/world/zones/route_10.tscn",
+   "spawns": [
+    "r10_west",
+    "r10_plaza",
+    "r10_south",
+    "r10_exit",
+    "r10_power_plant",
+    "r10_landing",
+    "r10_plant_yard",
+    "r10_center_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false,
+    "terrain_transition": {
+     "start_z": -428,
+     "end_z": -405,
+     "strength": 1.0
+    },
+    "arena_size": 12.0
+   }
+  },
+  {
+   "id": "route_11",
+   "name": "ROUTE 11",
+   "rect": [
+    528,
+    -96,
+    184,
+    40
+   ],
+   "neighbors": [
+    "vermilion_city",
+    "route_12"
+   ],
+   "scene": "res://scenes/world/zones/route_11.tscn",
+   "spawns": [
+    "r11_west",
+    "r11_cave",
+    "r11_gate",
+    "r11_east",
+    "r11_gate_e_out"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_12",
+   "name": "ROUTE 12",
+   "rect": [
+    712,
+    -246,
+    48,
+    270
+   ],
+   "neighbors": [
+    "lavender_town",
+    "route_11",
+    "route_13"
+   ],
+   "scene": "res://scenes/world/zones/route_12.tscn",
+   "spawns": [
+    "r12_north",
+    "r12_gate",
+    "r12_deck",
+    "r12_camp",
+    "r12_meadow",
+    "r12_pier",
+    "r12_islet",
+    "r12_snorlax",
+    "r12_south",
+    "r12_gate_s_out",
+    "r12_gate_n_out"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_13",
+   "name": "ROUTE 13",
+   "rect": [
+    616,
+    24,
+    144,
+    48
+   ],
+   "neighbors": [
+    "route_12",
+    "route_14"
+   ],
+   "scene": "res://scenes/world/zones/route_13.tscn",
+   "spawns": [
+    "r13_east",
+    "r13_plank",
+    "r13_lane1",
+    "r13_west",
+    "r13_pocket"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_14",
+   "name": "ROUTE 14",
+   "rect": [
+    568,
+    24,
+    48,
+    120
+   ],
+   "neighbors": [
+    "route_13",
+    "route_15"
+   ],
+   "scene": "res://scenes/world/zones/route_14.tscn",
+   "spawns": [
+    "r14_east",
+    "r14_bend",
+    "r14_road",
+    "r14_alley",
+    "r14_south"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_15",
+   "name": "ROUTE 15",
+   "rect": [
+    440,
+    104,
+    128,
+    40
+   ],
+   "neighbors": [
+    "route_14",
+    "fuchsia_city"
+   ],
+   "scene": "res://scenes/world/zones/route_15.tscn",
+   "spawns": [
+    "r15_east",
+    "r15_strip",
+    "r15_terrace",
+    "r15_clearing",
+    "r15_gate",
+    "r15_gate_w_out",
+    "r15_gate_w_north_out"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_16",
+   "name": "ROUTE 16",
+   "rect": [
+    168,
+    -286,
+    96,
+    40
+   ],
+   "neighbors": [
+    "celadon_city",
+    "route_17"
+   ],
+   "scene": "res://scenes/world/zones/route_16.tscn",
+   "spawns": [
+    "r16_east",
+    "r16_spur",
+    "r16_snorlax",
+    "r16_west",
+    "r16_top",
+    "r16_leg",
+    "r16_gate_north",
+    "r16_gate_south",
+    "r16_house_door",
+    "r16_gate_w_out",
+    "r16_cycling_w_out"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_17",
+   "name": "ROUTE 17",
+   "rect": [
+    168,
+    -246,
+    48,
+    320
+   ],
+   "neighbors": [
+    "route_16",
+    "route_18"
+   ],
+   "scene": "res://scenes/world/zones/route_17.tscn",
+   "spawns": [
+    "r17_north",
+    "r17_meadow",
+    "r17_cross",
+    "r17_causeway",
+    "r17_east",
+    "r17_plain",
+    "r17_south"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_18",
+   "name": "ROUTE 18",
+   "rect": [
+    168,
+    74,
+    120,
+    40
+   ],
+   "neighbors": [
+    "route_17",
+    "fuchsia_city"
+   ],
+   "scene": "res://scenes/world/zones/route_18.tscn",
+   "spawns": [
+    "r18_north",
+    "r18_road",
+    "r18_lot",
+    "r18_east",
+    "r18_clearing"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_19",
+   "name": "ROUTE 19",
+   "rect": [
+    328,
+    134,
+    90,
+    120
+   ],
+   "neighbors": [
+    "fuchsia_city",
+    "route_20"
+   ],
+   "scene": "res://scenes/world/zones/route_19.tscn",
+   "spawns": [
+    "r19_start"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_2",
+   "name": "ROUTE 2",
+   "rect": [
+    -30,
+    -383,
+    96,
+    188
+   ],
+   "neighbors": [
+    "viridian_city",
+    "viridian_forest",
+    "pewter_city"
+   ],
+   "scene": "res://scenes/world/zones/route_2.tscn",
+   "spawns": [
+    "r2_south",
+    "r2_square",
+    "r2_forest",
+    "r2_cave",
+    "r2_works",
+    "r2_east",
+    "r2n_south",
+    "r2n_road",
+    "r2_trainer_trial",
+    "r2_roost_approach",
+    "r2_forest_gate_door",
+    "r2_east_gate_door",
+    "r2_house_door",
+    "r2n_gate_door",
+    "r2_forest_gate_back",
+    "r2_east_gate_back",
+    "r2n_gate_back"
+   ],
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -348,
+     "end_z": -383,
+     "strength": 1.0
+    },
+    "water_sdf": true,
+    "water_lily_count": 5
+   },
+   "regions": [
+    [
+     -30,
+     -253,
+     60,
+     58
+    ],
+    [
+     30,
+     -383,
+     16,
+     145
+    ],
+    [
+     -30,
+     -383,
+     60,
+     30
+    ],
+    [
+     30,
+     -225,
+     36,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "route_20",
+   "name": "ROUTE 20",
+   "rect": [
+    88,
+    214,
+    240,
+    40
+   ],
+   "neighbors": [
+    "route_19",
+    "cinnabar_island"
+   ],
+   "scene": "res://scenes/world/zones/route_20.tscn",
+   "spawns": [
+    "r20_entrance",
+    "r20_exit",
+    "r20_big",
+    "r20_roger"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_21",
+   "name": "ROUTE 21",
+   "rect": [
+    -22.0,
+    20.5,
+    110.0,
+    193.5
+   ],
+   "neighbors": [
+    "pallet_town",
+    "cinnabar_island"
+   ],
+   "scene": "res://scenes/world/zones/route_21.tscn",
+   "spawns": [
+    "r21_shore",
+    "r21_isle"
+   ],
+   "look": {}
+  },
+  {
+   "id": "route_22",
+   "name": "ROUTE 22",
+   "rect": [
+    -136,
+    -152,
+    92,
+    60
+   ],
+   "neighbors": [
+    "viridian_city"
+   ],
+   "scene": "res://scenes/world/zones/route_22.tscn",
+   "spawns": [
+    "r22_east",
+    "r22_south_loop",
+    "r22_grove",
+    "r22_grass",
+    "r22_hill",
+    "r22_lake",
+    "r22_ledge",
+    "r22_return",
+    "r22_rest",
+    "r22_clearing",
+    "r22_gate",
+    "r22_ridge",
+    "r22_knoll",
+    "r22_boss_entry",
+    "r22_gate_out"
+   ],
+   "look": {
+    "path_edge_depth": 0.75,
+    "path_edge_warp": 0.22,
+    "fireflies": "lamps",
+    "path_clip_to_zone": true
+   }
+  },
+  {
+   "id": "route_23",
+   "name": "ROUTE 23",
+   "rect": [
+    -176,
+    -372,
+    80,
+    220
+   ],
+   "neighbors": [],
+   "scene": "res://scenes/world/zones/route_23.tscn",
+   "spawns": [
+    "r23_river_south",
+    "r23_river_north",
+    "r23_meadow",
+    "r23_terrace",
+    "r23_foot",
+    "r23_mouth",
+    "r23_boss_entry",
+    "r23_vr_mouth",
+    "r23_vr_exit",
+    "r23_gate_out"
+   ],
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "ground": {
+     "tint_a": "#ffe7a0",
+     "tint_b": "#d8cf84",
+     "tint_c": "#fff1b6",
+     "desaturate": 0.32
+    },
+    "terrain_transition": {
+     "start_z": -280,
+     "end_z": -352,
+     "strength": 0.85
+    }
+   }
+  },
+  {
+   "id": "route_24",
+   "name": "ROUTE 24",
+   "rect": [
+    456,
+    -546,
+    48,
+    80
+   ],
+   "neighbors": [
+    "cerulean_city",
+    "route_25"
+   ],
+   "scene": "res://scenes/world/zones/route_24.tscn",
+   "spawns": [
+    "r24_south",
+    "r24_east",
+    "r24_cap",
+    "r24_shoal"
+   ],
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false,
+    "bank_palette": true,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    }
+   }
+  },
+  {
+   "id": "route_25",
+   "name": "ROUTE 25",
+   "rect": [
+    504,
+    -546,
+    144,
+    80
+   ],
+   "neighbors": [
+    "route_24"
+   ],
+   "scene": "res://scenes/world/zones/route_25.tscn",
+   "spawns": [
+    "r25_west",
+    "r25_rest",
+    "r25_cottage",
+    "r25_lookout",
+    "r25_cottage_door"
+   ],
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false,
+    "bank_palette": true,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    }
+   }
+  },
+  {
+   "id": "route_3",
+   "name": "ROUTE 3",
+   "rect": [
+    48,
+    -447,
+    216,
+    40
+   ],
+   "neighbors": [
+    "pewter_city",
+    "route_4"
+   ],
+   "scene": "res://scenes/world/zones/route_3.tscn",
+   "spawns": [
+    "r3_south",
+    "r3_fork",
+    "r3_upper",
+    "r3_east",
+    "r3_gate",
+    "r4_corridor",
+    "r4_center",
+    "r4_valley",
+    "r4_east",
+    "r4_center_door",
+    "r4_west_mouth"
+   ],
+   "look": {
+    "camera_far": 480.0,
+    "fog_density": 0.0004,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_z": -348,
+     "end_z": -383,
+     "strength": 1.0
+    },
+    "cliff_lip": false,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    }
+   }
+  },
+  {
+   "id": "route_4",
+   "name": "ROUTE 4",
+   "rect": [
+    264,
+    -447,
+    168,
+    40
+   ],
+   "neighbors": [
+    "route_3",
+    "cerulean_city"
+   ],
+   "scene": "res://scenes/world/zones/route_4.tscn",
+   "spawns": [
+    "r4_meadow",
+    "r4_camp",
+    "r4_field",
+    "r4_grove",
+    "r4_pond",
+    "r4_mere",
+    "r4_east_mouth"
+   ],
+   "look": {
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "terrain_transition": {
+     "start_x": 360,
+     "end_x": 290,
+     "strength": 1.0
+    },
+    "cliff_lip": false,
+    "bank_palette": true,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    }
+   }
+  },
+  {
+   "id": "route_5",
+   "name": "ROUTE 5",
+   "rect": [
+    432,
+    -386,
+    96,
+    80
+   ],
+   "neighbors": [
+    "cerulean_city"
+   ],
+   "scene": "res://scenes/world/zones/route_5.tscn",
+   "spawns": [
+    "r5_north",
+    "r5_daycare",
+    "r5_south",
+    "r5_gate",
+    "r5_glade",
+    "r5_gate_door",
+    "r5_daycare_door",
+    "r5_ug_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "bank_palette": true,
+    "cliff_palette": {
+     "earth_light": "#cfc7b4",
+     "earth_dark": "#b4ad9b",
+     "ochre": "#ddd5c2"
+    },
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false
+   }
+  },
+  {
+   "id": "route_6",
+   "name": "ROUTE 6",
+   "rect": [
+    456,
+    -196,
+    48,
+    80
+   ],
+   "neighbors": [
+    "vermilion_city"
+   ],
+   "scene": "res://scenes/world/zones/route_6.tscn",
+   "spawns": [
+    "r6_north",
+    "r6_south",
+    "r6_picnic",
+    "r6_pond",
+    "r6_gate_door",
+    "r6_ug_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false,
+    "terrain_transition": {
+     "start_z": -140,
+     "end_z": -117,
+     "strength": 1.0
+    }
+   }
+  },
+  {
+   "id": "route_7",
+   "name": "ROUTE 7",
+   "rect": [
+    384,
+    -286,
+    48,
+    40
+   ],
+   "neighbors": [
+    "celadon_city"
+   ],
+   "scene": "res://scenes/world/zones/route_7.tscn",
+   "spawns": [
+    "r7_west",
+    "r7_grass",
+    "r7_east",
+    "r7_gate_door",
+    "r7_ug_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false
+   }
+  },
+  {
+   "id": "route_8",
+   "name": "ROUTE 8",
+   "rect": [
+    568,
+    -286,
+    144,
+    40
+   ],
+   "neighbors": [
+    "lavender_town"
+   ],
+   "scene": "res://scenes/world/zones/route_8.tscn",
+   "spawns": [
+    "r8_lavender",
+    "r8_gate",
+    "r8_mid",
+    "r8_gate_door",
+    "r8_ug_door"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false,
+    "terrain_transition": {
+     "start_x": 688,
+     "end_x": 712,
+     "strength": 1.0
+    }
+   }
+  },
+  {
+   "id": "route_9",
+   "name": "ROUTE 9",
+   "rect": [
+    558,
+    -446,
+    144,
+    40
+   ],
+   "neighbors": [
+    "cerulean_city",
+    "route_10"
+   ],
+   "scene": "res://scenes/world/zones/route_9.tscn",
+   "spawns": [
+    "r9_west",
+    "r9_meadow",
+    "r9_east"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.65,
+    "path_edge_depth": 0.65,
+    "path_edge_warp": 0.18,
+    "fireflies": "lamps",
+    "ground_texture": "res://assets/textures/ground_grass.png",
+    "cliff_lip": false
+   }
+  },
+  {
+   "id": "safari_zone",
+   "name": "SAFARI ZONE",
+   "rect": [
+    228.5,
+    -58.0,
+    242.0,
+    112.0
+   ],
+   "neighbors": [
+    "fuchsia_city"
+   ],
+   "scene": "res://scenes/world/zones/safari_zone.tscn",
+   "spawns": [
+    "sz_west",
+    "sz_north",
+    "sz_east",
+    "sz_rest_center_door",
+    "sz_rest_east_door",
+    "sz_rest_north_door",
+    "sz_rest_west_door",
+    "sz_secret_door"
+   ],
+   "look": {},
+   "regions": [
+    [
+     318.5,
+     0.0,
+     80.0,
+     54.0
+    ],
+    [
+     310.5,
+     -58.0,
+     88.0,
+     68.0
+    ],
+    [
+     388.5,
+     -20.0,
+     82.0,
+     56.0
+    ],
+    [
+     228.5,
+     -18.0,
+     76.0,
+     60.0
+    ],
+    [
+     294.5,
+     24.0,
+     34.0,
+     14.0
+    ]
+   ]
+  },
+  {
+   "id": "saffron_city",
+   "name": "SAFFRON CITY",
+   "rect": [
+    432,
+    -306,
+    136,
+    110
+   ],
+   "neighbors": [],
+   "scene": "res://scenes/world/zones/saffron_city.tscn",
+   "spawns": [
+    "sf_silph",
+    "sf_gym",
+    "sf_center",
+    "sf_plaza",
+    "sf_copycat1f_door",
+    "sf_dojo_door",
+    "sf_gym_door",
+    "sf_house_door",
+    "sf_mart_door",
+    "sf_fan_club_door",
+    "sf_center_door",
+    "sf_mr_psychic_door",
+    "sf_north",
+    "sf_south",
+    "sf_west",
+    "sf_east"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.5,
+    "path_tint": "#c9bfa6",
+    "path_mix": 0.8,
+    "paving_tint": "#d9d2c0",
+    "ground": {
+     "tint_a": "#a9b894",
+     "tint_b": "#8fa383",
+     "tint_c": "#c3c9a6",
+     "desaturate": 0.06
+    },
+    "rock_palette": {
+     "dirt": "#8d8a80",
+     "grass": "#8a9279"
+    },
+    "tree_palette": {
+     "leafsGreen": "#5d8f55",
+     "leafsDark": "#3d6a3f"
+    }
+   }
+  },
+  {
+   "id": "vermilion_city",
+   "name": "VERMILION CITY",
+   "rect": [
+    432,
+    -116,
+    96,
+    80
+   ],
+   "neighbors": [
+    "route_6",
+    "route_11"
+   ],
+   "scene": "res://scenes/world/zones/vermilion_city.tscn",
+   "spawns": [
+    "vm_north",
+    "vm_east",
+    "vm_harbor",
+    "vm_ss_anne",
+    "vm_gym",
+    "vm_promenade",
+    "vm_plaza_n",
+    "house1_door",
+    "pokecenter_door",
+    "house2_door",
+    "house3_door",
+    "fan_club_door",
+    "house4_door",
+    "pokemart_door",
+    "gym_door",
+    "house5_door",
+    "battle_tower_door",
+    "ssa_gangway"
+   ],
+   "look": {
+    "env": "res://resources/look/overworld_env.tres",
+    "sun_energy": 1.6,
+    "path_tint": "#e2d3ab",
+    "path_mix": 0.75,
+    "ground": {
+     "tint_a": "#d7cfae",
+     "tint_b": "#a9b7a4",
+     "tint_c": "#efe6c9",
+     "desaturate": 0.08
+    },
+    "rock_palette": {
+     "dirt": "#8d8a80",
+     "grass": "#8a9279"
+    },
+    "tree_palette": {
+     "leafsGreen": "#5d8455",
+     "leafsDark": "#3d5f3c",
+     "grass": "#5f7f52",
+     "woodBark": "#5a5140",
+     "woodBarkDark": "#443d30"
+    }
+   }
+  },
+  {
+   "id": "viridian_city",
+   "name": "VIRIDIAN CITY",
+   "rect": [
+    -44,
+    -195,
+    88,
+    90
+   ],
+   "neighbors": [
+    "route_1",
+    "route_2",
+    "route_22"
+   ],
+   "scene": "res://scenes/world/zones/viridian_city.tscn",
+   "spawns": [
+    "vc_south",
+    "vc_gate",
+    "vc_center",
+    "vc_north",
+    "vc_west",
+    "vc_gym",
+    "vc_school",
+    "vc_pond",
+    "vc_camp",
+    "vc_center_door",
+    "vc_school_door",
+    "vc_mart_door",
+    "vc_house_door",
+    "vc_gym_door",
+    "vc_garden_house_0_0_door",
+    "vc_garden_house_0_1_door",
+    "vc_garden_house_1_0_door",
+    "vc_garden_house_1_1_door",
+    "vc_garden_house_2_0_door",
+    "vc_garden_house_2_1_door"
+   ],
+   "look": {
+    "path_clip_to_zone": true,
+    "fireflies": "lamps",
+    "paving_tint": "#f1e0ca",
+    "paving_scale": 0.68,
+    "paving_contrast": 0.78,
+    "paving_brightness": 1.35,
+    "env": "res://resources/look/viridian_env.tres",
+    "sun_energy": 1.7,
+    "water_lily_count": 10,
+    "water_sdf": true
+   }
+  },
+  {
+   "id": "viridian_forest",
+   "name": "VIRIDIAN FOREST",
+   "rect": [
+    -60,
+    -353,
+    90,
+    100
+   ],
+   "neighbors": [
+    "route_2"
+   ],
+   "scene": "res://scenes/world/zones/viridian_forest.tscn",
+   "spawns": [
+    "vf_south",
+    "vf_north",
+    "vf_mid",
+    "vf_ferns",
+    "vf_hornbeams",
+    "vf_birches",
+    "vf_logs",
+    "vf_ancients",
+    "vf_light",
+    "vf_butterfree_entry",
+    "vf_beedrill_entry"
+   ],
+   "look": {
+    "env": "res://resources/look/forest_env.tres",
+    "sun_energy": 0.9,
+    "ground": {
+     "tint_a": "#718d59",
+     "tint_b": "#48663c",
+     "tint_c": "#91a36d"
+    },
+    "camera_distance": 10.0,
+    "arena_size": 8.0,
+    "canopy": {
+     "models": [
+      "vf_beech",
+      "vf_hornbeam"
+     ],
+     "step": 2.7,
+     "scale": 4.2
+    },
+    "fireflies": "natural",
+    "path_edge_depth": 0.55,
+    "path_edge_warp": 0.16,
+    "ground_texture": "res://assets/textures/ground_grass.png"
+   }
+  }
+ ]
+}

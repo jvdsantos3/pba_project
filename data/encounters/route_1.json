@@ -1,0 +1,14 @@
+{
+  "area": "Route 1",
+  "_doc": "FireRed/LeafGreen Route 1: Pidgey and Rattata, Lv 2-5. N15 (Content table): Spearow joins by day, Zubat, Oddish and Meowth take the night, and Poliwag wanders out of the pond in a day shower (rain row, weight 25). mode: visible (roams in the open), grass (ambush in tall grass), both. B46: rate 21 = FRLG land_mons.encounter_rate (pret src/data/wild_encounters.json sRoute1_FireRed). Landscape rework: three meadow spawn zones allow one herd each; 31 singles + at most 9 herd bodies keeps the former 40-body budget. Species, levels, time, weather and slot weights unchanged.",
+  "rate": 21,
+  "entries": [
+    {"species": "Pidgey",   "level_range": [2, 5], "weight": 50, "mode": "both", "time": "day", "behaviour": "flee", "herd": [2, 3]},
+    {"species": "Rattata",  "level_range": [2, 4], "weight": 50, "mode": "both", "time": "day", "behaviour": "aggressive", "herd": [2, 3]},
+    {"species": "Spearow",  "level_range": [2, 4], "weight": 50, "mode": "both", "time": "day", "behaviour": "passive"},
+    {"species": "Poliwag",  "level_range": [2, 4], "weight": 25, "mode": "both", "time": "day", "weather": "rain", "behaviour": "passive"},
+    {"species": "Zubat",    "level_range": [2, 4], "weight": 50, "mode": "both", "time": "night", "behaviour": "aggressive", "herd": [2, 3]},
+    {"species": "Oddish",   "level_range": [2, 4], "weight": 50, "mode": "both", "time": "night", "behaviour": "passive"},
+    {"species": "Meowth",   "level_range": [2, 4], "weight": 50, "mode": "both", "time": "night", "behaviour": "passive"}
+  ]
+}

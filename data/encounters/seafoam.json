@@ -1,0 +1,12 @@
+{
+  "area": "Seafoam Islands — the banks",
+  "_doc": "FRLG's Seafoam cave line-up on the banks (Zubat, Golbat, Seel, Psyduck, Slowpoke); a cave has no day.",
+  "rate": 12,
+  "entries": [
+    {"species": "Zubat", "level_range": [27, 31], "weight": 40, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Seel", "level_range": [28, 32], "weight": 20, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Psyduck", "level_range": [27, 31], "weight": 15, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Slowpoke", "level_range": [27, 31], "weight": 15, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Golbat", "level_range": [30, 33], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "area": "Fuchsia City ring",
+  "_doc": "Fuchsia's gentle village Pok\u00e9mon (rings: the west grove, the east meadow). Town table, not a FRLG one.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Pidgey",
+      "level_range": [
+        8,
+        12
+      ],
+      "weight": 40,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        8,
+        12
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        8,
+        12
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        8,
+        12
+      ],
+      "weight": 20,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

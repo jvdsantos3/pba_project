@@ -1,0 +1,362 @@
+{
+ "area": "Route 12",
+ "_doc": "FireRed/LeafGreen Route 12 land table, union of sRoute12_FireRed and sRoute12_LeafGreen (pret wild_encounters.json, rate 21/1600). Canonical slot weights 20/20/10/10/10/10/5/5/4/4/1/1. Oddish/Gloom are FireRed, Bellsprout/Weepinbell LeafGreen, so the version-exclusive half of each slot is a day/night row (FR day, LG night) and the shared Venonat/Pidgey rows run both. Levels are Gen 3 bands (PokemonDB). mode both = visible roamers + grass ambushes (N15). The four rows after Slowpoke are OURS (Horsea at night, and Seaking/Kingler/Seadra, the rod fish's evolutions): FRLG Route 12 does not list them; weights/levels proposed here, canonical Gen 3 bands kept. WATER rows are shipped day-only (test_encounters: water tables are day by design); the plan page's Good/Super Rod day/night split is folded into the union.",
+ "rate": 21,
+ "entries": [
+  {
+   "species": "Oddish",
+   "level_range": [
+    24,
+    24
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Venonat",
+   "level_range": [
+    24,
+    24
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    22,
+    22
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    23,
+    23
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    25,
+    25
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Venonat",
+   "level_range": [
+    26,
+    26
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    26,
+    26
+   ],
+   "weight": 5,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    27,
+    27
+   ],
+   "weight": 5,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Gloom",
+   "level_range": [
+    28,
+    28
+   ],
+   "weight": 4,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    23,
+    23
+   ],
+   "weight": 4,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Gloom",
+   "level_range": [
+    30,
+    30
+   ],
+   "weight": 1,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    23,
+    23
+   ],
+   "weight": 1,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    24,
+    24
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    22,
+    22
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    26,
+    26
+   ],
+   "weight": 5,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Weepinbell",
+   "level_range": [
+    28,
+    28
+   ],
+   "weight": 4,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Weepinbell",
+   "level_range": [
+    30,
+    30
+   ],
+   "weight": 1,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Tentacool",
+   "level_range": [
+    5,
+    40
+   ],
+   "weight": 100,
+   "mode": "water",
+   "method": "Surf",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    5
+   ],
+   "weight": 100,
+   "mode": "water",
+   "method": "Old Rod",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 60,
+   "mode": "water",
+   "method": "Good Rod",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Krabby",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 60,
+   "mode": "water",
+   "method": "Good Rod",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 20,
+   "mode": "water",
+   "method": "Good Rod",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Krabby",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Gyarados",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 15,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Psyduck",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 1,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Slowpoke",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 1,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 20,
+   "mode": "water",
+   "method": "Good Rod",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Seaking",
+   "level_range": [
+    20,
+    30
+   ],
+   "weight": 15,
+   "mode": "water",
+   "method": "Good Rod",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Kingler",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 4,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Seadra",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 2,
+   "mode": "water",
+   "method": "Super Rod",
+   "time": "day",
+   "behaviour": "aggressive"
+  }
+ ]
+}

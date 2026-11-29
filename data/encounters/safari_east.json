@@ -1,0 +1,227 @@
+{
+  "area": "Safari Zone East",
+  "_doc": "pret FireRed SafariZone_East (land + water; fishing parked, no rods).",
+  "rate": 21,
+  "entries": [
+    {
+      "species": "Nidoran M",
+      "level_range": [
+        24,
+        24
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Doduo",
+      "level_range": [
+        26,
+        26
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Exeggcute",
+      "level_range": [
+        23,
+        25
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Paras",
+      "level_range": [
+        22,
+        22
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidorino",
+      "level_range": [
+        33,
+        33
+      ],
+      "weight": 10,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidoran F",
+      "level_range": [
+        24,
+        24
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Parasect",
+      "level_range": [
+        25,
+        25
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Kangaskhan",
+      "level_range": [
+        25,
+        25
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Scyther",
+      "level_range": [
+        28,
+        28
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        20,
+        40
+      ],
+      "weight": 100,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rapidash",
+      "level_range": [
+        33,
+        36
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Nidoqueen",
+      "level_range": [
+        35,
+        37
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Pinsir",
+      "level_range": [
+        28,
+        31
+      ],
+      "weight": 3,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Exeggutor",
+      "level_range": [
+        36,
+        38
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Lickitung",
+      "level_range": [
+        26,
+        29
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Jolteon",
+      "level_range": [
+        30,
+        33
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Dodrio",
+      "level_range": [
+        31,
+        34
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seaking",
+      "level_range": [
+        20,
+        30
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Dratini",
+      "level_range": [
+        15,
+        22
+      ],
+      "weight": 2,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "flee"
+    }
+  ]
+}

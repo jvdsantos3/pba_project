@@ -1,0 +1,84 @@
+{
+ "area": "Erika's Garden",
+ "rate": 20,
+ "_doc": "Not in FireRed/LeafGreen: ours, the user's brief: Erika's garden is full of grass Pokemon. Oddish, Gloom, Bellsprout and Weepinbell by day and night, a rare Exeggcute, Paras and Tangela. Levels above Route 7's (Gym 29-ish): Oddish/Bellsprout 14-18, Gloom/Weepinbell 18-22, the rarities 20-24. mode both: roamers on the lawns and ambushes in the tall grass.",
+ "entries": [
+  {
+   "species": "Oddish",
+   "level_range": [
+    14,
+    18
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    14,
+    18
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Gloom",
+   "level_range": [
+    18,
+    22
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Weepinbell",
+   "level_range": [
+    18,
+    22
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Paras",
+   "level_range": [
+    16,
+    20
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Exeggcute",
+   "level_range": [
+    20,
+    24
+   ],
+   "weight": 6,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Tangela",
+   "level_range": [
+    20,
+    24
+   ],
+   "weight": 3,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "flee"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "area": "route_25_water",
+ "_doc": "Visible swimmers (D63) for the 0.2.5 routes; the FRLG rod rows stay parked in the route table until Surf/fishing lands (0.3.0). Rod-roster species only, Lv <= 15. N15: day-only (water tables are day-only). Rework 2026-11-15: very rare Squirtle (0.2, ~0.2% per spawn), the route jackpot. Levels follow the zone's own wild levels (grass p10-p90).",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    11,
+    13
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 35,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 25,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Squirtle",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 0.2,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

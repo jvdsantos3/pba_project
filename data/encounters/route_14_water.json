@@ -1,0 +1,128 @@
+{
+  "area": "Route 14 pond and shore",
+  "_doc": "Route 14's water table: the pond and the shore strip (FRLG has no surf here; ours reuses the Route 13 rod/swim roster). Widened (2026-10-29): the mid-route sea shore holds every water species the designer picked, rare ones weight 1-3.",
+  "rate": 20,
+  "entries": [
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 40,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        18,
+        26
+      ],
+      "weight": 25,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Poliwag",
+      "level_range": [
+        18,
+        24
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Krabby",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Horsea",
+      "level_range": [
+        18,
+        25
+      ],
+      "weight": 10,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Staryu",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        24,
+        28
+      ],
+      "weight": 4,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Poliwhirl",
+      "level_range": [
+        26,
+        28
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Starmie",
+      "level_range": [
+        28,
+        30
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tentacool",
+      "level_range": [
+        20,
+        28
+      ],
+      "weight": 4,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seaking",
+      "level_range": [
+        25,
+        30
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    }
+  ]
+}

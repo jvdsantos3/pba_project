@@ -1,0 +1,12 @@
+{
+  "area": "Route 3",
+  "_doc": "FireRed/LeafGreen Route 3 land_mons (pret src/data/wild_encounters.json sRoute3_FireRed), cut to the N15 Content table: Pidgey, Rattata and Sandshrew by day, Ekans and Koffing by night, and no water even in rain. Spearow, Mankey, the Nidorans and Jigglypuff are dropped (N15). The rock formations and the Mt. Moon entrance are spatial zones, pending (docs/0.3.0/N15-pending-rows.md). rate 20 = FRLG land_mons.encounter_rate.",
+  "rate": 20,
+  "entries": [
+    {"species": "Pidgey",    "level_range": [6, 7], "weight": 30, "mode": "both", "time": "day", "behaviour": "flee"},
+    {"species": "Rattata",   "level_range": [6, 8], "weight": 50, "mode": "both", "time": "day", "behaviour": "passive"},
+    {"species": "Sandshrew", "level_range": [6, 8], "weight": 50, "mode": "both", "time": "day", "behaviour": "passive"},
+    {"species": "Ekans",     "level_range": [6, 8], "weight": 50, "mode": "both", "time": "night", "behaviour": "passive"},
+    {"species": "Koffing",   "level_range": [6, 8], "weight": 50, "mode": "both", "time": "night", "behaviour": "passive"}
+  ]
+}

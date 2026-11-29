@@ -1,0 +1,106 @@
+{
+ "area": "Vermilion west bay",
+ "_doc": "FRLG Vermilion water table. The visible swimmers are the rod roster (D63): Poliwag/Goldeen/Magikarp. The Surf and Fish Super rows (Shellder, Staryu, Psyduck, Slowpoke, Horsea, Krabby) stay in mode water, day-only, until Surf/fishing land.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Poliwag",
+   "level_range": [
+    10,
+    15
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    10,
+    15
+   ],
+   "weight": 35,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    8,
+    14
+   ],
+   "weight": 25,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Shellder",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Staryu",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Psyduck",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 10,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Slowpoke",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 10,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    15,
+    35
+   ],
+   "weight": 44,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Krabby",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

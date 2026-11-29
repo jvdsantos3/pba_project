@@ -1,0 +1,95 @@
+{
+ "area": "Route 8",
+ "_doc": "FRLG Route 8 land table = FireRed/LeafGreen UNION: Pidgey and Meowth common; the version exclusives are split by time (FireRed Growlithe + Ekans day, LeafGreen Vulpix + Sandshrew night). Canonical FRLG slot weights 20/20/10/10/10/10/5/5/4/4/1/1 are summed per species (Pidgey 30, Meowth 30, each exclusive 20). Gen 3 level bands from the pret table / Pok\u00e9monDB: Pidgey 18-20, Meowth 18-20, Growlithe 15-18, Ekans 17-19, Vulpix 15-18, Sandshrew 17-19. mode both = visible roamers + grass ambushes. All six species already exist in data/species.json.",
+ "rate": 21,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    18,
+    20
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    18,
+    20
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Growlithe",
+   "level_range": [
+    15,
+    18
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Ekans",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    18,
+    20
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    18,
+    20
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Vulpix",
+   "level_range": [
+    15,
+    18
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Sandshrew",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "area": "Cerulean City (the East Wood)",
+  "rate": 10,
+  "_doc": "Not in FireRed/LeafGreen — ours. The town's East Wood on the east edge: Pidgey and Rattata in the stands by day, Oddish in the shade by night (N15 Content table; the bugs are dropped). mode: visible (they roam the stands, they never ambush).",
+  "entries": [
+    {"species": "Pidgey",  "level_range": [13, 16], "weight": 15, "mode": "visible", "time": "day", "behaviour": "flee"},
+    {"species": "Rattata", "level_range": [13, 16], "weight": 50, "mode": "visible", "time": "day", "behaviour": "passive"},
+    {"species": "Oddish",  "level_range": [13, 16], "weight": 50, "mode": "visible", "time": "night", "behaviour": "passive"}
+  ]
+}

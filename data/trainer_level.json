@@ -1,0 +1,14 @@
+{
+ "_doc": "N93 trainer level. exp_to[i] = total trainer EXP needed to reach level i+1 (15 levels). Reward of a won fight = round(sum(foe levels) x weight[kind] x f) with f = min(foe_avg / team_avg, 1.25)^2 (weak foes pay little). kind: wild | trainer | rival | gym_leader | boss. read_levels: the levels at which one more EV stat is learned to read (order is random per game, saved). ev_double_level: EV x2 from this level. loadout2_level: the second move loadout (N79). respec_level: one EV respec per Pokemon from this level.",
+ "exp_to": [0, 120, 300, 560, 900, 1350, 1950, 2700, 3650, 4850, 6350, 8250, 10600, 13500, 17000],
+ "weights": {"wild": 2.0, "trainer": 4.0, "rival": 7.0, "gym_leader": 12.0, "boss": 9.0},
+ "read_levels": [3, 5, 7, 9, 11, 13],
+ "ev_double_level": 10,
+ "loadout2_level": 10,
+ "respec_level": 15,
+ "obey_cap": [14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 60, 70, 80, 90, 100],
+ "obey": {
+  "friend_base": 70, "friend_max_bonus": 20, "friend_min_bonus": -10, "min_cap": 10, "max_cap": 100,
+  "check_s": 2.0, "defy_s": 5.0, "chance_base": 0.15, "chance_per_gap": 0.03, "chance_max": 0.6
+ }
+}

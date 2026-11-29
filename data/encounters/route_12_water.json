@@ -1,0 +1,29 @@
+{
+ "area": "Route 12 piers",
+ "_doc": "D63/B56 visible swimmers at the piers: the FRLG rod roster only (Magikarp/Goldeen), day only, early-route levels. The Surf/Good/Super Rod union stays in route_12.json as method rows until the fishing system lands.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    10
+   ],
+   "weight": 60,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    5,
+    13
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "area": "Route 8 picnic grove",
+ "_doc": "Ours, not FRLG: the east picnic clearing's quieter table for the N19 wild-friend loop. Only route-valid species (Pidgey, Meowth) plus a rare Pikachu. Day and night rows share the same quiet pool (the grove stays friendly after dark).",
+ "rate": 14,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 45,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 45,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pikachu",
+   "level_range": [
+    16,
+    18
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 45,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 45,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pikachu",
+   "level_range": [
+    16,
+    18
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "_doc": "N94 breeder level. exp_to[i] = total breeder XP needed to reach level i+1 (15 levels). read_levels: one more IV stat is learnable at each (order random per game, saved). sex_level / nature_level: when a wild mon's gender / nature becomes visible before capture. icon_level: when the potential icon first appears (level 1 shows name/level only). icon_levels: when it adds a band. Bands: a stat's IV is perfect >= perfect_min, excellent >= excellent_min, great >= great_min, good >= good_min, else common. overall_bands are on the sum of the six IVs (0..186). egg_inherit = how a free stat of the egg relates to the parent's IV (chance in %, delta range, clamped 0..31); egg_ivs[i] = guaranteed perfect (31) and above-average IVs for an egg, indexed by level-1. xp = breeder XP per successful pet / feed / picnic (per party member).",
+ "exp_to": [0, 3, 8, 15, 25, 38, 55, 78, 106, 142, 186, 240, 306, 390, 500],
+ "read_levels": [3, 5, 7, 9, 11, 13],
+ "icon_level": 2,
+ "inspect_level": 4,
+ "sex_level": 2,
+ "nature_level": 4,
+ "icon_levels": {"great": 6, "excellent": 12, "perfect": 15},
+ "stat_bands": {"good_min": 16, "great_min": 25, "excellent_min": 29, "perfect_min": 31},
+ "overall_bands": {"good_min": 90, "great_min": 112, "excellent_min": 132, "perfect_min": 156},
+ "above_avg_min": 25,
+ "egg_ivs": [
+  {"perfect": 0, "above": 0}, {"perfect": 0, "above": 0}, {"perfect": 0, "above": 0}, {"perfect": 0, "above": 0},
+  {"perfect": 1, "above": 0}, {"perfect": 1, "above": 0}, {"perfect": 1, "above": 0}, {"perfect": 1, "above": 0}, {"perfect": 1, "above": 0},
+  {"perfect": 2, "above": 1}, {"perfect": 2, "above": 1}, {"perfect": 2, "above": 1}, {"perfect": 2, "above": 1}, {"perfect": 2, "above": 1},
+  {"perfect": 3, "above": 2}
+ ],
+ "egg_inherit": [
+  {"chance": 40, "delta": [0, 0]},
+  {"chance": 20, "delta": [1, 5]},
+  {"chance": 30, "delta": [-5, -1]},
+  {"chance": 10, "delta": [-10, -6]}
+ ],
+ "xp": {"pet": 1, "feed": 1, "picnic": 1},
+ "picnic_cooldown_s": 600
+}

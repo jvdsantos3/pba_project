@@ -1,0 +1,17 @@
+{
+ "area": "Route 10 crags",
+ "_doc": "Invented rocky habitat (ours, not FRLG): the old quarry, the rock shelves and the river nook. Built on Route 9's ridge table (Geodude, Sandshrew, Spearow). N15 day/night/rain: day = Geodude, Sandshrew, Spearow; night = Zubat, Geodude, Onix, Voltorb; rain = Geodude, Onix, Sandshrew. No water rows: the crag patches never touch the river.",
+ "rate": 20,
+ "entries": [
+  {"species": "Geodude",  "level_range": [14, 17], "weight": 40, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Sandshrew","level_range": [12, 16], "weight": 30, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Spearow",  "level_range": [13, 17], "weight": 30, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Zubat",    "level_range": [12, 16], "weight": 35, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Geodude",  "level_range": [14, 17], "weight": 30, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Onix",     "level_range": [14, 17], "weight": 20, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Voltorb",  "level_range": [14, 17], "weight": 15, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Geodude",  "level_range": [14, 17], "weight": 50, "mode": "both", "time": "any", "weather": "rain", "behaviour": "passive"},
+  {"species": "Onix",     "level_range": [14, 17], "weight": 30, "mode": "both", "time": "any", "weather": "rain", "behaviour": "passive"},
+  {"species": "Sandshrew","level_range": [12, 16], "weight": 20, "mode": "both", "time": "any", "weather": "rain", "behaviour": "passive"}
+ ]
+}

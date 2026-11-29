@@ -1,0 +1,205 @@
+{
+  "area": "Safari Zone West",
+  "_doc": "pret FireRed SafariZone_West (land + water; fishing parked, no rods).",
+  "rate": 21,
+  "entries": [
+    {
+      "species": "Doduo",
+      "level_range": [
+        26,
+        26
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidoran M",
+      "level_range": [
+        22,
+        22
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Exeggcute",
+      "level_range": [
+        25,
+        27
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        23,
+        23
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidorino",
+      "level_range": [
+        30,
+        30
+      ],
+      "weight": 10,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidoran F",
+      "level_range": [
+        30,
+        30
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venomoth",
+      "level_range": [
+        32,
+        32
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tauros",
+      "level_range": [
+        25,
+        25
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Kangaskhan",
+      "level_range": [
+        28,
+        28
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        20,
+        40
+      ],
+      "weight": 100,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Vaporeon",
+      "level_range": [
+        30,
+        34
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Dratini",
+      "level_range": [
+        18,
+        24
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Venomoth",
+      "level_range": [
+        32,
+        35
+      ],
+      "weight": 3,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Farfetch'd",
+      "level_range": [
+        26,
+        30
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Tangela",
+      "level_range": [
+        26,
+        29
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seaking",
+      "level_range": [
+        20,
+        30
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Dratini",
+      "level_range": [
+        15,
+        22
+      ],
+      "weight": 2,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "flee"
+    }
+  ]
+}

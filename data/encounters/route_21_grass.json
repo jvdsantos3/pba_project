@@ -1,0 +1,40 @@
+{
+  "area": "Route 21 shore lawn",
+  "_doc": "Route 21's only tall grass, by Pallet: FRLG's Tangela (grass 100%, Lv 28-32; Bulbapedia FR/LG), plus Pidgey and Rattata round the clock as the lawn's passers-by.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Tangela",
+      "level_range": [
+        28,
+        32
+      ],
+      "weight": 70,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Pidgey",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    }
+  ]
+}

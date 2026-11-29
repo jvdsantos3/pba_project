@@ -1,0 +1,216 @@
+{
+  "area": "Safari Zone Center",
+  "_doc": "pret FireRed SafariZone_Center (land + water; fishing parked, no rods).",
+  "rate": 21,
+  "entries": [
+    {
+      "species": "Rhyhorn",
+      "level_range": [
+        25,
+        25
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidoran M",
+      "level_range": [
+        22,
+        22
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Exeggcute",
+      "level_range": [
+        24,
+        25
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        22,
+        22
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidorino",
+      "level_range": [
+        31,
+        31
+      ],
+      "weight": 10,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidorina",
+      "level_range": [
+        31,
+        31
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Parasect",
+      "level_range": [
+        30,
+        30
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Scyther",
+      "level_range": [
+        23,
+        23
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Chansey",
+      "level_range": [
+        23,
+        23
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        20,
+        40
+      ],
+      "weight": 100,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Ponyta",
+      "level_range": [
+        28,
+        31
+      ],
+      "weight": 3,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Eevee",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 3,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tangela",
+      "level_range": [
+        25,
+        28
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Nidoqueen",
+      "level_range": [
+        34,
+        36
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Raichu",
+      "level_range": [
+        30,
+        33
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Flareon",
+      "level_range": [
+        30,
+        33
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "any",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seaking",
+      "level_range": [
+        20,
+        30
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Dratini",
+      "level_range": [
+        15,
+        22
+      ],
+      "weight": 2,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "flee"
+    }
+  ]
+}

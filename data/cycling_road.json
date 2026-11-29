@@ -1,0 +1,8 @@
+{
+ "_doc": "The CYCLING ROAD (bicycle only): world rects [x, z, w, d] where, with a BICYCLE in the bag, the rider is put on it and cannot get off, ride a Pokemon (no fly, no surf) or walk. Route 16's west corridor and leg, all of Route 17, Route 18 up to its walkers' lot (x 244). Without a bicycle nothing is forced (a checkpoint or old save inside must never soft-lock).",
+ "rects": [
+  [168.0, -262.5, 45.0, 16.5],
+  [168.0, -246.0, 48.0, 320.0],
+  [168.0, 74.0, 76.0, 40.0]
+ ]
+}

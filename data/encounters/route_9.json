@@ -1,0 +1,51 @@
+{
+ "area": "Route 9",
+ "_doc": "FRLG Route 9 wild table (land, FR/LG union): Rattata 40, Spearow 35, Ekans 25 (FR) / Sandshrew 25 (LG), levels 11-17. Land rows mode both (ambush + visible roamers).",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Rattata",
+   "level_range": [
+    14,
+    17
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Spearow",
+   "level_range": [
+    13,
+    17
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Ekans",
+   "level_range": [
+    11,
+    17
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Sandshrew",
+   "level_range": [
+    11,
+    17
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

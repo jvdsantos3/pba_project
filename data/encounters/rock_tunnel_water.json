@@ -1,0 +1,10 @@
+{
+  "area": "Rock Tunnel \u2014 the underground lake",
+  "_doc": "Our own: the 1F lake (visible swimmers, any time of day; a cave has no day). Goldeen/Seaking are common, Dratini is very rare.",
+  "rate": 12,
+  "entries": [
+    {"species": "Goldeen", "level_range": [13, 17], "weight": 60, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Seaking", "level_range": [20, 24], "weight": 30, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Dratini", "level_range": [10, 14], "weight": 3, "mode": "swim", "time": "any", "behaviour": "passive"}
+  ]
+}

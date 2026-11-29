@@ -1,0 +1,15 @@
+{
+  "area": "Pewter City",
+  "_doc": "Not in FireRed/LeafGreen — ours, user-approved (the FRLG city has no wild Pokémon). The Pewter lawns, per the N15 Content table: Pidgey, Geodude, Sandshrew and a rare Diglett by day; Oddish, Zubat, Koffing and a rare Clefairy by night. At the level a town just before Mt. Moon can hold (Lv 8-10). mode: both (user's call, 2026-11-13) — they roam the lawns and the tall grass also ambushes.",
+  "rate": 21,
+  "entries": [
+    {"species": "Pidgey",   "level_range": [8, 10], "weight": 40, "mode": "both", "time": "day", "behaviour": "flee", "herd": [2, 3]},
+    {"species": "Geodude",  "level_range": [8, 10], "weight": 50, "mode": "both", "time": "day", "behaviour": "passive", "herd": [2, 3]},
+    {"species": "Sandshrew", "level_range": [8, 10], "weight": 50, "mode": "both", "time": "day", "behaviour": "passive"},
+    {"species": "Diglett",  "level_range": [8, 10], "weight": 0.3, "mode": "both", "time": "day", "behaviour": "passive"},
+    {"species": "Oddish",   "level_range": [8, 10], "weight": 50, "mode": "both", "time": "night", "behaviour": "passive", "herd": [2, 3]},
+    {"species": "Zubat",    "level_range": [8, 10], "weight": 50, "mode": "both", "time": "night", "behaviour": "aggressive"},
+    {"species": "Koffing",  "level_range": [8, 10], "weight": 50, "mode": "both", "time": "night", "behaviour": "passive"},
+    {"species": "Clefairy", "level_range": [8, 10], "weight": 0.3, "mode": "both", "time": "night", "behaviour": "flee"}
+  ]
+}

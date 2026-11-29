@@ -1,0 +1,14 @@
+{
+  "area": "Rock Tunnel \u2014 the Cutting",
+  "_doc": "R10f. The boss chamber and its approach: broken rock, so Geodude/Machop and the heavy rares (Onix is the room's own, found nowhere else; Graveler and Rhyhorn 3-6) with fewer bats.",
+  "rate": 12,
+  "entries": [
+    {"species": "Geodude", "level_range": [16, 19], "weight": 40, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Machop", "level_range": [16, 20], "weight": 30, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Zubat", "level_range": [16, 18], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Onix", "level_range": [16, 20], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Graveler", "level_range": [19, 21], "weight": 6, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Rhyhorn", "level_range": [17, 19], "weight": 3, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Golbat", "level_range": [18, 20], "weight": 3, "mode": "visible", "time": "any", "behaviour": "aggressive"}
+  ]
+}

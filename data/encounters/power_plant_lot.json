@@ -1,0 +1,40 @@
+{
+ "area": "Power Plant lot",
+ "_doc": "OURS (N79): the electric tenants roaming the fenced yard outside the Power Plant. FRLG's Route 10 has Voltorb; Magnemite is the plant's own. Visible roamers (Jolteon is the rare one), plus ambush in the yard.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magnemite",
+   "level_range": [
+    14,
+    18
+   ],
+   "weight": 55,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Voltorb",
+   "level_range": [
+    14,
+    18
+   ],
+   "weight": 45,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Jolteon",
+   "level_range": [
+    20,
+    23
+   ],
+   "weight": 3,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

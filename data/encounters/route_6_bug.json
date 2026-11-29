@@ -1,0 +1,85 @@
+{
+ "area": "Route 6 groves",
+ "_doc": "Invented Route 6 habitat table: the bug thicket, the east grove, the pond-bank reeds, the boss pocket and the south wood (ours, not FRLG). N15: by day Caterpie and Metapod; Weedle/Kakuna stay any-time at low weight; by night Venonat and Paras (Viridian Forest precedent); Paras also comes out in a day shower.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Caterpie",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Metapod",
+   "level_range": [
+    12,
+    14
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Weedle",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Kakuna",
+   "level_range": [
+    12,
+    14
+   ],
+   "weight": 10,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Venonat",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Paras",
+   "level_range": [
+    12,
+    14
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Paras",
+   "level_range": [
+    12,
+    14
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "day",
+   "weather": "rain",
+   "behaviour": "passive"
+  }
+ ]
+}

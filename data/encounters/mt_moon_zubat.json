@@ -1,0 +1,8 @@
+{
+  "area": "Mt. Moon (Zubat roosts)",
+  "_doc": "N04q: the Zubat roost zones in Mt. Moon's dead ends and far corners. Zubat only, Lv 7-11, visible and aggressive (the FRLG cave's most common mon, gathered where it roosts). Zones using this table respawn faster (respawn_min/max 12-20 s).",
+  "rate": 10,
+  "entries": [
+    {"species": "Zubat", "level_range": [7, 11], "weight": 100, "mode": "visible", "time": "any", "behaviour": "aggressive"}
+  ]
+}

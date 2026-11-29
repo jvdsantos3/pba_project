@@ -1,0 +1,8 @@
+{
+  "area": "Route 3 — Mt. Moon entrance",
+  "_doc": "N15k spatial zone (off-road beside Mt. Moon's west mouth). Geodude by day and night; a very rare Charmander comes out only at night (weight 0.1 of 50.1 = 0.2% per spawn; ~7 spawns/min in the zone, so about one an hour). Visible roamers only, so every entry is mode 'visible'. Both pools stay non-empty.",
+  "entries": [
+    {"species": "Geodude",   "level_range": [7, 10], "weight": 50, "mode": "visible", "time": "any",   "behaviour": "passive"},
+    {"species": "Charmander", "level_range": [8, 12], "weight": 0.1, "mode": "visible", "time": "night", "behaviour": "flee"}
+  ]
+}

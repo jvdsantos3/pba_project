@@ -1,0 +1,73 @@
+{
+  "area": "Route 14 road meadows",
+  "_doc": "Route 14's visible roamers (N19): the fenced lanes, the bikers' alley and the shore meadows. Curious passives walk up to a birdkeeper.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Spearow",
+      "level_range": [
+        25,
+        29
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        24,
+        27
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Pidgey",
+      "level_range": [
+        27,
+        27
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Bellsprout",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        24,
+        26
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

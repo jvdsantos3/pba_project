@@ -1,0 +1,24 @@
+{
+  "area": "Route 4",
+  "rate": 20,
+  "_doc": "FireRed/LeafGreen Route 4 (N04a), cut to the N15 Content table: Pidgey, Rattata and Sandshrew by day, Ekans and Koffing by night, and Krabby and Poliwag wander in during a day shower (rain rows). Route 4's valley has no tall grass, so the land rows are mode 'both' and spawn as visible roamers via the zone's spawn zones. The water rows are mode 'water' and day-only (N15): Surf and fishing do not exist yet, so they never spawn; Tentacool and Horsea are dropped (N15). The rock formations and the Mt. Moon entrance are spatial zones, pending (docs/0.3.0/N15-pending-rows.md).",
+  "entries": [
+    {"species": "Pidgey",    "level_range": [8, 12], "weight": 50, "mode": "both", "time": "day", "behaviour": "flee"},
+    {"species": "Rattata",   "level_range": [8, 12], "weight": 30, "mode": "both", "time": "day", "herd": [2, 3], "behaviour": "passive"},
+    {"species": "Sandshrew", "level_range": [6, 12], "weight": 15, "mode": "both", "time": "day", "herd": [2, 3], "behaviour": "passive"},
+    {"species": "Krabby",    "level_range": [5, 15], "weight": 25, "mode": "both", "time": "day", "weather": "rain", "behaviour": "passive"},
+    {"species": "Poliwag",   "level_range": [5, 15], "weight": 25, "mode": "both", "time": "day", "weather": "rain", "behaviour": "passive"},
+    {"species": "Ekans",     "level_range": [6, 12], "weight": 15, "mode": "both", "time": "night", "behaviour": "passive"},
+    {"species": "Koffing",   "level_range": [8, 12], "weight": 50, "mode": "both", "time": "night", "herd": [2, 3], "behaviour": "passive"},
+    {"species": "Magikarp",  "level_range": [5, 5],  "weight": 100, "mode": "water", "method": "Fish Old",   "time": "day", "behaviour": "passive"},
+    {"species": "Krabby",    "level_range": [5, 15], "weight": 40,  "mode": "water", "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Poliwag",   "level_range": [5, 15], "weight": 60,  "mode": "water", "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Goldeen",   "level_range": [5, 15], "weight": 20,  "mode": "water", "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Magikarp",  "level_range": [5, 15], "weight": 20,  "mode": "water", "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Psyduck",   "level_range": [25, 35], "weight": 5,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+    {"species": "Poliwag",   "level_range": [15, 25], "weight": 40, "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+    {"species": "Poliwhirl", "level_range": [20, 30], "weight": 40, "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+    {"species": "Slowpoke",  "level_range": [25, 35], "weight": 5,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+    {"species": "Gyarados",  "level_range": [15, 25], "weight": 15, "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "aggressive"}
+  ]
+}

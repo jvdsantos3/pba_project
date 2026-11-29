@@ -1,0 +1,73 @@
+{
+  "area": "Route 13 shore fields",
+  "_doc": "Route 13's visible roamers (N19): the fenced lanes and the shore pocket. Curious passives walk up to a picnicker.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Pidgey",
+      "level_range": [
+        25,
+        27
+      ],
+      "weight": 40,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Butterfree",
+      "level_range": [
+        26,
+        28
+      ],
+      "weight": 10,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Bellsprout",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        24,
+        26
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "area": "Route 16 lawns",
+  "_doc": "Route 16's visible roamers (N19): the lawns and road shoulders.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Rattata",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 40,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Doduo",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Pidgey",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Bellsprout",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

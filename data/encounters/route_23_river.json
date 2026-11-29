@@ -1,0 +1,78 @@
+{
+  "area": "Route 23 river",
+  "_doc": "FRLG Route 23 water. Surf: Psyduck (FR) / Slowpoke (LG) Lv 20-40, kept as mode 'water' for the Surf system. Old/Good Rod rows are 'swim': visible swimmers in the river, capped at the rod band Lv 5-15 (B56 rule, like Route 22's lake).",
+  "entries": [
+    {
+      "species": "Psyduck",
+      "level_range": [
+        20,
+        40
+      ],
+      "weight": 100,
+      "mode": "water",
+      "time": "day",
+      "behaviour": "passive",
+      "method": "Surf"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        20,
+        40
+      ],
+      "weight": 100,
+      "mode": "water",
+      "time": "day",
+      "behaviour": "passive",
+      "method": "Surf"
+    },
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        5
+      ],
+      "weight": 100,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive",
+      "method": "Fish Old"
+    },
+    {
+      "species": "Poliwag",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 60,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "flee",
+      "method": "Fish Good"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive",
+      "method": "Fish Good"
+    },
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive",
+      "method": "Fish Good"
+    }
+  ]
+}

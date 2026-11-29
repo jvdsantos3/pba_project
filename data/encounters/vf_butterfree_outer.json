@@ -1,0 +1,29 @@
+{
+  "area": "Viridian Forest \u2014 butterfree outer",
+  "rate": 0,
+  "_doc": "Authored local visible habitat clue. Present day and night. Ordinary forest grass table unchanged.",
+  "entries": [
+    {
+      "species": "Caterpie",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 70,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Metapod",
+      "level_range": [
+        5,
+        5
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    }
+  ]
+}

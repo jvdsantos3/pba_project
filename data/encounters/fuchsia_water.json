@@ -1,0 +1,51 @@
+{
+  "area": "Fuchsia lake",
+  "_doc": "Fuchsia's west lake (rod roster, day only: test_water_data).",
+  "rate": 20,
+  "entries": [
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        10
+      ],
+      "weight": 50,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 30,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Poliwag",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Krabby",
+      "level_range": [
+        5,
+        13
+      ],
+      "weight": 25,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    }
+  ]
+}

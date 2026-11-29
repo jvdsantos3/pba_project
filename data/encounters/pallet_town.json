@@ -1,0 +1,11 @@
+{
+  "area": "Pallet Town",
+  "_doc": "Not in FireRed/LeafGreen — ours. Gentle village Pokémon for the HGSS-style Pallet: birds and rats by day, an Oddish in the open ground by night (N15 Content table). N15: Meowth takes the night too. mode: visible (they roam the grass, they never ambush).",
+  "entries": [
+    {"species": "Pidgey",  "level_range": [2, 3], "weight": 40, "mode": "visible", "time": "day", "behaviour": "flee", "herd": [2, 3]},
+    {"species": "Rattata", "level_range": [2, 3], "weight": 35, "mode": "visible", "time": "day", "behaviour": "passive", "herd": [2, 2]},
+    {"species": "Spearow", "level_range": [2, 3], "weight": 15, "mode": "visible", "time": "day", "behaviour": "passive", "herd": [2, 2]},
+    {"species": "Oddish",  "level_range": [2, 3], "weight": 50, "mode": "visible", "time": "night", "behaviour": "passive"},
+    {"species": "Meowth", "level_range": [2, 3], "weight": 50, "mode": "visible", "time": "night", "behaviour": "passive"}
+  ]
+}

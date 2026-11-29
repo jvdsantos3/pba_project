@@ -1,0 +1,95 @@
+{
+  "area": "Cinnabar Volcano \u2014 2F",
+  "_doc": "The upper galleries: the fire line, the mountain's rock Pokemon, and a very rare roaming MAGMAR.",
+  "rate": 12,
+  "entries": [
+    {
+      "species": "Growlithe",
+      "level_range": [
+        38,
+        42
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Vulpix",
+      "level_range": [
+        38,
+        42
+      ],
+      "weight": 26,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Geodude",
+      "level_range": [
+        37,
+        41
+      ],
+      "weight": 14,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Graveler",
+      "level_range": [
+        39,
+        43
+      ],
+      "weight": 14,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Onix",
+      "level_range": [
+        40,
+        44
+      ],
+      "weight": 8,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Ninetales",
+      "level_range": [
+        41,
+        44
+      ],
+      "weight": 8,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Arcanine",
+      "level_range": [
+        42,
+        45
+      ],
+      "weight": 5,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Magmar",
+      "level_range": [
+        41,
+        44
+      ],
+      "weight": 2,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    }
+  ]
+}

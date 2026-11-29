@@ -1,0 +1,16 @@
+{
+  "area": "Rock Tunnel 1F",
+  "_doc": "R10f. FRLG's 1F land_mons (Zubat, Geodude, Machop, Mankey, Onix 13-17, Onix moved to the Cutting; pret/pokefirered wild_encounters.json) plus ours: rare Golbat, Graveler, Rhyhorn (weights 2-4); Onix lives only in the Cutting (rt_cutting). Visible roamers only: a cave has no grass. N59: Dratini and Flareon at weight 1 are the wounded-event jackpots.",
+  "rate": 10,
+  "entries": [
+    {"species": "Zubat", "level_range": [13, 16], "weight": 36, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Geodude", "level_range": [13, 16], "weight": 28, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Machop", "level_range": [14, 17], "weight": 18, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Mankey", "level_range": [14, 17], "weight": 8, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Golbat", "level_range": [17, 19], "weight": 3, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Graveler", "level_range": [18, 20], "weight": 3, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Rhyhorn", "level_range": [15, 17], "weight": 2, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Dratini", "level_range": [13, 16], "weight": 1, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Flareon", "level_range": [13, 16], "weight": 1, "mode": "visible", "time": "any", "behaviour": "aggressive"}
+  ]
+}

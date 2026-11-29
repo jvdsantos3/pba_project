@@ -1,0 +1,95 @@
+{
+ "area": "Vermilion harbour",
+ "_doc": "FRLG Vermilion Surf (Tentacool) + Fish Old (Magikarp) + the Super rod's Gyarados, plus the rod-roster swimmers that surface now (D63): Poliwag, Goldeen, Magikarp.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Poliwag",
+   "level_range": [
+    10,
+    15
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    10,
+    15
+   ],
+   "weight": 35,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    8,
+    14
+   ],
+   "weight": 25,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Tentacool",
+   "level_range": [
+    5,
+    40
+   ],
+   "weight": 100,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Tentacool",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Krabby",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 30,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 30,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Gyarados",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 15,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "aggressive"
+  }
+ ]
+}

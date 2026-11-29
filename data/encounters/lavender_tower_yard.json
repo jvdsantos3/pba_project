@@ -1,0 +1,51 @@
+{
+ "_doc": "Ours (FRLG: no wild slots). The tower yard is the quiet ground around the graves: gulls and sparrows on the stones by day, bats roosting under the eaves by night, and a RARE Cubone \u2014 the graveyard Pok\u00e9mon, one in ~1 night rolls. NO ghosts in the town (operator rule): Gastly/Haunter live inside the Tower, 0.5.0.",
+ "area": "Lavender tower yard",
+ "rate": 10,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    10,
+    13
+   ],
+   "weight": 55,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Spearow",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 25,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Zubat",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 40,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Cubone",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 7,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

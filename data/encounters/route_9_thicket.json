@@ -1,0 +1,51 @@
+{
+ "area": "Route 9 thicket",
+ "_doc": "Invented habitat table (ours, not FRLG): the bug thicket's low wood.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Caterpie",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Weedle",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Metapod",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Kakuna",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

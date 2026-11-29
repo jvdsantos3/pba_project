@@ -1,0 +1,84 @@
+{
+ "area": "Route 5 groves",
+ "_doc": "Invented habitat table: the bug groves and the wooded pockets (ours, not FRLG). Day: Caterpie/Metapod/Weedle/Kakuna; night adds Venonat and Paras (N15 Viridian Forest night set) and the bug cocoons sleep through it.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Caterpie",
+   "level_range": [
+    10,
+    12
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Metapod",
+   "level_range": [
+    10,
+    11
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Weedle",
+   "level_range": [
+    10,
+    12
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Kakuna",
+   "level_range": [
+    10,
+    11
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Venonat",
+   "level_range": [
+    11,
+    13
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Paras",
+   "level_range": [
+    10,
+    12
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Weedle",
+   "level_range": [
+    10,
+    12
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

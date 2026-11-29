@@ -1,0 +1,51 @@
+{
+  "area": "Cinnabar Volcano \u2014 1F",
+  "_doc": "Ours (no FRLG cave): Vulpix/Growlithe, plus the mountain's Geodude and the odd Onix; a cave has no day.",
+  "rate": 12,
+  "entries": [
+    {
+      "species": "Vulpix",
+      "level_range": [
+        34,
+        38
+      ],
+      "weight": 36,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Growlithe",
+      "level_range": [
+        34,
+        38
+      ],
+      "weight": 36,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Geodude",
+      "level_range": [
+        33,
+        37
+      ],
+      "weight": 22,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Onix",
+      "level_range": [
+        35,
+        39
+      ],
+      "weight": 6,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    }
+  ]
+}

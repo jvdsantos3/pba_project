@@ -1,0 +1,293 @@
+{
+  "area": "Route 16",
+  "_doc": "Day table by the designer's list (2026-10-29), same recipe as Routes 13-15: very rare finds (weight 1-2: Vulpix, Pinsir, Lickitung, Ditto) and rare evolved forms (weight 3-5); Doduo and Fearow stay as FRLG's own species of these roads. Night: Bellsprout / Weepinbell / Venonat. mode both = visible roamers + grass ambushes (N15).",
+  "rate": 21,
+  "entries": [
+    {
+      "species": "Rattata",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 30,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Spearow",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 30,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Doduo",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 25,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Pidgey",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 25,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Bellsprout",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 20,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Mankey",
+      "level_range": [
+        20,
+        23
+      ],
+      "weight": 15,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Nidoran M",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 10,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidoran F",
+      "level_range": [
+        18,
+        22
+      ],
+      "weight": 10,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Drowzee",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 10,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Exeggcute",
+      "level_range": [
+        20,
+        22
+      ],
+      "weight": 6,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Pidgeotto",
+      "level_range": [
+        23,
+        25
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Raticate",
+      "level_range": [
+        23,
+        25
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Gloom",
+      "level_range": [
+        23,
+        25
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Butterfree",
+      "level_range": [
+        22,
+        24
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Beedrill",
+      "level_range": [
+        22,
+        24
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Nidorina",
+      "level_range": [
+        24,
+        25
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Nidorino",
+      "level_range": [
+        24,
+        25
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Fearow",
+      "level_range": [
+        23,
+        25
+      ],
+      "weight": 4,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Ditto",
+      "level_range": [
+        20,
+        22
+      ],
+      "weight": 2,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Vulpix",
+      "level_range": [
+        20,
+        22
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "flee"
+    },
+    {
+      "species": "Pinsir",
+      "level_range": [
+        22,
+        24
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Lickitung",
+      "level_range": [
+        22,
+        24
+      ],
+      "weight": 1,
+      "mode": "both",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Bellsprout",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 35,
+      "mode": "both",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Weepinbell",
+      "level_range": [
+        24,
+        26
+      ],
+      "weight": 5,
+      "mode": "both",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        20,
+        24
+      ],
+      "weight": 30,
+      "mode": "both",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "area": "Cinnabar sea",
+  "_doc": "Cinnabar Island's surrounding sea (FRLG surf = Tentacool 5-40; the rod roster adds the sea list). Day only, no Fire/Ground, no Krabby (shore Pokémon).",
+  "rate": 20,
+  "entries": [
+    {
+      "species": "Tentacool",
+      "level_range": [
+        15,
+        30
+      ],
+      "weight": 40,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 25,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Horsea",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Shellder",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 15,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Staryu",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 12,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        25,
+        32
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tentacruel",
+      "level_range": [
+        28,
+        36
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seadra",
+      "level_range": [
+        28,
+        36
+      ],
+      "weight": 4,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 2,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Gyarados",
+      "level_range": [
+        28,
+        36
+      ],
+      "weight": 2,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowbro",
+      "level_range": [
+        30,
+        36
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    }
+  ]
+}

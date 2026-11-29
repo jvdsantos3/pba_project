@@ -1,0 +1,40 @@
+{
+ "area": "Vermilion substation",
+ "_doc": "OURS: the coast guard yard's electric tenants.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magnemite",
+   "level_range": [
+    14,
+    18
+   ],
+   "weight": 45,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Voltorb",
+   "level_range": [
+    14,
+    18
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Electrode",
+   "level_range": [
+    18,
+    20
+   ],
+   "weight": 15,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "aggressive"
+  }
+ ]
+}

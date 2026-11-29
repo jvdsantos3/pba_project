@@ -1,0 +1,8 @@
+{
+  "area": "Onix den",
+  "_doc": "The secret den behind Mt. Moon B2F's cracked wall (N04p). A few GEODUDE roam the floor; the Lv 20 ONIX is a one-time static (static uid mtmoon_onix), not a table entry. Geodude-only and aggressive, so the den reads as its den.",
+  "rate": 10,
+  "entries": [
+    {"species": "Geodude", "level_range": [10, 12], "weight": 100, "mode": "visible", "time": "any", "behaviour": "aggressive"}
+  ]
+}

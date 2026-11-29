@@ -1,0 +1,51 @@
+{
+  "area": "Diglett's Cave",
+  "_doc": "R11c. FRLG's Diglett's Cave land_mons is Diglett 95% / Dugtrio 5% (Bulbapedia, FRLG); the design (docs/0.4.0/digletts-cave.html \u00a75) keeps Diglett dominant but adds the cave life the place should have: Zubat on the walls, Paras (no Parasect: the garden's Parasect is the only one) in the mushroom pockets, Dugtrio rare on the spine. Visible roamers only (a cave has no tall grass).",
+  "rate": 10,
+  "entries": [
+    {
+      "species": "Diglett",
+      "level_range": [
+        15,
+        19
+      ],
+      "weight": 60,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Zubat",
+      "level_range": [
+        14,
+        17
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Paras",
+      "level_range": [
+        14,
+        17
+      ],
+      "weight": 14,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Dugtrio",
+      "level_range": [
+        19,
+        22
+      ],
+      "weight": 1,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "area": "Route 3 — rock formations",
+  "_doc": "N15k spatial zone (Route 3's rock formations). Geodude live on the boulders; Rhyhorn is the very rare find (weight 0.1, ~0.2% per spawn). Visible roamers only: there is no tall grass here, so every entry is mode 'visible'. Time any: the same rocks are inhabited day and night.",
+  "entries": [
+    {"species": "Geodude", "level_range": [8, 10], "weight": 50, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Rhyhorn", "level_range": [10, 12], "weight": 0.1,  "mode": "visible", "time": "any", "behaviour": "passive"}
+  ]
+}

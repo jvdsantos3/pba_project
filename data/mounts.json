@@ -1,0 +1,1650 @@
+{
+  "_doc": "N98 land mounts. mount_speed = overworld metres/second while ridden; seat = the player's position per PMD facing (S, SE, E, NE, N, NW, W, SW) in overworld-sheet pixels above the mount's feet; front = the player is drawn in front of the mount's body for that facing. Measured in scenes/tests/mount_seat_lab.tscn. Player walk 3.0 / run 5.0 m/s. Absent species = not rideable. N99: air:true = a flying mount, ridden 3 m above the ground. N101: mode = land | water | both (water = the rider only moves over water; both = hops in and out at the bank). Machamp and Snorlax use their PMD 8-direction Idle/Walk sheets with shoulder seats. foreground = optional 8 per-facing lower-body cuts in pixels above the animated feet (null = whole-body front ordering). Lower pixels cover the rider boots while upper pixels remain behind the rider. Rear views NE/N/NW keep the complete trainer in front, without foreground crops. Golbat and Tentacruel lack PMD sheets and cannot currently be ridden.",
+  "Arcanine": {
+    "speed": 8.5,
+    "seat": [
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        -4,
+        12
+      ],
+      [
+        -2,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        0,
+        14
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 15, null, null, null, 15, null]
+  },
+  "Rapidash": {
+    "speed": 8.5,
+    "seat": [
+      [
+        0,
+        17
+      ],
+      [
+        -1,
+        15
+      ],
+      [
+        -1,
+        13
+      ],
+      [
+        -1,
+        13
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        14
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [null, 18, 16, null, null, null, 16, 17]
+  },
+  "Tauros": {
+    "speed": 8.0,
+    "seat": [
+      [
+        0,
+        14
+      ],
+      [
+        -1,
+        13
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        2,
+        13
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [null, 16, 16, null, null, null, 16, 16]
+  },
+  "Dodrio": {
+    "speed": 8.0,
+    "seat": [
+      [
+        0,
+        14
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        -1,
+        13
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        13
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 16, null, null, null, 16, null]
+  },
+  "Kangaskhan": {
+    "speed": 7.5,
+    "seat": [
+      [
+        0,
+        16
+      ],
+      [
+        -1,
+        16
+      ],
+      [
+        -2,
+        14
+      ],
+      [
+        -1,
+        15
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        16
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 16, null, null, null, 17, null]
+  },
+  "Ninetales": {
+    "speed": 7.0,
+    "seat": [
+      [
+        0,
+        11
+      ],
+      [
+        -1,
+        9
+      ],
+      [
+        -2,
+        8
+      ],
+      [
+        -1,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [null, 13, 12, null, null, null, 12, 14]
+  },
+  "Ponyta": {
+    "speed": 7.0,
+    "seat": [
+      [
+        -1,
+        8
+      ],
+      [
+        -1,
+        8
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        -1,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [null, 12, 10, null, null, null, 10, 12]
+  },
+  "Nidoking": {
+    "speed": 7.0,
+    "seat": [
+      [
+        0,
+        15
+      ],
+      [
+        -1,
+        15
+      ],
+      [
+        -1,
+        13
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        -1,
+        14
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "both",
+    "foreground": [null, null, 16, null, null, null, 16, null]
+  },
+  "Venusaur": {
+    "speed": 6.5,
+    "seat": [
+      [
+        0,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        -5,
+        13
+      ],
+      [
+        -6,
+        12
+      ],
+      [
+        -4,
+        10
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [11, 12, 12, null, null, null, 14, 12]
+  },
+  "Doduo": {
+    "speed": 6.5,
+    "seat": [
+      [
+        0,
+        10
+      ],
+      [
+        -2,
+        10
+      ],
+      [
+        -2,
+        10
+      ],
+      [
+        -2,
+        10
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [null, 14, 14, null, null, null, 14, 14]
+  },
+  "Nidoqueen": {
+    "speed": 6.5,
+    "seat": [
+      [
+        0,
+        13
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        -2,
+        11
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        1,
+        11
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 14, null, null, null, 14, null]
+  },
+  "Blastoise": {
+    "speed": 6.5,
+    "seat": [
+      [
+        0,
+        16
+      ],
+      [
+        -4,
+        16
+      ],
+      [
+        -2,
+        14
+      ],
+      [
+        -2,
+        14
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        2,
+        16
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "both",
+    "foreground": [null, 18, 16, null, null, null, 15, 18]
+  },
+  "Persian": {
+    "speed": 6.0,
+    "seat": [
+      [
+        0,
+        11
+      ],
+      [
+        -1,
+        11
+      ],
+      [
+        -3,
+        11
+      ],
+      [
+        -4,
+        11
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        11
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 15, null, null, null, 15, null]
+  },
+  "Rhydon": {
+    "speed": 5.5,
+    "seat": [
+      [
+        0,
+        15
+      ],
+      [
+        -1,
+        15
+      ],
+      [
+        -1,
+        15
+      ],
+      [
+        -1,
+        15
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        -1,
+        15
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 18, null, null, null, 18, null]
+  },
+  "Machamp": {
+    "speed": 5.5,
+    "seat": [
+      [
+        0,
+        20
+      ],
+      [
+        -2,
+        20
+      ],
+      [
+        -3,
+        19
+      ],
+      [
+        -2,
+        19
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        2,
+        19
+      ],
+      [
+        3,
+        19
+      ],
+      [
+        2,
+        20
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [24, 24, 23, null, null, null, 23, 24]
+  },
+  "Rhyhorn": {
+    "speed": 4.5,
+    "seat": [
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [null, 12, 13, null, null, null, 13, 13]
+  },
+  "Golem": {
+    "speed": 4.5,
+    "seat": [
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        -1,
+        12
+      ],
+      [
+        -1,
+        13
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [15, 15, 16, null, null, null, 14, 15]
+  },
+  "Snorlax": {
+    "speed": 4.0,
+    "seat": [
+      [
+        0,
+        21
+      ],
+      [
+        -2,
+        22
+      ],
+      [
+        -3,
+        22
+      ],
+      [
+        -2,
+        21
+      ],
+      [
+        0,
+        21
+      ],
+      [
+        2,
+        21
+      ],
+      [
+        3,
+        22
+      ],
+      [
+        2,
+        22
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [25, 26, 26, null, null, null, 26, 26]
+  },
+  "Aerodactyl": {
+    "speed": 10.0,
+    "air": true,
+    "seat": [
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        -2,
+        12
+      ],
+      [
+        -2,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        0,
+        13
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 14, null, null, null, 14, null]
+  },
+  "Dragonite": {
+    "speed": 9.5,
+    "air": true,
+    "seat": [
+      [
+        0,
+        15
+      ],
+      [
+        -1,
+        14
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        -2,
+        13
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        1,
+        14
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 16, null, null, null, 16, null]
+  },
+  "Charizard": {
+    "speed": 9.0,
+    "air": true,
+    "seat": [
+      [
+        0,
+        14
+      ],
+      [
+        -1,
+        13
+      ],
+      [
+        -2,
+        12
+      ],
+      [
+        -2,
+        12
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        1,
+        13
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "mode": "land",
+    "foreground": [null, null, 14, null, null, null, 14, null]
+  },
+  "Pidgeot": {
+    "speed": 9.0,
+    "air": true,
+    "seat": [
+      [
+        0,
+        13
+      ],
+      [
+        -3,
+        13
+      ],
+      [
+        -4,
+        13
+      ],
+      [
+        -3,
+        13
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        3,
+        13
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [17, 17, 18, null, null, null, 18, 17],
+    "foreground_frames": {
+      "Fly-Anim.png": [
+        null,
+        null,
+        [[10, 17, 14, 14], [10, 2, 14, 26]],
+        null,
+        null,
+        null,
+        [[12, 17, 14, 14], [12, 2, 14, 26]],
+        null
+      ]
+    }
+  },
+  "Fearow": {
+    "speed": 8.5,
+    "air": true,
+    "seat": [
+      [
+        0,
+        15
+      ],
+      [
+        -3,
+        15
+      ],
+      [
+        -4,
+        15
+      ],
+      [
+        -3,
+        15
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        3,
+        15
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [19, 19, 19, null, null, null, 19, 19],
+    "foreground_frames": {
+      "Hover-Anim.png": [
+        null,
+        [[0, 24, 40, 19], [7, 4, 16, 39], [7, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [7, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [7, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19]],
+        [[0, 24, 40, 19], [8, 4, 16, 39], [8, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [8, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [8, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19]],
+        null,
+        null,
+        null,
+        [[0, 24, 40, 19], [16, 4, 16, 39], [16, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [16, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [16, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19]],
+        [[0, 24, 40, 19], [17, 4, 16, 39], [17, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [17, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19], [0, 24, 40, 19], [17, 4, 16, 39], [0, 24, 40, 19], [0, 24, 40, 19]]
+      ]
+    }
+  },
+  "Golbat": {
+    "speed": 8.0,
+    "air": true,
+    "seat": [
+      [
+        0,
+        6
+      ],
+      [
+        -1,
+        6
+      ],
+      [
+        -1,
+        7
+      ],
+      [
+        -1,
+        7
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land"
+  },
+  "Pidgeotto": {
+    "speed": 7.5,
+    "air": true,
+    "seat": [
+      [
+        0,
+        4
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [7, 8, 8, null, null, null, 8, 8]
+  },
+  "Venomoth": {
+    "speed": 7.0,
+    "air": true,
+    "seat": [
+      [
+        0,
+        4
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [7, 8, 8, null, null, null, 8, 7]
+  },
+  "Butterfree": {
+    "speed": 6.5,
+    "air": true,
+    "seat": [
+      [
+        0,
+        4
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "mode": "land",
+    "foreground": [8, 9, 9, null, null, null, 9, 8]
+  },
+  "Seaking": {
+    "speed": 7.0,
+    "mode": "water",
+    "seat": [
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "Gyarados": {
+    "speed": 8.0,
+    "mode": "water",
+    "seat": [
+      [
+        0,
+        40
+      ],
+      [
+        -10,
+        30
+      ],
+      [
+        -14,
+        28
+      ],
+      [
+        -8,
+        28
+      ],
+      [
+        0,
+        28
+      ],
+      [
+        8,
+        28
+      ],
+      [
+        14,
+        28
+      ],
+      [
+        10,
+        30
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "foreground": [null, 32, 30, null, null, null, 30, 32]
+  },
+  "Lapras": {
+    "speed": 7.0,
+    "mode": "water",
+    "seat": [
+      [
+        0,
+        18
+      ],
+      [
+        -5,
+        14
+      ],
+      [
+        -9,
+        14
+      ],
+      [
+        -6,
+        14
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        5,
+        14
+      ]
+    ],
+    "front": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "foreground": [null, 16, 16, null, null, null, 16, 16]
+  },
+  "Tentacruel": {
+    "speed": 7.0,
+    "mode": "water",
+    "seat": [
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "front": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "Poliwhirl": {
+    "speed": 6.5,
+    "mode": "water",
+    "seat": [
+      [0, 13],
+      [-1, 13],
+      [-1, 13],
+      [0, 13],
+      [0, 13],
+      [0, 13],
+      [1, 13],
+      [1, 13]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "foreground": [22, 22, 22, null, null, null, 22, 22]
+  },
+  "Poliwrath": {
+    "speed": 7.0,
+    "mode": "both",
+    "seat": [
+      [0, 15],
+      [-1, 15],
+      [-1, 15],
+      [0, 15],
+      [0, 15],
+      [0, 15],
+      [1, 15],
+      [1, 15]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "foreground": [24, 24, 24, null, null, null, 24, 24]
+  },
+  "Seadra": {
+    "speed": 6.5,
+    "mode": "water",
+    "seat": [
+      [0, 14],
+      [-1, 14],
+      [-1, 14],
+      [0, 14],
+      [0, 14],
+      [0, 14],
+      [1, 14],
+      [1, 14]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "Kingdra": {
+    "speed": 7.5,
+    "mode": "water",
+    "seat": [
+      [0, 12],
+      [-1, 12],
+      [-1, 12],
+      [0, 12],
+      [0, 12],
+      [0, 12],
+      [1, 12],
+      [1, 12]
+    ],
+    "front": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "area": "Viridian Forest \u2014 beedrill outer",
+  "rate": 0,
+  "_doc": "Authored local visible habitat clue. Present day and night. Ordinary forest grass table unchanged.",
+  "entries": [
+    {
+      "species": "Weedle",
+      "level_range": [
+        3,
+        5
+      ],
+      "weight": 70,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Kakuna",
+      "level_range": [
+        4,
+        6
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    }
+  ]
+}

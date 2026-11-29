@@ -1,0 +1,128 @@
+{
+  "area": "Route 21 islands",
+  "_doc": "Route 21's sand islands (N19): shore Pokémon (Krabby/Kingler live here, not in the sea).",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Krabby",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Spearow",
+      "level_range": [
+        26,
+        30
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seel",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 15,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 12,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        26,
+        30
+      ],
+      "weight": 8,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Kingler",
+      "level_range": [
+        32,
+        36
+      ],
+      "weight": 4,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Dewgong",
+      "level_range": [
+        34,
+        38
+      ],
+      "weight": 2,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Krabby",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seel",
+      "level_range": [
+        26,
+        32
+      ],
+      "weight": 15,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        26,
+        30
+      ],
+      "weight": 10,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

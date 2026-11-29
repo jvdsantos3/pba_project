@@ -1,0 +1,16 @@
+{
+  "area": "Cerulean Lake",
+  "_doc": "The outside lake west of Cerulean City (N11 section 5). FireRed/LeafGreen Kanto water species: Surf gives Psyduck / Slowpoke, the rods give Magikarp (Old), Poliwag/Goldeen/Magikarp (Good) and Poliwhirl/Psyduck/Goldeen (Super); Gyarados is dropped and Poliwhirl is rare (N15 Content table). Surf and the Super Rod are 'water' rows that do not spawn until the fishing / Surf system lands (the same honest state as Route 4's water rows); the Old/Good Rod rows are 'swim' so they spawn today as visible swimmers challenged from the bank (D63), at a mid band just past Misty rather than FRLG's Lv 5-15. Every row is day-only (N15).",
+  "entries": [
+    {"species": "Psyduck",   "level_range": [18, 30], "weight": 40, "mode": "water", "method": "Surf",       "time": "day", "behaviour": "passive"},
+    {"species": "Slowpoke",  "level_range": [18, 30], "weight": 40, "mode": "water", "method": "Surf",       "time": "day", "behaviour": "passive"},
+    {"species": "Goldeen",   "level_range": [15, 25], "weight": 20, "mode": "water", "method": "Surf",       "time": "day", "behaviour": "passive"},
+    {"species": "Magikarp",  "level_range": [5, 10],  "weight": 100, "mode": "swim",  "method": "Fish Old",   "time": "day", "behaviour": "passive"},
+    {"species": "Poliwag",   "level_range": [10, 15], "weight": 60,  "mode": "swim",  "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Goldeen",   "level_range": [10, 15], "weight": 20,  "mode": "swim",  "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Magikarp",  "level_range": [10, 15], "weight": 20,  "mode": "swim",  "method": "Fish Good",  "time": "day", "behaviour": "passive"},
+    {"species": "Poliwhirl", "level_range": [20, 30], "weight": 10,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "aggressive"},
+    {"species": "Psyduck",   "level_range": [20, 35], "weight": 35,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+    {"species": "Goldeen",   "level_range": [20, 30], "weight": 20,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"}
+  ]
+}

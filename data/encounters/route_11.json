@@ -1,0 +1,157 @@
+{
+ "area": "Route 11",
+ "_doc": "FireRed/LeafGreen Route 11 land table, PokémonDB Gen 3 and pret sRoute11_FireRed/LeafGreen. FRLG's Ekans (FireRed) and Sandshrew (LeafGreen) are version-exclusive: this table keeps BOTH as separate day/night slots so the union is explicit. Day = Spearow 35 + Sandshrew 40 + Drowzee 25; night = Spearow 35 + Ekans 40 + Drowzee 25. Levels are the Gen 3 bands (Spearow 13-17, Sandshrew/Ekans 12-15, Drowzee 11-15). Drowzee is the R11e species; it must exist before this table ships. mode both = visible roamers and grass ambushes.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Spearow",
+   "level_range": [
+    13,
+    17
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Sandshrew",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Drowzee",
+   "level_range": [
+    11,
+    15
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Spearow",
+   "level_range": [
+    13,
+    17
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Ekans",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Drowzee",
+   "level_range": [
+    11,
+    15
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Tentacool",
+   "level_range": [
+    5,
+    40
+   ],
+   "weight": 100,
+   "mode": "water",
+   "method": "Surf",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    5
+   ],
+   "weight": 100,
+   "mode": "water",
+   "method": "Fish Old",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Krabby",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 60,
+   "mode": "water",
+   "method": "Fish Good",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 60,
+   "mode": "water",
+   "method": "Fish Good",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Psyduck",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 1,
+   "mode": "water",
+   "method": "Fish Super",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Slowpoke",
+   "level_range": [
+    25,
+    35
+   ],
+   "weight": 1,
+   "mode": "water",
+   "method": "Fish Super",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Gyarados",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 15,
+   "mode": "water",
+   "method": "Fish Super",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "area": "Mt. Moon B1F",
+  "_doc": "FireRed/LeafGreen Mt. Moon B1F land_mons: Paras only (levels 5-10). The pure connector floor. Visible roamers only. N15k: very rare Rhyhorn (weight 0.2 — Mt. Moon play-test, rares lowered like the other routes; level 7-9) on the rocks.",
+  "rate": 10,
+  "entries": [
+    {"species": "Paras", "level_range": [5, 10], "weight": 100, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Rhyhorn", "level_range": [7, 9], "weight": 0.2,  "mode": "visible", "time": "any", "behaviour": "passive"}
+  ]
+}

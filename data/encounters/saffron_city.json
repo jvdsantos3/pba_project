@@ -1,0 +1,105 @@
+{
+ "area": "Saffron City",
+ "_doc": "Not in FireRed/LeafGreen: ours, as for Celadon (the user's city brief): FRLG's Saffron has no wild Pokemon. The streets and the plaza are busy with city Pokemon, Pidgey, Rattata and Meowth, and the psychic city adds Drowzee and a rare Abra at night. Levels sit between Route 6 (Lv 13-17) and Route 8 (Lv 18-22). mode visible: they roam the pavement, they never ambush.",
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    17,
+    21
+   ],
+   "weight": 50,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Rattata",
+   "level_range": [
+    16,
+    20
+   ],
+   "weight": 40,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    17,
+    21
+   ],
+   "weight": 30,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgeotto",
+   "level_range": [
+    22,
+    24
+   ],
+   "weight": 4,
+   "mode": "visible",
+   "time": "day",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Rattata",
+   "level_range": [
+    16,
+    20
+   ],
+   "weight": 50,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    17,
+    21
+   ],
+   "weight": 40,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Drowzee",
+   "level_range": [
+    19,
+    23
+   ],
+   "weight": 25,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Abra",
+   "level_range": [
+    18,
+    22
+   ],
+   "weight": 6,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "flee"
+  },
+  {
+   "species": "Raticate",
+   "level_range": [
+    21,
+    23
+   ],
+   "weight": 6,
+   "mode": "visible",
+   "time": "night",
+   "behaviour": "aggressive"
+  }
+ ]
+}

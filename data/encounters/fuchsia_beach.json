@@ -1,0 +1,29 @@
+{
+  "area": "Fuchsia beach",
+  "_doc": "Fuchsia's sand cove: crabs and gulls-in-spirit (Pidgey) wandering the shore. Town table, not a FRLG one.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Krabby",
+      "level_range": [
+        8,
+        12
+      ],
+      "weight": 60,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Pidgey",
+      "level_range": [
+        8,
+        12
+      ],
+      "weight": 40,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    }
+  ]
+}

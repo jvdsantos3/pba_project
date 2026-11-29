@@ -1,0 +1,51 @@
+{
+ "area": "Rock Tunnel — the Zubat ring",
+ "_doc": "R10f. D1's north ring: the colony hangs here, so Zubat dominate and a Golbat is possible. Own table so the roost reads as a place.",
+ "rate": 12,
+ "entries": [
+  {
+   "species": "Zubat",
+   "level_range": [
+    15,
+    18
+   ],
+   "weight": 70,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Geodude",
+   "level_range": [
+    15,
+    17
+   ],
+   "weight": 15,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Machop",
+   "level_range": [
+    15,
+    17
+   ],
+   "weight": 10,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Golbat",
+   "level_range": [
+    18,
+    18
+   ],
+   "weight": 5,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "aggressive"
+  }
+ ]
+}

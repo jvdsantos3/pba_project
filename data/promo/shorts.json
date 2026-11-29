@@ -1,0 +1,464 @@
+{
+  "_doc": "D91 promo short takes. One entry per short, read by tools/shots/battle_clip.gd (take) and tools/shots/short_cut.py (cut). location: colosseum|field|shore|lake or any name with checkpoint: <Game.CHECKPOINTS id> (gym, forest, pewter, route2, route22_east, pallet...). kicker: boss line over the title card (e.g. LEADER BROCK); trainer_class: gym_leader|rival for the boss theme. anchor: [x,z] ring centre, axis: x|z duel line. kits: 4 move ids per side. beats: t seconds after Fight!, side hero|foe, move/act (takeoff|land|dive|jump|face), go deep|shallow|ground|[x,z], alt <m> (flyer altitude override), act_side (default side), hero_hp/foe_hp authored fraction, fx, whiff (must miss). cam wide|close|follow. cut: in/dur/caption/caption_lead for short_cut.py. center: [x,z] fixed arena centre (straddles terrain no flat plan can hold, e.g. a shoreline). arena: [w,l] explicit ring size. grounded: sides pinned to the ground for the take (e.g. [\"hero\"]). fly_cap: hold a scripted takeoff flyer below this cruise height (m). arena_exact: true lets \"arena\" exceed the battle camera cap (big bodies). battle_speed: 1 = FAST for this take only. hide_npcs: park town NPCs out of shot. A beat may carry reach: true (an aoe_self steps into its radius).",
+
+  "pikachu_pidgey": {
+    "location": "colosseum",
+    "hero": ["Pikachu", 12], "foe": ["Pidgey", 13],
+    "kits": {
+      "hero": ["thunderbolt", "iron_tail", "quick_attack", "thunder_wave"],
+      "foe": ["twister", "aerial_ace", "wing_attack", "gust"]
+    },
+    "beats": [
+      {"t": 1.5, "side": "foe", "move": "gust"},
+      {"t": 3.5, "side": "hero", "move": "thunderbolt", "foe_hp": 0.6, "fx": true},
+      {"t": 6.0, "side": "foe", "move": "aerial_ace", "hero_hp": 0.35, "fx": true},
+      {"t": 8.5, "side": "hero", "move": "thunder_wave"},
+      {"t": 11.0, "side": "foe", "move": "wing_attack", "hero_hp": 0.15, "fx": true},
+      {"t": 13.5, "side": "hero", "move": "iron_tail", "foe_hp": 0.03, "fx": true}
+    ],
+    "total": 26,
+    "cut": {"in": 1.0, "dur": 21.0, "caption": "THUNDERBOLT  vs  TWISTER", "caption_lead": 9.0}
+  },
+
+  "charmander_squirtle": {
+    "location": "colosseum",
+    "hero": ["Charmander", 12], "foe": ["Squirtle", 13],
+    "kits": {
+      "hero": ["flamethrower", "fire_fang", "metal_claw", "slash"],
+      "foe": ["aqua_jet", "water_pulse", "skull_bash", "rapid_spin"]
+    },
+    "beats": [
+      {"t": 1.5, "side": "hero", "move": "fire_fang", "foe_hp": 0.7, "fx": true},
+      {"t": 3.5, "side": "foe", "move": "aqua_jet", "hero_hp": 0.5, "fx": true},
+      {"t": 6.0, "side": "hero", "move": "metal_claw", "foe_hp": 0.4},
+      {"t": 8.5, "side": "foe", "move": "water_pulse", "hero_hp": 0.25, "fx": true},
+      {"t": 11.0, "side": "hero", "move": "flamethrower", "foe_hp": 0.12, "fx": true},
+      {"t": 13.5, "side": "hero", "move": "flamethrower", "foe_hp": 0.03, "fx": true}
+    ],
+    "total": 26,
+    "cut": {"in": 1.0, "dur": 21.0, "caption": "FLAMETHROWER  vs  AQUA JET", "caption_lead": 9.0}
+  },
+
+  "geodude_mankey": {
+    "location": "colosseum",
+    "hero": ["Geodude", 12], "foe": ["Mankey", 13],
+    "kits": {
+      "hero": ["rock_slide", "magnitude", "rock_tomb", "rollout"],
+      "foe": ["cross_chop", "karate_chop", "low_kick", "seismic_toss"]
+    },
+    "beats": [
+      {"t": 1.5, "side": "foe", "move": "karate_chop", "hero_hp": 0.7, "fx": true},
+      {"t": 3.5, "side": "hero", "move": "rock_slide", "foe_hp": 0.55, "fx": true},
+      {"t": 6.0, "side": "foe", "move": "low_kick", "hero_hp": 0.4, "fx": true},
+      {"t": 8.5, "side": "hero", "move": "magnitude", "foe_hp": 0.3, "fx": true},
+      {"t": 11.0, "side": "foe", "move": "seismic_toss", "hero_hp": 0.15, "fx": true},
+      {"t": 13.5, "side": "hero", "move": "rock_slide", "foe_hp": 0.03, "fx": true}
+    ],
+    "total": 26,
+    "cut": {"in": 1.0, "dur": 21.0, "caption": "ROCK SLIDE  vs  CROSS CHOP", "caption_lead": 9.0}
+  },
+
+  "bulbasaur_rattata": {
+    "location": "colosseum",
+    "hero": ["Bulbasaur", 12], "foe": ["Rattata", 13],
+    "kits": {
+      "hero": ["razor_leaf", "seed_bomb", "vine_whip", "sleep_powder"],
+      "foe": ["sucker_punch", "hyper_fang", "crunch", "quick_attack"]
+    },
+    "beats": [
+      {"t": 1.5, "side": "hero", "move": "razor_leaf", "foe_hp": 0.7, "fx": true},
+      {"t": 3.5, "side": "foe", "move": "quick_attack", "hero_hp": 0.5, "fx": true},
+      {"t": 6.0, "side": "hero", "move": "seed_bomb", "foe_hp": 0.35, "fx": true},
+      {"t": 8.5, "side": "foe", "move": "crunch", "hero_hp": 0.2, "fx": true},
+      {"t": 11.0, "side": "hero", "move": "sleep_powder"},
+      {"t": 13.5, "side": "hero", "move": "razor_leaf", "foe_hp": 0.03, "fx": true}
+    ],
+    "total": 26,
+    "cut": {"in": 1.0, "dur": 21.0, "caption": "SEED BOMB  vs  SUCKER PUNCH", "caption_lead": 9.0}
+  },
+
+  "onix_pikachu": {
+    "location": "colosseum",
+    "hero": ["Onix", 12], "foe": ["Pikachu", 13],
+    "kits": {
+      "hero": ["stone_edge", "rock_slide", "iron_tail", "dragon_breath"],
+      "foe": ["thunderbolt", "iron_tail", "quick_attack", "thunder_wave"]
+    },
+    "beats": [
+      {"t": 1.5, "side": "hero", "move": "dragon_breath", "foe_hp": 0.7, "fx": true},
+      {"t": 3.5, "side": "foe", "move": "quick_attack", "hero_hp": 0.55, "fx": true},
+      {"t": 6.0, "side": "hero", "move": "rock_slide", "foe_hp": 0.4, "fx": true},
+      {"t": 8.5, "side": "foe", "move": "iron_tail", "hero_hp": 0.3, "fx": true},
+      {"t": 11.0, "side": "hero", "move": "stone_edge", "foe_hp": 0.15, "fx": true},
+      {"t": 13.5, "side": "hero", "move": "stone_edge", "foe_hp": 0.03, "fx": true}
+    ],
+    "total": 26,
+    "cut": {"in": 1.0, "dur": 21.0, "caption": "STONE EDGE  vs  VOLT TACKLE", "caption_lead": 9.0}
+  },
+
+  "pikachu_rattata": {
+    "location": "field",
+    "hero": ["Pikachu", 18], "foe": ["Rattata", 20],
+    "time": "morning", "weather": "clear",
+    "anchor": [0, -80], "axis": "z", "half": 8,
+    "kits": {
+      "hero": ["thunderbolt", "electro_ball", "volt_tackle", "thunder"],
+      "foe": ["super_fang", "hyper_fang", "sucker_punch", "quick_attack"]
+    },
+    "beats": [
+      {"t": 1.2, "side": "foe", "move": "quick_attack", "hero_hp_abs": 37},
+      {"t": 3.0, "side": "hero", "move": "electro_ball", "foe_hp_abs": 32, "fx": true},
+      {"t": 5.0, "side": "foe", "move": "sucker_punch", "act": "jump", "act_side": "hero", "whiff": true},
+      {"t": 7.0, "side": "hero", "move": "volt_tackle", "foe_hp_abs": 20, "fx": true},
+      {"t": 9.0, "side": "foe", "move": "super_fang", "hero_hp_abs": 13, "fx": true, "cam": "close"},
+      {"t": 11.5, "side": "hero", "move": "thunderbolt", "foe_hp_abs": 9, "fx": true},
+      {"t": 14.0, "side": "hero", "move": "thunder", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 16,
+    "cut": {"in": 7.0, "caption": "THUNDER  vs  SUPER FANG", "caption_lead": 7.0}
+  },
+
+  "brock_onix": {
+    "location": "gym", "checkpoint": "gym",
+    "kicker": "LEADER BROCK", "trainer_class": "gym_leader",
+    "hero": ["Charmander", 14], "foe": ["Onix", 14],
+    "anchor": [80, 0], "axis": "z", "half": 4, "arena": [6, 4],
+    "kits": {
+      "hero": ["ember", "metal_claw", "dragon_rage", "flamethrower"],
+      "foe": ["rock_tomb", "iron_tail", "stone_edge", "dig"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "foe", "move": "rock_tomb", "hero_hp_abs": 31, "cam": "close"},
+      {"t": 3.0, "side": "hero", "move": "metal_claw", "foe_hp_abs": 29, "fx": true},
+      {"t": 5.0, "side": "foe", "move": "iron_tail", "act": "jump", "act_side": "hero", "whiff": true},
+      {"t": 7.0, "side": "hero", "move": "dragon_rage", "foe_hp_abs": 19, "fx": true},
+      {"t": 9.0, "side": "foe", "move": "stone_edge", "hero_hp_abs": 23, "fx": true, "cam": "close"},
+      {"t": 11.0, "side": "foe", "move": "dig", "hero_hp_abs": 11, "fx": true},
+      {"t": 13.0, "side": "hero", "move": "flamethrower", "foe_hp_abs": 11, "fx": true},
+      {"t": 15.5, "side": "hero", "move": "metal_claw", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 24,
+    "cut": {"in": 5.4, "dur": 20.0, "caption": "BROCK'S ONIX vs CHARMANDER", "caption_lead": 7.0}
+  },
+
+  "fearow_sandslash": {
+    "location": "route2", "checkpoint": "route2",
+    "hero": ["Fearow", 26], "foe": ["Sandslash", 26],
+    "time": "afternoon", "weather": "clear",
+    "anchor": [-4, -231], "axis": "z", "half": 8,
+    "kits": {
+      "hero": ["drill_peck", "drill_run", "aerial_ace", "fury_attack"],
+      "foe": ["earthquake", "crush_claw", "sand_tomb", "dig"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "hero", "act": "takeoff"},
+      {"t": 2.0, "side": "foe", "move": "earthquake", "whiff": true},
+      {"t": 4.0, "side": "hero", "move": "drill_peck", "foe_hp_abs": 61, "fx": true},
+      {"t": 6.0, "side": "foe", "act": "jump", "move": "crush_claw", "hero_hp_abs": 41, "fx": true},
+      {"t": 8.0, "side": "foe", "move": "sand_tomb", "hero_hp_abs": 28},
+      {"t": 9.0, "side": "hero", "act": "takeoff"},
+      {"t": 10.0, "side": "hero", "move": "aerial_ace", "foe_hp_abs": 28, "fx": true},
+      {"t": 12.0, "side": "foe", "move": "dig", "whiff": true},
+      {"t": 14.5, "side": "hero", "act": "land", "move": "drill_run", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 17,
+    "cut": {"in": 7.0, "caption": "EARTHQUAKE?  MISSED.", "caption_lead": 7.0}
+  },
+
+  "pidgeot_golduck": {
+    "location": "lake",
+    "hero": ["Pidgeot", 36], "foe": ["Golduck", 36],
+    "time": "afternoon", "weather": "clear",
+    "anchor": [-111, -145], "axis": "z", "half": 4,
+    "arena": [9, 8],
+    "kits": {
+      "hero": ["hurricane", "air_slash", "wing_attack", "aerial_ace"],
+      "foe": ["hydro_pump", "aqua_tail", "confusion", "water_pulse"]
+    },
+    "beats": [
+      {"t": 0.6, "side": "hero", "act": "takeoff", "cam": "follow"},
+      {"t": 1.2, "side": "hero", "go": "deep", "act_side": "hero"},
+      {"t": 2.5, "side": "hero", "move": "air_slash", "act": "dive", "act_side": "foe", "whiff": true},
+      {"t": 3.0, "side": "hero", "go": [-112, -143.5], "act_side": "hero"},
+      {"t": 3.5, "side": "foe", "go": [-110, -146.5], "act_side": "foe"},
+      {"t": 4.5, "side": "foe", "move": "water_pulse", "hero_hp_abs": 85, "fx": true},
+      {"t": 5.6, "side": "foe", "go": [-110.5, -144.5], "act_side": "foe"},
+      {"t": 6.5, "side": "hero", "move": "wing_attack", "foe_hp_abs": 65, "fx": true},
+      {"t": 7.6, "side": "hero", "go": [-110.5, -146.5], "act_side": "hero"},
+      {"t": 8.5, "side": "foe", "move": "aqua_tail", "hero_hp_abs": 51, "fx": true},
+      {"t": 9.1, "side": "foe", "go": [-112, -144.5], "act_side": "foe"},
+      {"t": 9.3, "side": "hero", "go": [-110.5, -146.5], "act_side": "hero"},
+      {"t": 9.8, "side": "hero", "alt": 0.0, "act_side": "hero"},
+      {"t": 10.4, "side": "hero", "go": [-110.5, -145], "act_side": "hero"},
+      {"t": 10.5, "side": "foe", "move": "hydro_pump", "hero_hp_abs": 22, "fx": true, "cam": "close"},
+      {"t": 11.7, "side": "hero", "go": [-111, -145], "act_side": "hero"},
+      {"t": 12.5, "side": "hero", "move": "aerial_ace", "foe_hp_abs": 33, "fx": true, "cam": "wide"},
+      {"t": 13.6, "side": "foe", "go": [-111, -145], "act_side": "foe"},
+      {"t": 14.2, "side": "foe", "go": [-110, -146], "act_side": "foe"},
+      {"t": 14.2, "side": "hero", "go": [-112, -144], "act_side": "hero"},
+      {"t": 15.0, "side": "hero", "move": "hurricane", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 18,
+    "cut": {"in": 7.0, "caption": "HURRICANE  vs  HYDRO PUMP", "caption_lead": 7.0}
+  },
+
+  "rival_blue": {
+    "location": "route22", "checkpoint": "route22_east",
+    "time": "afternoon", "weather": "clear",
+    "trainer_class": "rival", "kicker": "RIVAL BLUE",
+    "hero": ["Charmeleon", 20], "foe": ["Wartortle", 20],
+    "anchor": [-56, -125], "axis": "z", "half": 6,
+    "kits": {
+      "hero": ["flamethrower", "fire_fang", "dragon_claw", "slash"],
+      "foe": ["water_pulse", "aqua_tail", "bite", "hydro_pump"]
+    },
+    "beats": [
+      {"t": 0.2, "side": "hero", "go": [-57.5, -123.5]},
+      {"t": 0.2, "side": "foe", "go": [-55.5, -126.5]},
+      {"t": 1.0, "side": "foe", "move": "water_pulse", "hero_hp_abs": 48, "fx": true},
+      {"t": 1.8, "side": "foe", "go": [-55.5, -126.5]},
+      {"t": 2.8, "side": "hero", "go": [-57.5, -123.5]},
+      {"t": 3.0, "side": "hero", "move": "fire_fang", "foe_hp_abs": 44, "fx": true},
+      {"t": 4.4, "side": "foe", "go": [-56.0, -127.0]},
+      {"t": 5.0, "side": "foe", "move": "aqua_tail", "act": "jump", "act_side": "hero", "whiff": true},
+      {"t": 6.0, "side": "hero", "go": [-57.5, -123.5]},
+      {"t": 7.0, "side": "hero", "move": "slash", "foe_hp_abs": 33, "fx": true},
+      {"t": 7.6, "side": "foe", "go": [-55.5, -126.5]},
+      {"t": 9.5, "side": "foe", "go": [-55.5, -125.0]},
+      {"t": 9.5, "side": "hero", "go": [-58.6, -126.5]},
+      {"t": 10.8, "side": "foe", "go": [-55.5, -125.0]},
+      {"t": 11.2, "side": "foe", "move": "hydro_pump", "hero_hp_abs": 18, "fx": true, "cam": "close"},
+      {"t": 12.8, "side": "foe", "go": [-57.5, -123.5]},
+      {"t": 13.8, "side": "hero", "move": "flamethrower", "foe_hp_abs": 22, "fx": true},
+      {"t": 14.4, "side": "hero", "go": [-56.0, -127.0]},
+      {"t": 14.6, "side": "foe", "go": [-57.5, -123.5]},
+      {"t": 15.6, "side": "foe", "move": "bite", "hero_hp_abs": 11, "fx": true},
+      {"t": 16.3, "side": "hero", "go": [-56.0, -130.0]},
+      {"t": 17.6, "side": "hero", "move": "dragon_claw", "foe_hp_abs": 0, "fx": true, "cam": "wide"}
+    ],
+    "total": 23,
+    "cut": {"in": 6.5, "caption": "RIVAL BLUE PICKED THE TYPE ADVANTAGE", "caption_lead": 7.0}
+  },
+
+  "charizard_gyarados": {
+    "location": "lake",
+    "hero": ["Charizard", 40], "foe": ["Gyarados", 40],
+    "time": "sunset", "weather": "rain",
+    "grounded": ["hero"],
+    "anchor": [-122, -140], "axis": "z", "half": 4,
+    "arena": [12, 6],
+    "kits": {
+      "hero": ["flamethrower", "fire_blast", "dragon_claw", "air_slash"],
+      "foe": ["hydro_pump", "hyper_beam", "twister", "dragon_rage"]
+    },
+    "beats": [
+      {"t": 0.6, "side": "foe", "go": "deep"},
+      {"t": 0.8, "side": "hero", "act": "face", "cam": "wide"},
+      {"t": 2.5, "side": "foe", "move": "twister", "hero_hp_abs": 99, "fx": true},
+      {"t": 4.5, "side": "hero", "move": "flamethrower", "foe_hp_abs": 104, "fx": true},
+      {"t": 6.5, "side": "foe", "move": "hydro_pump", "hero_hp_abs": 64, "fx": true},
+      {"t": 8.5, "side": "hero", "move": "fire_blast", "foe_hp_abs": 69, "fx": true, "cam": "close"},
+      {"t": 10.5, "side": "foe", "move": "hyper_beam", "hero_hp_abs": 17, "fx": true},
+      {"t": 12.5, "side": "hero", "move": "air_slash", "foe_hp_abs": 48, "fx": true},
+      {"t": 15.0, "side": "hero", "move": "dragon_claw", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 23,
+    "cut": {"in": 7.0, "caption": "DRAGON CLAW  IN THE STORM", "caption_lead": 5.0}
+  },
+
+  "nidoking_nidoqueen": {
+    "location": "pewter", "checkpoint": "pewter",
+    "hero": ["Nidoking", 32], "foe": ["Nidoqueen", 32],
+    "time": "midday", "weather": "clear",
+    "anchor": [-2, -415], "axis": "z", "half": 8,
+    "kits": {
+      "hero": ["megahorn", "poison_jab", "double_kick", "earthquake"],
+      "foe": ["earth_power", "body_slam", "crunch", "double_kick"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "foe", "move": "body_slam", "hero_hp_abs": 80},
+      {"t": 3.0, "side": "hero", "move": "double_kick", "foe_hp_abs": 82},
+      {"t": 5.0, "side": "foe", "move": "earth_power", "act": "jump", "act_side": "hero", "whiff": true},
+      {"t": 7.0, "side": "hero", "move": "poison_jab", "foe_hp_abs": 60},
+      {"t": 9.0, "side": "foe", "move": "crunch", "hero_hp_abs": 48},
+      {"t": 11.0, "side": "hero", "move": "earthquake", "foe_hp_abs": 38, "fx": true},
+      {"t": 13.0, "side": "foe", "move": "earth_power", "hero_hp_abs": 21, "cam": "close"},
+      {"t": 15.5, "side": "hero", "move": "megahorn", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 20,
+    "cut": {"in": 8.5, "dur": 20.5, "caption": "KING  vs  QUEEN", "caption_lead": 6.5}
+  },
+
+  "poliwhirl_primeape": {
+    "location": "shore", "checkpoint": "viridian",
+    "hero": ["Poliwhirl", 25], "foe": ["Primeape", 25],
+    "time": "midday", "weather": "clear",
+    "anchor": [-26, -121.6], "axis": "z", "half": 3,
+    "kits": {
+      "hero": ["hydro_pump", "bubble_beam", "water_pulse", "hypnosis"],
+      "foe": ["close_combat", "cross_chop", "seismic_toss", "karate_chop"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "foe", "move": "karate_chop", "go": [-26, -121.5], "act_side": "hero", "hero_hp_abs": 59, "fx": true},
+      {"t": 2.8, "side": "hero", "go": [-26.0, -116.0]},
+      {"t": 3.0, "side": "foe", "go": [-26.0, -125.0]},
+      {"t": 3.4, "side": "hero", "act": "dive"},
+      {"t": 3.9, "side": "hero", "go": [-26.0, -116.0]},
+      {"t": 3.95, "side": "foe", "go": [-26.0, -125.0]},
+      {"t": 4.0, "side": "foe", "move": "cross_chop", "act": "dive", "act_side": "hero", "whiff": true},
+      {"t": 5.5, "side": "foe", "go": [-25.0, -121.9], "cam": "wide"},
+      {"t": 7.0, "side": "hero", "go": [-27.6, -120.4], "move": "bubble_beam", "foe_hp_abs": 42, "fx": true},
+      {"t": 9.0, "side": "foe", "move": "close_combat", "act_side": "hero", "go": [-26.6, -120.6], "hero_hp_abs": 22, "fx": true, "cam": "close"},
+      {"t": 11.0, "side": "hero", "act": "dive", "move": "water_pulse", "foe_hp_abs": 18, "fx": true},
+      {"t": 12.4, "side": "foe", "go": [-24.6, -121.4]},
+      {"t": 12.9, "side": "hero", "go": [-28.5, -121.6]},
+      {"t": 14.0, "side": "hero", "act": "face", "move": "hydro_pump", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 16,
+    "cut": {"in": 7.0, "caption": "CROSS CHOP?  DIVE.", "caption_lead": 7.0}
+  },
+
+  "venusaur_blastoise": {"location": "pallet", "checkpoint": "pallet", "hero": ["Venusaur", 36], "foe": ["Blastoise", 36], "time": "sunset", "weather": "clear", "battle_speed": 1, "anchor": [0, -1], "axis": "x", "half": 6, "arena": [12, 8], "kits": {"hero": ["solar_beam", "petal_dance", "razor_leaf", "sleep_powder"], "foe": ["hydro_pump", "skull_bash", "rapid_spin", "aqua_tail"]}, "beats": [{"t": 1.0, "side": "foe", "move": "rapid_spin", "hero_hp_abs": 93, "reach": true}, {"t": 3.0, "side": "hero", "move": "razor_leaf", "foe_hp_abs": 82}, {"t": 3.5, "side": "hero", "go": [-6, -2]}, {"t": 3.5, "side": "foe", "go": [0, -2]}, {"t": 5.0, "side": "foe", "move": "aqua_tail", "act": "jump", "act_side": "hero", "whiff": true}, {"t": 7.0, "side": "hero", "move": "petal_dance", "foe_hp_abs": 58}, {"t": 9.5, "side": "hero", "go": [-6, -2]}, {"t": 9.5, "side": "foe", "go": [0, -2]}, {"t": 12.5, "side": "foe", "move": "hydro_pump", "hero_hp_abs": 42, "cam": "close"}, {"t": 15.0, "side": "hero", "move": "razor_leaf", "foe_hp_abs": 40}, {"t": 17.0, "side": "foe", "move": "skull_bash", "hero_hp_abs": 21}, {"t": 18.5, "side": "hero", "go": [-6, -2]}, {"t": 18.5, "side": "foe", "go": [0, -2]}, {"t": 20.0, "side": "hero", "move": "solar_beam", "foe_hp_abs": 0, "fx": true}], "total": 29, "cut": {"in": 6.6, "caption": "SOLAR BEAM AT SUNSET", "caption_lead": 7.0}, "arena_exact": true, "hide_npcs": true},
+  "smoke_field": {
+    "location": "field",
+    "hero": ["Pikachu", 18], "foe": ["Rattata", 19],
+    "time": "morning", "weather": "clear",
+    "anchor": [0, -80], "axis": "z", "half": 8,
+    "kits": {
+      "hero": ["thunderbolt", "iron_tail", "quick_attack", "thunder_wave"],
+      "foe": ["sucker_punch", "hyper_fang", "crunch", "quick_attack"]
+    },
+    "beats": [
+      {"t": 1.2, "side": "foe", "move": "quick_attack", "hero_hp": 0.85},
+      {"t": 3.0, "side": "hero", "move": "thunderbolt", "foe_hp": 0.7, "fx": true},
+      {"t": 5.0, "side": "foe", "move": "sucker_punch", "act": "jump", "act_side": "hero", "whiff": true},
+      {"t": 7.0, "side": "hero", "move": "iron_tail", "foe_hp": 0.45, "fx": true},
+      {"t": 9.0, "side": "foe", "move": "hyper_fang", "hero_hp": 0.3, "fx": true, "cam": "close"},
+      {"t": 11.0, "side": "hero", "move": "thunderbolt", "foe_hp": 0.03, "fx": true, "cam": "follow"}
+    ],
+    "total": 13
+  },
+
+  "smoke_shore": {
+    "location": "shore",
+    "hero": ["Squirtle", 20], "foe": ["Rattata", 18],
+    "time": "midday", "weather": "clear",
+    "anchor": [-25, -122.0], "axis": "z", "half": 8,
+    "kits": {
+      "hero": ["water_gun", "water_pulse", "aqua_jet", "tackle"],
+      "foe": ["quick_attack", "hyper_fang", "sucker_punch", "tackle"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "foe", "move": "quick_attack", "hero_hp": 0.8, "fx": true},
+      {"t": 2.8, "side": "hero", "go": "deep", "act_side": "hero"},
+      {"t": 4.0, "side": "foe", "move": "tackle", "act": "dive", "act_side": "hero", "whiff": true},
+      {"t": 6.0, "side": "hero", "move": "water_gun", "foe_hp": 0.6, "fx": true},
+      {"t": 8.5, "side": "foe", "move": "hyper_fang", "hero_hp": 0.3, "fx": true, "cam": "close"},
+      {"t": 10.5, "side": "hero", "move": "water_gun", "foe_hp": 0.03, "fx": true, "cam": "follow"}
+    ],
+    "total": 12
+  },
+
+  "butterfree_beedrill": {
+    "location": "forest",
+    "checkpoint": "forest",
+    "hero": ["Butterfree", 22], "foe": ["Beedrill", 22],
+    "time": "morning", "weather": "clear",
+    "anchor": [-4, -281], "axis": "z", "half": 5,
+    "kits": {
+      "hero": ["psybeam", "bug_buzz", "sleep_powder", "gust"],
+      "foe": ["twineedle", "pin_missile", "poison_jab", "fury_attack"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "foe", "move": "fury_attack", "hero_hp_abs": 47},
+      {"t": 1.7, "side": "hero", "go": [-1.8, -280.2]},
+      {"t": 2.1, "side": "foe", "go": [-2.6, -283.0]},
+      {"t": 2.5, "side": "hero", "act": "takeoff", "cam": "wide"},
+      {"t": 3.0, "side": "hero", "move": "gust", "foe_hp_abs": 50},
+      {"t": 4.4, "side": "foe", "go": [-6.2, -283.4]},
+      {"t": 4.9, "side": "hero", "go": [-3.2, -284.6]},
+      {"t": 5.4, "side": "hero", "act": "land"},
+      {"t": 6.0, "side": "hero", "go": [-2.6, -280.6]},
+      {"t": 6.4, "side": "foe", "go": [-4.4, -279.2]},
+      {"t": 7.0, "side": "hero", "move": "bug_buzz", "foe_hp_abs": 30, "fx": true, "cam": "follow"},
+      {"t": 8.2, "side": "foe", "go": [-5.2, -284.8]},
+      {"t": 8.7, "side": "hero", "go": [-3.4, -283.8]},
+      {"t": 9.1, "side": "foe", "go": [-2.4, -284.4]},
+      {"t": 10.0, "side": "foe", "move": "pin_missile", "hero_hp_abs": 27, "fx": true},
+      {"t": 10.7, "side": "hero", "go": [-5.4, -282.6]},
+      {"t": 11.0, "side": "foe", "go": [-3.4, -279.4]},
+      {"t": 11.6, "side": "hero", "go": [-5.8, -280.8]},
+      {"t": 12.2, "side": "hero", "go": [-2.8, -281.6]},
+      {"t": 12.6, "side": "foe", "go": [-3.6, -285.2]},
+      {"t": 13.1, "side": "foe", "move": "poison_jab", "hero_hp_abs": 13, "fx": true, "cam": "close"},
+      {"t": 13.6, "side": "hero", "go": [-2.0, -282.4]},
+      {"t": 14.0, "side": "hero", "act": "takeoff", "cam": "wide"},
+      {"t": 14.5, "side": "foe", "move": "twineedle", "whiff": true},
+      {"t": 18.6, "side": "hero", "act": "land"},
+      {"t": 19.0, "side": "hero", "move": "psybeam", "foe_hp_abs": 0, "fx": true}
+    ],
+    "total": 18,
+    "cut": {
+      "in": 7.0,
+      "caption": "THE FOREST\u2019S STRONGEST BUG",
+      "caption_lead": 7.0
+    }
+  },
+
+  "smoke_lake": {
+    "location": "lake",
+    "hero": ["Pidgey", 20], "foe": ["Poliwag", 18],
+    "time": "afternoon", "weather": "clear",
+    "anchor": [-111, -145], "axis": "z", "half": 4,
+    "kits": {
+      "hero": ["wing_attack", "gust", "quick_attack", "tackle"],
+      "foe": ["water_gun", "water_pulse", "tackle", "quick_attack"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "hero", "act": "takeoff", "cam": "follow"},
+      {"t": 2.5, "side": "hero", "go": "deep", "act_side": "hero"},
+      {"t": 4.0, "side": "foe", "move": "quick_attack", "whiff": true},
+      {"t": 6.0, "side": "hero", "move": "wing_attack", "foe_hp": 0.6, "fx": true},
+      {"t": 8.5, "side": "foe", "move": "water_gun", "hero_hp": 0.4, "fx": true, "cam": "close"},
+      {"t": 10.5, "side": "hero", "move": "gust", "foe_hp": 0.03, "fx": true, "cam": "follow"}
+    ],
+    "total": 12
+  },
+
+  "smoke_lake_storm": {
+    "location": "lake",
+    "hero": ["Charizard", 40], "foe": ["Gyarados", 40],
+    "time": "sunset", "weather": "rain",
+    "anchor": [-111, -145], "axis": "z", "half": 4,
+    "kits": {
+      "hero": ["flamethrower", "fire_fang", "metal_claw", "slash"],
+      "foe": ["water_gun", "water_pulse", "tackle", "twister"]
+    },
+    "beats": [
+      {"t": 1.0, "side": "hero", "act": "takeoff", "cam": "wide"},
+      {"t": 3.0, "side": "hero", "move": "flamethrower", "foe_hp": 0.75, "fx": true},
+      {"t": 5.5, "side": "foe", "move": "water_pulse", "hero_hp": 0.6, "fx": true},
+      {"t": 8.0, "side": "hero", "move": "slash", "foe_hp": 0.45, "fx": true, "cam": "close"},
+      {"t": 10.5, "side": "foe", "move": "twister", "hero_hp": 0.25, "fx": true},
+      {"t": 13.0, "side": "hero", "move": "metal_claw", "foe_hp": 0.03, "fx": true}
+    ],
+    "total": 15
+  },
+
+  "smoke_quake": {
+    "location": "colosseum",
+    "hero": ["Sandslash", 22], "foe": ["Diglett", 22],
+    "anchor": [0, 0], "axis": "z", "half": 8,
+    "kits": {
+      "hero": ["earthquake", "magnitude", "slash", "crush_claw"],
+      "foe": ["dig", "scratch", "sand_attack", "mud_slap"]
+    },
+    "beats": [
+      {"t": 1.6, "side": "hero", "move": "earthquake", "foe_hp": 0.55, "fx": true},
+      {"t": 6.0, "side": "hero", "move": "magnitude", "foe_hp": 0.25, "fx": true},
+      {"t": 10.0, "side": "hero", "move": "slash", "foe_hp": 0.0, "fx": true}
+    ],
+    "total": 12,
+    "cut": {"in": 1.7, "dur": 3.0, "caption": "EARTHQUAKE"}
+  }
+}

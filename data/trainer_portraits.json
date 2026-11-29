@@ -1,0 +1,249 @@
+{
+ "_doc": "HD battle portraits for overworld trainer classes (the 'light' VS card, scripts/ui/battle_versus.gd). class -> {gender 'm'/'f' (FRLG's, for authoring: the art must match), tint = the foe's band colour, files = portrait PNGs in assets/ui/portraits/trainers/ without extension}. A class may have a per-sprite entry 'class:sprite_basename' (the female Rocket grunt); it wins over the class entry. A trainer picks one file by a stable hash of its trainer_id, so the same trainer always shows the same face. A class not listed here keeps the old 'wants to battle!' banner. Made with tools/shots/portrait_gen.py + key_portrait.py; every class gets 3 individuals. `named`: trainer_id -> {file, tint, label} for bosses (gym leaders, Proton): they play the big Slash card instead of the light one. A named entry may use `path` (a full res:// path) instead of `file`, and `rival: true` shows the player's chosen rival name.",
+ "classes": {
+  "biker": {
+   "gender": "m",
+   "tint": "#4a5a72",
+   "files": [
+    "biker_1",
+    "biker_2",
+    "biker_3"
+   ]
+  },
+  "biker:NPC_019_Cyclist_M": {
+   "gender": "m",
+   "tint": "#c0392b",
+   "label": "CUE BALL",
+   "files": [
+    "cue_ball_1",
+    "cue_ball_2",
+    "cue_ball_3"
+   ]
+  },
+  "bird_keeper": {
+   "gender": "m",
+   "tint": "#3f9a7a",
+   "files": [
+    "bird_keeper_1",
+    "bird_keeper_2",
+    "bird_keeper_3"
+   ]
+  },
+  "bug_catcher": {
+   "gender": "m",
+   "tint": "#6cb44a",
+   "files": [
+    "bug_catcher_1",
+    "bug_catcher_2",
+    "bug_catcher_3"
+   ]
+  },
+  "hiker": {
+   "gender": "m",
+   "tint": "#b8803c",
+   "files": [
+    "hiker_1",
+    "hiker_2",
+    "hiker_3"
+   ]
+  },
+  "lass": {
+   "gender": "f",
+   "tint": "#e87ca8",
+   "files": [
+    "lass_1",
+    "lass_2",
+    "lass_3"
+   ]
+  },
+  "picnicker": {
+   "gender": "f",
+   "tint": "#4cb8a0",
+   "files": [
+    "picnicker_1",
+    "picnicker_2",
+    "picnicker_3"
+   ]
+  },
+  "youngster": {
+   "gender": "m",
+   "tint": "#e8b830",
+   "files": [
+    "youngster_1",
+    "youngster_2",
+    "youngster_3"
+   ]
+  },
+  "camper": {
+   "gender": "m",
+   "tint": "#4a8a5a",
+   "files": [
+    "camper_1",
+    "camper_2",
+    "camper_3"
+   ]
+  },
+  "team_rocket": {
+   "gender": "m",
+   "tint": "#4a3a6a",
+   "files": [
+    "rocket_m_1",
+    "rocket_m_2",
+    "rocket_m_3"
+   ]
+  },
+  "team_rocket:npc_rocket_f": {
+   "gender": "f",
+   "tint": "#4a3a6a",
+   "files": [
+    "rocket_f_1",
+    "rocket_f_2",
+    "rocket_f_3"
+   ]
+  },
+  "sailor": {
+   "gender": "m",
+   "tint": "#4a7ac8",
+   "files": [
+    "sailor_1",
+    "sailor_2",
+    "sailor_3"
+   ]
+  },
+  "gentleman": {
+   "gender": "m",
+   "tint": "#9a6a4a",
+   "files": [
+    "gentleman_1",
+    "gentleman_2",
+    "gentleman_3"
+   ]
+  },
+  "fisherman": {
+   "gender": "m",
+   "tint": "#4a98a8",
+   "files": [
+    "fisherman_1",
+    "fisherman_2"
+   ]
+  },
+  "super_nerd": {
+   "gender": "m",
+   "tint": "#6a7ae0",
+   "files": [
+    "super_nerd_1",
+    "super_nerd_2"
+   ]
+  },
+  "engineer": {
+   "gender": "m",
+   "tint": "#d8a030",
+   "files": [
+    "engineer_1"
+   ]
+  },
+  "swimmer": {
+   "gender": "m",
+   "tint": "#38a8e0",
+   "files": [
+    "swimmer_1"
+   ]
+  }
+ },
+ "named": {
+  "brock": {
+   "file": "brock_dyn",
+   "tint": "#a07a46",
+   "label": "GYM LEADER"
+  },
+  "misty": {
+   "file": "misty_dyn",
+   "tint": "#3a8fd0",
+   "label": "GYM LEADER"
+  },
+  "surge": {
+   "file": "surge_dyn",
+   "tint": "#e0b81c",
+   "label": "GYM LEADER"
+  },
+  "erika": {
+   "file": "erika_dyn",
+   "tint": "#4fa84a",
+   "label": "GYM LEADER"
+  },
+  "koga": {
+   "path": "res://assets/ui/portraits/trainers/koga.png",
+   "tint": "#a855f7",
+   "label": "GYM LEADER"
+  },
+  "blaine": {
+   "path": "res://assets/ui/portraits/trainers/blaine.png",
+   "tint": "#f97316",
+   "label": "GYM LEADER"
+  },
+  "sabrina": {
+   "path": "res://assets/ui/portraits/trainers/sabrina_astral.png",
+   "tint": "#8b5cf6",
+   "label": "GYM LEADER"
+  },
+  "rocket_proton": {
+   "file": "proton",
+   "tint": "#6a2f8a",
+   "label": "ROCKET EXECUTIVE"
+  },
+  "rh_b2_ariana": {
+   "file": "ariana",
+   "tint": "#6a2f8a",
+   "label": "ROCKET EXECUTIVE"
+  },
+  "rocket_pocket_boss": {
+   "file": "proton",
+   "tint": "#6a2f8a",
+   "label": "ROCKET EXECUTIVE"
+  },
+  "rival_blue_route22": {
+   "path": "res://assets/ui/portraits/blue_battle.png",
+   "tint": "#2f5fd6",
+   "label": "RIVAL",
+   "rival": true
+  },
+  "ss_anne_blue": {
+   "path": "res://assets/ui/portraits/blue_battle.png",
+   "tint": "#2f5fd6",
+   "label": "RIVAL",
+   "rival": true
+  },
+  "koga_tower": {
+   "path": "res://assets/ui/portraits/trainers/koga.png",
+   "tint": "#a855f7",
+   "label": "GYM LEADER"
+  },
+  "rival_blue_cerulean": {
+   "path": "res://assets/ui/portraits/blue_battle.png",
+   "tint": "#2f5fd6",
+   "label": "RIVAL",
+   "rival": true
+  },
+  "rival_blue_tower": {
+   "path": "res://assets/ui/portraits/blue_possessed_battle.png",
+   "tint": "#3fb4b0",
+   "label": "RIVAL",
+   "rival": true
+  },
+  "silph_3f_e1": {
+   "file": "proton",
+   "tint": "#6a2f8a",
+   "label": "ROCKET EXECUTIVE"
+  },
+  "silph_5f_e1": {
+   "file": "ariana",
+   "tint": "#6a2f8a",
+   "label": "ROCKET EXECUTIVE"
+  },
+  "silph_9f_e1": {
+   "file": "archer",
+   "tint": "#6a2f8a",
+   "label": "ROCKET EXECUTIVE"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "area": "Cinnabar Volcano \u2014 the dens",
+  "_doc": "Vulpix roosts (1F den, the nook, the antechamber); a very rare FLAREON.",
+  "rate": 12,
+  "entries": [
+    {
+      "species": "Vulpix",
+      "level_range": [
+        36,
+        41
+      ],
+      "weight": 55,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Growlithe",
+      "level_range": [
+        36,
+        41
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    },
+    {
+      "species": "Ninetales",
+      "level_range": [
+        40,
+        43
+      ],
+      "weight": 15,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Flareon",
+      "level_range": [
+        40,
+        40
+      ],
+      "weight": 2,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    }
+  ]
+}

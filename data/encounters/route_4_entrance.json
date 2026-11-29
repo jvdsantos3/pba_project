@@ -1,0 +1,7 @@
+{
+  "area": "Route 4 — Mt. Moon entrance",
+  "_doc": "N15k spatial zone (Route 4's side of Mt. Moon's east mouth). Geodude on the cave-foot boulders, visible roamers only (mode 'visible'). Time any: the same entrance is inhabited day and night.",
+  "entries": [
+    {"species": "Geodude", "level_range": [8, 12], "weight": 100, "mode": "visible", "time": "any", "behaviour": "passive"}
+  ]
+}

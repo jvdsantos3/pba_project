@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" uid="uid://ck0mh2q0fuvgr" path="res://shaders/legendary_aura.gdshader" id="1"]
+
+[resource]
+render_priority = 1
+next_pass = null
+shader = ExtResource("1")
+shader_parameter/source_tex = null
+shader_parameter/aura_color = Color(1, 0.78, 0.12, 1)
+shader_parameter/element = 1
+shader_parameter/strength = null
+shader_parameter/radius_px = 4.0
+shader_parameter/frame_rect = null
+shader_parameter/billboard_mode = null

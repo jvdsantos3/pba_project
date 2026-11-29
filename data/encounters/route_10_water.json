@@ -1,0 +1,84 @@
+{
+ "area": "Route 10 river",
+ "_doc": "The Route 10 river, ridden on a water mount: Route 19's deep-water day list (no Fire/Ground, no Krabby/Kingler) at the route's own WILD levels (grass Lv 11-17, so 12-17), Magikarp at the low half, the Psyduck/Slowpoke super-rod rarities as 0.4 rows.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Tentacool",
+   "level_range": [
+    12,
+    17
+   ],
+   "weight": 25,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 22,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Horsea",
+   "level_range": [
+    12,
+    17
+   ],
+   "weight": 20,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    12,
+    17
+   ],
+   "weight": 20,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    12,
+    17
+   ],
+   "weight": 12,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Psyduck",
+   "level_range": [
+    12,
+    17
+   ],
+   "weight": 0.4,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Slowpoke",
+   "level_range": [
+    12,
+    17
+   ],
+   "weight": 0.4,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

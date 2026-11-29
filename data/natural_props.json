@@ -1,0 +1,106 @@
+{
+  "pallet_kit/roccia": {
+    "kind": "rock",
+    "size": [
+      0.97,
+      0.5,
+      1.0
+    ]
+  },
+  "pallet_kit/stump": {
+    "kind": "stump",
+    "size": [
+      1.0,
+      0.475,
+      0.997
+    ]
+  },
+  "pallet_kit/tronco": {
+    "kind": "log",
+    "size": [
+      0.294,
+      0.396,
+      1.0
+    ]
+  },
+  "rock_kit/rock-flat-2": {
+    "kind": "rock",
+    "size": [
+      0.975623,
+      0.284477,
+      0.677782
+    ]
+  },
+  "rock_kit/rock-flat-1": {
+    "kind": "rock",
+    "size": [
+      0.975558,
+      0.261549,
+      0.822829
+    ]
+  },
+  "rock_kit/rock-group-1": {
+    "kind": "rock",
+    "size": [
+      0.973247,
+      0.485671,
+      0.77136
+    ]
+  },
+  "rock_kit/rock-group-2": {
+    "kind": "rock",
+    "size": [
+      0.975247,
+      0.589729,
+      0.841652
+    ]
+  },
+  "rock_kit/rock-arch": {
+    "kind": "rock",
+    "size": [
+      0.974662,
+      0.452045,
+      0.680929
+    ]
+  },
+  "cave_kit/cave-mushroom": {
+    "kind": "stump",
+    "size": [
+      0.974499,
+      0.776167,
+      0.80668
+    ]
+  },
+  "cave_kit/cave-rocks": {
+    "kind": "rock",
+    "size": [
+      0.934351,
+      0.976387,
+      0.815885
+    ]
+  },
+  "cave_kit/cave-crystals": {
+    "kind": "rock",
+    "size": [
+      0.976467,
+      0.731872,
+      0.911496
+    ]
+  },
+  "cave_kit/cave-fossil": {
+    "kind": "rock",
+    "size": [
+      0.976053,
+      0.494712,
+      0.765944
+    ]
+  },
+  "cave_kit/cave-pond": {
+    "kind": "pond",
+    "size": [
+      0.976256,
+      0.139465,
+      0.785208
+    ]
+  }
+}

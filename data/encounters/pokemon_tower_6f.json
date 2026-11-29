@@ -1,0 +1,40 @@
+{
+ "area": "Pokémon Tower 6F",
+ "_doc": "FireRed/LeafGreen Pokémon Tower 6F land_mons (pret src/data/wild_encounters.json MAP_POKEMON_TOWER_6F): the 12 FRLG slots with rates 20/20/10/10/10/10/5/5/4/4/1/1, aggregated by species (fireRed table; LeafGreen is identical in pret). Visible roamers only — no tall grass in the tower.",
+ "rate": 8,
+ "entries": [
+  {
+   "species": "Gastly",
+   "level_range": [
+    14,
+    19
+   ],
+   "weight": 85,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Haunter",
+   "level_range": [
+    21,
+    23
+   ],
+   "weight": 6,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Cubone",
+   "level_range": [
+    17,
+    19
+   ],
+   "weight": 9,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

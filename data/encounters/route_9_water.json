@@ -1,0 +1,29 @@
+{
+ "area": "Route 9 orchard pond",
+ "_doc": "The orchard pond's visible swimmers (ours, not FRLG): Magikarp and Poliwag, day, in the early rod band.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    8,
+    13
+   ],
+   "weight": 60,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    8,
+    13
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

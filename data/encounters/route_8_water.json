@@ -1,0 +1,29 @@
+{
+ "area": "Route 8 mill pond",
+ "_doc": "The mill pond's visible swimmers (ours, not FRLG: Route 8 has no fishing rows). Magikarp and Poliwag only, day, in the FRLG rod band so the barrier pond still feels alive. Levels follow the zone's own wild levels (grass p10-p90).",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    16,
+    18
+   ],
+   "weight": 60,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    16,
+    20
+   ],
+   "weight": 40,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

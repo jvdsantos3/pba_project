@@ -1,0 +1,707 @@
+{
+ "_doc": "N17 rescue events: per zone, the victim pool (rarer = lower weight; the jackpots weigh 1 against 30-40) and the attackers, boss first. Route 1 / Route 2 have no events on purpose (the first rescue has to feel special). A zone missing here simply never hosts a rescue; the wounded event still does.",
+ "viridian_forest": {
+  "victims": [
+   [
+    "Caterpie",
+    30
+   ],
+   [
+    "Metapod",
+    30
+   ],
+   [
+    "Weedle",
+    30
+   ],
+   [
+    "Kakuna",
+    30
+   ],
+   [
+    "Pikachu",
+    20
+   ],
+   [
+    "Bulbasaur",
+    1
+   ]
+  ],
+  "attackers": [
+   "Beedrill",
+   "Kakuna",
+   "Weedle",
+   "Pidgey"
+  ]
+ },
+ "route_3": {
+  "victims": [
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Spearow",
+    30
+   ],
+   [
+    "Sandshrew",
+    30
+   ],
+   [
+    "Mankey",
+    30
+   ],
+   [
+    "Charmander",
+    1
+   ],
+   [
+    "Growlithe",
+    1
+   ]
+  ],
+  "attackers": [
+   "Mankey",
+   "Ekans",
+   "Spearow"
+  ]
+ },
+ "route_4": {
+  "victims": [
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Spearow",
+    35
+   ],
+   [
+    "Sandshrew",
+    30
+   ],
+   [
+    "Ekans",
+    30
+   ],
+   [
+    "Growlithe",
+    1
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Ekans",
+   "Rattata",
+   "Mankey"
+  ]
+ },
+ "route_5": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Meowth",
+    30
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Raticate",
+   "Meowth",
+   "Spearow"
+  ]
+ },
+ "route_6": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Meowth",
+    30
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Raticate",
+   "Meowth",
+   "Spearow"
+  ]
+ },
+ "route_22": {
+  "victims": [
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Spearow",
+    35
+   ],
+   [
+    "Mankey",
+    30
+   ],
+   [
+    "Nidoran M",
+    30
+   ],
+   [
+    "Nidoran F",
+    30
+   ]
+  ],
+  "attackers": [
+   "Mankey",
+   "Spearow",
+   "Nidoran M"
+  ]
+ },
+ "route_24": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Abra",
+    25
+   ],
+   [
+    "Psyduck",
+    25
+   ],
+   [
+    "Squirtle",
+    1
+   ]
+  ],
+  "attackers": [
+   "Bellsprout",
+   "Oddish",
+   "Abra"
+  ]
+ },
+ "route_25": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Abra",
+    25
+   ],
+   [
+    "Psyduck",
+    25
+   ],
+   [
+    "Squirtle",
+    1
+   ]
+  ],
+  "attackers": [
+   "Bellsprout",
+   "Oddish",
+   "Abra"
+  ]
+ },
+ "mt_moon_1f": {
+  "victims": [
+   [
+    "Zubat",
+    35
+   ],
+   [
+    "Geodude",
+    35
+   ],
+   [
+    "Paras",
+    30
+   ],
+   [
+    "Charmander",
+    1
+   ]
+  ],
+  "attackers": [
+   "Zubat",
+   "Geodude",
+   "Paras"
+  ]
+ },
+ "mt_moon_b1f": {
+  "victims": [
+   [
+    "Zubat",
+    35
+   ],
+   [
+    "Geodude",
+    35
+   ],
+   [
+    "Paras",
+    30
+   ],
+   [
+    "Charmander",
+    1
+   ]
+  ],
+  "attackers": [
+   "Zubat",
+   "Geodude",
+   "Paras"
+  ]
+ },
+ "rock_tunnel_1f": {
+  "victims": [
+   [
+    "Zubat",
+    35
+   ],
+   [
+    "Geodude",
+    35
+   ],
+   [
+    "Machop",
+    30
+   ],
+   [
+    "Rhyhorn",
+    20
+   ],
+   [
+    "Dratini",
+    1
+   ],
+   [
+    "Flareon",
+    1
+   ]
+  ],
+  "attackers": [
+   "Onix",
+   "Geodude",
+   "Zubat",
+   "Rhyhorn"
+  ]
+ },
+ "rock_tunnel_b1f": {
+  "victims": [
+   [
+    "Zubat",
+    35
+   ],
+   [
+    "Geodude",
+    35
+   ],
+   [
+    "Machop",
+    30
+   ],
+   [
+    "Rhyhorn",
+    20
+   ],
+   [
+    "Dratini",
+    1
+   ],
+   [
+    "Flareon",
+    1
+   ]
+  ],
+  "attackers": [
+   "Onix",
+   "Geodude",
+   "Zubat",
+   "Rhyhorn"
+  ]
+ },
+ "route_8": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Meowth",
+    35
+   ],
+   [
+    "Growlithe",
+    20
+   ],
+   [
+    "Ekans",
+    20
+   ],
+   [
+    "Vulpix",
+    20
+   ],
+   [
+    "Sandshrew",
+    20
+   ],
+   [
+    "Eevee",
+    1
+   ],
+   [
+    "Pikachu",
+    1
+   ]
+  ],
+  "attackers": [
+   "Arbok",
+   "Growlithe",
+   "Ekans"
+  ]
+ },
+ "route_12": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Venonat",
+    30
+   ],
+   [
+    "Poliwag",
+    25
+   ],
+   [
+    "Horsea",
+    25
+   ],
+   [
+    "Squirtle",
+    1
+   ]
+  ],
+  "attackers": [
+   "Seaking",
+   "Tentacool",
+   "Horsea"
+  ]
+ },
+ "route_7": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Meowth",
+    35
+   ],
+   [
+    "Oddish",
+    30
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Vulpix",
+    1
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Raticate",
+   "Mankey",
+   "Spearow"
+  ]
+ },
+ "route_13": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Venonat",
+    30
+   ],
+   [
+    "Meowth",
+    20
+   ],
+   [
+    "Pikachu",
+    10
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Pidgeotto",
+   "Fearow",
+   "Weepinbell"
+  ]
+ },
+ "route_14": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Venonat",
+    30
+   ],
+   [
+    "Meowth",
+    20
+   ],
+   [
+    "Pikachu",
+    10
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Pidgeotto",
+   "Fearow",
+   "Weepinbell"
+  ]
+ },
+ "route_15": {
+  "victims": [
+   [
+    "Pidgey",
+    35
+   ],
+   [
+    "Oddish",
+    35
+   ],
+   [
+    "Bellsprout",
+    30
+   ],
+   [
+    "Venonat",
+    30
+   ],
+   [
+    "Meowth",
+    20
+   ],
+   [
+    "Pikachu",
+    10
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Pidgeotto",
+   "Fearow",
+   "Weepinbell"
+  ]
+ },
+ "route_16": {
+  "victims": [
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Doduo",
+    35
+   ],
+   [
+    "Spearow",
+    30
+   ],
+   [
+    "Meowth",
+    20
+   ],
+   [
+    "Pikachu",
+    10
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Raticate",
+   "Fearow",
+   "Dodrio"
+  ]
+ },
+ "route_17": {
+  "victims": [
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Doduo",
+    35
+   ],
+   [
+    "Spearow",
+    30
+   ],
+   [
+    "Meowth",
+    20
+   ],
+   [
+    "Pikachu",
+    10
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Raticate",
+   "Fearow",
+   "Primeape"
+  ]
+ },
+ "route_18": {
+  "victims": [
+   [
+    "Rattata",
+    35
+   ],
+   [
+    "Doduo",
+    35
+   ],
+   [
+    "Spearow",
+    30
+   ],
+   [
+    "Meowth",
+    20
+   ],
+   [
+    "Pikachu",
+    10
+   ],
+   [
+    "Eevee",
+    1
+   ]
+  ],
+  "attackers": [
+   "Raticate",
+   "Fearow",
+   "Lickitung"
+  ]
+ }
+}

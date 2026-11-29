@@ -1,0 +1,29 @@
+{
+  "area": "Diglett's Cave - mushroom pockets",
+  "_doc": "R11c. The mushroom pockets' table (spore hollow, blind pocket, gallery). PARASECT IS NOT HERE: the garden's Parasect is the cave's only one, and it is the boss.",
+  "rate": 10,
+  "entries": [
+    {
+      "species": "Paras",
+      "level_range": [
+        14,
+        18
+      ],
+      "weight": 70,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Diglett",
+      "level_range": [
+        15,
+        18
+      ],
+      "weight": 30,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "aggressive"
+    }
+  ]
+}

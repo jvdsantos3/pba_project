@@ -1,0 +1,33 @@
+{
+	"tall_grass": {
+		"label": "TALL GRASS",
+		"badge_line": "GRASS  ▲     BUG  ▲",
+		"buffs": {
+			"grass": 1.3,
+			"bug": 1.3
+		},
+		"visual": true
+	},
+	"rock": {
+		"label": "ROCK",
+		"badge_line": "ROCK  ▲     GROUND  ▲",
+		"buffs": {
+			"rock": 1.3,
+			"ground": 1.3
+		}
+	},
+	"mud_body": {
+		"in": {
+			"electric": 0.5
+		}
+	},
+	"wet_body": {
+		"out": {
+			"water": 1.5
+		},
+		"in": {
+			"electric": 1.5,
+			"fire": 0.5
+		}
+	}
+}

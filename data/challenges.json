@@ -1,0 +1,132 @@
+[
+  {
+    "id": "underdog_mankey",
+    "revision": 2,
+    "mode": "underdog",
+    "name": "Mankey vs Primeape",
+    "level": 20,
+    "rental": {
+      "species": "Mankey",
+      "moves": [
+        "scratch",
+        "leer",
+        "low_kick",
+        "karate_chop"
+      ]
+    },
+    "opponent": {
+      "species": "Primeape",
+      "moves": [
+        "scratch",
+        "leer",
+        "low_kick",
+        "karate_chop"
+      ]
+    },
+    "attack_stat": "atk"
+  },
+  {
+    "id": "underdog_sandshrew",
+    "revision": 2,
+    "mode": "underdog",
+    "name": "Sandshrew vs Sandslash",
+    "level": 20,
+    "rental": {
+      "species": "Sandshrew",
+      "moves": [
+        "scratch",
+        "defense_curl",
+        "sand_attack",
+        "poison_sting"
+      ]
+    },
+    "opponent": {
+      "species": "Sandslash",
+      "moves": [
+        "scratch",
+        "defense_curl",
+        "sand_attack",
+        "poison_sting"
+      ]
+    },
+    "attack_stat": "atk"
+  },
+  {
+    "id": "underdog_rattata",
+    "revision": 2,
+    "mode": "underdog",
+    "name": "Rattata vs Raticate",
+    "level": 20,
+    "rental": {
+      "species": "Rattata",
+      "moves": [
+        "tackle",
+        "tail_whip",
+        "quick_attack",
+        "hyper_fang"
+      ]
+    },
+    "opponent": {
+      "species": "Raticate",
+      "moves": [
+        "tackle",
+        "tail_whip",
+        "quick_attack",
+        "hyper_fang"
+      ]
+    },
+    "attack_stat": "atk"
+  },
+  {
+    "id": "underdog_pidgey",
+    "revision": 2,
+    "mode": "underdog",
+    "name": "Pidgey vs Pidgeotto",
+    "level": 20,
+    "rental": {
+      "species": "Pidgey",
+      "moves": [
+        "tackle",
+        "gust",
+        "quick_attack",
+        "sand_attack"
+      ]
+    },
+    "opponent": {
+      "species": "Pidgeotto",
+      "moves": [
+        "tackle",
+        "gust",
+        "quick_attack",
+        "sand_attack"
+      ]
+    },
+    "attack_stat": "spa"
+  },
+  {
+    "id": "underdog_pikachu",
+    "revision": 2,
+    "mode": "underdog",
+    "name": "Pikachu vs Raichu",
+    "level": 20,
+    "rental": {
+      "species": "Pikachu",
+      "moves": [
+        "thunder_shock",
+        "growl",
+        "quick_attack",
+        "thunder_wave"
+      ]
+    },
+    "opponent": {
+      "species": "Raichu",
+      "moves": [
+        "thunder_shock",
+        "growl",
+        "quick_attack",
+        "thunder_wave"
+      ]
+    },
+    "attack_stat": "spa"
+  }
+]

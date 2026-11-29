@@ -1,0 +1,15 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://424sxioh6r5u"
+
+[deps]
+
+source_file="res://data/patrons.csv"
+dest_files=["res://data/patrons.Tier.translation"]
+
+[params]
+
+compress=true
+delimiter=0

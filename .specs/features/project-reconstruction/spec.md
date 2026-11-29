@@ -53,7 +53,7 @@ O Pokémon Battle Advanced v0.6.2a existe só como jogo exportado (`.exe` + `.pc
 
 1. WHEN the recovery runs on `PokemonBattleAdvanced.pck.original-0.6.2a` THEN the system SHALL write a Godot project with a `project.godot` to `C:\dev\pba_project`.
 2. The system SHALL leave `PokemonBattleAdvanced.pck.original-0.6.2a` and the `sky-guardians` repository unchanged.
-3. WHEN the recovery finishes THEN the system SHALL have `assets/pokemon/<species>/` with `overworld.png` and `pmd/anims.json` for the 153 species in the original package.
+3. WHEN the recovery finishes THEN the system SHALL have `assets/pokemon/<species>/overworld.png` for 153 folders and `pmd/anims.json` for 152 of them, the only one without it being `egg`, as in the original package. (Corrected 2026-11-29, approved by the user.)
 4. IF the recovery reports files it could not convert THEN the system SHALL list them in a file in the project root named `RECOVERY_REPORT.md`.
 
 **Independent Test**: Contar `assets/pokemon/*/overworld.png` (153) e checar que `project.godot` existe.
@@ -84,7 +84,7 @@ O Pokémon Battle Advanced v0.6.2a existe só como jogo exportado (`.exe` + `.pc
 
 **Acceptance Criteria**:
 
-1. The system SHALL provide `assets/pokemon/<species>/pmd/*-Anim.png` as readable PNG images for every species.
+1. The system SHALL provide `assets/pokemon/<species>/pmd/*-Anim.png` as readable PNG images for the 152 species that have `pmd/`.
 2. The system SHALL provide `assets/vfx/pmd/` with 180 files and `assets/vfx/moves/` as readable PNG images with their `.json` files.
 3. WHEN a user opens `assets/pokemon/pikachu/pmd/Idle-Anim.png` in the editor THEN the system SHALL show the sprite sheet image.
 4. The system SHALL include a scene `tools/sprite_viewer.tscn` that WHEN run THEN plays the `Idle` and `Attack` animations of a chosen species using `pmd/anims.json`.
@@ -157,6 +157,6 @@ O Pokémon Battle Advanced v0.6.2a existe só como jogo exportado (`.exe` + `.pc
 
 ## Success Criteria
 
-- [ ] 153 espécies com PNGs de sprite e animação visíveis no editor.
+- [ ] 153 pastas com sprite de mapa e 152 espécies com animações PMD visíveis no editor.
 - [ ] Import e parse de scripts com zero erros.
 - [ ] F5 chega do menu ao primeiro mapa sem tocar nos saves.

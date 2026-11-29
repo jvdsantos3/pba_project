@@ -1,0 +1,20 @@
+{
+ "_doc": "N80g which fights use the pluggable AI brains (data/ai_brains.json). A matched fight uses auto_<tier>: the brain group comes from the Pokemon's own kit and the matchup (AiMatchup). Zone = the streamer's active zone, or the cave room id (Game.event_zone); \"*\" matches every zone, otherwise a zone id matches itself and its _suffixed variants (route_2 matches route_2_grove, not route_22). zones: plain wilds, tier by wild level (first row whose max >= level; above the last row = the stock AI). boss_zones: static wild bosses (static_uid set) fight at boss_tier; high is kept for later bosses. Trainers are never touched.",
+ "zones": [
+  "*"
+ ],
+ "levels": [
+  {
+   "max": 10,
+   "tier": "low"
+  },
+  {
+   "max": 100,
+   "tier": "mid"
+  }
+ ],
+ "boss_zones": [
+  "*"
+ ],
+ "boss_tier": "mid"
+}

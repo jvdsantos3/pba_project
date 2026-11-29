@@ -1,0 +1,17 @@
+{
+  "area": "Victory Road 2F",
+  "_doc": "FireRed/LeafGreen Victory Road 2F land_mons (pret src/data/wild_encounters.json, FR/LG union): Machop 34 (20), Geodude 34 (20), Primeape 42 (10), Onix 45/48 (20), Zubat 34 (10), Arbok 46 (FR, 5) / Sandslash 46 (LG, 5), Golbat 46 (5), Marowak 46/48 (5), Machoke 46/48 (5). The 12 FRLG slots aggregated per species; the version exclusives as time rows (FireRed Arbok by day, LeafGreen Sandslash by night), as Route 23. Visible roamers only, and only in the battle halls (tools/victory_road_zones.py).",
+  "rate": 7,
+  "entries": [
+    {"species": "Machop", "level_range": [34, 34], "weight": 20, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Geodude", "level_range": [34, 34], "weight": 20, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Zubat", "level_range": [34, 34], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Primeape", "level_range": [42, 42], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Onix", "level_range": [45, 48], "weight": 20, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Arbok", "level_range": [46, 46], "weight": 5, "mode": "visible", "time": "day", "behaviour": "aggressive"},
+    {"species": "Sandslash", "level_range": [46, 46], "weight": 5, "mode": "visible", "time": "night", "behaviour": "passive"},
+    {"species": "Golbat", "level_range": [46, 46], "weight": 5, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Marowak", "level_range": [46, 48], "weight": 5, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Machoke", "level_range": [46, 48], "weight": 5, "mode": "visible", "time": "any", "behaviour": "aggressive"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "area": "Route 11 pond",
+ "_doc": "Visible swimmers for the west pond (D7: x 532..552, z -72..-60). FRLG's Surf row is Tentacool (Lv 5-40) and the rod rows are Magikarp/Krabby/Horsea; the Surf/rod rows stay in the route table as method rows until Surf/fishing lands (0.3.0). The visible-swimmer system only uses the demo rod roster (test_water_data), so this pond uses Magikarp + Poliwag, day only, capped to Lv 5-13 like the other ponds.",
+ "rate": 20,
+ "entries": [
+  {"species": "Magikarp",  "level_range": [5, 10], "weight": 60, "mode": "swim", "time": "day", "behaviour": "passive"},
+  {"species": "Poliwag",  "level_range": [8, 13], "weight": 40, "mode": "swim", "time": "day", "behaviour": "passive"}
+ ]
+}

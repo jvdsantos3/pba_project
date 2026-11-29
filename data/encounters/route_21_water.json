@@ -1,0 +1,205 @@
+{
+  "area": "Route 21 sea",
+  "_doc": "Route 21 open sea: Route 20's day list (no Fire/Ground, no Krabby/Kingler) plus the Surf/rod rows of Kanto Route 21 (Tentacool, Magikarp, Horsea, Psyduck, Slowpoke, Gyarados, Seadra), day only.",
+  "rate": 20,
+  "entries": [
+    {
+      "species": "Tentacool",
+      "level_range": [
+        22,
+        34
+      ],
+      "weight": 30,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Horsea",
+      "level_range": [
+        24,
+        32
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        24,
+        32
+      ],
+      "weight": 18,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Shellder",
+      "level_range": [
+        24,
+        32
+      ],
+      "weight": 16,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Staryu",
+      "level_range": [
+        26,
+        34
+      ],
+      "weight": 12,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Psyduck",
+      "level_range": [
+        26,
+        34
+      ],
+      "weight": 10,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Poliwag",
+      "level_range": [
+        24,
+        30
+      ],
+      "weight": 10,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tentacruel",
+      "level_range": [
+        30,
+        38
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seaking",
+      "level_range": [
+        30,
+        38
+      ],
+      "weight": 4,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seadra",
+      "level_range": [
+        30,
+        38
+      ],
+      "weight": 4,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        28,
+        34
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Gyarados",
+      "level_range": [
+        30,
+        38
+      ],
+      "weight": 2,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Starmie",
+      "level_range": [
+        32,
+        38
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Cloyster",
+      "level_range": [
+        32,
+        38
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Golduck",
+      "level_range": [
+        32,
+        38
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Lapras",
+      "level_range": [
+        32,
+        38
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowbro",
+      "level_range": [
+        32,
+        38
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "area": "Route 18 shore lawns",
+  "_doc": "Route 18's visible roamers (N19): the lawns and road shoulders.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Spearow",
+      "level_range": [
+        24,
+        28
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Doduo",
+      "level_range": [
+        24,
+        28
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        24,
+        27
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Oddish",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Bellsprout",
+      "level_range": [
+        22,
+        26
+      ],
+      "weight": 35,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Venonat",
+      "level_range": [
+        24,
+        26
+      ],
+      "weight": 25,
+      "mode": "visible",
+      "time": "night",
+      "behaviour": "passive"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+ "HM01": {
+  "item": "HM01",
+  "move": "cut"
+ },
+ "HM02": {
+  "item": "HM02",
+  "move": "fly"
+ },
+ "HM03": {
+  "item": "HM03",
+  "move": "surf"
+ },
+ "HM04": {
+  "item": "HM04",
+  "move": "strength"
+ },
+ "HM05": {
+  "item": "HM05",
+  "move": "flash"
+ },
+ "HM06": {
+  "item": "HM06",
+  "move": "rock-smash"
+ },
+ "HM07": {
+  "item": "HM07",
+  "move": "waterfall"
+ },
+ "HM08": {
+  "item": "HM08",
+  "move": "dive"
+ },
+ "TM01": {
+  "item": "TM01",
+  "move": "focus-punch"
+ },
+ "TM02": {
+  "item": "TM02",
+  "move": "dragon-claw"
+ },
+ "TM03": {
+  "item": "TM03",
+  "move": "water-pulse"
+ },
+ "TM04": {
+  "item": "TM04",
+  "move": "calm-mind"
+ },
+ "TM05": {
+  "item": "TM05",
+  "move": "roar"
+ },
+ "TM06": {
+  "item": "TM06",
+  "move": "toxic"
+ },
+ "TM07": {
+  "item": "TM07",
+  "move": "hail"
+ },
+ "TM08": {
+  "item": "TM08",
+  "move": "bulk-up"
+ },
+ "TM09": {
+  "item": "TM09",
+  "move": "bullet-seed"
+ },
+ "TM10": {
+  "item": "TM10",
+  "move": "hidden-power"
+ },
+ "TM11": {
+  "item": "TM11",
+  "move": "sunny-day"
+ },
+ "TM12": {
+  "item": "TM12",
+  "move": "taunt"
+ },
+ "TM13": {
+  "item": "TM13",
+  "move": "ice-beam"
+ },
+ "TM14": {
+  "item": "TM14",
+  "move": "blizzard"
+ },
+ "TM15": {
+  "item": "TM15",
+  "move": "hyper-beam"
+ },
+ "TM16": {
+  "item": "TM16",
+  "move": "light-screen"
+ },
+ "TM17": {
+  "item": "TM17",
+  "move": "protect"
+ },
+ "TM18": {
+  "item": "TM18",
+  "move": "rain-dance"
+ },
+ "TM19": {
+  "item": "TM19",
+  "move": "giga-drain"
+ },
+ "TM20": {
+  "item": "TM20",
+  "move": "safeguard"
+ },
+ "TM21": {
+  "item": "TM21",
+  "move": "frustration"
+ },
+ "TM22": {
+  "item": "TM22",
+  "move": "solar-beam"
+ },
+ "TM23": {
+  "item": "TM23",
+  "move": "iron-tail"
+ },
+ "TM24": {
+  "item": "TM24",
+  "move": "thunderbolt"
+ },
+ "TM25": {
+  "item": "TM25",
+  "move": "thunder"
+ },
+ "TM26": {
+  "item": "TM26",
+  "move": "earthquake"
+ },
+ "TM27": {
+  "item": "TM27",
+  "move": "return"
+ },
+ "TM28": {
+  "item": "TM28",
+  "move": "dig"
+ },
+ "TM29": {
+  "item": "TM29",
+  "move": "psychic"
+ },
+ "TM30": {
+  "item": "TM30",
+  "move": "shadow-ball"
+ },
+ "TM31": {
+  "item": "TM31",
+  "move": "brick-break"
+ },
+ "TM32": {
+  "item": "TM32",
+  "move": "double-team"
+ },
+ "TM33": {
+  "item": "TM33",
+  "move": "reflect"
+ },
+ "TM34": {
+  "item": "TM34",
+  "move": "shock-wave"
+ },
+ "TM35": {
+  "item": "TM35",
+  "move": "flamethrower"
+ },
+ "TM36": {
+  "item": "TM36",
+  "move": "sludge-bomb"
+ },
+ "TM37": {
+  "item": "TM37",
+  "move": "sandstorm"
+ },
+ "TM38": {
+  "item": "TM38",
+  "move": "fire-blast"
+ },
+ "TM39": {
+  "item": "TM39",
+  "move": "rock-tomb"
+ },
+ "TM40": {
+  "item": "TM40",
+  "move": "aerial-ace"
+ },
+ "TM41": {
+  "item": "TM41",
+  "move": "torment"
+ },
+ "TM42": {
+  "item": "TM42",
+  "move": "facade"
+ },
+ "TM43": {
+  "item": "TM43",
+  "move": "secret-power"
+ },
+ "TM44": {
+  "item": "TM44",
+  "move": "rest"
+ },
+ "TM45": {
+  "item": "TM45",
+  "move": "attract"
+ },
+ "TM46": {
+  "item": "TM46",
+  "move": "thief"
+ },
+ "TM47": {
+  "item": "TM47",
+  "move": "steel-wing"
+ },
+ "TM48": {
+  "item": "TM48",
+  "move": "skill-swap"
+ },
+ "TM49": {
+  "item": "TM49",
+  "move": "snatch"
+ },
+ "TM50": {
+  "item": "TM50",
+  "move": "overheat"
+ }
+}

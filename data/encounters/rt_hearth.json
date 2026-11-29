@@ -1,0 +1,11 @@
+{
+  "area": "Rock Tunnel \u2014 the Hearth",
+  "_doc": "Our own: the miners' dead end (the Adit) where a fire still smoulders in the old stove. Mostly cave fauna; a Flareon is a very rare find (weight 3 of 100).",
+  "rate": 10,
+  "entries": [
+    {"species": "Geodude", "level_range": [13, 16], "weight": 45, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Zubat", "level_range": [13, 16], "weight": 40, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Machop", "level_range": [14, 16], "weight": 12, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Flareon", "level_range": [15, 18], "weight": 3, "mode": "visible", "time": "any", "behaviour": "flee"}
+  ]
+}

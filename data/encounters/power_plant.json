@@ -1,0 +1,62 @@
+{
+ "area": "Power Plant (interior)",
+ "_doc": "N79 (levels re-set 2026-11-19 to follow the area's wild bands: Route 10 is 12-17, this is the next step up). Roamers in every battle hall: Voltorb/Magnemite/Pikachu from FRLG's PowerPlant land table; Raichu and Jolteon are ours and rare (0.3). Magneton/Electabuzz are not roamers.",
+ "rate": 10,
+ "entries": [
+  {
+   "species": "Voltorb",
+   "level_range": [
+    17,
+    21
+   ],
+   "weight": 28,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Magnemite",
+   "level_range": [
+    17,
+    21
+   ],
+   "weight": 28,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pikachu",
+   "level_range": [
+    17,
+    22
+   ],
+   "weight": 22,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Raichu",
+   "level_range": [
+    24,
+    28
+   ],
+   "weight": 0.3,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Jolteon",
+   "level_range": [
+    24,
+    28
+   ],
+   "weight": 0.3,
+   "mode": "visible",
+   "time": "any",
+   "behaviour": "passive"
+  }
+ ]
+}

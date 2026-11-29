@@ -1,0 +1,29 @@
+{
+  "area": "Cinnabar town",
+  "_doc": "Cinnabar's town roamers: the classic Pidgey and Rattata on the streets. Town table, not a FRLG one.",
+  "rate": 14,
+  "entries": [
+    {
+      "species": "Pidgey",
+      "level_range": [
+        12,
+        16
+      ],
+      "weight": 55,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Rattata",
+      "level_range": [
+        12,
+        16
+      ],
+      "weight": 45,
+      "mode": "visible",
+      "time": "any",
+      "behaviour": "passive"
+    }
+  ]
+}

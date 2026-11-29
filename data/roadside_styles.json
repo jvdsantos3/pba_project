@@ -1,0 +1,15 @@
+{
+ "pallet": {
+  "short_model": "pallet_kit/grass_low",
+  "tall_model": "pallet_kit/grass_tall",
+  "flower_model": "pallet_kit/flowers_yellow",
+  "petals": ["#f4cd49", "#a66bd1", "#e85d66"],
+  "edge_spacing": 0.21,
+  "group_spacing": 0.55,
+  "flower_chance": 0.28,
+  "tall_chance": 0.45,
+  "building_margin": 0.55,
+  "water_margin": 0.65,
+  "paving_margin": 0.85
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "area": "Vermilion east wood",
+ "_doc": "OURS: the fenced wood behind the foundation plot - flying and bug life.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    10,
+    14
+   ],
+   "weight": 30,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Spearow",
+   "level_range": [
+    11,
+    15
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Caterpie",
+   "level_range": [
+    8,
+    12
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Zubat",
+   "level_range": [
+    10,
+    14
+   ],
+   "weight": 20,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

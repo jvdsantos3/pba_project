@@ -1,0 +1,51 @@
+{
+ "area": "Vermilion shore",
+ "_doc": "OURS (FRLG Vermilion has no land encounters): gulls on the beach, promenade and islet; dock cats at night.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    12,
+    15
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Spearow",
+   "level_range": [
+    12,
+    16
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Fearow",
+   "level_range": [
+    16,
+    18
+   ],
+   "weight": 8,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "aggressive"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    10,
+    14
+   ],
+   "weight": 17,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

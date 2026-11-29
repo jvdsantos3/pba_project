@@ -1,0 +1,89 @@
+{
+ "area": "Route 5",
+ "_doc": "FireRed/LeafGreen Route 5 (Bulbapedia, docs/superpowers/references/frlg/zones/route_5.json): Pidgey 40, Meowth 35, Oddish (FR) / Bellsprout (LG) 25; the version pair is day/night (Bellsprout by day, Oddish by night). 0.7.0 rework: back to FRLG (the N15 extras Rattata, Pidgeotto, Gloom, Raticate and rain Poliwag are gone); Pidgey and Meowth come in herds (N77). Land rows mode both, rate 20.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "day",
+   "herd": [
+    2,
+    3
+   ],
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    10,
+    16
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "day",
+   "herd": [
+    2,
+    3
+   ],
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgey",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "night",
+   "herd": [
+    2,
+    3
+   ],
+   "behaviour": "flee"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    10,
+    16
+   ],
+   "weight": 35,
+   "mode": "both",
+   "time": "night",
+   "herd": [
+    2,
+    3
+   ],
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  }
+ ]
+}

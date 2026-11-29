@@ -1,0 +1,128 @@
+{
+  "area": "Route 18 shore",
+  "_doc": "Route 18 sea and lakes: the designer's water list (day only), rare ones weight 1-4; widened past the rod roster like Routes 13-14.",
+  "rate": 20,
+  "entries": [
+    {
+      "species": "Magikarp",
+      "level_range": [
+        5,
+        15
+      ],
+      "weight": 40,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Krabby",
+      "level_range": [
+        15,
+        25
+      ],
+      "weight": 25,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Goldeen",
+      "level_range": [
+        20,
+        28
+      ],
+      "weight": 20,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Poliwag",
+      "level_range": [
+        20,
+        26
+      ],
+      "weight": 15,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Horsea",
+      "level_range": [
+        20,
+        26
+      ],
+      "weight": 10,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Staryu",
+      "level_range": [
+        24,
+        28
+      ],
+      "weight": 5,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Slowpoke",
+      "level_range": [
+        26,
+        30
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Poliwhirl",
+      "level_range": [
+        28,
+        30
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Starmie",
+      "level_range": [
+        28,
+        30
+      ],
+      "weight": 1,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Tentacool",
+      "level_range": [
+        22,
+        30
+      ],
+      "weight": 4,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    },
+    {
+      "species": "Seaking",
+      "level_range": [
+        26,
+        30
+      ],
+      "weight": 3,
+      "mode": "swim",
+      "time": "day",
+      "behaviour": "passive"
+    }
+  ]
+}

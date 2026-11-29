@@ -1,0 +1,217 @@
+{
+ "area": "Route 6",
+ "_doc": "FireRed/LeafGreen Route 6 land encounters (FR/LG union), cut to the N15 day/night/rain table: by day Pidgey, Bellsprout and rare Pidgeotto; by night Meowth, Oddish, Bellsprout and rare Gloom; Poliwag wanders out of the pond in a day shower (rain row, weight 25). Land rows mode both (ambush + visible roamers). The Surf/rod rows stay parked in mode water (day-only) until the Surf/fishing ticket.",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Pidgey",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 40,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Bellsprout",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "any",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Pidgeotto",
+   "level_range": [
+    15,
+    17
+   ],
+   "weight": 0.3,
+   "mode": "both",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    10,
+    14
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "day",
+   "weather": "rain",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Meowth",
+   "level_range": [
+    10,
+    16
+   ],
+   "weight": 50,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Oddish",
+   "level_range": [
+    13,
+    16
+   ],
+   "weight": 25,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Gloom",
+   "level_range": [
+    15,
+    17
+   ],
+   "weight": 0.3,
+   "mode": "both",
+   "time": "night",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Psyduck",
+   "level_range": [
+    20,
+    40
+   ],
+   "weight": 100,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Surf"
+  },
+  {
+   "species": "Slowpoke",
+   "level_range": [
+    20,
+    40
+   ],
+   "weight": 100,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Surf"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    5
+   ],
+   "weight": 100,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Old"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 60,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Good"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 20,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Good"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    5,
+    15
+   ],
+   "weight": 20,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Good"
+  },
+  {
+   "species": "Psyduck",
+   "level_range": [
+    15,
+    35
+   ],
+   "weight": 5,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Super"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 40,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Super"
+  },
+  {
+   "species": "Poliwhirl",
+   "level_range": [
+    20,
+    30
+   ],
+   "weight": 40,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Super"
+  },
+  {
+   "species": "Slowpoke",
+   "level_range": [
+    15,
+    35
+   ],
+   "weight": 5,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Super"
+  },
+  {
+   "species": "Gyarados",
+   "level_range": [
+    15,
+    25
+   ],
+   "weight": 15,
+   "mode": "water",
+   "time": "day",
+   "behaviour": "passive",
+   "method": "Fish Super"
+  }
+ ]
+}

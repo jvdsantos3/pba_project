@@ -1,0 +1,330 @@
+{
+  "_doc": "N116 Pokémon League tournament (docs/0.11.0/N116-pokemon-league-tournament.md). 16 entrants, single elimination: the player, 14 Ace Trainers and the final boss (Blue the first time, then the champion Ace). Ace parties are pret FRLG Cooltrainer parties (src/data/trainer_parties.h), Gen-1 only; levels are set per round, each round uses the party's strongest `team_size` Pokémon by base-stat total. Tiers: the player's round-of-16 opponent comes from `weak`, the quarter-final one from `mid`, the semi-final one from `strong`. scripts/league/league.gd reads this.",
+  "levels": [
+    52,
+    55,
+    58,
+    61
+  ],
+  "team_size": [
+    3,
+    4,
+    4,
+    6
+  ],
+  "fill": [
+    0.35,
+    0.5,
+    0.7,
+    0.95
+  ],
+  "prize_first": 50000,
+  "prize_repeat": 20000,
+  "_cup_doc": "The weekly ONLINE CUP (N116 §3-5). rules_version is sent with every uploaded team; bump it whenever species / moves / abilities change, then rerun tools/gen_league_rules.py (it writes server/src/league_rules.json). Legendary teams can play but are never uploaded and never rank. Prize: prize_week_first for the first Cup win of a week, prize_week_repeat for the next ones. Online opponents are normalized: Lv `levels[round]`, every IV `ghost_iv`, every EV `ghost_ev`, their own nature. The player's team fights as it is. Score per won round = 100 x round_mult x (opponent's average stat total at that round / the player's real average stat total), so a weaker team (lower BST or lower level) scores more; ranked runs need a full team of `ranked_size`.",
+  "cup": {
+    "rules_version": 1,
+    "levels": [55, 58, 61, 63],
+    "round_mult": [1, 1.2, 1.5, 2],
+    "ranked_size": 6,
+    "ghost_iv": 31,
+    "ghost_ev": 85,
+    "prize_week_first": 20000,
+    "prize_week_repeat": 5000,
+    "legendary": ["Articuno", "Zapdos", "Moltres", "Mewtwo", "Mew"]
+  },
+  "tiers": {
+    "weak": [
+      "caroline",
+      "warren",
+      "rolando",
+      "austina",
+      "alexa"
+    ],
+    "mid": [
+      "gilbert",
+      "berke",
+      "samuel",
+      "brooke",
+      "naomi"
+    ],
+    "strong": [
+      "julie",
+      "paul",
+      "colby",
+      "george"
+    ]
+  },
+  "aces": {
+    "caroline": {
+      "name": "Caroline",
+      "sprite": "hd2d/NPC_002_Ace_Trainer_F.png",
+      "party": [
+        "Bellsprout",
+        "Weepinbell",
+        "Victreebel",
+        "Paras",
+        "Parasect"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_2.png"
+    },
+    "warren": {
+      "name": "Warren",
+      "sprite": "hd2d/NPC_001_Ace_Trainer_M.png",
+      "party": [
+        "Marowak",
+        "Marowak",
+        "Rhyhorn",
+        "Nidorina",
+        "Nidoqueen"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_1.png"
+    },
+    "rolando": {
+      "name": "Rolando",
+      "sprite": "hd2d/NPC_003_Ace_Trainer_M.png",
+      "party": [
+        "Raticate",
+        "Ivysaur",
+        "Wartortle",
+        "Charmeleon",
+        "Charizard"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_3.png"
+    },
+    "austina": {
+      "name": "Austina",
+      "sprite": "hd2d/NPC_004_Ace_Trainer_F.png",
+      "party": [
+        "Rhyhorn",
+        "Nidorina",
+        "Nidoqueen",
+        "Nidorino",
+        "Nidoking"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_4.png"
+    },
+    "alexa": {
+      "name": "Alexa",
+      "sprite": "hd2d/NPC_006_Ace_Trainer_F.png",
+      "party": [
+        "Clefairy",
+        "Jigglypuff",
+        "Persian",
+        "Dewgong",
+        "Chansey"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_6.png"
+    },
+    "gilbert": {
+      "name": "Gilbert",
+      "sprite": "hd2d/NPC_005_Ace_Trainer_M.png",
+      "party": [
+        "Pidgeotto",
+        "Fearow",
+        "Persian",
+        "Lickitung",
+        "Tauros"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_5.png"
+    },
+    "berke": {
+      "name": "Berke",
+      "sprite": "hd2d/NPC_001_Ace_Trainer_M.png",
+      "party": [
+        "Seel",
+        "Graveler",
+        "Kingler",
+        "Onix",
+        "Cloyster"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_1.png"
+    },
+    "samuel": {
+      "name": "Samuel",
+      "sprite": "hd2d/NPC_003_Ace_Trainer_M.png",
+      "party": [
+        "Sandslash",
+        "Sandslash",
+        "Rhyhorn",
+        "Nidorino",
+        "Nidoking"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_3.png"
+    },
+    "brooke": {
+      "name": "Brooke",
+      "sprite": "hd2d/NPC_002_Ace_Trainer_F.png",
+      "party": [
+        "Tangela",
+        "Gloom",
+        "Vileplume",
+        "Ivysaur",
+        "Venusaur"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_2.png"
+    },
+    "naomi": {
+      "name": "Naomi",
+      "sprite": "hd2d/NPC_004_Ace_Trainer_F.png",
+      "party": [
+        "Persian",
+        "Ponyta",
+        "Rapidash",
+        "Vulpix",
+        "Ninetales"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_4.png"
+    },
+    "julie": {
+      "name": "Julie",
+      "sprite": "hd2d/NPC_006_Ace_Trainer_F.png",
+      "party": [
+        "Persian",
+        "Ninetales",
+        "Rapidash",
+        "Pikachu",
+        "Raichu"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_6.png"
+    },
+    "paul": {
+      "name": "Paul",
+      "sprite": "hd2d/NPC_005_Ace_Trainer_M.png",
+      "party": [
+        "Slowpoke",
+        "Shellder",
+        "Kingler",
+        "Starmie",
+        "Golduck"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_5.png"
+    },
+    "colby": {
+      "name": "Colby",
+      "sprite": "hd2d/NPC_001_Ace_Trainer_M.png",
+      "party": [
+        "Kingler",
+        "Poliwhirl",
+        "Tentacruel",
+        "Seadra",
+        "Blastoise"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_1.png"
+    },
+    "george": {
+      "name": "George",
+      "sprite": "hd2d/NPC_003_Ace_Trainer_M.png",
+      "party": [
+        "Exeggutor",
+        "Sandslash",
+        "Cloyster",
+        "Electrode",
+        "Arcanine"
+      ],
+      "portrait": "res://assets/ui/portraits/trainers/ace_3.png"
+    }
+  },
+  "_champion_ace_doc": "The final boss after the first title. pret's Cooltrainer Leroy (Sevii) with his Gen-2 Ursaring swapped for Snorlax and Lapras added to reach six: a deliberate deviation, picked by Claude at the user's request (2026-11-19).",
+  "champion_ace": {
+    "id": "leroy",
+    "name": "Leroy",
+    "sprite": "hd2d/NPC_005_Ace_Trainer_M.png",
+    "party": [
+      "Rhydon",
+      "Slowbro",
+      "Kangaskhan",
+      "Machamp",
+      "Snorlax",
+      "Lapras"
+    ],
+    "portrait": "res://assets/ui/portraits/trainers/ace_5.png"
+  },
+  "_blue_doc": "The first final: pret TRAINER_CHAMPION_FIRST_<Blue's starter> with its own levels, picked by Game.flags.rival_starter.",
+  "blue": {
+    "id": "blue",
+    "name": "Blue",
+    "sprite": "npc_rival.png",
+    "parties": {
+      "Squirtle": [
+        [
+          "Pidgeot",
+          59
+        ],
+        [
+          "Alakazam",
+          57
+        ],
+        [
+          "Rhydon",
+          59
+        ],
+        [
+          "Arcanine",
+          59
+        ],
+        [
+          "Exeggutor",
+          61
+        ],
+        [
+          "Blastoise",
+          63
+        ]
+      ],
+      "Bulbasaur": [
+        [
+          "Pidgeot",
+          59
+        ],
+        [
+          "Alakazam",
+          57
+        ],
+        [
+          "Rhydon",
+          59
+        ],
+        [
+          "Gyarados",
+          59
+        ],
+        [
+          "Arcanine",
+          61
+        ],
+        [
+          "Venusaur",
+          63
+        ]
+      ],
+      "Charmander": [
+        [
+          "Pidgeot",
+          59
+        ],
+        [
+          "Alakazam",
+          57
+        ],
+        [
+          "Rhydon",
+          59
+        ],
+        [
+          "Exeggutor",
+          59
+        ],
+        [
+          "Gyarados",
+          61
+        ],
+        [
+          "Charizard",
+          63
+        ]
+      ]
+    },
+    "portrait": "res://assets/ui/portraits/blue_battle.png",
+    "bracket_portrait": "res://assets/ui/portraits/blue.png"
+  }
+}

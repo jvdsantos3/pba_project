@@ -1,0 +1,15 @@
+{
+  "area": "Seafoam Islands — the lake",
+  "_doc": "Our own: the underground lake (visible swimmers, any time of day). Seel/Dewgong/Psyduck common; Vaporeon, Lapras, Dratini and Dragonair rare.",
+  "rate": 12,
+  "entries": [
+    {"species": "Seel", "level_range": [28, 32], "weight": 30, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Psyduck", "level_range": [27, 31], "weight": 25, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Dewgong", "level_range": [34, 38], "weight": 18, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Slowpoke", "level_range": [27, 31], "weight": 17, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Vaporeon", "level_range": [30, 34], "weight": 3, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Lapras", "level_range": [30, 34], "weight": 3, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Dratini", "level_range": [26, 30], "weight": 3, "mode": "swim", "time": "any", "behaviour": "passive"},
+    {"species": "Dragonair", "level_range": [32, 36], "weight": 1, "mode": "swim", "time": "any", "behaviour": "passive"}
+  ]
+}

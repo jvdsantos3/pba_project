@@ -1,0 +1,1963 @@
+{
+ "_doc": "N80j AI tactics (scripts/combat/ai/ai_tactics.gd): what a fighter decides to do, layered like CSS - groups (the kit family) < classes (a trainer class's habits) < species < units (one boss or one trainer's Pokemon, most specific wins). A row: params (brain param overrides), rules [{name, when, do}], group / stance (force the resolver), replace (drop every less specific layer), disable (switch off an inherited rule by name). when: fight_time_lt/gt, hp_lt/gt, foe_hp_lt/gt, foe_faster, foe_slower, foe_status (a name, any or none), foe_type, dist_lt/gt, ready (a move id is usable), foe_seen, foe_opening, foe_on_pad (the foe stands on a floating pad), foe_rim_lt (metres from the foe to the arena's thunder border), foe_edge_lt (metres from the foe to its pad's rim), foe_preparing_type. do: use (a move id; wait:true holds fire for it), avoid [ids], prefer [ids]. A unit id is a wild boss's static_uid or trainer_id/Species. Params knock_mult / knock_moves multiply the knockback of this fighter's hits (optionally only the listed moves): a swimmer that shoves a pad foe into the water.",
+ "groups": {
+  "brawler": {
+   "rules": []
+  },
+  "caster": {
+   "rules": []
+  },
+  "flyer": {
+   "rules": []
+  }
+ },
+ "classes": {
+  "youngster": {
+   "rules": [
+    {
+     "name": "quick_finish",
+     "when": {
+      "foe_hp_lt": 0.35,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "no_wasted_turns",
+     "when": {},
+     "do": {
+      "avoid": [
+       "tail_whip",
+       "growl",
+       "leer",
+       "sand_attack",
+       "string_shot",
+       "defense_curl",
+       "harden"
+      ]
+     }
+    }
+   ]
+  },
+  "bug_catcher": {
+   "rules": [
+    {
+     "name": "web_first",
+     "when": {
+      "fight_time_lt": 5,
+      "ready": "string_shot"
+     },
+     "do": {
+      "use": "string_shot"
+     }
+    },
+    {
+     "name": "harden_when_hurt",
+     "when": {
+      "hp_lt": 0.5,
+      "ready": "harden"
+     },
+     "do": {
+      "use": "harden"
+     }
+    }
+   ]
+  },
+  "picnicker": {
+   "rules": [
+    {
+     "name": "tail_whip_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "tail_whip"
+     },
+     "do": {
+      "use": "tail_whip"
+     }
+    },
+    {
+     "name": "growl_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "growl"
+     },
+     "do": {
+      "use": "growl"
+     }
+    }
+   ]
+  },
+  "hiker": {
+   "rules": [
+    {
+     "name": "curl_up",
+     "when": {
+      "hp_lt": 0.5,
+      "ready": "defense_curl"
+     },
+     "do": {
+      "use": "defense_curl"
+     }
+    },
+    {
+     "name": "harden_up",
+     "when": {
+      "hp_lt": 0.5,
+      "ready": "harden"
+     },
+     "do": {
+      "use": "harden"
+     }
+    },
+    {
+     "name": "heavy_hits",
+     "when": {},
+     "do": {
+      "prefer": [
+       "rock_throw",
+       "rock_tomb",
+       "magnitude",
+       "rollout",
+       "slam",
+       "earthquake"
+      ]
+     }
+    }
+   ]
+  },
+  "swimmer": {
+   "rules": [
+    {
+     "name": "shove",
+     "when": {
+      "foe_on_pad": true
+     },
+     "do": {
+      "prefer": [
+       "horn_attack",
+       "tackle",
+       "aqua_jet",
+       "slam"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "species": {
+  "Gastly": {
+   "rules": [
+    {
+     "name": "put_to_sleep",
+     "when": {
+      "foe_status": "none",
+      "ready": "hypnosis"
+     },
+     "do": {
+      "use": "hypnosis"
+     }
+    },
+    {
+     "name": "hit_the_sleeper",
+     "when": {
+      "foe_status": "sleep"
+     },
+     "do": {
+      "prefer": [
+       "shadow_ball",
+       "lick"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "units": {
+  "brock/Onix": {
+   "params": {
+    "scale": 0.6,
+    "bind_chance": 1.0
+   },
+   "rules": [
+    {
+     "name": "dig_out_of_water",
+     "when": {
+      "foe_preparing_type": "water",
+      "ready": "dig"
+     },
+     "do": {
+      "use": "dig"
+     }
+    },
+    {
+     "name": "dig_out_of_grass",
+     "when": {
+      "foe_preparing_type": "grass",
+      "ready": "dig"
+     },
+     "do": {
+      "use": "dig"
+     }
+    },
+    {
+     "name": "keep_dig_for_water",
+     "when": {},
+     "do": {
+      "avoid": [
+       "dig"
+      ]
+     }
+    },
+    {
+     "name": "tomb_the_fast",
+     "when": {
+      "foe_faster": 1.0,
+      "ready": "rock_tomb"
+     },
+     "do": {
+      "use": "rock_tomb"
+     }
+    },
+    {
+     "name": "finish_from_range",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "dist_gt": 3.0
+     },
+     "do": {
+      "prefer": [
+       "rock_throw",
+       "rock_tomb"
+      ]
+     }
+    },
+    {
+     "name": "tomb_first",
+     "when": {
+      "ready": "rock_tomb"
+     },
+     "do": {
+      "prefer": [
+       "rock_tomb"
+      ]
+     }
+    }
+   ]
+  },
+  "r4_boss_goldeen": {
+   "params": {
+    "orbit": 0.85
+   }
+  },
+  "r25_staryu": {
+   "_doc": "The Sea Cliff Cove boss: Recover only under half HP (play-test: it opened with it at full HP).",
+   "rules": [
+    {
+     "name": "no_early_recover",
+     "when": {
+      "hp_gt": 0.5
+     },
+     "do": {
+      "avoid": [
+       "recover"
+      ]
+     }
+    }
+   ]
+  },
+  "r25_gyarados": {
+   "_doc": "The cape's Rocket-maddened Gyarados: Hyper Beam is its finisher (a foe under half HP), never an opener. Play-test: 17 staggers in one fight. never_exhaust: no gambling a move into an empty bar; evade_reserve 0: no dodging into it either (caster_mid dodges at -1, each dodge costs 20% of the pool).",
+   "params": {
+    "never_exhaust": true,
+    "evade_reserve": 0.0
+   },
+   "rules": [
+    {
+     "name": "beam_to_finish",
+     "when": {
+      "foe_hp_gt": 0.3
+     },
+     "do": {
+      "avoid": [
+       "hyper_beam"
+      ]
+     }
+    },
+    {
+     "name": "no_beam_opener",
+     "when": {
+      "fight_time_lt": 10
+     },
+     "do": {
+      "avoid": [
+       "hyper_beam"
+      ]
+     }
+    }
+   ]
+  },
+  "cape/Misty": {
+   "_doc": "MISTY's team beside you on the cape (guest allies: STARMIE, then STARYU, GOLDEEN): no Recover while above half HP, no Water move into a Water foe (resisted), never move or dodge into a stagger.",
+   "params": {
+    "never_exhaust": true,
+    "evade_reserve": 0.0
+   },
+   "rules": [
+    {
+     "name": "no_early_recover",
+     "when": {
+      "hp_gt": 0.5
+     },
+     "do": {
+      "avoid": [
+       "recover"
+      ]
+     }
+    },
+    {
+     "name": "no_resisted_water",
+     "when": {
+      "foe_type": "water"
+     },
+     "do": {
+      "avoid": [
+       "water_gun",
+       "water_pulse",
+       "bubble_beam",
+       "bubble"
+      ]
+     }
+    }
+   ]
+  },
+  "r1_raticate": {
+   "rules": [
+    {
+     "name": "fang_the_opening",
+     "when": {
+      "foe_opening": true,
+      "ready": "hyper_fang"
+     },
+     "do": {
+      "use": "hyper_fang"
+     }
+    }
+   ]
+  },
+  "brock/Geodude": {
+   "params": {
+    "scale": 0.6
+   },
+   "rules": [
+    {
+     "name": "tomb_the_fast",
+     "when": {
+      "foe_faster": 1.0,
+      "ready": "rock_tomb"
+     },
+     "do": {
+      "use": "rock_tomb"
+     }
+    },
+    {
+     "name": "curl_at_range",
+     "when": {
+      "hp_lt": 0.6,
+      "dist_gt": 4.0,
+      "ready": "defense_curl"
+     },
+     "do": {
+      "use": "defense_curl"
+     }
+    },
+    {
+     "name": "no_idle_curl",
+     "when": {},
+     "do": {
+      "avoid": [
+       "defense_curl",
+       "tackle"
+      ]
+     }
+    },
+    {
+     "name": "rock_first",
+     "when": {},
+     "do": {
+      "prefer": [
+       "rock_throw",
+       "rock_tomb"
+      ]
+     }
+    },
+    {
+     "name": "tomb_first",
+     "when": {
+      "ready": "rock_tomb"
+     },
+     "do": {
+      "prefer": [
+       "rock_tomb"
+      ]
+     }
+    }
+   ]
+  },
+  "misty/Staryu": {
+   "rules": [
+    {
+     "name": "spin_them_off",
+     "when": {
+      "foe_on_pad": true,
+      "dist_lt": 2.4,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shove",
+     "when": {
+      "foe_on_pad": true
+     },
+     "do": {
+      "prefer": [
+       "tackle",
+       "rapid_spin"
+      ]
+     }
+    }
+   ]
+  },
+  "misty/Starmie": {
+   "params": {
+    "knock_mult": 10.0,
+    "knock_moves": [
+     "water_pulse"
+    ]
+   },
+   "rules": [
+    {
+     "name": "crash_them_off",
+     "when": {
+      "foe_on_pad": true,
+      "ready": "water_pulse"
+     },
+     "do": {
+      "use": "water_pulse"
+     }
+    },
+    {
+     "name": "spin_them_off",
+     "when": {
+      "foe_on_pad": true,
+      "dist_lt": 2.4,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shove",
+     "when": {
+      "foe_on_pad": true
+     },
+     "do": {
+      "prefer": [
+       "water_pulse",
+       "rapid_spin"
+      ]
+     }
+    }
+   ]
+  },
+  "rocket_pocket_boss/Zubat": {
+   "rules": [
+    {
+     "name": "confuse_first",
+     "when": {
+      "fight_time_lt": 5,
+      "ready": "supersonic"
+     },
+     "do": {
+      "use": "supersonic"
+     }
+    },
+    {
+     "name": "bite_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "bite",
+       "astonish"
+      ]
+     }
+    }
+   ]
+  },
+  "rocket_pocket_boss/Machop": {
+   "rules": [
+    {
+     "name": "pump_then_chop",
+     "when": {
+      "fight_time_lt": 4,
+      "ready": "focus_energy"
+     },
+     "do": {
+      "use": "focus_energy"
+     }
+    },
+    {
+     "name": "chop_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "karate_chop",
+       "seismic_toss"
+      ]
+     }
+    }
+   ]
+  },
+  "rocket_pocket_boss/Drowzee": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "ready": "hypnosis",
+      "fight_time_lt": 8
+     },
+     "do": {
+      "use": "hypnosis"
+     }
+    },
+    {
+     "name": "headbutt_the_sleeper",
+     "when": {
+      "foe_status": "sleep",
+      "ready": "headbutt"
+     },
+     "do": {
+      "use": "headbutt"
+     }
+    },
+    {
+     "name": "confusion_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "confusion",
+       "headbutt"
+      ]
+     }
+    }
+   ]
+  },
+  "swimmer_luis/Horsea": {
+   "rules": [
+    {
+     "name": "leer_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "leer"
+     },
+     "do": {
+      "use": "leer"
+     }
+    }
+   ]
+  },
+  "swimmer_luis/Shellder": {
+   "rules": [
+    {
+     "name": "shell_up",
+     "when": {
+      "hp_lt": 0.5,
+      "ready": "withdraw"
+     },
+     "do": {
+      "use": "withdraw"
+     }
+    }
+   ]
+  },
+  "picnicker_diana/Goldeen": {
+   "rules": [
+    {
+     "name": "shove",
+     "when": {
+      "foe_on_pad": true
+     },
+     "do": {
+      "prefer": [
+       "horn_attack"
+      ]
+     }
+    }
+   ]
+  },
+  "surge/Voltorb": {
+   "params": {
+    "knock_mult": 3.0,
+    "knock_moves": [
+     "shock_wave"
+    ]
+   },
+   "rules": [
+    {
+     "name": "zap_them_into_the_border",
+     "when": {
+      "foe_rim_lt": 4.5,
+      "ready": "shock_wave"
+     },
+     "do": {
+      "use": "shock_wave"
+     }
+    },
+    {
+     "name": "shock_first",
+     "when": {},
+     "do": {
+      "prefer": [
+       "shock_wave",
+       "sonic_boom"
+      ]
+     }
+    },
+    {
+     "name": "no_screech_spam",
+     "when": {
+      "fight_time_gt": 4
+     },
+     "do": {
+      "avoid": [
+       "screech"
+      ]
+     }
+    }
+   ]
+  },
+  "surge/Pikachu": {
+   "params": {
+    "knock_mult": 3.0,
+    "knock_moves": [
+     "shock_wave"
+    ]
+   },
+   "rules": [
+    {
+     "name": "paralyse_first",
+     "when": {
+      "foe_status": "none",
+      "ready": "thunder_wave",
+      "fight_time_lt": 6
+     },
+     "do": {
+      "use": "thunder_wave"
+     }
+    },
+    {
+     "name": "zap_them_into_the_border",
+     "when": {
+      "foe_rim_lt": 4.5,
+      "ready": "shock_wave"
+     },
+     "do": {
+      "use": "shock_wave"
+     }
+    },
+    {
+     "name": "dodge_haze",
+     "when": {
+      "hp_lt": 0.5,
+      "ready": "double_team"
+     },
+     "do": {
+      "use": "double_team"
+     }
+    },
+    {
+     "name": "shock_wave_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "shock_wave",
+       "quick_attack"
+      ]
+     }
+    }
+   ]
+  },
+  "surge/Raichu": {
+   "params": {
+    "knock_mult": 3.0,
+    "knock_moves": [
+     "shock_wave"
+    ]
+   },
+   "rules": [
+    {
+     "name": "paralyse_first",
+     "when": {
+      "foe_status": "none",
+      "ready": "thunder_wave",
+      "fight_time_lt": 6
+     },
+     "do": {
+      "use": "thunder_wave"
+     }
+    },
+    {
+     "name": "zap_them_into_the_border",
+     "when": {
+      "foe_rim_lt": 4.5,
+      "ready": "shock_wave"
+     },
+     "do": {
+      "use": "shock_wave"
+     }
+    },
+    {
+     "name": "dodge_haze",
+     "when": {
+      "hp_lt": 0.5,
+      "ready": "double_team"
+     },
+     "do": {
+      "use": "double_team"
+     }
+    },
+    {
+     "name": "shock_wave_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "shock_wave",
+       "quick_attack"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Pidgey": {
+   "rules": [
+    {
+     "name": "blind_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "sand_attack"
+     },
+     "do": {
+      "use": "sand_attack"
+     }
+    },
+    {
+     "name": "then_gust",
+     "when": {
+      "fight_time_gt": 3
+     },
+     "do": {
+      "avoid": [
+       "sand_attack"
+      ],
+      "prefer": [
+       "gust"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Pidgey": {
+   "rules": [
+    {
+     "name": "blind_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "sand_attack"
+     },
+     "do": {
+      "use": "sand_attack"
+     }
+    },
+    {
+     "name": "then_gust",
+     "when": {
+      "fight_time_gt": 3
+     },
+     "do": {
+      "avoid": [
+       "sand_attack"
+      ],
+      "prefer": [
+       "gust"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Pidgey": {
+   "rules": [
+    {
+     "name": "blind_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "sand_attack"
+     },
+     "do": {
+      "use": "sand_attack"
+     }
+    },
+    {
+     "name": "then_gust",
+     "when": {
+      "fight_time_gt": 3
+     },
+     "do": {
+      "avoid": [
+       "sand_attack"
+      ],
+      "prefer": [
+       "gust"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Pidgeotto": {
+   "rules": [
+    {
+     "name": "blind_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "sand_attack"
+     },
+     "do": {
+      "use": "sand_attack"
+     }
+    },
+    {
+     "name": "finisher",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "then_gust",
+     "when": {
+      "fight_time_gt": 3
+     },
+     "do": {
+      "avoid": [
+       "sand_attack"
+      ],
+      "prefer": [
+       "gust"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Pidgeotto": {
+   "rules": [
+    {
+     "name": "blind_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "sand_attack"
+     },
+     "do": {
+      "use": "sand_attack"
+     }
+    },
+    {
+     "name": "finisher",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "then_gust",
+     "when": {
+      "fight_time_gt": 3
+     },
+     "do": {
+      "avoid": [
+       "sand_attack"
+      ],
+      "prefer": [
+       "gust"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Pidgeotto": {
+   "rules": [
+    {
+     "name": "blind_first",
+     "when": {
+      "fight_time_lt": 3,
+      "ready": "sand_attack"
+     },
+     "do": {
+      "use": "sand_attack"
+     }
+    },
+    {
+     "name": "finisher",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "then_gust",
+     "when": {
+      "fight_time_gt": 3
+     },
+     "do": {
+      "avoid": [
+       "sand_attack"
+      ],
+      "prefer": [
+       "gust"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Raticate": {
+   "rules": [
+    {
+     "name": "finisher",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "fang_when_healthy",
+     "when": {
+      "foe_hp_gt": 0.4,
+      "ready": "hyper_fang"
+     },
+     "do": {
+      "use": "hyper_fang"
+     }
+    },
+    {
+     "name": "no_tail_whip",
+     "when": {},
+     "do": {
+      "avoid": [
+       "tail_whip"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Raticate": {
+   "rules": [
+    {
+     "name": "finisher",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "fang_when_healthy",
+     "when": {
+      "foe_hp_gt": 0.4,
+      "ready": "hyper_fang"
+     },
+     "do": {
+      "use": "hyper_fang"
+     }
+    },
+    {
+     "name": "no_tail_whip",
+     "when": {},
+     "do": {
+      "avoid": [
+       "tail_whip"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Raticate": {
+   "rules": [
+    {
+     "name": "finisher",
+     "when": {
+      "foe_hp_lt": 0.3,
+      "ready": "quick_attack"
+     },
+     "do": {
+      "use": "quick_attack"
+     }
+    },
+    {
+     "name": "fang_when_healthy",
+     "when": {
+      "foe_hp_gt": 0.4,
+      "ready": "hyper_fang"
+     },
+     "do": {
+      "use": "hyper_fang"
+     }
+    },
+    {
+     "name": "no_tail_whip",
+     "when": {},
+     "do": {
+      "avoid": [
+       "tail_whip"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Kadabra": {
+   "rules": [
+    {
+     "name": "disable_the_best",
+     "when": {
+      "foe_hp_gt": 0.6,
+      "fight_time_lt": 8,
+      "ready": "disable"
+     },
+     "do": {
+      "use": "disable"
+     }
+    },
+    {
+     "name": "confuse",
+     "when": {},
+     "do": {
+      "avoid": [
+       "teleport",
+       "kinesis"
+      ],
+      "prefer": [
+       "confusion"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Kadabra": {
+   "rules": [
+    {
+     "name": "disable_the_best",
+     "when": {
+      "foe_hp_gt": 0.6,
+      "fight_time_lt": 8,
+      "ready": "disable"
+     },
+     "do": {
+      "use": "disable"
+     }
+    },
+    {
+     "name": "confuse",
+     "when": {},
+     "do": {
+      "avoid": [
+       "teleport",
+       "kinesis"
+      ],
+      "prefer": [
+       "confusion"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Kadabra": {
+   "rules": [
+    {
+     "name": "disable_the_best",
+     "when": {
+      "foe_hp_gt": 0.6,
+      "fight_time_lt": 8,
+      "ready": "disable"
+     },
+     "do": {
+      "use": "disable"
+     }
+    },
+    {
+     "name": "confuse",
+     "when": {},
+     "do": {
+      "avoid": [
+       "teleport",
+       "kinesis"
+      ],
+      "prefer": [
+       "confusion"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Growlithe": {
+   "rules": [
+    {
+     "name": "bite_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "bite"
+     },
+     "do": {
+      "use": "bite"
+     }
+    },
+    {
+     "name": "ember_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "leer"
+      ],
+      "prefer": [
+       "ember",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Growlithe": {
+   "rules": [
+    {
+     "name": "bite_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "bite"
+     },
+     "do": {
+      "use": "bite"
+     }
+    },
+    {
+     "name": "ember_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "leer"
+      ],
+      "prefer": [
+       "ember",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Growlithe": {
+   "rules": [
+    {
+     "name": "bite_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "bite"
+     },
+     "do": {
+      "use": "bite"
+     }
+    },
+    {
+     "name": "ember_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "leer"
+      ],
+      "prefer": [
+       "ember",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Exeggcute": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "hypnosis"
+     },
+     "do": {
+      "use": "hypnosis"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "no_reflect",
+     "when": {},
+     "do": {
+      "avoid": [
+       "reflect"
+      ],
+      "prefer": [
+       "confusion"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Exeggcute": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "hypnosis"
+     },
+     "do": {
+      "use": "hypnosis"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "no_reflect",
+     "when": {},
+     "do": {
+      "avoid": [
+       "reflect"
+      ],
+      "prefer": [
+       "confusion"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Exeggcute": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "hypnosis"
+     },
+     "do": {
+      "use": "hypnosis"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "no_reflect",
+     "when": {},
+     "do": {
+      "avoid": [
+       "reflect"
+      ],
+      "prefer": [
+       "confusion"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Squirtle": {
+   "rules": [
+    {
+     "name": "spin_up_close",
+     "when": {
+      "dist_lt": 1.8,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shoot",
+     "when": {},
+     "do": {
+      "avoid": [
+       "withdraw",
+       "tail_whip"
+      ],
+      "prefer": [
+       "water_gun",
+       "bubble",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Squirtle": {
+   "rules": [
+    {
+     "name": "spin_up_close",
+     "when": {
+      "dist_lt": 1.8,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shoot",
+     "when": {},
+     "do": {
+      "avoid": [
+       "withdraw",
+       "tail_whip"
+      ],
+      "prefer": [
+       "water_gun",
+       "bubble",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Squirtle": {
+   "rules": [
+    {
+     "name": "spin_up_close",
+     "when": {
+      "dist_lt": 1.8,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shoot",
+     "when": {},
+     "do": {
+      "avoid": [
+       "withdraw",
+       "tail_whip"
+      ],
+      "prefer": [
+       "water_gun",
+       "bubble",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Wartortle": {
+   "rules": [
+    {
+     "name": "spin_up_close",
+     "when": {
+      "dist_lt": 1.8,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shoot",
+     "when": {},
+     "do": {
+      "avoid": [
+       "withdraw",
+       "tail_whip"
+      ],
+      "prefer": [
+       "water_gun",
+       "bubble",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Wartortle": {
+   "rules": [
+    {
+     "name": "spin_up_close",
+     "when": {
+      "dist_lt": 1.8,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shoot",
+     "when": {},
+     "do": {
+      "avoid": [
+       "withdraw",
+       "tail_whip"
+      ],
+      "prefer": [
+       "water_gun",
+       "bubble",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Wartortle": {
+   "rules": [
+    {
+     "name": "spin_up_close",
+     "when": {
+      "dist_lt": 1.8,
+      "ready": "rapid_spin"
+     },
+     "do": {
+      "use": "rapid_spin"
+     }
+    },
+    {
+     "name": "shoot",
+     "when": {},
+     "do": {
+      "avoid": [
+       "withdraw",
+       "tail_whip"
+      ],
+      "prefer": [
+       "water_gun",
+       "bubble",
+       "bite"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Bulbasaur": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "sleep_powder"
+     },
+     "do": {
+      "use": "sleep_powder"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "leaf_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl"
+      ],
+      "prefer": [
+       "razor_leaf",
+       "wrap"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Bulbasaur": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "sleep_powder"
+     },
+     "do": {
+      "use": "sleep_powder"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "leaf_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl"
+      ],
+      "prefer": [
+       "razor_leaf",
+       "wrap"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Bulbasaur": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "sleep_powder"
+     },
+     "do": {
+      "use": "sleep_powder"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "leaf_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl"
+      ],
+      "prefer": [
+       "razor_leaf",
+       "wrap"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Ivysaur": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "sleep_powder"
+     },
+     "do": {
+      "use": "sleep_powder"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "leaf_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl"
+      ],
+      "prefer": [
+       "razor_leaf",
+       "wrap"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Ivysaur": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "sleep_powder"
+     },
+     "do": {
+      "use": "sleep_powder"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "leaf_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl"
+      ],
+      "prefer": [
+       "razor_leaf",
+       "wrap"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Ivysaur": {
+   "rules": [
+    {
+     "name": "sleep_first",
+     "when": {
+      "foe_status": "none",
+      "fight_time_lt": 8,
+      "ready": "sleep_powder"
+     },
+     "do": {
+      "use": "sleep_powder"
+     }
+    },
+    {
+     "name": "seed_it",
+     "when": {
+      "foe_status": "none",
+      "ready": "leech_seed"
+     },
+     "do": {
+      "use": "leech_seed"
+     }
+    },
+    {
+     "name": "leaf_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl"
+      ],
+      "prefer": [
+       "razor_leaf",
+       "wrap"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Charmander": {
+   "rules": [
+    {
+     "name": "claw_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "metal_claw"
+     },
+     "do": {
+      "use": "metal_claw"
+     }
+    },
+    {
+     "name": "burn_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl",
+       "smokescreen"
+      ],
+      "prefer": [
+       "ember",
+       "metal_claw"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Charmander": {
+   "rules": [
+    {
+     "name": "claw_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "metal_claw"
+     },
+     "do": {
+      "use": "metal_claw"
+     }
+    },
+    {
+     "name": "burn_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl",
+       "smokescreen"
+      ],
+      "prefer": [
+       "ember",
+       "metal_claw"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Charmander": {
+   "rules": [
+    {
+     "name": "claw_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "metal_claw"
+     },
+     "do": {
+      "use": "metal_claw"
+     }
+    },
+    {
+     "name": "burn_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl",
+       "smokescreen"
+      ],
+      "prefer": [
+       "ember",
+       "metal_claw"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Charmeleon": {
+   "rules": [
+    {
+     "name": "claw_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "metal_claw"
+     },
+     "do": {
+      "use": "metal_claw"
+     }
+    },
+    {
+     "name": "burn_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl",
+       "smokescreen"
+      ],
+      "prefer": [
+       "ember",
+       "metal_claw"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Charmeleon": {
+   "rules": [
+    {
+     "name": "claw_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "metal_claw"
+     },
+     "do": {
+      "use": "metal_claw"
+     }
+    },
+    {
+     "name": "burn_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl",
+       "smokescreen"
+      ],
+      "prefer": [
+       "ember",
+       "metal_claw"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Charmeleon": {
+   "rules": [
+    {
+     "name": "claw_up_close",
+     "when": {
+      "dist_lt": 2.0,
+      "ready": "metal_claw"
+     },
+     "do": {
+      "use": "metal_claw"
+     }
+    },
+    {
+     "name": "burn_default",
+     "when": {},
+     "do": {
+      "avoid": [
+       "growl",
+       "smokescreen"
+      ],
+      "prefer": [
+       "ember",
+       "metal_claw"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_route22/Gyarados": {
+   "rules": [
+    {
+     "name": "thrash_up_close",
+     "when": {
+      "dist_lt": 2.5,
+      "ready": "thrash"
+     },
+     "do": {
+      "use": "thrash"
+     }
+    },
+    {
+     "name": "bite_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "bite",
+       "thrash"
+      ]
+     }
+    }
+   ]
+  },
+  "ss_anne_blue/Gyarados": {
+   "rules": [
+    {
+     "name": "thrash_up_close",
+     "when": {
+      "dist_lt": 2.5,
+      "ready": "thrash"
+     },
+     "do": {
+      "use": "thrash"
+     }
+    },
+    {
+     "name": "bite_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "bite",
+       "thrash"
+      ]
+     }
+    }
+   ]
+  },
+  "rival_blue_tower/Gyarados": {
+   "rules": [
+    {
+     "name": "thrash_up_close",
+     "when": {
+      "dist_lt": 2.5,
+      "ready": "thrash"
+     },
+     "do": {
+      "use": "thrash"
+     }
+    },
+    {
+     "name": "bite_default",
+     "when": {},
+     "do": {
+      "prefer": [
+       "bite",
+       "thrash"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

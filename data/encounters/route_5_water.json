@@ -1,0 +1,50 @@
+{
+ "area": "Route 5 canal and pond",
+ "_doc": "pond_swim's rows (same species and weights, Magikarp/Poliwag/Goldeen day swimmers) with levels raised for the water you ride (Surf mount): the Lv 2-4 starting-area band is only for the first ponds. Levels follow the zone's own wild levels (grass p10-p90).",
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 100,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    11,
+    16
+   ],
+   "weight": 60,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    11,
+    16
+   ],
+   "weight": 20,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Magikarp",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 20,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

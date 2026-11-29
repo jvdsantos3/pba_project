@@ -1,0 +1,40 @@
+{
+ "area": "route_6_water",
+ "_doc": "Visible swimmers in the Route 6 pond; FRLG Surf/rod rows stay parked in route_6.json until Surf/fishing lands (0.3.0). Rod-roster species only, Lv <= 15. N15: ponds are day-only. Levels follow the zone's own wild levels (grass p10-p90).",
+ "rate": 20,
+ "entries": [
+  {
+   "species": "Magikarp",
+   "level_range": [
+    11,
+    14
+   ],
+   "weight": 50,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Poliwag",
+   "level_range": [
+    11,
+    16
+   ],
+   "weight": 30,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  },
+  {
+   "species": "Goldeen",
+   "level_range": [
+    11,
+    16
+   ],
+   "weight": 20,
+   "mode": "swim",
+   "time": "day",
+   "behaviour": "passive"
+  }
+ ]
+}

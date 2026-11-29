@@ -1,0 +1,9 @@
+{
+ "_doc": "N78 (user request): BLAINE in the Cinnabar Lab hall. He introduces himself, says the GYM is closed, invites the player to come and see him there, and leaves. Each entry is one message box, \\n wraps.",
+ "lines": [
+  "BLAINE: Hah! A young TRAINER, wandering through my old friend's LAB!",
+  "I'm BLAINE! The hotheaded quiz master, and the LEADER of the CINNABAR GYM!",
+  "The GYM is closed to everybody right now.\nBut you? Come and see me there anyway! I'll be waiting!",
+  "Hah! Bring something for the burns, kid. See you!"
+ ]
+}

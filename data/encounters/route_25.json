@@ -1,0 +1,26 @@
+{
+ "area": "Route 25",
+ "_doc": "FRLG wild encounters (Bulbapedia, FR/LG union), one entry per kept FRLG slot row so the plan review's level-range check compares like for like; tools/frlg_fetch.py fetched the facts. N15 (Content table): land by day Abra, Bellsprout, Pidgey, Rattata and rare Pidgeotto; by night Bellsprout, Oddish, Gloom and rare Raticate; land rows mode both. Water rows are mode water and day-only (N15): Magikarp, Goldeen, Krabby, Poliwag, Psyduck, Slowpoke and very rare Squirtle (Gyarados and Poliwhirl dropped). The Magikarp/Poliwag/Goldeen swimmers are route_25_water.json. Surf/fish mode water (parked until 0.3.0). Rework 2026-11-15: Rattata/Bellsprout/Oddish herd [2,3]; Squirtle is the jackpot at 0.2 (~0.2% per spawn; also a swimmer in route_25_water.json).",
+ "rate": 20,
+ "entries": [
+  {"species": "Abra",       "level_range": [9, 13],  "weight": 15, "mode": "both",  "time": "day",   "behaviour": "flee"},
+  {"species": "Bellsprout", "level_range": [12, 14], "weight": 25, "mode": "both",  "time": "any",   "behaviour": "passive", "herd": [2, 3]},
+  {"species": "Pidgey",     "level_range": [11, 13], "weight": 15, "mode": "both",  "time": "day",   "behaviour": "passive"},
+  {"species": "Rattata",    "level_range": [11, 13], "weight": 50, "mode": "both",  "time": "day",   "behaviour": "passive", "herd": [2, 3]},
+  {"species": "Pidgeotto",  "level_range": [13, 15], "weight": 10, "mode": "both",  "time": "day",   "behaviour": "passive"},
+  {"species": "Oddish",     "level_range": [12, 14], "weight": 25, "mode": "both",  "time": "night", "behaviour": "passive", "herd": [2, 3]},
+  {"species": "Gloom",      "level_range": [12, 14], "weight": 50, "mode": "both",  "time": "night", "behaviour": "passive"},
+  {"species": "Raticate",   "level_range": [11, 13], "weight": 10, "mode": "both",  "time": "night", "behaviour": "passive"},
+  {"species": "Magikarp",   "level_range": [5, 5],   "weight": 100, "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Magikarp",   "level_range": [5, 15],  "weight": 20,  "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Goldeen",    "level_range": [5, 15],  "weight": 20,  "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Krabby",     "level_range": [5, 15],  "weight": 50,  "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Poliwag",    "level_range": [5, 15],  "weight": 60,  "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Poliwag",    "level_range": [15, 25], "weight": 40,  "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Psyduck",    "level_range": [15, 35], "weight": 5,   "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Psyduck",    "level_range": [20, 40], "weight": 100, "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Slowpoke",   "level_range": [15, 35], "weight": 5,   "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Slowpoke",   "level_range": [20, 40], "weight": 100, "mode": "water", "time": "day", "behaviour": "passive"},
+  {"species": "Squirtle",   "level_range": [15, 25], "weight": 0.2,   "mode": "water", "time": "day", "behaviour": "passive"}
+ ]
+}

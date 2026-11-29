@@ -1,0 +1,14 @@
+{
+ "_doc": "N56f user-requested addition (KOGA is NOT in pret's Pokemon Tower 7F), reworked 2026-11-01: Koga stands beside Mr. Fuji pestering him (`pester`, what he says if you talk to him early). When all three grunts are beaten the trigger below Fuji wakes him: his intro/defeat lines live in data/trainers.json (`koga_tower`: a Golbat and an Arbok), then `farewell` plays and he leaves in a smoke puff. Each entry is one message box, \\\\n wraps, {PLAYER} is the player's name.",
+ "pester": [
+  "KOGA: Come, old man. Tell me what\nyou know about this tower.",
+  "MR. FUJI: I have nothing to say to\nyou. Leave the spirits in peace.",
+  "KOGA: Hmph. Stubborn as ever.\nMy grunts will loosen your tongue."
+ ],
+ "farewell": [
+  "KOGA: I am KOGA, ninja master and\nleader of the FUCHSIA CITY GYM.",
+  "If you want to prove yourself, kid,\ncome and challenge me in FUCHSIA CITY.",
+  "But know this: TEAM ROCKET will\nmake you pay for this!",
+  "We will meet again."
+ ]
+}

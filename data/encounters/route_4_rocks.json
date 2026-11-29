@@ -1,0 +1,8 @@
+{
+  "area": "Route 4 — rock formations",
+  "_doc": "N15k spatial zone (Route 4's north-ridge rocks). Rhyhorn is the very rare find (weight 0.1, ~0.2% per spawn); Geodude, the ordinary rock dweller, is the filler so the pool is never empty. Visible roamers only, time any (the north ridge keeps the existing route_4 roamer zone too).",
+  "entries": [
+    {"species": "Geodude", "level_range": [8, 12], "weight": 50, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Rhyhorn", "level_range": [10, 14], "weight": 0.1,  "mode": "visible", "time": "any", "behaviour": "passive"}
+  ]
+}

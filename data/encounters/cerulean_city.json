@@ -1,0 +1,10 @@
+{
+  "area": "Cerulean City (lawns and riverside gardens)",
+  "rate": 10,
+  "_doc": "Not in FireRed/LeafGreen — ours (the FRLG city has no wild grass). The rebuilt town's green ring — the River Bank gardens, the West Shore lawn and the South Green — rolls birds and rats by day and a garden Oddish by night (N15 Content table). mode: visible (they roam, they never ambush).",
+  "entries": [
+    {"species": "Pidgey",  "level_range": [15, 18], "weight": 40, "mode": "visible", "time": "day", "behaviour": "flee"},
+    {"species": "Rattata", "level_range": [15, 18], "weight": 30, "mode": "visible", "time": "day", "behaviour": "passive"},
+    {"species": "Oddish",  "level_range": [14, 17], "weight": 30, "mode": "visible", "time": "night", "behaviour": "passive"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "area": "Pallet Woods",
+  "_doc": "Not in FireRed/LeafGreen — ours (N77 pilot). The wood's glades: daytime flocks and packs (Pidgey, Rattata, Spearow), the two Nidoran (any time), Zubat at night, and single Oddish / Meowth / Poliwag. herd [min,max] = a visible herd of that many bodies; absent = a single. rate 21 = FRLG's Route 1 land rate (B46), since the glades' tall grass uses this table.",
+  "rate": 21,
+  "entries": [
+    {"species": "Pidgey",    "level_range": [2, 4], "weight": 50, "mode": "both", "time": "day", "behaviour": "flee", "herd": [2, 3]},
+    {"species": "Rattata",   "level_range": [2, 4], "weight": 50, "mode": "both", "time": "day", "behaviour": "aggressive", "herd": [2, 2]},
+    {"species": "Spearow",   "level_range": [2, 4], "weight": 40, "mode": "both", "time": "day", "behaviour": "passive", "herd": [2, 2]},
+    {"species": "Nidoran F", "level_range": [2, 4], "weight": 35, "mode": "both", "time": "any", "behaviour": "passive", "herd": [2, 2]},
+    {"species": "Nidoran M", "level_range": [2, 4], "weight": 35, "mode": "both", "time": "any", "behaviour": "aggressive", "herd": [2, 2]},
+    {"species": "Zubat",     "level_range": [2, 4], "weight": 50, "mode": "both", "time": "night", "behaviour": "aggressive", "herd": [2, 3]},
+    {"species": "Oddish",    "level_range": [2, 4], "weight": 40, "mode": "both", "time": "night", "behaviour": "passive"},
+    {"species": "Meowth",    "level_range": [2, 4], "weight": 30, "mode": "both", "time": "night", "behaviour": "passive"},
+    {"species": "Poliwag",   "level_range": [2, 4], "weight": 25, "mode": "both", "time": "day", "weather": "rain", "behaviour": "passive"}
+  ]
+}

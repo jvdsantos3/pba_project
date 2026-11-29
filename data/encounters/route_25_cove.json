@@ -1,0 +1,8 @@
+{
+ "area": "route_25_cove",
+ "_doc": "R2425b Sea Cliff Cove: visible Krabby scuttling in the shallows round the boss rocks. Krabby is one of Route 25's FRLG water rows (route_25.json).",
+ "rate": 20,
+ "entries": [
+  {"species": "Krabby", "level_range": [11, 15], "weight": 100, "mode": "swim", "time": "day", "behaviour": "passive"}
+ ]
+}

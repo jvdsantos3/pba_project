@@ -1,0 +1,25 @@
+{
+ "area": "Route 10",
+ "_doc": "Heavy rocky route, built on Route 9's family: Rattata, Spearow, Ekans and Sandshrew, plus Route 10's FRLG Voltorb and the crag Geodude. N15 day/night/rain: day = Spearow, Rattata, Sandshrew, Voltorb; night = Ekans, Zubat, Rattata, Voltorb; rain = Geodude, Sandshrew, Spearow. Land rows mode both (ambush + visible roamers). The FRLG Route 10 Surf/rod rows stay mode water, day-only until Surf/fishing exists.",
+ "rate": 20,
+ "entries": [
+  {"species": "Spearow",  "level_range": [13, 17], "weight": 35, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Rattata",  "level_range": [14, 17], "weight": 25, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Sandshrew","level_range": [11, 17], "weight": 25, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Voltorb",  "level_range": [14, 17], "weight": 15, "mode": "both", "time": "day", "behaviour": "passive"},
+  {"species": "Ekans",    "level_range": [11, 17], "weight": 35, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Zubat",    "level_range": [12, 16], "weight": 25, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Rattata",  "level_range": [14, 17], "weight": 20, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Voltorb",  "level_range": [14, 17], "weight": 20, "mode": "both", "time": "night", "behaviour": "passive"},
+  {"species": "Geodude",  "level_range": [12, 16], "weight": 50, "mode": "both", "time": "any", "weather": "rain", "behaviour": "passive"},
+  {"species": "Sandshrew","level_range": [11, 17], "weight": 30, "mode": "both", "time": "any", "weather": "rain", "behaviour": "passive"},
+  {"species": "Spearow",  "level_range": [13, 17], "weight": 20, "mode": "both", "time": "any", "weather": "rain", "behaviour": "passive"},
+  {"species": "Tentacool", "level_range": [5, 40],  "weight": 100, "mode": "water", "method": "Surf", "time": "day", "behaviour": "passive"},
+  {"species": "Magikarp",  "level_range": [5, 5],   "weight": 100, "mode": "water", "method": "Fish Old", "time": "day", "behaviour": "passive"},
+  {"species": "Krabby",    "level_range": [5, 15],  "weight": 60, "mode": "water", "method": "Fish Good", "time": "day", "behaviour": "passive"},
+  {"species": "Horsea",    "level_range": [5, 15],  "weight": 60, "mode": "water", "method": "Fish Good", "time": "day", "behaviour": "passive"},
+  {"species": "Psyduck",   "level_range": [25, 35], "weight": 1,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+  {"species": "Slowpoke",  "level_range": [25, 35], "weight": 1,  "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"},
+  {"species": "Gyarados",  "level_range": [15, 25], "weight": 15, "mode": "water", "method": "Fish Super", "time": "day", "behaviour": "passive"}
+ ]
+}
