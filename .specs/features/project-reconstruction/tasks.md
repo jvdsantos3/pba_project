@@ -211,12 +211,12 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Every species has readable `pmd/*-Anim.png` files
-- [ ] `assets/vfx/pmd/` holds 180 files
-- [ ] Every flipbook in `assets/vfx/moves/` has its `.json`
-- [ ] `assets/pokemon/pikachu/pmd/Idle-Anim.png` has a valid PNG header
-- [ ] `bash tools/checks/check_assets.sh` passes
-- [ ] Test count: 4 checks pass
+- [x] Every species has readable `pmd/*-Anim.png` files
+- [x] `assets/vfx/pmd/` holds 180 PNGs
+- [x] Every `.json` flipbook in `assets/vfx/moves/` has its PNG
+- [x] `assets/pokemon/pikachu/pmd/Idle-Anim.png` has a valid PNG header
+- [x] `bash tools/checks/check_assets.sh` passes
+- [x] Test count: 4 checks pass
 
 **Tests**: integration
 **Gate**: quick
@@ -368,7 +368,7 @@ Proof: `bash tools/checks/check_report.sh version`
 **C10** - Each of the 152 species with `pmd/` has readable `pmd/*-Anim.png`; pikachu `Idle-Anim.png` has a PNG header (RECON-03, AC 1 and 3)
 Proof: `bash tools/checks/check_assets.sh species`
 
-**C11** - `assets/vfx/pmd/` holds 180 files; each flipbook has its `.json` (RECON-03, AC 2)
+**C11** - `assets/vfx/pmd/` holds 180 PNGs; each `.json` flipbook in `assets/vfx/moves/` has its PNG (the 2 `poison_powder_*` PNGs are standalone, as in the original) (RECON-03, AC 2)
 Proof: `bash tools/checks/check_assets.sh vfx`
 
 **C12** - The sprite viewer scene plays `Idle` and `Attack` for pikachu (RECON-03, AC 4)

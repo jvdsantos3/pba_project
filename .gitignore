@@ -12,3 +12,6 @@ gdre_export.log
 *.ogg
 *.wav
 *.mp3
+*.dll
+*.so
+*.dylib
