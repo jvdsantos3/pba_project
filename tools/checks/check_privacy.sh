@@ -28,7 +28,11 @@ network() {
   # no new HTTP/WebRTC users outside the allowed files
   local users; users="$(grep -rlE 'HTTPRequest|WebRTCPeerConnection|HTTPClient|StreamPeerTCP|WebSocketPeer' scripts | sort | tr '\n' ' ')"
   for u in $users; do case "$u" in scripts/net/*|scripts/gift/gift_server.gd|scripts/league/league_net.gd|scripts/challenges/*|scripts/analytics.gd) ;; *) echo "  unexpected network user: $u"; bad=1;; esac; done
-  [ $bad -eq 0 ] && echo "PASS network: trade-only net.gd; tower, daily upload, gift and league offline" || { echo "FAIL network"; return 1; }
+  # behaviour: non-trade kinds are refused and the offline services answer without a connection
+  local out; out="$("$GODOT" --headless --path "$(cygpath -w "$PROJECT_DIR")" res://tools/checks/network_harness.tscn 2>&1)"
+  echo "$out" | grep -q '^net ok: host/join refuse 4 non-trade kinds' || { echo "  harness: net refusal not confirmed"; bad=1; }
+  echo "$out" | grep -q '^offline ok: tower, daily upload, gift, league' || { echo "  harness: offline services not confirmed"; bad=1; }
+  [ $bad -eq 0 ] && echo "PASS network: trade-only net.gd; tower, daily upload, gift and league offline (markers and behaviour)" || { echo "FAIL network"; return 1; }
 }
 case "${1:-all}" in
   analytics|discord|network) "$1" ;;
