@@ -19,7 +19,6 @@ const FLYERS := [
 	{"sp": "moltres", "anim": "Walk", "rate": 0.8, "rare": true},
 	{"sp": "articuno", "anim": "Walk", "rate": 0.8, "rare": true},
 	{"sp": "zapdos", "anim": "Walk", "rate": 0.6, "rare": true},
-	{"sp": "dragonite", "anim": "Fly", "rate": 0.8, "rare": true},
 	{"sp": "charizard", "anim": "Charge", "glide": true},
 	{"sp": "pidgeot", "anim": "Fly", "rate": 0.35},
 	{"sp": "pidgeotto", "anim": "Fly", "rate": 0.35},
@@ -41,6 +40,24 @@ const HAZE := Color(0.93, 0.59, 0.59)
 const RARE_FIRST := 12.0
 const RARE_PAUSE := Vector2(40.0, 70.0)
 
+# The hero show: every HERO_EVERY seconds Dragonite rises from below the clouds to the spot on the
+# right (where the old title's Charizard stood), faces the player, spins, strikes a pose and flies
+# off the top. Phases run in order: seconds, animation, PMD row (0 front, 4 back), playback rate,
+# loop, start and end offset from HERO_SPOT, easing ("out" decelerates, "in" accelerates), bob.
+const HERO_SP := "dragonite"
+const HERO_SCALE := 6
+const HERO_SPOT := Vector2(1092, 322)
+const HERO_EVERY := 15.0
+const HERO_FIRST := 3.0
+const HERO_PHASES := [
+	{"secs": 1.8, "anim": "Fly", "row": 0, "rate": 0.8, "loop": true, "from": Vector2(0, 520), "to": Vector2.ZERO, "ease": "out"},
+	{"secs": 1.4, "anim": "Fly", "row": 0, "rate": 0.8, "loop": true, "bob": true},
+	{"secs": 0.9, "anim": "Rotate", "row": 0, "rate": 0.33, "loop": false},
+	{"secs": 1.2, "anim": "Emit", "row": 0, "rate": 0.4, "loop": false},
+	{"secs": 0.6, "anim": "Fly", "row": 0, "rate": 0.8, "loop": true, "bob": true},
+	{"secs": 1.4, "anim": "Fly", "row": 4, "rate": 1.0, "loop": true, "from": Vector2.ZERO, "to": Vector2(0, -560), "ease": "in"},
+]
+
 var _flyer_layers: Array[Control] = []
 var _cloud_strips: Array = []          # [[TextureRect, TextureRect, speed], ...]
 var _flyers: Array = []                # active Flyer dictionaries
@@ -48,6 +65,11 @@ var _rare_wait := RARE_FIRST           # seconds until a rare flyer may appear
 var _rare_seen := {}                   # rare species already shown in the current round
 var _last_rare := ""                   # never the same rare twice in a row, even across rounds
 var _next_spawn := 1.0
+var _hero: TextureRect
+var _hero_atlas: AtlasTexture
+var _hero_clock := HERO_EVERY - HERO_FIRST    # the first show starts HERO_FIRST seconds in
+var _hero_phase := -1
+var _hero_anim := {}                          # current animation: meta, row, seq, secs, loop, i, ft
 var _meta_cache := {}
 var _tex_cache := {}
 var _rng := RandomNumberGenerator.new()
@@ -66,6 +88,15 @@ func _init() -> void:
 		_flyer_layers.append(layer)
 		_add_texture(DIR + String(CLOUDS[i][0]) + ".png", float(CLOUDS[i][1]))
 	_populate()
+	# the hero flies behind the near clouds, so it rises out of them
+	_hero_atlas = AtlasTexture.new()
+	_hero = TextureRect.new()
+	_hero.texture = _hero_atlas
+	_hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_hero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hero.visible = false
+	_flyer_layers[CLOUDS.size() - 1].add_child(_hero)
 
 
 func _add_texture(path: String, speed: float) -> void:
@@ -101,6 +132,7 @@ func _process(delta: float) -> void:
 			a.position.x += VIEW.x * 2.0
 		if b.position.x <= -VIEW.x:
 			b.position.x += VIEW.x * 2.0
+	_step_hero(delta)
 	_rare_wait -= delta
 	_next_spawn -= delta
 	if _next_spawn <= 0.0 and _flyers.size() < MAX_FLYERS:
@@ -232,3 +264,77 @@ func _meta(species: String, anim: String) -> Dictionary:
 				out = {"tex": load(tex_path), "w": int(a.w), "h": int(a.h), "durations": a.durations}
 	_meta_cache[key] = out
 	return out
+
+
+func _step_hero(delta: float) -> void:
+	if not is_visible_in_tree():                  # wait for the title to be on screen
+		_hero_clock = HERO_EVERY - HERO_FIRST
+		_hero.visible = false
+		_hero_phase = -1
+		return
+	_hero_clock += delta
+	if _hero_clock >= HERO_EVERY:
+		_hero_clock -= HERO_EVERY
+	# which phase are we in, and how far through it
+	var t := _hero_clock
+	var phase := -1
+	for i in HERO_PHASES.size():
+		var secs: float = float(HERO_PHASES[i].secs)
+		if t < secs:
+			phase = i
+			break
+		t -= secs
+	if phase < 0:
+		_hero.visible = false
+		_hero_phase = -1
+		return
+	var p: Dictionary = HERO_PHASES[phase]
+	if phase != _hero_phase:
+		_hero_phase = phase
+		_set_hero_anim(String(p.anim), int(p.row), float(p.rate), bool(p.loop))
+	_advance_hero_anim(delta)
+	var k: float = clampf(t / float(p.secs), 0.0, 1.0)
+	var offset := Vector2.ZERO
+	if p.has("from"):
+		var e := k
+		if String(p.get("ease", "")) == "out":
+			e = 1.0 - pow(1.0 - k, 3.0)
+		elif String(p.get("ease", "")) == "in":
+			e = k * k
+		offset = (p.from as Vector2).lerp(p.to, e)
+	if p.get("bob", false):
+		offset.y += sin(_hero_clock * 2.4) * 8.0
+	_hero.visible = true
+	_hero.position = (HERO_SPOT + offset - _hero.size / 2.0).round()
+
+
+func _set_hero_anim(anim: String, row: int, rate: float, loop: bool) -> void:
+	var meta := _meta(HERO_SP, anim)
+	if meta.is_empty():
+		return
+	var secs: Array = []
+	for d in meta.durations:
+		secs.append(float(d) / 60.0 / rate)
+	_hero_anim = {"meta": meta, "row": row, "secs": secs, "loop": loop, "i": 0, "ft": 0.0}
+	_hero_atlas.atlas = meta.tex
+	_hero.size = Vector2(meta.w, meta.h) * HERO_SCALE
+	_show_hero_frame()
+
+
+func _advance_hero_anim(delta: float) -> void:
+	if _hero_anim.is_empty():
+		return
+	var secs: Array = _hero_anim.secs
+	_hero_anim.ft += delta
+	while float(_hero_anim.ft) >= float(secs[_hero_anim.i]):
+		if int(_hero_anim.i) == secs.size() - 1 and not bool(_hero_anim.loop):
+			_hero_anim.ft = 0.0                    # one-shot animations hold their last frame
+			break
+		_hero_anim.ft -= float(secs[_hero_anim.i])
+		_hero_anim.i = (int(_hero_anim.i) + 1) % secs.size()
+	_show_hero_frame()
+
+
+func _show_hero_frame() -> void:
+	var meta: Dictionary = _hero_anim.meta
+	_hero_atlas.region = Rect2(int(_hero_anim.i) * int(meta.w), int(_hero_anim.row) * int(meta.h), int(meta.w), int(meta.h))
