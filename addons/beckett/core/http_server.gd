@@ -2,73 +2,57 @@
 extends Node
 class_name BeckettHttpServer
 
-
-
-
-
-
-
-
-
-
-
-
-
+## Zero-sidecar transport (D1). A minimal HTTP/1.1 server hand-rolled on TCPServer +
+## StreamPeerTCP, polled on the editor main thread in _process — so request handling
+## happens exactly where the editor API is safe to touch (no cross-thread marshalling).
+##
+## Connections are handled one-request-then-close (Connection: close). Each MCP client
+## message is its own POST, so keep-alive buys nothing and costs state.
+##
+## Exception: a GET whose response carries {"sse": true} is upgraded to a long-lived
+## Server-Sent-Events stream (the Streamable-HTTP server->client channel). SSE peers are
+## kept open for server-initiated notifications (sse_broadcast) — e.g.
+## notifications/tools/list_changed when the effort dial moves — with a comment
+## heartbeat so idle streams aren't reaped by client timeouts.
 
 signal logged(text: String)
 
-
-
-
+## Set by the owner: func(req: Dictionary) -> Dictionary
+##   req  = {method, path, headers (lowercased keys), body}
+##   resp = {status:int, headers:Dictionary, body:String}
 var request_handler: Callable
 
 var running: bool = false
 var port: int = 0
 
-const _HEADER_LIMIT: = 64 * 1024
-const _BODY_LIMIT: = 16 * 1024 * 1024
+const _HEADER_LIMIT := 64 * 1024
+const _BODY_LIMIT := 16 * 1024 * 1024
 
+const _JSON_CONTENT_TYPE := "application/json; charset=utf-8"
 
+const _BOOST_SLEEP_USEC := 6900
+const _BOOST_LINGER_MSEC := 10_000
 
+const _SSE_HEARTBEAT_MSEC := 15_000
 
-
-const _JSON_CONTENT_TYPE: = "application/json; charset=utf-8"
-
-
-
-
-
-
-
-const _BOOST_SLEEP_USEC: = 6900
-const _BOOST_LINGER_MSEC: = 10000
-
-const _SSE_HEARTBEAT_MSEC: = 15000
-
-var _tcp: = TCPServer.new()
+var _tcp := TCPServer.new()
 var _clients: Array[Dictionary] = []
 var _sse_peers: Array[StreamPeerTCP] = []
-var _last_activity_msec: int = -1000000
+var _last_activity_msec: int = -1_000_000
 var _last_heartbeat_msec: int = 0
-
-
-
-
-
-
 var _in_process: bool = false
 
 
 func start(p_port: int, bind_address: String = "127.0.0.1") -> int:
 	stop()
-	var err: = _tcp.listen(p_port, bind_address)
+	var err := _tcp.listen(p_port, bind_address)
 	if err == OK:
 		port = _tcp.get_local_port()
 		running = true
 	return err
 
 
-func stop() -> void :
+func stop() -> void:
 	running = false
 	for c in _clients:
 		var peer: StreamPeerTCP = c["peer"]
@@ -84,7 +68,7 @@ func stop() -> void :
 	port = 0
 
 
-func _process(_delta: float) -> void :
+func _process(_delta: float) -> void:
 	if not running:
 		return
 	if _in_process:
@@ -93,20 +77,18 @@ func _process(_delta: float) -> void :
 
 	_update_responsiveness()
 
-
 	while _tcp.is_connection_available():
-		var peer: = _tcp.take_connection()
+		var peer := _tcp.take_connection()
 		if peer != null:
 			peer.set_no_delay(true)
 			_clients.append({"peer": peer, "buf": PackedByteArray(), "age": 0, "hdr_end": -1, "scan": 0})
 			_last_activity_msec = Time.get_ticks_msec()
 
-
 	var keep: Array[Dictionary] = []
 	for c in _clients:
 		var peer: StreamPeerTCP = c["peer"]
 		peer.poll()
-		var status: = peer.get_status()
+		var status := peer.get_status()
 		if status == StreamPeerTCP.STATUS_ERROR or status == StreamPeerTCP.STATUS_NONE:
 			continue
 		if status != StreamPeerTCP.STATUS_CONNECTED:
@@ -115,7 +97,7 @@ func _process(_delta: float) -> void :
 				keep.append(c)
 			continue
 
-		var avail: = peer.get_available_bytes()
+		var avail := peer.get_available_bytes()
 		if avail > 0:
 			var res: Array = peer.get_partial_data(avail)
 			if res[0] == OK:
@@ -123,35 +105,32 @@ func _process(_delta: float) -> void :
 				buf.append_array(res[1])
 				c["buf"] = buf
 
-		var verdict: = _try_handle(c)
+		var verdict := _try_handle(c)
 		if verdict == 0:
 			c["age"] = int(c["age"]) + 1
 			if int(c["age"]) < 1800:
 				keep.append(c)
-
 	_clients = keep
 
 	_service_sse()
 	_in_process = false
 
 
-
-
-
-
-func _update_responsiveness() -> void :
+## While the server has live or recent traffic, keep the editor main loop ticking
+## at its focused rate so request latency stays low even with the editor in the
+## background. Clamp-down only — never raise; the editor re-owns the value on the
+## next focus in/out after the linger window passes.
+func _update_responsiveness() -> void:
 	if _clients.is_empty() and Time.get_ticks_msec() - _last_activity_msec > _BOOST_LINGER_MSEC:
 		return
 	if OS.low_processor_usage_mode_sleep_usec > _BOOST_SLEEP_USEC:
 		OS.low_processor_usage_mode_sleep_usec = _BOOST_SLEEP_USEC
 
 
-
+## Returns 0 if the request is not fully received yet; -1 once handled & closed.
 func _try_handle(c: Dictionary) -> int:
 	var buf: PackedByteArray = c["buf"]
-
-
-	var sep: = int(c.get("hdr_end", -1))
+	var sep := int(c.get("hdr_end", -1))
 	if sep == -1:
 		sep = _find_header_end(buf, maxi(0, int(c.get("scan", 0)) - 3))
 		c["scan"] = maxi(0, buf.size() - 3)
@@ -162,34 +141,34 @@ func _try_handle(c: Dictionary) -> int:
 			return 0
 		c["hdr_end"] = sep
 
-	var header_text: = buf.slice(0, sep).get_string_from_utf8()
-	var lines: = header_text.split("\r\n", false)
+	var header_text := buf.slice(0, sep).get_string_from_utf8()
+	var lines := header_text.split("\r\n", false)
 	if lines.is_empty():
 		_respond(c["peer"], {"status": 400, "body": ""})
 		return -1
 
-	var req_line: = (lines[0] as String).split(" ", false)
-	var method: = req_line[0] if req_line.size() > 0 else ""
-	var path: = req_line[1] if req_line.size() > 1 else "/"
+	var req_line := (lines[0] as String).split(" ", false)
+	var method := req_line[0] if req_line.size() > 0 else ""
+	var path := req_line[1] if req_line.size() > 1 else "/"
 
 	var headers: Dictionary = {}
 	for i in range(1, lines.size()):
 		var ln: String = lines[i]
-		var idx: = ln.find(":")
+		var idx := ln.find(":")
 		if idx > 0:
 			headers[ln.substr(0, idx).strip_edges().to_lower()] = ln.substr(idx + 1).strip_edges()
 
-	var content_length: = int(headers.get("content-length", "0"))
+	var content_length := int(headers.get("content-length", "0"))
 	if content_length > _BODY_LIMIT:
 		_respond(c["peer"], {"status": 413, "body": ""})
 		return -1
 
-	var body_start: = sep + 4
+	var body_start := sep + 4
 	if buf.size() - body_start < content_length:
 		return 0
 
-	var body: = buf.slice(body_start, body_start + content_length).get_string_from_utf8()
-	var req: = {"method": method, "path": path, "headers": headers, "body": body}
+	var body := buf.slice(body_start, body_start + content_length).get_string_from_utf8()
+	var req := {"method": method, "path": path, "headers": headers, "body": body}
 
 	var resp: Dictionary = {"status": 503, "headers": {}, "body": ""}
 	if request_handler.is_valid():
@@ -201,17 +180,17 @@ func _try_handle(c: Dictionary) -> int:
 	return -1
 
 
-
-
-
-func _upgrade_sse(peer: StreamPeerTCP) -> void :
+## Switch a connection to a long-lived Server-Sent-Events stream: send the SSE
+## response head + an immediate comment frame (lets clients/tests confirm liveness
+## without waiting for the first heartbeat), then park the peer in _sse_peers.
+func _upgrade_sse(peer: StreamPeerTCP) -> void:
 	_last_activity_msec = Time.get_ticks_msec()
 	if peer == null:
 		return
-	var head: = """HTTP/1.1 200 OK
-""" + "Content-Type: text/event-stream\r\n"\
-	+ "Cache-Control: no-cache\r\n"\
-	+ "Connection: keep-alive\r\n\r\n"
+	var head := "HTTP/1.1 200 OK\r\n" \
+		+ "Content-Type: text/event-stream\r\n" \
+		+ "Cache-Control: no-cache\r\n" \
+		+ "Connection: keep-alive\r\n\r\n"
 	if peer.put_data(head.to_utf8_buffer()) != OK:
 		peer.disconnect_from_host()
 		return
@@ -219,12 +198,12 @@ func _upgrade_sse(peer: StreamPeerTCP) -> void :
 	_sse_peers.append(peer)
 
 
-
-
+## Send one JSON-RPC message (already stringified) to every open event stream.
+## Returns how many peers it reached; dead peers are pruned.
 func sse_broadcast(json_string: String) -> int:
-	var frame: = ("data: " + json_string + "\n\n").to_utf8_buffer()
+	var frame := ("data: " + json_string + "\n\n").to_utf8_buffer()
 	var keep: Array[StreamPeerTCP] = []
-	var sent: = 0
+	var sent := 0
 	for p in _sse_peers:
 		p.poll()
 		if p.get_status() != StreamPeerTCP.STATUS_CONNECTED:
@@ -238,13 +217,13 @@ func sse_broadcast(json_string: String) -> int:
 	return sent
 
 
-
-
-func _service_sse() -> void :
+## Per-tick SSE upkeep: prune dead streams; heartbeat idle ones so client read
+## timeouts and middleboxes don't reap them.
+func _service_sse() -> void:
 	if _sse_peers.is_empty():
 		return
-	var now: = Time.get_ticks_msec()
-	var hb: = now - _last_heartbeat_msec >= _SSE_HEARTBEAT_MSEC
+	var now := Time.get_ticks_msec()
+	var hb := now - _last_heartbeat_msec >= _SSE_HEARTBEAT_MSEC
 	if hb:
 		_last_heartbeat_msec = now
 	var keep: Array[StreamPeerTCP] = []
@@ -258,33 +237,32 @@ func _service_sse() -> void :
 	_sse_peers = keep
 
 
-func _respond(peer: StreamPeerTCP, resp: Dictionary) -> void :
+func _respond(peer: StreamPeerTCP, resp: Dictionary) -> void:
 	_last_activity_msec = Time.get_ticks_msec()
 	if peer == null:
 		return
-	var status: = int(resp.get("status", 200))
+	var status := int(resp.get("status", 200))
 	var headers: Dictionary = resp.get("headers", {}).duplicate()
-	var body: = str(resp.get("body", ""))
-	var body_bytes: = body.to_utf8_buffer()
+	var body := str(resp.get("body", ""))
+	var body_bytes := body.to_utf8_buffer()
 
 	if not headers.has("Content-Type") and body_bytes.size() > 0:
 		headers["Content-Type"] = _JSON_CONTENT_TYPE
 	headers["Content-Length"] = str(body_bytes.size())
 	headers["Connection"] = "close"
 
-	var head: = "HTTP/1.1 %d %s\r\n" % [status, _reason(status)]
+	var head := "HTTP/1.1 %d %s\r\n" % [status, _reason(status)]
 	for k in headers:
 		head += "%s: %s\r\n" % [str(k), str(headers[k])]
 	head += "\r\n"
 
-	var out: = head.to_utf8_buffer()
+	var out := head.to_utf8_buffer()
 	out.append_array(body_bytes)
 	peer.put_data(out)
 	peer.disconnect_from_host()
 
 
 static func _find_header_end(buf: PackedByteArray, from: int = 0) -> int:
-
 	for i in range(from, buf.size() - 3):
 		if buf[i] == 13 and buf[i + 1] == 10 and buf[i + 2] == 13 and buf[i + 3] == 10:
 			return i
@@ -300,7 +278,9 @@ static func _reason(status: int) -> String:
 		403: return "Forbidden"
 		404: return "Not Found"
 		405: return "Method Not Allowed"
+		412: return "Precondition Failed"
 		413: return "Payload Too Large"
+		415: return "Unsupported Media Type"
 		431: return "Request Header Fields Too Large"
 		500: return "Internal Server Error"
 		503: return "Service Unavailable"

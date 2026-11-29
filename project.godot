@@ -69,7 +69,7 @@ text_editor/behavior/indent/size=4
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/duckpanel/plugin.cfg")
+enabled=PackedStringArray("res://addons/beckett/plugin.cfg", "res://addons/duckpanel/plugin.cfg")
 
 [internationalization]
 

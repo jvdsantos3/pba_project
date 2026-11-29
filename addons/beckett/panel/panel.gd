@@ -1,27 +1,34 @@
 @tool
 extends VBoxContainer
 
+## In-editor dock (D5) — status, one-click Start/Stop, ZERO-click client setup, and a
+## live activity feed of what the AI did. First impression for a paid product: connect
+## with no JSON hand-editing — ideally with no click at all (plugin start auto-writes
+## configs for the clients that exist on this machine; one button covers the rest).
+##
+## Design: native-feeling cards built from the editor theme (colors, icons, fonts,
+## editor scale) so the dock looks at home in any Godot theme variant. No scene
+## file — everything is code-built, so the panel ships as a single script.
 
-
-
-
-
-
-
-
-
-const MCPClientConfig: = preload("res://addons/beckett/core/client_config.gd")
-const MCPEffortScript: = preload("res://addons/beckett/core/effort.gd")
-const MCPReflectScript: = preload("res://addons/beckett/core/reflection.gd")
+const MCPClientConfig := preload("res://addons/beckett/core/client_config.gd")
+const MCPEffortScript := preload("res://addons/beckett/core/effort.gd")
+const MCPReflectScript := preload("res://addons/beckett/core/reflection.gd")
+const MCPVersionScript := preload("res://addons/beckett/core/version.gd")
+const MCPServerScript := preload("res://addons/beckett/core/mcp_server.gd")
 
 var server
 var plugin
 
-const ACTIVITY_ROWS: = 6
+const ACTIVITY_ROWS := 6
+## The one client that does not follow a dial change live: Claude Code inside the Claude desktop
+## app does not rebuild its deferred tool pool on notifications/tools/list_changed
+## (anthropics/claude-code#88483, open), so the change shows on a new session or an app restart.
+## Said on every dial change and in the bar's tooltip; no client detection needed. doctor says the
+## same in its effort block (project_tools.gd EFFORT_DESKTOP_NOTE).
+const EFFORT_DESKTOP_HINT := "In the Claude desktop app, start a new session (or restart it) to see the change."
+const UPGRADE_URL := "https://beckettlabs.itch.io/beckett-godot-mcp"
 
-const UPGRADE_URL: = "https://beckettlabs.itch.io/beckett-godot-mcp"
-
-var _es: = 1.0
+var _es := 1.0
 
 var _status_dot: Panel
 var _status_text: Label
@@ -51,11 +58,9 @@ var _effort_tools_body: VBoxContainer
 var _effort_tools_panel: PanelContainer
 var _effort_tools_scroll: ScrollContainer
 var _eff_name_tween: Tween
-var _eff_name_anim_gen: = 0
-
-
-const SHIMMER_MODULE: = "res://addons/beckett/panel/effort_shimmer.gd"
-var _eff_cur: = 1
+var _eff_name_anim_gen := 0
+const SHIMMER_MODULE := "res://addons/beckett/panel/effort_shimmer.gd"
+var _eff_cur := 1
 var _shimmer = null
 var _activity_box: VBoxContainer
 var _activity_scroll: ScrollContainer
@@ -65,18 +70,18 @@ var _feedback: PanelContainer
 var _fb_margin: MarginContainer
 var _fb_icon: Label
 var _fb_label: Label
-var _fb_total: = 0.0
-var _accum: = 0.0
-var _clients_accum: = 999.0
-var _audit_sig: = ""
-var _expanded: = {}
-var _show_all: = false
-var _feedback_left: = 0.0
-var _was_running: = false
-var _wait_phase: = 0
+var _fb_total := 0.0
+var _accum := 0.0
+var _clients_accum := 999.0
+var _audit_sig := ""
+var _expanded := {}
+var _show_all := false
+var _feedback_left := 0.0
+var _was_running := false
+var _wait_phase := 0
 
 
-func _ready() -> void :
+func _ready() -> void:
 	name = "Beckett"
 	if Engine.is_editor_hint():
 		_es = EditorInterface.get_editor_scale()
@@ -89,14 +94,13 @@ func _ready() -> void :
 	if _is_lite():
 		_build_upgrade_button()
 
-
 	_feedback = PanelContainer.new()
 	_feedback.visible = false
 	_feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fb_margin = MarginContainer.new()
 	_fb_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_feedback.add_child(_fb_margin)
-	var fb_row: = HBoxContainer.new()
+	var fb_row := HBoxContainer.new()
 	fb_row.add_theme_constant_override("separation", int(7 * _es))
 	fb_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fb_margin.add_child(fb_row)
@@ -120,34 +124,29 @@ func _ready() -> void :
 
 
 
-
-func _build_server_card() -> void :
+func _build_server_card() -> void:
 	var mono: Font = get_theme_font("source", "EditorFonts") if has_theme_font("source", "EditorFonts") else null
 
-
-	var pc: = PanelContainer.new()
-	var sb: = StyleBoxFlat.new()
+	var pc := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = _color("dark_color_1", Color(0, 0, 0, 0.2))
 	sb.set_corner_radius_all(int(5 * _es))
 	sb.set_content_margin_all(10 * _es)
 	pc.add_theme_stylebox_override("panel", sb)
 	add_child(pc)
-	var box: = VBoxContainer.new()
+	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", int(7 * _es))
 	pc.add_child(box)
 
-
-	var brand: = HBoxContainer.new()
+	var brand := HBoxContainer.new()
 	brand.add_theme_constant_override("separation", int(6 * _es))
-
-
 	var title_font: Font = get_theme_font("bold", "EditorFonts") if has_theme_font("bold", "EditorFonts") else get_theme_font("font", "Label")
 	var tag_font: Font = get_theme_font("font", "Label")
-	var baseline_drop: = 0
+	var baseline_drop := 0
 	if title_font != null and tag_font != null:
 		baseline_drop = maxi(0, int(title_font.get_ascent(int(16 * _es)) - tag_font.get_ascent(int(11 * _es))))
 
-	var title: = Label.new()
+	var title := Label.new()
 	title.text = "Beckett"
 	title.add_theme_font_size_override("font_size", int(16 * _es))
 	title.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -155,31 +154,28 @@ func _build_server_card() -> void :
 		title.add_theme_font_override("font", get_theme_font("bold", "EditorFonts"))
 	brand.add_child(title)
 
-	var tagwrap: = MarginContainer.new()
+	var tagwrap := MarginContainer.new()
 	tagwrap.add_theme_constant_override("margin_top", baseline_drop)
 	tagwrap.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	var tagline: = Label.new()
-	var ver: = _plugin_version()
-	tagline.text = "MCP for Godot" + (" · v" + ver if ver != "" else "")
+	var tagline := TaglineLabel.new()
+	tagline.text = _tagline_text()
+	tagline.mouse_filter = Control.MOUSE_FILTER_PASS
 	tagline.add_theme_font_size_override("font_size", int(11 * _es))
 	tagline.add_theme_color_override("font_color", _dim())
 	tagwrap.add_child(tagline)
 	brand.add_child(tagwrap)
 
-	var sp: = Control.new()
+	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	brand.add_child(sp)
-	var pill: = _make_pill("LITE", _color("warning_color", Color(0.9, 0.7, 0.2))) if _is_lite() else _make_pill("FULL", _color("accent_color", Color(0.4, 0.6, 1.0)))
+	var pill := _make_pill("LITE", _color("warning_color", Color(0.9, 0.7, 0.2))) if _is_lite() else _make_pill("FULL", _color("accent_color", Color(0.4, 0.6, 1.0)))
 	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	brand.add_child(pill)
 	box.add_child(brand)
 
 	box.add_child(HSeparator.new())
 
-
-
-
-	var status_row: = HBoxContainer.new()
+	var status_row := HBoxContainer.new()
 	status_row.add_theme_constant_override("separation", int(6 * _es))
 	_status_dot = _make_dot()
 	_status_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -188,6 +184,7 @@ func _build_server_card() -> void :
 	_status_text.add_theme_font_size_override("font_size", int(13 * _es))
 	_status_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_status_text.mouse_filter = Control.MOUSE_FILTER_PASS
 	status_row.add_child(_status_text)
 	_toggle_btn = Button.new()
 	_toggle_btn.custom_minimum_size = Vector2(84 * _es, 26 * _es)
@@ -196,8 +193,6 @@ func _build_server_card() -> void :
 	_toggle_btn.pressed.connect(_on_toggle_server)
 	status_row.add_child(_toggle_btn)
 	box.add_child(status_row)
-
-
 
 	_url_btn = Button.new()
 	_url_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -218,20 +213,12 @@ func _build_server_card() -> void :
 	_url_btn.pressed.connect(_on_copy_url)
 	box.add_child(_url_btn)
 
-
-
-
-
-
-
-
-
-	var auth_block: = VBoxContainer.new()
+	var auth_block := VBoxContainer.new()
 	auth_block.add_theme_constant_override("separation", int(1 * _es))
 	auth_block.tooltip_text = "Loopback auth: requests must carry the project's token (in the URL or an Authorization header).\nOn = only clients Beckett set up can call the server. Off = any local process can.\nThe Origin and Host gates hold either way, so a web page can never reach it."
-	var auth_row: = HBoxContainer.new()
+	var auth_row := HBoxContainer.new()
 	auth_row.add_theme_constant_override("separation", int(6 * _es))
-	var auth_title: = Label.new()
+	var auth_title := Label.new()
 	auth_title.text = "Auth token"
 	auth_title.add_theme_font_size_override("font_size", int(11 * _es))
 	auth_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -250,17 +237,12 @@ func _build_server_card() -> void :
 	_auth_toggle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	auth_row.add_child(_auth_toggle)
 	auth_block.add_child(auth_row)
-
-
-
 	_auth_label = Label.new()
 	_auth_label.add_theme_font_size_override("font_size", int(10 * _es))
 	_auth_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_auth_label.visible = false
 	auth_block.add_child(_auth_label)
 	box.add_child(auth_block)
-
-
 
 	_client_row = HBoxContainer.new()
 	_client_row.add_theme_constant_override("separation", int(5 * _es))
@@ -275,37 +257,26 @@ func _build_server_card() -> void :
 	_client_row.visible = false
 	box.add_child(_client_row)
 
-
 	_game_label = Label.new()
 	_game_label.text = "● game runtime connected"
 	_game_label.add_theme_font_size_override("font_size", int(11 * _es))
 	_game_label.add_theme_color_override("font_color", _color("success_color", Color(0.3, 0.8, 0.4)))
-	_game_label.tooltip_text = "Live link to the running game — playtest tools use this"
+	_game_label.tooltip_text = "Live link to the running game: the tools that see it (and, in Full, drive it) use this"
 	_game_label.visible = false
 	box.add_child(_game_label)
 
 
 
-
-func _build_clients_card() -> void :
-
-
-
-
+func _build_clients_card() -> void:
 	_clients_count = Label.new()
 	_clients_count.add_theme_font_size_override("font_size", int(10 * _es))
 	_clients_count.add_theme_color_override("font_color", _dim())
-
-
-	var box: = _collapsible_card("Clients", _clients_count, false)
-
-
+	var box := _collapsible_card("Clients", _clients_count, false)
 
 	_clients_list = VBoxContainer.new()
 	_clients_list.add_theme_constant_override("separation", int(3 * _es))
 	_clients_list.tooltip_text = "Installed MCP clients on this machine. ✓ = config written; ○ = detected but not configured yet.\nConfigs are written automatically on plugin start; the live-connected client shows under Server."
 	box.add_child(_clients_list)
-
 
 	_clients_empty = Label.new()
 	_clients_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -314,14 +285,14 @@ func _build_clients_card() -> void :
 	_clients_empty.visible = false
 	box.add_child(_clients_empty)
 
-	var connect_btn: = Button.new()
+	var connect_btn := Button.new()
 	connect_btn.text = "Connect Detected Clients"
 	connect_btn.custom_minimum_size = Vector2(0, 26 * _es)
 	connect_btn.tooltip_text = "Write/merge the MCP config for every client found on this machine (never clobbers other servers). Claude Desktop gets an npx mcp-remote bridge entry (needs Node.js)."
 	connect_btn.pressed.connect(_on_connect_clients)
 	box.add_child(connect_btn)
 
-	var copy_btn: = Button.new()
+	var copy_btn := Button.new()
 	copy_btn.text = "Copy config JSON (other clients)"
 	copy_btn.flat = true
 	copy_btn.icon = _eicon("ActionCopy")
@@ -332,22 +303,18 @@ func _build_clients_card() -> void :
 
 
 
-
-func _build_effort_card() -> void :
-
-
+func _build_effort_card() -> void:
 	_effort_collapsed_name = Label.new()
 	_effort_collapsed_name.add_theme_font_size_override("font_size", int(12 * _es))
-	var box: = _collapsible_card("AI Effort", _effort_collapsed_name, true)
-	box.visibility_changed.connect( func() -> void :
+	var box := _collapsible_card("AI Effort", _effort_collapsed_name, true)
+	box.visibility_changed.connect(func() -> void:
 		_effort_collapsed_name.visible = not box.visible)
 	_effort_collapsed_name.visible = not box.visible
-	var levels: = _max_effort()
+	var levels := _max_effort()
 
-
-	var head: = HBoxContainer.new()
+	var head := HBoxContainer.new()
 	box.add_child(head)
-	var ncol: = VBoxContainer.new()
+	var ncol := VBoxContainer.new()
 	ncol.add_theme_constant_override("separation", int(1 * _es))
 	ncol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(ncol)
@@ -364,49 +331,41 @@ func _build_effort_card() -> void :
 	_tier_stats.add_theme_font_size_override("font_size", int(11 * _es))
 	_tier_stats.add_theme_color_override("font_color", _dim())
 	_tier_stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-
 	_tier_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	head.add_child(_tier_stats)
 
-
-	var ends: = HBoxContainer.new()
+	var ends := HBoxContainer.new()
 	box.add_child(ends)
-	var lf: = Label.new()
+	var lf := Label.new()
 	lf.text = "Faster"
 	lf.add_theme_font_size_override("font_size", int(10 * _es))
 	lf.add_theme_color_override("font_color", _dim())
 	lf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ends.add_child(lf)
-	var ls: = Label.new()
+	var ls := Label.new()
 	ls.text = "Smarter"
 	ls.add_theme_font_size_override("font_size", int(10 * _es))
 	ls.add_theme_color_override("font_color", _dim())
 	ls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ends.add_child(ls)
 
-
-
-
 	_effort_bar = Control.new()
 	_effort_bar.custom_minimum_size = Vector2(0, 18 * _es)
 	_effort_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_effort_bar.focus_mode = Control.FOCUS_ALL
 	_effort_bar.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_effort_bar.tooltip_text = "Caps the tools the MCP client sees. Lower = cheaper model context, fewer capabilities. Applies live to clients that support tools/list_changed; others pick it up on reconnect."
+	_effort_bar.tooltip_text = "Caps the tools the MCP client sees. Lower = cheaper model context, fewer capabilities. Applies live to clients that support tools/list_changed; others pick it up on reconnect.\n" + EFFORT_DESKTOP_HINT
 	_effort_bar.draw.connect(_draw_effort_bar)
 	_effort_bar.gui_input.connect(_on_effort_bar_input)
 	_effort_bar.resized.connect(_on_effort_bar_resized)
 	box.add_child(_effort_bar)
-
 	if ResourceLoader.exists(SHIMMER_MODULE):
 		_shimmer = load(SHIMMER_MODULE).new()
-
 
 	_effort_tick_row = HBoxContainer.new()
 	box.add_child(_effort_tick_row)
 	for lvl in range(1, levels + 1):
-		var t: = Label.new()
+		var t := Label.new()
 		t.text = str(MCPEffortScript.LEVELS.get(lvl, {}).get("name", "L%d" % lvl))
 		t.add_theme_font_size_override("font_size", int(10 * _es))
 		t.add_theme_color_override("font_color", _dim())
@@ -419,8 +378,7 @@ func _build_effort_card() -> void :
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_effort_tick_row.add_child(t)
 
-
-	var thead: = HBoxContainer.new()
+	var thead := HBoxContainer.new()
 	thead.mouse_filter = Control.MOUSE_FILTER_STOP
 	thead.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	thead.add_theme_constant_override("separation", int(5 * _es))
@@ -431,14 +389,11 @@ func _build_effort_card() -> void :
 	_effort_tools_head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_effort_tools_head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	thead.add_child(_effort_tools_head)
-
 	_effort_tools_count = Label.new()
 	_effort_tools_count.add_theme_font_size_override("font_size", int(10 * _es))
 	_effort_tools_count.add_theme_color_override("font_color", _dim())
 	_effort_tools_count.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	thead.add_child(_effort_tools_count)
-
-
 	_effort_tools_reset = Button.new()
 	_effort_tools_reset.flat = true
 	_effort_tools_reset.text = "Reset"
@@ -457,9 +412,6 @@ func _build_effort_card() -> void :
 	_effort_tools_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	thead.add_child(_effort_tools_arrow)
 	box.add_child(thead)
-
-
-
 	_effort_tools_panel = PanelContainer.new()
 	_effort_tools_panel.add_theme_stylebox_override("panel", _code_style())
 	_effort_tools_panel.visible = false
@@ -474,17 +426,15 @@ func _build_effort_card() -> void :
 	_effort_tools_scroll.add_child(_effort_tools_body)
 	_effort_tools_panel.add_child(_effort_tools_scroll)
 	box.add_child(_effort_tools_panel)
-	thead.gui_input.connect( func(ev: InputEvent) -> void :
+	thead.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			_effort_tools_panel.visible = not _effort_tools_panel.visible
 			_effort_tools_arrow.texture = _disc_icon(_effort_tools_panel.visible))
 
 
 
-
-func _build_activity_card() -> void :
-
-	var copy_all: = Button.new()
+func _build_activity_card() -> void:
+	var copy_all := Button.new()
 	copy_all.flat = true
 	copy_all.icon = _eicon("ActionCopy")
 	copy_all.add_theme_constant_override("icon_max_width", int(13 * _es))
@@ -493,7 +443,7 @@ func _build_activity_card() -> void :
 	copy_all.tooltip_text = "Copy the whole activity log"
 	copy_all.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	copy_all.pressed.connect(_on_copy_all)
-	var box: = _card("Activity", copy_all)
+	var box := _card("Activity", copy_all)
 
 	_activity_empty = Label.new()
 	_activity_empty.text = "No calls yet — ask your AI assistant something."
@@ -501,8 +451,6 @@ func _build_activity_card() -> void :
 	_activity_empty.add_theme_font_size_override("font_size", int(11 * _es))
 	_activity_empty.add_theme_color_override("font_color", _dim())
 	box.add_child(_activity_empty)
-
-
 
 	_activity_scroll = ScrollContainer.new()
 	_activity_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -513,7 +461,6 @@ func _build_activity_card() -> void :
 	_activity_box.minimum_size_changed.connect(_fit_activity_scroll)
 	_activity_scroll.add_child(_activity_box)
 	box.add_child(_activity_scroll)
-
 
 	_activity_count = Button.new()
 	_activity_count.flat = true
@@ -528,12 +475,12 @@ func _build_activity_card() -> void :
 	box.add_child(_activity_count)
 
 
-
-func _refresh_activity() -> void :
+## Rebuild the activity rows only when the audit ring actually changed.
+func _refresh_activity() -> void:
 	if server == null or not server.has_method("audit_log"):
 		return
 	var audit: Array = server.audit_log()
-	var sig: = ""
+	var sig := ""
 	if not audit.is_empty():
 		var last: Dictionary = audit[audit.size() - 1]
 		sig = "%d|%s|%s" % [audit.size(), str(last.get("t", "")), str(last.get("tool", ""))]
@@ -543,7 +490,7 @@ func _refresh_activity() -> void :
 
 	for c in _activity_box.get_children():
 		c.queue_free()
-	var kept: = audit.size()
+	var kept := audit.size()
 	var total: int = server.audit_total() if server.has_method("audit_total") else kept
 	_activity_empty.visible = audit.is_empty()
 	_activity_count.visible = total > ACTIVITY_ROWS
@@ -557,41 +504,37 @@ func _refresh_activity() -> void :
 	var mono: Font = get_theme_font("source", "EditorFonts") if has_theme_font("source", "EditorFonts") else null
 	var bright: Color = _color("font_color", Color(0.9, 0.9, 0.9))
 	var n: int = audit.size() if _show_all else mini(ACTIVITY_ROWS, audit.size())
-	var live: = {}
+	var live := {}
 	for i in n:
 		var e: Dictionary = audit[audit.size() - 1 - i]
-		var ok: = bool(e.get("ok", true))
-		var tool_name: = str(e.get("tool", "?"))
+		var ok := bool(e.get("ok", true))
+		var tool_name := str(e.get("tool", "?"))
 		var tier: int = MCPEffortScript.tier_of(tool_name)
-		var tier_name: = str(MCPEffortScript.LEVELS.get(tier, {}).get("name", "L%d" % tier))
-
-		var accent: = _row_accent(ok, tier)
-		var tip: = "%s — L%d %s\n%s · %dms · %s" % [tool_name, tier, tier_name, 
+		var tier_name := str(MCPEffortScript.LEVELS.get(tier, {}).get("name", "L%d" % tier))
+		var accent := _row_accent(ok, tier)
+		var tip := "%s — L%d %s\n%s · %dms · %s" % [tool_name, tier, tier_name,
 			str(e.get("t", "")), int(e.get("ms", 0)), "ok" if ok else "FAILED"]
 
-
-		var key: = "%s|%s|%s" % [str(e.get("t", "")), tool_name, str(e.get("args", ""))]
+		var key := "%s|%s|%s" % [str(e.get("t", "")), tool_name, str(e.get("args", ""))]
 		var expanded: bool = _expanded.get(key, false)
 		live[key] = expanded
 
-
-		var card: = PanelContainer.new()
+		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", _row_card_style(accent, false))
 		card.mouse_filter = Control.MOUSE_FILTER_STOP
 		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		card.tooltip_text = tip
 
-		var body: = VBoxContainer.new()
+		var body := VBoxContainer.new()
 		body.add_theme_constant_override("separation", int(3 * _es))
 		body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(body)
 
-
-		var head: = HBoxContainer.new()
+		var head := HBoxContainer.new()
 		head.add_theme_constant_override("separation", int(5 * _es))
 		head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-		var mark: = Label.new()
+		var mark := Label.new()
 		mark.text = "✓" if ok else "✗"
 		mark.add_theme_font_size_override("font_size", int(11 * _es))
 		mark.add_theme_color_override("font_color", accent)
@@ -600,7 +543,7 @@ func _refresh_activity() -> void :
 			mark.add_theme_font_override("font", mono)
 		head.add_child(mark)
 
-		var name_lbl: = Label.new()
+		var name_lbl := Label.new()
 		name_lbl.text = tool_name
 		name_lbl.clip_text = true
 		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -611,13 +554,11 @@ func _refresh_activity() -> void :
 			name_lbl.add_theme_font_override("font", mono)
 		head.add_child(name_lbl)
 
-
-
-		var right: = HBoxContainer.new()
+		var right := HBoxContainer.new()
 		right.add_theme_constant_override("separation", int(3 * _es))
 		right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-		var meta: = Label.new()
+		var meta := Label.new()
 		meta.text = "%dms" % int(e.get("ms", 0))
 		meta.add_theme_font_size_override("font_size", int(10 * _es))
 		meta.add_theme_color_override("font_color", _dim())
@@ -628,7 +569,7 @@ func _refresh_activity() -> void :
 
 		if e.has("focus"):
 			var focus: Dictionary = e["focus"]
-			var loc: = Button.new()
+			var loc := Button.new()
 			loc.flat = true
 			loc.icon = _locate_icon()
 			loc.add_theme_constant_override("icon_max_width", int(13 * _es))
@@ -643,12 +584,10 @@ func _refresh_activity() -> void :
 			if loc.icon == null:
 				loc.text = "↗"
 				loc.add_theme_font_size_override("font_size", int(11 * _es))
-			loc.pressed.connect( func() -> void : _focus(focus))
+			loc.pressed.connect(func() -> void: _focus(focus))
 			right.add_child(loc)
 
-
-
-		var arrow: = TextureRect.new()
+		var arrow := TextureRect.new()
 		arrow.texture = _disc_icon(expanded)
 		arrow.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		arrow.custom_minimum_size = Vector2(12 * _es, 0)
@@ -658,28 +597,25 @@ func _refresh_activity() -> void :
 		head.add_child(right)
 		body.add_child(head)
 
-
-
-		var args_s: = str(e.get("args", ""))
-		var detail: = VBoxContainer.new()
+		var args_s := str(e.get("args", ""))
+		var detail := VBoxContainer.new()
 		detail.add_theme_constant_override("separation", int(2 * _es))
 		detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		detail.visible = expanded
 
-		var sep: = HSeparator.new()
+		var sep := HSeparator.new()
 		sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		detail.add_child(sep)
 
-
-		var meta_row: = HBoxContainer.new()
+		var meta_row := HBoxContainer.new()
 		meta_row.add_theme_constant_override("separation", int(4 * _es))
 		meta_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var meta_line: = _detail_line("%s · L%d %s" % [str(e.get("t", "")), tier, tier_name], _dim(), mono)
+		var meta_line := _detail_line("%s · L%d %s" % [str(e.get("t", "")), tier, tier_name], _dim(), mono)
 		meta_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		meta_row.add_child(meta_line)
 
-		var summary: = _call_summary(tool_name, tier, tier_name, e, ok, args_s)
-		var copy_btn: = Button.new()
+		var summary := _call_summary(tool_name, tier, tier_name, e, ok, args_s)
+		var copy_btn := Button.new()
 		copy_btn.flat = true
 		copy_btn.icon = _eicon("ActionCopy")
 		copy_btn.add_theme_constant_override("icon_max_width", int(13 * _es))
@@ -687,7 +623,7 @@ func _refresh_activity() -> void :
 		copy_btn.modulate.a = 0.7
 		copy_btn.tooltip_text = "Copy this call's details"
 		copy_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		copy_btn.pressed.connect( func() -> void :
+		copy_btn.pressed.connect(func() -> void:
 			DisplayServer.clipboard_set(summary)
 			_flash("Call details copied ✓"))
 		meta_row.add_child(copy_btn)
@@ -695,7 +631,7 @@ func _refresh_activity() -> void :
 
 		if args_s != "" and args_s != "{}":
 			detail.add_child(_code_block(args_s, mono))
-		var result_s: = str(e.get("result", ""))
+		var result_s := str(e.get("result", ""))
 		if result_s != "":
 			detail.add_child(_detail_line(result_s, bright, mono))
 		if not ok:
@@ -704,14 +640,13 @@ func _refresh_activity() -> void :
 
 		_activity_box.add_child(card)
 
-
-		card.mouse_entered.connect( func() -> void :
+		card.mouse_entered.connect(func() -> void:
 			card.add_theme_stylebox_override("panel", _row_card_style(accent, true)))
-		card.mouse_exited.connect( func() -> void :
+		card.mouse_exited.connect(func() -> void:
 			card.add_theme_stylebox_override("panel", _row_card_style(accent, false)))
-		card.gui_input.connect( func(ev: InputEvent) -> void :
+		card.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-				var now: = not detail.visible
+				var now := not detail.visible
 				detail.visible = now
 				arrow.texture = _disc_icon(now)
 				_expanded[key] = now)
@@ -720,21 +655,19 @@ func _refresh_activity() -> void :
 	call_deferred("_fit_activity_scroll")
 
 
-
-
-func _fit_activity_scroll() -> void :
+## Size the feed's scroll to its content, capped — short logs sit at natural height,
+## long ones (or many expanded rows) stop growing and scroll instead.
+func _fit_activity_scroll() -> void:
 	if _activity_scroll == null or _activity_box == null:
 		return
-
-
-	var rows: = _activity_box.get_child_count()
-	var h: = maxf(_activity_box.get_combined_minimum_size().y, rows * 30.0 * _es)
+	var rows := _activity_box.get_child_count()
+	var h := maxf(_activity_box.get_combined_minimum_size().y, rows * 30.0 * _es)
 	_activity_scroll.custom_minimum_size.y = minf(h, 300.0 * _es) if _show_all else h
 
 
-
+## One wrapped, monospaced line inside an expanded row's detail block.
 func _detail_line(text: String, col: Color, mono: Font) -> Label:
-	var l: = Label.new()
+	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", int(10 * _es))
@@ -745,20 +678,20 @@ func _detail_line(text: String, col: Color, mono: Font) -> Label:
 	return l
 
 
-
-
+## The call's args as a code block — monospace on a sunken, rounded panel so the literal
+## payload reads as code, set apart from the prose lines around it.
 func _code_block(text: String, mono: Font) -> PanelContainer:
-	var pc: = PanelContainer.new()
+	var pc := PanelContainer.new()
 	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pc.add_theme_stylebox_override("panel", _code_style())
 	pc.add_child(_detail_line(text, _color("font_color", Color(0.9, 0.9, 0.9)), mono))
 	return pc
 
 
-
-
-func _code_style(hot: = false) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+## The sunken, rounded background shared by the args and endpoint code blocks. `hot`
+## brightens it for a button's hover/pressed states.
+func _code_style(hot := false) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0, 0, 0, 0.34 if hot else 0.25)
 	sb.set_corner_radius_all(int(3 * _es))
 	sb.content_margin_left = 6 * _es
@@ -768,14 +701,14 @@ func _code_style(hot: = false) -> StyleBoxFlat:
 	return sb
 
 
-
-
+## A copy-paste-friendly one-block summary of a single audit entry — the same fields the
+## expanded row shows, flattened for pasting into a bug report or message.
 func _call_summary(tool_name: String, tier: int, tier_name: String, e: Dictionary, ok: bool, args_s: String) -> String:
-	var s: = "%s · L%d %s · %s · %dms · %s" % [tool_name, tier, tier_name, 
+	var s := "%s · L%d %s · %s · %dms · %s" % [tool_name, tier, tier_name,
 		str(e.get("t", "")), int(e.get("ms", 0)), "ok" if ok else "FAILED"]
 	if args_s != "" and args_s != "{}":
 		s += "\nargs: %s" % args_s
-	var res: = str(e.get("result", ""))
+	var res := str(e.get("result", ""))
 	if res != "":
 		s += "\nresult: %s" % res
 	if not ok:
@@ -783,25 +716,25 @@ func _call_summary(tool_name: String, tier: int, tier_name: String, e: Dictionar
 	return s
 
 
-
-
+## The single colour that themes one activity card — red on failure, otherwise the
+## tool's effort tier (Inspect stays a neutral grey so reads don't shout).
 func _row_accent(ok: bool, tier: int) -> Color:
 	if not ok:
 		return _color("error_color", Color(0.9, 0.3, 0.3))
 	match tier:
 		2: return Color(0.36, 0.62, 0.92)
 		3: return Color(0.38, 0.78, 0.46)
-		4: return Color(0.93, 0.7, 0.36)
+		4: return Color(0.93, 0.70, 0.36)
 		5: return Color(0.72, 0.52, 0.92)
 		6: return Color(0.95, 0.45, 0.68)
 	return _color("font_color", Color(0.86, 0.87, 0.9))
 
 
-
-
+## A tinted card background for one activity row: a faint fill plus a solid left stripe
+## in the row's accent. `hot` brightens both for hover feedback.
 func _row_card_style(accent: Color, hot: bool) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
-	sb.bg_color = Color(accent.r, accent.g, accent.b, 0.18 if hot else 0.1)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(accent.r, accent.g, accent.b, 0.18 if hot else 0.10)
 	sb.set_corner_radius_all(int(4 * _es))
 	sb.border_width_left = int(3 * _es)
 	sb.border_color = Color(accent.r, accent.g, accent.b, 0.9 if hot else 0.6)
@@ -812,7 +745,7 @@ func _row_card_style(accent: Color, hot: bool) -> StyleBoxFlat:
 	return sb
 
 
-
+## A short tooltip for the row's "reveal" jump button, by focus kind.
 func _focus_tip(f: Dictionary) -> String:
 	match str(f.get("kind", "")):
 		"node": return "Reveal the node — selects it and opens its 2D/3D view"
@@ -824,14 +757,14 @@ func _focus_tip(f: Dictionary) -> String:
 	return "Reveal in editor"
 
 
-
-
-func _focus(f: Dictionary) -> void :
+## Jump the editor to a row's subject — select a node, open a script/resource/scene, or
+## switch the main screen. Resolved live, so a deleted/renamed target fails with a flash.
+func _focus(f: Dictionary) -> void:
 	match str(f.get("kind", "")):
 		"node":
 			await _focus_node(f)
 		"script":
-			var p: = str(f.get("path", ""))
+			var p := str(f.get("path", ""))
 			if ResourceLoader.exists(p):
 				var s: Variant = load(p)
 				if s is Script:
@@ -840,7 +773,7 @@ func _focus(f: Dictionary) -> void :
 					return
 			_flash("Couldn't open script: %s" % p, false)
 		"resource":
-			var p: = str(f.get("path", ""))
+			var p := str(f.get("path", ""))
 			if ResourceLoader.exists(p):
 				var r: Variant = load(p)
 				if r is Resource:
@@ -848,7 +781,7 @@ func _focus(f: Dictionary) -> void :
 					return
 			_flash("Couldn't open resource: %s" % p, false)
 		"scene":
-			var p: = str(f.get("path", ""))
+			var p := str(f.get("path", ""))
 			if ResourceLoader.exists(p):
 				EditorInterface.open_scene_from_path(p)
 			else:
@@ -856,42 +789,39 @@ func _focus(f: Dictionary) -> void :
 		"file":
 			EditorInterface.select_file(str(f.get("path", "")))
 		"screen":
-			var nm: = str(f.get("name", "2D"))
+			var nm := str(f.get("name", "2D"))
 			if nm == "Game" and not EditorInterface.is_playing_scene():
 				_flash("Game isn't running — press Play to see it", false)
 				return
 			EditorInterface.set_main_screen_editor(nm)
 
 
-
-
-func _focus_node(f: Dictionary) -> void :
-	var want: = str(f.get("scene", ""))
-	var root: = EditorInterface.get_edited_scene_root()
-	var cur: = root.scene_file_path if root != null else ""
+## Reveal a node: reopen its scene first if it lived in another one, then resolve the
+## path (shared resolver) and select it in the Scene dock + Inspector.
+func _focus_node(f: Dictionary) -> void:
+	var want := str(f.get("scene", ""))
+	var root := EditorInterface.get_edited_scene_root()
+	var cur := root.scene_file_path if root != null else ""
 	if want != "" and want != cur and ResourceLoader.exists(want):
 		EditorInterface.open_scene_from_path(want)
 		await get_tree().process_frame
 		await get_tree().process_frame
 	var obj: Object = MCPReflectScript.resolve(str(f.get("target", "")))
 	if obj is Node:
-		var sel: = EditorInterface.get_selection()
+		var sel := EditorInterface.get_selection()
 		sel.clear()
 		sel.add_node(obj)
 		EditorInterface.edit_node(obj)
-
 		EditorInterface.set_main_screen_editor("3D" if obj is Node3D else "2D")
 	elif obj is Resource:
-
 		EditorInterface.edit_resource(obj)
 	else:
 		_flash("Node not found — renamed or deleted?", false)
 
 
 
-
-func _build_upgrade_button() -> void :
-	var btn: = Button.new()
+func _build_upgrade_button() -> void:
+	var btn := Button.new()
 	btn.text = "★ Get Full — the AI playtests your game"
 	btn.custom_minimum_size = Vector2(0, 30 * _es)
 	btn.add_theme_color_override("font_color", _color("accent_color", Color(0.4, 0.6, 1.0)))
@@ -900,35 +830,33 @@ func _build_upgrade_button() -> void :
 	add_child(btn)
 
 
-func _on_buy_full() -> void :
+func _on_buy_full() -> void:
 	OS.shell_open(UPGRADE_URL)
 
 
 
-
-
+## A subtle rounded card with an uppercase section header, themed from the editor.
 func _card(header: String, header_right: Control = null) -> VBoxContainer:
-	var pc: = PanelContainer.new()
-	var sb: = StyleBoxFlat.new()
+	var pc := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = _color("dark_color_1", Color(0, 0, 0, 0.2))
 	sb.set_corner_radius_all(int(5 * _es))
 	sb.set_content_margin_all(10 * _es)
 	pc.add_theme_stylebox_override("panel", sb)
 	add_child(pc)
-	var box: = VBoxContainer.new()
+	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", int(6 * _es))
 	pc.add_child(box)
-	var h: = Label.new()
+	var h := Label.new()
 	h.text = header.to_upper()
 	h.add_theme_font_size_override("font_size", int(10 * _es))
 	h.add_theme_color_override("font_color", _dim())
-
 	if header_right == null:
 		box.add_child(h)
 	else:
-		var hrow: = HBoxContainer.new()
+		var hrow := HBoxContainer.new()
 		hrow.add_child(h)
-		var sp: = Control.new()
+		var sp := Control.new()
 		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hrow.add_child(sp)
 		header_right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -937,32 +865,32 @@ func _card(header: String, header_right: Control = null) -> VBoxContainer:
 	return box
 
 
-
-
-
+## Like _card, but the header is a click target that folds a body away (trailing arrow,
+## same as the activity rows). Returns the body VBox to add content to; `open` is the
+## initial state. The header (title + optional right widget + arrow) is always visible.
 func _collapsible_card(header: String, header_right: Control, open: bool) -> VBoxContainer:
-	var pc: = PanelContainer.new()
-	var sb: = StyleBoxFlat.new()
+	var pc := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = _color("dark_color_1", Color(0, 0, 0, 0.2))
 	sb.set_corner_radius_all(int(5 * _es))
 	sb.set_content_margin_all(10 * _es)
 	pc.add_theme_stylebox_override("panel", sb)
 	add_child(pc)
-	var box: = VBoxContainer.new()
+	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", int(6 * _es))
 	pc.add_child(box)
 
-	var hrow: = HBoxContainer.new()
+	var hrow := HBoxContainer.new()
 	hrow.add_theme_constant_override("separation", int(5 * _es))
 	hrow.mouse_filter = Control.MOUSE_FILTER_STOP
 	hrow.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var h: = Label.new()
+	var h := Label.new()
 	h.text = header.to_upper()
 	h.add_theme_font_size_override("font_size", int(10 * _es))
 	h.add_theme_color_override("font_color", _dim())
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hrow.add_child(h)
-	var sp: = Control.new()
+	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hrow.add_child(sp)
@@ -970,7 +898,7 @@ func _collapsible_card(header: String, header_right: Control, open: bool) -> VBo
 		header_right.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		header_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hrow.add_child(header_right)
-	var arrow: = TextureRect.new()
+	var arrow := TextureRect.new()
 	arrow.texture = _disc_icon(open)
 	arrow.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	arrow.custom_minimum_size = Vector2(12 * _es, 0)
@@ -979,12 +907,12 @@ func _collapsible_card(header: String, header_right: Control, open: bool) -> VBo
 	hrow.add_child(arrow)
 	box.add_child(hrow)
 
-	var body: = VBoxContainer.new()
+	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", int(6 * _es))
 	body.visible = open
 	box.add_child(body)
 
-	hrow.gui_input.connect( func(ev: InputEvent) -> void :
+	hrow.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			body.visible = not body.visible
 			arrow.texture = _disc_icon(body.visible))
@@ -992,7 +920,7 @@ func _collapsible_card(header: String, header_right: Control, open: bool) -> VBo
 
 
 func _pill_style(c: Color) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(c.r, c.g, c.b, 0.16)
 	sb.set_corner_radius_all(int(9 * _es))
 	sb.content_margin_left = 8 * _es
@@ -1003,9 +931,9 @@ func _pill_style(c: Color) -> StyleBoxFlat:
 
 
 func _make_pill(text: String, c: Color) -> PanelContainer:
-	var pc: = PanelContainer.new()
+	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", _pill_style(c))
-	var l: = Label.new()
+	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", int(11 * _es))
 	l.add_theme_color_override("font_color", c)
@@ -1013,19 +941,19 @@ func _make_pill(text: String, c: Color) -> PanelContainer:
 	return pc
 
 
-
-
+## A small round status dot — an exact-size circle (vs a ● glyph, whose side bearing
+## left an uneven gap to the label). _paint_dot sets its colour and filled/hollow state.
 func _make_dot() -> Panel:
-	var p: = Panel.new()
-	var d: = int(7 * _es)
+	var p := Panel.new()
+	var d := int(7 * _es)
 	p.custom_minimum_size = Vector2(d, d)
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return p
 
 
-func _paint_dot(p: Panel, col: Color, filled: bool) -> void :
-	var sb: = StyleBoxFlat.new()
+func _paint_dot(p: Panel, col: Color, filled: bool) -> void:
+	var sb := StyleBoxFlat.new()
 	sb.set_corner_radius_all(int(4 * _es))
 	if filled:
 		sb.bg_color = col
@@ -1041,7 +969,7 @@ func _color(cname: String, fallback: Color) -> Color:
 
 
 func _dim() -> Color:
-	var c: = _color("font_color", Color(0.9, 0.9, 0.9))
+	var c := _color("font_color", Color(0.9, 0.9, 0.9))
 	c.a = 0.55
 	return c
 
@@ -1050,20 +978,20 @@ func _eicon(iname: String) -> Texture2D:
 	return get_theme_icon(iname, "EditorIcons") if has_theme_icon(iname, "EditorIcons") else null
 
 
-
-
+## Disclosure triangle for an activity row. The Gui* icon names vary across editor
+## versions, so fall back to the Tree control's own expand arrows, which always exist.
 func _disc_icon(open: bool) -> Texture2D:
-	var ei: = "GuiTreeArrowDown" if open else "GuiTreeArrowRight"
+	var ei := "GuiTreeArrowDown" if open else "GuiTreeArrowRight"
 	if has_theme_icon(ei, "EditorIcons"):
 		return get_theme_icon(ei, "EditorIcons")
-	var tn: = "arrow" if open else "arrow_collapsed"
+	var tn := "arrow" if open else "arrow_collapsed"
 	if has_theme_icon(tn, "Tree"):
 		return get_theme_icon(tn, "Tree")
 	return null
 
 
-
-
+## Icon for a row's "reveal in editor" button — an external/open-there glyph (it sits in
+## the row header, after the tool name). First editor icon that exists wins.
 func _locate_icon() -> Texture2D:
 	for n in ["ExternalLink", "Edit", "Tools"]:
 		if has_theme_icon(n, "EditorIcons"):
@@ -1071,23 +999,23 @@ func _locate_icon() -> Texture2D:
 	return null
 
 
-
-
+## One client row: the client's name with a ✓ once its config has been written (○ while it
+## is only detected). Installed-only, so the list stays short on a typical machine.
 func _make_client_row(client_name: String, configured: bool) -> Control:
-	var row: = HBoxContainer.new()
+	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", int(6 * _es))
 	row.tooltip_text = "%s — %s" % [client_name, "configured" if configured else "detected, not configured yet"]
 
-	var mark: = Label.new()
+	var mark := Label.new()
 	mark.text = "✓" if configured else "○"
 	mark.add_theme_font_size_override("font_size", int(12 * _es))
-	mark.add_theme_color_override("font_color", 
+	mark.add_theme_color_override("font_color",
 		_color("success_color", Color(0.3, 0.8, 0.4)) if configured else _dim())
 	mark.custom_minimum_size = Vector2(13 * _es, 0)
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	row.add_child(mark)
 
-	var nm: = Label.new()
+	var nm := Label.new()
 	nm.text = client_name
 	nm.add_theme_font_size_override("font_size", int(12 * _es))
 	if not configured:
@@ -1096,10 +1024,10 @@ func _make_client_row(client_name: String, configured: bool) -> Control:
 	return row
 
 
-
-
-func _flash(msg: String, ok: = true) -> void :
-	var accent: = _color("success_color", Color(0.3, 0.8, 0.4)) if ok else _color("error_color", Color(0.9, 0.3, 0.3))
+## Transient action feedback under the cards — an accent-tinted toast that fades/slides in,
+## holds, then fades out (see _animate_feedback). Outlives the 0.5 s status refresh.
+func _flash(msg: String, ok := true) -> void:
+	var accent := _color("success_color", Color(0.3, 0.8, 0.4)) if ok else _color("error_color", Color(0.9, 0.3, 0.3))
 	_fb_label.text = msg
 	_fb_label.add_theme_color_override("font_color", _color("font_color", Color(0.9, 0.9, 0.9)))
 	_fb_icon.text = "✓" if ok else "✗"
@@ -1111,13 +1039,13 @@ func _flash(msg: String, ok: = true) -> void :
 	_animate_feedback()
 
 
-
-
-func _animate_feedback() -> void :
-	var in_dur: = 0.16
-	var out_dur: = 0.5
-	var elapsed: = _fb_total - _feedback_left
-	var a: = 1.0
+## Drive the toast's fade + slide from the time left: ramp in (0.16 s), hold, ramp out
+## (0.5 s), smoothstep-eased. Per-frame from _process — no Tween (dependable in-editor).
+func _animate_feedback() -> void:
+	var in_dur := 0.16
+	var out_dur := 0.5
+	var elapsed := _fb_total - _feedback_left
+	var a := 1.0
 	if elapsed < in_dur:
 		a = elapsed / in_dur
 	elif _feedback_left < out_dur:
@@ -1128,10 +1056,10 @@ func _animate_feedback() -> void :
 	_fb_margin.add_theme_constant_override("margin_top", int(round(7.0 * _es * (1.0 - a))))
 
 
-
-
+## The toast background: an accent-tinted fill with a solid left stripe and rounded
+## corners — the same visual family as the activity row cards.
 func _toast_style(accent: Color) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(accent.r, accent.g, accent.b, 0.16)
 	sb.set_corner_radius_all(int(5 * _es))
 	sb.border_width_left = int(3 * _es)
@@ -1144,8 +1072,7 @@ func _toast_style(accent: Color) -> StyleBoxFlat:
 
 
 
-
-func _process(delta: float) -> void :
+func _process(delta: float) -> void:
 	if _shimmer != null and _effort_bar != null and _effort_bar.is_visible_in_tree():
 		if _shimmer.tick(delta, _eff_cur == MCPEffortScript.MAX_LEVEL):
 			_effort_bar.queue_redraw()
@@ -1161,14 +1088,16 @@ func _process(delta: float) -> void :
 		_refresh()
 
 
-func _refresh() -> void :
+func _refresh() -> void:
 	var running: bool = server != null and server.is_running()
 
-	var sc: = _color("success_color", Color(0.3, 0.8, 0.4)) if running else _dim()
+	var line := server_status_line(running, _port(), _requested_port(), _start_error())
+	var sc := _color("success_color", Color(0.3, 0.8, 0.4)) if running else (_color("warning_color", Color(0.9, 0.7, 0.2)) if bool(line["warn"]) else _dim())
 	_paint_dot(_status_dot, sc, true)
-	_status_text.text = "Running · port %d" % _port() if running else "Stopped"
-	_status_text.add_theme_color_override("font_color", 
-		_color("font_color", Color(0.9, 0.9, 0.9)) if running else _dim())
+	_status_text.text = str(line["text"])
+	_status_text.tooltip_text = str(line["tooltip"])
+	_status_text.add_theme_color_override("font_color",
+		_color("font_color", Color(0.9, 0.9, 0.9)) if running else (_color("warning_color", Color(0.9, 0.7, 0.2)) if bool(line["warn"]) else _dim()))
 
 	_toggle_btn.text = "Stop Server" if running else "Start Server"
 	_toggle_btn.icon = _eicon("Stop") if running else _eicon("Play")
@@ -1185,26 +1114,25 @@ func _refresh() -> void :
 		_clients_accum = 0.0
 		_refresh_clients()
 
-
 	if running != _was_running:
 		_was_running = running
 		_refresh_effort()
 
 
-
-
-func _refresh_clients() -> void :
+## A compact icon strip of installed clients (✓ badge = configured). Rebuilt only here,
+## on the 2 s detection tick — installed clients only, so a clean machine reads tidy.
+func _refresh_clients() -> void:
 	if _clients_list == null:
 		return
 	for ch in _clients_list.get_children():
 		ch.queue_free()
-	var installed: = 0
-	var configured: = 0
+	var installed := 0
+	var configured := 0
 	for c in MCPClientConfig.detect():
 		if not bool(c.get("installed", false)):
 			continue
 		installed += 1
-		var is_conf: = bool(c.get("configured", false))
+		var is_conf := bool(c.get("configured", false))
 		if is_conf:
 			configured += 1
 		_clients_list.add_child(_make_client_row(str(c.get("name", "?")), is_conf))
@@ -1215,9 +1143,9 @@ func _refresh_clients() -> void :
 	_clients_empty.text = "No MCP clients detected on this machine"
 
 
-
-
-func _refresh_client_line(running: bool) -> void :
+## The live connection line under Server: which client is actually talking and when it
+## last called. Authoritative (from initialize), unlike the Clients card's "configured".
+func _refresh_client_line(running: bool) -> void:
 	if _client_row == null:
 		return
 	if not running:
@@ -1227,70 +1155,112 @@ func _refresh_client_line(running: bool) -> void :
 	var cs: Dictionary = server.client_status() if server != null and server.has_method("client_status") else {}
 	var idle: int = int(cs.get("idle_ms", -1))
 	if idle < 0:
-
 		_wait_phase = (_wait_phase + 1) % 3
 		_paint_dot(_client_dot, _color("warning_color", Color(0.9, 0.7, 0.2)), false)
 		_client_label.add_theme_color_override("font_color", _dim())
 		_client_label.text = "waiting for a client to connect" + ".".repeat(_wait_phase + 1)
 		return
-
-	var who: = str(cs.get("name", ""))
+	var who := str(cs.get("name", ""))
 	if who.is_empty():
 		who = str(cs.get("ua", ""))
 	if who.is_empty():
 		who = "unknown client"
-	var ver: = str(cs.get("version", ""))
+	var ver := str(cs.get("version", ""))
 	_paint_dot(_client_dot, _color("success_color", Color(0.3, 0.8, 0.4)), true)
 	_client_label.add_theme_color_override("font_color", _color("font_color", Color(0.9, 0.9, 0.9)))
 	_client_label.text = "%s%s · %s" % [who, (" " + ver) if ver != "" else "", _ago(idle)]
 
 
-
+## Humanize a milliseconds-since-last-call into a short phrase.
 func _ago(ms: int) -> String:
 	if ms < 1500:
 		return "active now"
-	var s: = int(ms / 1000.0)
+	var s := int(ms / 1000.0)
 	if s < 60:
 		return "last call %ds ago" % s
-	var m: = int(s / 60.0)
+	var m := int(s / 60.0)
 	if m < 60:
 		return "last call %dm ago" % m
 	return "last call %dh ago" % int(m / 60.0)
 
 
 
-
-func _on_toggle_server() -> void :
+func _on_toggle_server() -> void:
 	if server == null:
 		return
 	if server.is_running():
 		server.stop_server()
 		_flash("Server stopped")
 	else:
-		server.start_server(MCPClientConfig.configured_port())
-		_flash("Server running on port %d" % _port())
+		var port := MCPClientConfig.configured_port()
+		if int(server.start_server(port, MCPServerScript.port_is_strict())) == OK:
+			_flash("Server running on port %d" % _port())
+		else:
+			_flash("Not serving: port %d is taken. The status line's tooltip says why." % port, false)
 	_refresh()
 
 
-func _on_copy_url() -> void :
+func _on_copy_url() -> void:
+	if _refuse_unserved():
+		return
 	DisplayServer.clipboard_set(MCPClientConfig.mcp_url(_port(), _auth_token()))
 	_flash("Endpoint URL copied ✓")
 
 
-func _on_copy() -> void :
+func _on_copy() -> void:
+	if _refuse_unserved():
+		return
 	DisplayServer.clipboard_set(MCPClientConfig.config_json(_port(), _auth_token()))
 	_flash("Client config copied ✓")
 
 
+## After a start that did not serve, the port this dock would hand out is another program's (1.17): a URL
+## or a config naming it sends a client there, where nothing refuses it. Copy URL, Copy config and Connect
+## say so instead. "" when there is nothing to refuse: serving, or never started (autostart off).
+static func unserved_refusal(running: bool, requested: int, start_error: String) -> String:
+	if running or start_error.is_empty():
+		return ""
+	return "Not serving: port %d belongs to another program, and a client sent there would act on it. Free the port and press Start, or restart the editor with another BECKETT_PORT (BECKETT_PORT_WALK=1 walks past a busy one)." % requested
+
+
+## unserved_refusal for this dock: true, with the reason flashed, when it must not hand out its port.
+func _refuse_unserved() -> bool:
+	var why := unserved_refusal(server != null and server.is_running(), _requested_port(), _start_error())
+	if not why.is_empty():
+		_flash(why, false)
+	return not why.is_empty()
+
+
+## A token change while this editor does not serve (1.17): the new token or the switch-off holds for this editor,
+## but no client config is rewritten, because the URL it would write names the port another program holds (Rotate
+## or Disable would otherwise send every detected client, global configs included, there). "" when the configs may be
+## rewritten; else the flash that says they were left alone, and why.
+static func token_change_held_back(head: String, running: bool, requested: int, start_error: String) -> String:
+	var why := unserved_refusal(running, requested, start_error)
+	if why.is_empty():
+		return ""
+	return "%s for this editor, and no client config was rewritten. %s" % [head, why]
+
+
+## token_change_held_back for this dock: true, with the reason flashed, when the configs are left as they are.
+func _configs_held_back(head: String) -> bool:
+	var why := token_change_held_back(head, server != null and server.is_running(), _requested_port(), _start_error())
+	if not why.is_empty():
+		_flash(why, false)
+	return not why.is_empty()
 
 
 
-
-
-
+## The endpoint as SHOWN. The token rides in the path, and the dock is on screen in every
+## screenshot, screen share and stream a user ever makes of their editor — printing the
+## secret there in full is a leak with no upside, since the way you actually use this row is
+## to click it and paste. Masked on screen, complete on the clipboard. After a start that did not serve, the
+## row names no URL: the port in it would be another program's (unserved_refusal).
 func _display_url() -> String:
-	var tok: = _auth_token()
-	var full: = MCPClientConfig.mcp_url(_port(), tok)
+	if not unserved_refusal(server != null and server.is_running(), _requested_port(), _start_error()).is_empty():
+		return "no endpoint: port %d is taken" % _requested_port()
+	var tok := _auth_token()
+	var full := MCPClientConfig.mcp_url(_port(), tok)
 	if tok.is_empty():
 		return full
 	return full.substr(0, full.length() - tok.length()) + "•".repeat(mini(tok.length(), 10))
@@ -1304,87 +1274,111 @@ func _auth_enabled() -> bool:
 	return _auth_token() != ""
 
 
-func _refresh_auth_row() -> void :
+func _refresh_auth_row() -> void:
 	if _auth_label == null:
 		return
-	var on: = _auth_enabled()
-
-
+	var on := _auth_enabled()
 	_auth_label.visible = not on
 	if not on:
 		_auth_label.text = "any local process on this machine can call the server"
 		_auth_label.add_theme_color_override("font_color", _color("warning_color", Color(0.9, 0.7, 0.2)))
-
 	_auth_btn.visible = on
-
-
 	if _auth_toggle != null:
 		_auth_toggle.set_state(on)
 
 
-func _on_auth_toggled(want_on: bool) -> void :
+func _on_auth_toggled(want_on: bool) -> void:
 	if want_on:
 		_auth_enable()
 	else:
 		_auth_disable()
 
 
-
-
-func _auth_enable() -> void :
+## Mint the first token, then immediately re-write every detected client config so nothing
+## starts 401ing with a stale URL.
+func _auth_enable() -> void:
 	if server == null or not server.has_method("rotate_auth_token"):
 		_refresh_auth_row()
 		return
 	var tok: String = server.rotate_auth_token()
 	if tok == "":
-
-
 		_flash("Could not write the token file (see editor log)", false)
 		_refresh_auth_row()
 		return
-	MCPClientConfig.ensure_all(_port(), tok)
 	_clients_accum = 999.0
-	_flash("Token auth enabled · client configs updated ✓")
+	if not _configs_held_back("Token auth enabled"):
+		_report_token_change("Token auth enabled", MCPClientConfig.ensure_all(_port(), tok), true)
 	_refresh()
 
 
-
-func _on_auth_rotate() -> void :
+## Re-key an existing token (the switch stays on).
+func _on_auth_rotate() -> void:
 	if server == null or not server.has_method("rotate_auth_token"):
 		return
 	var tok: String = server.rotate_auth_token()
 	if tok == "":
 		_flash("Could not write the token file (see editor log)", false)
 		return
-	MCPClientConfig.ensure_all(_port(), tok)
 	_clients_accum = 999.0
-	_flash("Token rotated · client configs updated ✓")
+	if not _configs_held_back("Token rotated"):
+		_report_token_change("Token rotated", MCPClientConfig.ensure_all(_port(), tok), true)
 	_refresh()
 
 
-
-func _auth_disable() -> void :
+## Turn auth off and strip the token from client-config URLs so the state stays in lockstep.
+func _auth_disable() -> void:
 	if server == null or not server.has_method("set_auth_disabled"):
 		_refresh_auth_row()
 		return
 	server.set_auth_disabled()
-	MCPClientConfig.ensure_all(_port(), "")
 	_clients_accum = 999.0
-	_flash("Token auth disabled")
+	if not _configs_held_back("Token auth disabled"):
+		_report_token_change("Token auth disabled", MCPClientConfig.ensure_all(_port(), ""), false)
 	_refresh()
-	_refresh()
 
 
+## Toast and log for a token change that re-wrote the client configs (enable, rotate, disable).
+func _report_token_change(head: String, results: Array, token_set: bool) -> void:
+	var summary := _token_summary(head, results, token_set)
+	for line in summary["log"]:
+		push_warning(str(line))
+	_flash(str(summary["text"]), bool(summary["ok"]))
 
-func _toggle_show_all() -> void :
+
+## What a token change tells the user, from the writers' results. The server switches to the new token
+## the moment it is minted, so a client whose config could NOT be rewritten (a symlinked file, a
+## read-only one, one held open) keeps the old URL, and from then on gets a 401 it never explains. The
+## old toast said "client configs updated" whatever the writers answered: this one names each client
+## that did not take the change, with the writer's own plain reason, and is an error toast. With the
+## token switched OFF the same failure is milder (the old URL still works, since nothing checks the
+## token any more) but it leaves a dead secret sitting in that file, so it is named too. Its own
+## function so the unit suite can read it.
+func _token_summary(head: String, results: Array, token_set: bool) -> Dictionary:
+	var failed: Array = []
+	var log_lines: Array = []
+	for r in results:
+		if bool(r.get("ok", false)):
+			continue
+		var who := str(r.get("name", "?"))
+		var why := str(r.get("error", "see the editor log"))
+		failed.append("%s (%s)" % [who, why])
+		log_lines.append("[beckett] %s config not updated after the token change: %s" % [who, why])
+	if failed.is_empty():
+		return {"text": "%s · client configs updated ✓" % head, "ok": true, "log": []}
+	var effect := "still carry the OLD token and will get a 401 until fixed" if token_set else "still carry the old token in their URL (it is switched off, so they keep working, but remove it)"
+	return {"text": "%s, but %d client config(s) %s: %s" % [head, failed.size(), effect, " · ".join(failed)], "ok": false, "log": log_lines}
+
+
+## Toggle the activity feed between the recent few and the whole ring (forces a rebuild).
+func _toggle_show_all() -> void:
 	_show_all = not _show_all
 	_audit_sig = ""
 	_refresh_activity()
 
 
-
-func _on_copy_all() -> void :
-	var txt: = _all_calls_text()
+## Copy every call in the audit ring (newest first) as one paste-friendly block.
+func _on_copy_all() -> void:
+	var txt := _all_calls_text()
 	if txt == "":
 		_flash("No calls to copy", false)
 		return
@@ -1397,31 +1391,55 @@ func _all_calls_text() -> String:
 	if server == null or not server.has_method("audit_log"):
 		return ""
 	var audit: Array = server.audit_log()
-	var lines: = PackedStringArray()
+	var lines := PackedStringArray()
 	for i in range(audit.size() - 1, -1, -1):
 		var e: Dictionary = audit[i]
-		var tool_name: = str(e.get("tool", "?"))
+		var tool_name := str(e.get("tool", "?"))
 		var tier: int = MCPEffortScript.tier_of(tool_name)
-		var tier_name: = str(MCPEffortScript.LEVELS.get(tier, {}).get("name", "L%d" % tier))
+		var tier_name := str(MCPEffortScript.LEVELS.get(tier, {}).get("name", "L%d" % tier))
 		lines.append(_call_summary(tool_name, tier, tier_name, e, bool(e.get("ok", true)), str(e.get("args", ""))))
 	return "\n\n".join(lines)
 
 
-
-func _on_connect_clients() -> void :
+## One button, every detected client: project configs + Claude Desktop's global file.
+func _on_connect_clients() -> void:
+	if _refuse_unserved():
+		return
 	var results: Array = MCPClientConfig.ensure_all(_port(), _auth_token())
 	if results.is_empty():
 		_flash("No MCP clients detected on this machine", false)
 		return
-	var parts: Array = []
-	var all_ok: = true
-	for r in results:
-		var ok: = bool(r.get("ok", false))
-		all_ok = all_ok and ok
-		parts.append("%s %s" % [str(r.get("name", "?")), str(r.get("action", "")) if ok else "FAILED"])
+	var summary := _connect_summary(results)
+	for line in summary["log"]:
+		push_warning(str(line))
 	_clients_accum = 999.0
-	_flash(" · ".join(parts) + (" ✓" if all_ok else ""), all_ok)
+	_flash(str(summary["text"]), bool(summary["ok"]))
 
+
+## The toast for a Connect press, from the writers' results, and the lines worth keeping in the
+## editor log. Its own function so the unit suite can read it. A refused or failed write says why, in
+## the plain words the writer chose (a symlinked config, a file held open): a bare FAILED leaves the
+## user nothing to act on. A config the writer could not read was moved aside before the rewrite
+## (JSON, never TOML), and the toast says where it went, because the file the client now reads has
+## only our entry in it. The toast is gone in a few seconds, so both also go to the log (the same
+## line the plugin writes at start-up).
+func _connect_summary(results: Array) -> Dictionary:
+	var parts: Array = []
+	var log_lines: Array = []
+	var all_ok := true
+	for r in results:
+		var ok := bool(r.get("ok", false))
+		all_ok = all_ok and ok
+		var who := str(r.get("name", "?"))
+		var shown := str(r.get("action", ""))
+		if not ok:
+			shown = "FAILED: " + str(r.get("error", "see the editor log"))
+			log_lines.append("[beckett] %s config not written: %s" % [who, str(r.get("error", "unknown error"))])
+		elif r.has("warning"):
+			shown += " (the old file is kept as %s)" % str(r.get("backup", "")).get_file()
+			log_lines.append("[beckett] %s config: %s" % [who, str(r["warning"])])
+		parts.append("%s %s" % [who, shown])
+	return {"text": " · ".join(parts) + (" ✓" if all_ok else ""), "ok": all_ok, "log": log_lines}
 
 
 
@@ -1445,66 +1463,70 @@ func _level_name(lvl: int) -> String:
 	return "L%d %s" % [lvl, str(MCPEffortScript.LEVELS.get(lvl, {}).get("name", ""))]
 
 
-
-
-func _set_effort_level(lvl: int) -> void :
+## Commit a new effort level: tell the server, refresh the read-out, and — when stepping up
+## into the top tier — restart the pixel spread so it plays from the thumb each time.
+func _set_effort_level(lvl: int) -> void:
 	lvl = clampi(lvl, 1, _max_effort())
 	if lvl == _eff_cur:
 		return
-	var going_up: = lvl > _eff_cur
+	var going_up := lvl > _eff_cur
 	_eff_cur = lvl
 	if _shimmer != null:
 		_shimmer.set_top(lvl == MCPEffortScript.MAX_LEVEL)
-	var notified: = 0
+	var notified := 0
 	if server != null and server.has_method("set_effort"):
 		notified = server.set_effort(lvl)
 	_refresh_effort()
 	_animate_effort_name(going_up)
 	if _effort_bar != null:
 		_effort_bar.queue_redraw()
+	_flash(_effort_flash_text(lvl, notified))
+
+
+## The toast after a dial change: what happened, then the one-line caveat for the client that
+## will not show it (EFFORT_DESKTOP_HINT). Its own function so the unit suite can read it.
+func _effort_flash_text(lvl: int, notified: int) -> String:
+	var head := "Effort set to %s - clients pick it up on next connect" % _level_name(lvl)
 	if notified > 0:
-		_flash("Effort set to %s — applied live (%d client stream%s notified)" % [_level_name(lvl), notified, "s" if notified > 1 else ""])
-	else:
-		_flash("Effort set to %s — clients pick it up on next connect" % _level_name(lvl))
+		head = "Effort set to %s - applied live (%d client stream%s notified)" % [_level_name(lvl), notified, "s" if notified > 1 else ""]
+	return head + "\n" + EFFORT_DESKTOP_HINT
 
 
-
-
-
-
-func _animate_effort_name(going_up: bool) -> void :
+## Fade + slide the tier name on a level change: it rises into place when stepping up and
+## drops in when stepping down. Deferred one frame so the VBox settles the new text at its
+## resting spot first; we then animate from an offset the container won't re-sort mid-tween.
+## A generation counter cancels a stale animation if the level moves again before it finishes.
+func _animate_effort_name(going_up: bool) -> void:
 	if _effort_name == null:
 		return
 	_eff_name_anim_gen += 1
-	var gen: = _eff_name_anim_gen
+	var gen := _eff_name_anim_gen
 	if _eff_name_tween != null and _eff_name_tween.is_valid():
 		_eff_name_tween.kill()
 	await get_tree().process_frame
 	if _effort_name == null or gen != _eff_name_anim_gen:
 		return
-	var base_y: = _effort_name.position.y
-	var dy: = 9.0 * _es
-	_effort_name.position.y = base_y + (dy if going_up else - dy)
+	var base_y := _effort_name.position.y
+	var dy := 9.0 * _es
+	_effort_name.position.y = base_y + (dy if going_up else -dy)
 	_effort_name.modulate.a = 0.0
-
-
 	_eff_name_tween = create_tween().set_parallel(true)
 	_eff_name_tween.tween_property(_effort_name, "position:y", base_y, 0.34).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	_eff_name_tween.tween_property(_effort_name, "modulate:a", 1.0, 0.22)
 
 
-func _on_effort_bar_resized() -> void :
+func _on_effort_bar_resized() -> void:
 	if _shimmer != null:
 		_shimmer.invalidate()
 	if _effort_bar != null:
 		_effort_bar.queue_redraw()
 
 
-
-func _on_effort_bar_input(ev: InputEvent) -> void :
+## Click/drag anywhere to snap to the nearest tier; arrows step. Grabs focus so the keys land.
+func _on_effort_bar_input(ev: InputEvent) -> void:
 	if _effort_bar == null:
 		return
-	var levels: = _max_effort()
+	var levels := _max_effort()
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		_effort_bar.grab_focus()
 		_set_effort_level(_eff_level_at(ev.position.x, levels))
@@ -1517,17 +1539,17 @@ func _on_effort_bar_input(ev: InputEvent) -> void :
 			_set_effort_level(maxi(1, _eff_cur - 1))
 
 
-
+## The tier whose stop sits nearest the given x (stops are flush to both edges).
 func _eff_level_at(x: float, levels: int) -> int:
-	var w: = _effort_bar.size.x
+	var w := _effort_bar.size.x
 	if w <= 1.0 or levels <= 1:
 		return 1
-	var tw: = 22.0 * _es
-	var best: = 1
-	var bd: = INF
+	var tw := 22.0 * _es
+	var best := 1
+	var bd := INF
 	for i in levels:
-		var cx: = lerpf(tw * 0.5, w - tw * 0.5, float(i) / float(levels - 1))
-		var d: = absf(cx - x)
+		var cx := lerpf(tw * 0.5, w - tw * 0.5, float(i) / float(levels - 1))
+		var d := absf(cx - x)
 		if d < bd:
 			bd = d
 			best = i + 1
@@ -1535,70 +1557,65 @@ func _eff_level_at(x: float, levels: int) -> int:
 
 
 
-
-
+## A flat rounded fill — the building block for the track, neutral fill, and thumb.
 func _eff_box(col: Color, radius: float) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = col
 	sb.set_corner_radius_all(int(radius))
 	return sb
 
 
-
-
-
-func _draw_effort_bar() -> void :
-	var bar: = _effort_bar
+## Draw the whole bar: sunken track, the neutral fill + ticks (full-width at the top tier),
+## the violet pixel field layered over them (easing in/out around the top tier), then the
+## flush thumb. Wired to the bar's `draw` signal.
+func _draw_effort_bar() -> void:
+	var bar := _effort_bar
 	if bar == null:
 		return
-	var w: = bar.size.x
-	var h: = bar.size.y
+	var w := bar.size.x
+	var h := bar.size.y
 	if w <= 1.0:
 		return
-	var levels: = _max_effort()
-	var tw: = 22.0 * _es
-	var track_h: = 10.0 * _es
-	var track_y: = (h - track_h) * 0.5
-	var on_top: = _eff_cur == MCPEffortScript.MAX_LEVEL
+	var levels := _max_effort()
+	var tw := 22.0 * _es
+	var track_h := 10.0 * _es
+	var track_y := (h - track_h) * 0.5
+	var on_top := _eff_cur == MCPEffortScript.MAX_LEVEL
 
-	var centers: = PackedFloat32Array()
+	var centers := PackedFloat32Array()
 	for i in levels:
-		var f: = 0.0 if levels <= 1 else float(i) / float(levels - 1)
+		var f := 0.0 if levels <= 1 else float(i) / float(levels - 1)
 		centers.append(lerpf(tw * 0.5, w - tw * 0.5, f))
 	var cur_x: float = centers[clampi(_eff_cur - 1, 0, levels - 1)]
-	var fc: = _color("font_color", Color(0.92, 0.92, 0.95))
+	var fc := _color("font_color", Color(0.92, 0.92, 0.95))
 
 	bar.draw_style_box(_eff_box(Color(0, 0, 0, 0.28), track_h * 0.5), Rect2(0, track_y, w, track_h))
 
-
-
-	var fill_w: = w if on_top else maxf(cur_x, track_h)
-	bar.draw_style_box(_eff_box(Color(fc.r, fc.g, fc.b, 0.3), track_h * 0.5), Rect2(0, track_y, fill_w, track_h))
+	var fill_w := w if on_top else maxf(cur_x, track_h)
+	bar.draw_style_box(_eff_box(Color(fc.r, fc.g, fc.b, 0.30), track_h * 0.5), Rect2(0, track_y, fill_w, track_h))
 	for i in levels:
 		if i == _eff_cur - 1:
 			continue
 		bar.draw_circle(Vector2(centers[i], h * 0.5), 1.5 * _es, Color(fc.r, fc.g, fc.b, 0.45))
 
-
-
 	if _shimmer != null and _shimmer.needs_draw():
 		_shimmer.draw(bar, w, track_y, track_h, cur_x, _es, on_top)
 
-	var thumb: = Rect2(cur_x - tw * 0.5, 0.0, tw, h)
+	var thumb := Rect2(cur_x - tw * 0.5, 0.0, tw, h)
 	bar.draw_style_box(_eff_box(fc, 5.0 * _es), thumb)
 
 
-
-
-func _refresh_effort() -> void :
+## Live read-out: the tier name + tagline (violet at the absolute top), its real tool count
+## and rough tools/list token cost, the active tick label, and the folded active-tools list.
+func _refresh_effort() -> void:
 	if _effort_name == null:
 		return
 	var lvl: int = _cur_effort()
 	_eff_cur = clampi(lvl, 1, _max_effort())
 	var info: Dictionary = MCPEffortScript.LEVELS.get(_eff_cur, {})
-	var is_top: = _eff_cur == MCPEffortScript.MAX_LEVEL
-	var violet: = Color(0.66, 0.52, 1.0)
-	var accent: = _color("accent_color", Color(0.4, 0.6, 1.0))
+	var is_top := _eff_cur == MCPEffortScript.MAX_LEVEL
+	var violet := Color(0.66, 0.52, 1.0)
+	var accent := _color("accent_color", Color(0.4, 0.6, 1.0))
 
 	_effort_name.text = str(info.get("name", "?"))
 	_effort_name.add_theme_color_override("font_color", violet if is_top else accent)
@@ -1610,9 +1627,9 @@ func _refresh_effort() -> void :
 	_update_tier_stats()
 
 	if _effort_tick_row != null:
-		var kids: = _effort_tick_row.get_children()
+		var kids := _effort_tick_row.get_children()
 		for i in kids.size():
-			var lab: = kids[i] as Label
+			var lab := kids[i] as Label
 			if lab == null:
 				continue
 			if (i + 1) == _eff_cur:
@@ -1625,11 +1642,11 @@ func _refresh_effort() -> void :
 		_effort_bar.queue_redraw()
 
 
-
-
-
-
-func _refresh_effort_tools(lvl: int) -> void :
+## Fill the folded list with the tool names ACTIVE at this tier — every tool from level 1
+## up through `lvl` (cumulative), matching the "N tools" count on the tier-stats line.
+## Each row is an EffortToolRow so hovering shows a rich tooltip: the tool name, its
+## effort tier (colour-coded), and the full, wrapped description.
+func _refresh_effort_tools(lvl: int) -> void:
 	if _effort_tools_body == null:
 		return
 	for c in _effort_tools_body.get_children():
@@ -1637,36 +1654,30 @@ func _refresh_effort_tools(lvl: int) -> void :
 	var mono: Font = get_theme_font("source", "EditorFonts") if has_theme_font("source", "EditorFonts") else null
 	for tier in range(1, lvl + 1):
 		var tools_at: Array = MCPEffortScript.adds_at(tier)
-
-
-
 		if server != null and server.registry != null:
-			tools_at = tools_at.filter( func(t): return server.registry.has(str(t)))
+			tools_at = tools_at.filter(func(t): return server.registry.has(str(t)))
 		if tools_at.is_empty():
 			continue
-		var tier_name: = str(MCPEffortScript.LEVELS.get(tier, {}).get("name", "L%d" % tier))
-		var tcol: = _row_accent(true, tier)
-
+		var tier_name := str(MCPEffortScript.LEVELS.get(tier, {}).get("name", "L%d" % tier))
+		var tcol := _row_accent(true, tier)
 
 		if _effort_tools_body.get_child_count() > 0:
-			var gap: = Control.new()
+			var gap := Control.new()
 			gap.custom_minimum_size.y = 6 * _es
 			gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_effort_tools_body.add_child(gap)
 		_effort_tools_body.add_child(_tier_header(tier_name, tcol))
 
 		for tn in tools_at:
-			var tname: = str(tn)
-			var desc: = _tool_desc(tname)
+			var tname := str(tn)
+			var desc := _tool_desc(tname)
 			var on: bool = server == null or server.is_tool_enabled(tname)
 
-			var rowbox: = HBoxContainer.new()
+			var rowbox := HBoxContainer.new()
 			rowbox.mouse_filter = Control.MOUSE_FILTER_PASS
 			rowbox.add_theme_constant_override("separation", int(6 * _es))
 
-
-
-			var sw: = ToolSwitch.new()
+			var sw := ToolSwitch.new()
 			sw.on = on
 			sw.es = _es
 			sw.custom_minimum_size = Vector2(14 * _es, 14 * _es)
@@ -1675,7 +1686,7 @@ func _refresh_effort_tools(lvl: int) -> void :
 			sw.tooltip_text = "Show / hide this tool from the MCP client"
 			rowbox.add_child(sw)
 
-			var row: = EffortToolRow.new()
+			var row := EffortToolRow.new()
 			row.text = tname
 			row.tool_name = tname
 			row.tier_head = "%s · L%d" % [tier_name, tier]
@@ -1683,8 +1694,6 @@ func _refresh_effort_tools(lvl: int) -> void :
 			row.desc = desc
 			row.es = _es
 			row.mono = mono
-
-
 			row.tooltip_text = ("%s\n%s" % [row.tier_head, desc]) if desc != "" else row.tier_head
 			row.mouse_filter = Control.MOUSE_FILTER_PASS
 			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1694,8 +1703,7 @@ func _refresh_effort_tools(lvl: int) -> void :
 			row.set_enabled_look(on)
 			rowbox.add_child(row)
 
-
-			var kind: = _tool_kind(tname)
+			var kind := _tool_kind(tname)
 			if not kind.is_empty():
 				rowbox.add_child(_type_badge(kind))
 
@@ -1705,26 +1713,26 @@ func _refresh_effort_tools(lvl: int) -> void :
 	call_deferred("_fit_effort_tools_scroll")
 
 
-
+## The tool's full purpose line, straight from the registry (empty when the server isn't up yet).
 func _tool_desc(tool_name: String) -> String:
 	if server != null and server.registry != null:
 		return str(server.registry.get_tool(tool_name).get("description", "")).strip_edges()
 	return ""
 
 
-
-
+## A divider that opens an effort zone in the tools list: the tier name (uppercase, in its
+## accent colour) plus a rule across the rest of the row.
 func _tier_header(tier_name: String, tcol: Color) -> Control:
-	var hb: = HBoxContainer.new()
+	var hb := HBoxContainer.new()
 	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_theme_constant_override("separation", int(6 * _es))
-	var lab: = Label.new()
+	var lab := Label.new()
 	lab.text = tier_name
 	lab.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lab.add_theme_font_size_override("font_size", int(9 * _es))
 	lab.add_theme_color_override("font_color", tcol)
 	hb.add_child(lab)
-	var rule: = HSeparator.new()
+	var rule := HSeparator.new()
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rule.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rule.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1732,9 +1740,9 @@ func _tier_header(tier_name: String, tcol: Color) -> Control:
 	return hb
 
 
-
-
-
+## The tool's mutation class for its row badge, straight from the registry annotation flags
+## (the same readonly/destructive flags that drive the MCP hints + the destructive-confirm
+## gate): Read-only, Destructive, or plain Write. Empty when the server isn't up.
 func _tool_kind(tool_name: String) -> Dictionary:
 	if server == null or server.registry == null:
 		return {}
@@ -1742,28 +1750,28 @@ func _tool_kind(tool_name: String) -> Dictionary:
 	if t.is_empty():
 		return {}
 	if bool(t.get("destructive", false)):
-		return {"label": "Destructive", "color": Color(0.9, 0.42, 0.42)}
+		return {"label": "Destructive", "color": Color(0.90, 0.42, 0.42)}
 	if bool(t.get("readonly", false)):
 		return {"label": "Read-only", "color": Color(0.46, 0.77, 0.53)}
-	return {"label": "Write", "color": Color(0.93, 0.73, 0.4)}
+	return {"label": "Write", "color": Color(0.93, 0.73, 0.40)}
 
 
-
-
+## A small colour-coded tag for a tool's mutation class (sits at the row's right edge). Its own
+## tight stylebox — the shared _pill_style is too padded/round and looks bulky around tiny text.
 func _type_badge(kind: Dictionary) -> Control:
 	var c: Color = kind["color"]
-	var sb: = StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(c.r, c.g, c.b, 0.14)
 	sb.set_corner_radius_all(int(3 * _es))
 	sb.content_margin_left = 5 * _es
 	sb.content_margin_right = 5 * _es
 	sb.content_margin_top = 1 * _es
 	sb.content_margin_bottom = 1 * _es
-	var pc: = PanelContainer.new()
+	var pc := PanelContainer.new()
 	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	pc.add_theme_stylebox_override("panel", sb)
-	var l: = Label.new()
+	var l := Label.new()
 	l.text = str(kind["label"])
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("font_size", int(8 * _es))
@@ -1772,10 +1780,10 @@ func _type_badge(kind: Dictionary) -> Control:
 	return pc
 
 
-
-
-
-func _on_tool_toggled(pressed: bool, tool_name: String, row: EffortToolRow) -> void :
+## One tool switched on/off from its row checkbox. The server persists it and pushes
+## tools/list_changed; here we just restyle that row and refresh the header/stats counts —
+## no list rebuild, so the scroll position is kept.
+func _on_tool_toggled(pressed: bool, tool_name: String, row: EffortToolRow) -> void:
 	if server != null:
 		server.set_tool_enabled(tool_name, pressed)
 	row.set_enabled_look(pressed)
@@ -1783,21 +1791,21 @@ func _on_tool_toggled(pressed: bool, tool_name: String, row: EffortToolRow) -> v
 	_update_tier_stats()
 
 
-
-func _on_tools_reset() -> void :
+## The header "Reset": switch every tool back on, then rebuild the rows to clear their look.
+func _on_tools_reset() -> void:
 	if server != null:
 		server.enable_all_tools()
 	_refresh_effort_tools(_eff_cur)
 	_update_tier_stats()
 
 
-
-
-func _update_tool_counts() -> void :
+## Header "on / total" count + Reset visibility, recomputed from the live switch state. Shows
+## the count only when something is off (an all-on list stays uncluttered).
+func _update_tool_counts() -> void:
 	if _effort_tools_count == null:
 		return
-	var total: = 0
-	var on: = 0
+	var total := 0
+	var on := 0
 	for tier in range(1, _eff_cur + 1):
 		for tn in MCPEffortScript.adds_at(tier):
 			if server != null and server.registry != null and not server.registry.has(str(tn)):
@@ -1810,48 +1818,42 @@ func _update_tool_counts() -> void :
 		_effort_tools_reset.visible = on < total
 
 
-
-
-
-
-func _update_tier_stats() -> void :
+## The tier-stats line: how many tools the agent actually sees now (effort tier minus the off
+## switches) and a rough tools/list token cost. Below this build's ceiling it adds a second line
+## naming what the cap is saving, so the trade-off is legible at the dial that makes it. Shared
+## by _refresh_effort and a toggle.
+func _update_tier_stats() -> void:
 	if _tier_stats == null:
 		return
-	var tools: = 0
-	var est_tokens: = 0
-	var saved: = 0
-	var ceiling: = _max_effort()
+	var tools := 0
+	var est_tokens := 0
+	var saved := 0
+	var ceiling := _max_effort()
 	if server != null and server.registry != null:
 		var specs: Array = server.effective_specs(_eff_cur)
 		tools = specs.size()
 		est_tokens = _spec_tokens(specs)
-
-
 		if _eff_cur < ceiling:
 			saved = _spec_tokens(server.effective_specs(ceiling)) - est_tokens
 	_tier_stats.text = "%d tools · ~%s tok" % [tools, _fmt_k(est_tokens)]
 	if saved > 0:
-
-
-
-
-		var top: = str(MCPEffortScript.LEVELS.get(ceiling, {}).get("name", "L%d" % ceiling))
+		var top := str(MCPEffortScript.LEVELS.get(ceiling, {}).get("name", "L%d" % ceiling))
 		_tier_stats.text += "\n-%s vs %s" % [_fmt_k(saved), top]
 
 
-
-
-
+## Rough model cost of a tools/list payload: UTF-8 BYTES over ~4 bytes/token. Bytes, not
+## String.length() — the descriptions carry ~100 non-ASCII characters that code-point counting
+## under-reports, and doctor's context block counts the same way, so the two can never disagree.
 func _spec_tokens(specs: Array) -> int:
 	return int(JSON.stringify(specs).to_utf8_buffer().size() / 4.0)
 
 
-
-
-func _fit_effort_tools_scroll() -> void :
+## Cap the active-tools list height; it grows to fit a short tier and scrolls past the cap
+## (the Max tier lists every tool, which would otherwise run off the dock).
+func _fit_effort_tools_scroll() -> void:
 	if _effort_tools_scroll == null or _effort_tools_body == null:
 		return
-	var h: = _effort_tools_body.get_combined_minimum_size().y
+	var h := _effort_tools_body.get_combined_minimum_size().y
 	_effort_tools_scroll.custom_minimum_size.y = minf(h, 200.0 * _es)
 
 
@@ -1859,46 +1861,83 @@ func _fmt_k(n: int) -> String:
 	return ("%.1fk" % (n / 1000.0)) if n >= 1000 else str(n)
 
 
+## The release number for the tagline, or "" (no "v..." shown) when plugin.cfg cannot be read.
 func _plugin_version() -> String:
-	var cf: = ConfigFile.new()
-	if cf.load("res://addons/beckett/plugin.cfg") == OK:
-		return str(cf.get_value("plugin", "version", ""))
-	return ""
+	var v: String = MCPVersionScript.current()
+	return "" if v == MCPVersionScript.UNKNOWN else v
 
 
+## The masthead tagline: the plain release number. The exact build and where it came from are its tooltip
+## (TaglineLabel below).
+func _tagline_text() -> String:
+	var ver := _plugin_version()
+	return "MCP for Godot" + (" · v" + ver if ver != "" else "")
 
 
+## The tagline's Label, whose tooltip (version.gd describe: the build and where this tree came from) is worked
+## out when someone hovers it rather than while the dock is built: the build's fingerprint reads every addon
+## file once (60 to 110 ms measured), and the dock is built while the editor starts up. Kept after that.
+class TaglineLabel extends Label:
+	const Version := preload("res://addons/beckett/core/version.gd")
+
+	func _get_tooltip(_at_position: Vector2) -> String:
+		return Version.describe()
 
 
+## The server line under the masthead: {text, tooltip, warn}. Kept short on purpose (the label sets the
+## dock's minimum width), with the reason in the tooltip: a walked port, or why a start did not serve.
+static func server_status_line(running: bool, port: int, requested: int, start_error: String) -> Dictionary:
+	if running:
+		var tip := ""
+		if requested > 0 and requested != port:
+			tip = "Port %d was busy, so this editor serves on %d. The client configs Beckett writes at editor start follow the live port (Connect Detected Clients rewrites them), and res://.beckett/endpoint.json names it." % [requested, port]
+		return {"text": "Running · port %d" % port, "tooltip": tip, "warn": false}
+	if not start_error.is_empty():
+		return {"text": "Not serving · port %d taken" % requested, "tooltip": start_error, "warn": true}
+	return {"text": "Stopped", "tooltip": "", "warn": false}
+
+
+func _requested_port() -> int:
+	return int(server.requested_port()) if server != null and server.has_method("requested_port") else 0
+
+
+func _start_error() -> String:
+	return str(server.last_start_error()) if server != null and server.has_method("last_start_error") else ""
+
+
+## Running: the port actually BOUND (start_server may have walked past a busy one). Stopped:
+## the port we would ask for. Never the bare default — this feeds the copy-URL/copy-config
+## buttons AND the client-config writers, which would otherwise hand out (and write) 8770 for
+## a project configured to 8772.
 func _port() -> int:
 	if server != null and server.is_running():
 		return server.http.port
 	return MCPClientConfig.configured_port()
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+## One row in the "Active tools" list. It supplies its OWN tooltip because the editor's default
+## tooltip neither wraps a long description nor lets us colour the effort tier — Godot calls
+## _make_custom_tooltip on hover (tooltip_text is set, so it fires) and shows the returned control
+## inside the editor's themed tooltip panel. Fields are populated by _refresh_effort_tools.
+## A compact, monochrome on/off switch for a tool row. Custom-drawn so it stays black-and-white
+## and theme-neutral (the editor CheckBox clashed) and can be sized down. Emits `switched(on)`.
+## Pill switch for token auth (v1.12). Custom-drawn rather than a CheckButton so it speaks
+## the dock's own visual language (cf. the effort bar and ToolSwitch) instead of the editor's
+## default widget, and so the ON state can carry the security colour: the whole point is that
+## someone glancing at the dock can tell whether the server is protected without reading.
+## Deliberately animated — the knob travelling is what makes it read as a state you changed
+## rather than a button you clicked.
 class AuthToggle extends Control:
 	signal toggled_to(on: bool)
 
-	var on: = false
-	var es: = 1.0
-	var on_color: = Color(0.3, 0.8, 0.4)
-	var _t: = 0.0
-	var _hover: = false
-	var _held: = false
+	var on := false
+	var es := 1.0
+	var on_color := Color(0.3, 0.8, 0.4)
+	var _t := 0.0
+	var _hover := false
+	var _held := false
 
-	func setup(p_on: bool, p_es: float, p_on_color: Color) -> void :
+	func setup(p_on: bool, p_es: float, p_on_color: Color) -> void:
 		on = p_on
 		es = p_es
 		on_color = p_on_color
@@ -1907,16 +1946,16 @@ class AuthToggle extends Control:
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		queue_redraw()
 
-
-
-	func set_state(p_on: bool) -> void :
+	## Reflect state changed from OUTSIDE the dock without re-emitting (env var, doctor,
+	## another editor). A switch that fires its own action while syncing would loop.
+	func set_state(p_on: bool) -> void:
 		if p_on == on:
 			return
 		on = p_on
 		set_process(true)
 		queue_redraw()
 
-	func _gui_input(ev: InputEvent) -> void :
+	func _gui_input(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			if ev.pressed:
 				_held = true
@@ -1929,7 +1968,7 @@ class AuthToggle extends Control:
 				queue_redraw()
 			accept_event()
 
-	func _notification(what: int) -> void :
+	func _notification(what: int) -> void:
 		if what == NOTIFICATION_MOUSE_ENTER:
 			_hover = true
 			queue_redraw()
@@ -1938,61 +1977,61 @@ class AuthToggle extends Control:
 			_held = false
 			queue_redraw()
 
-	func _process(delta: float) -> void :
-		var target: = 1.0 if on else 0.0
+	func _process(delta: float) -> void:
+		var target := 1.0 if on else 0.0
 		_t = move_toward(_t, target, delta * 7.0)
 		queue_redraw()
 		if is_equal_approx(_t, target):
 			_t = target
 			set_process(false)
 
-	func _draw() -> void :
+	func _draw() -> void:
 		var h: float = minf(size.y, 18.0 * es)
 		var w: float = size.x
 		var y: float = (size.y - h) * 0.5
 		var ease_t: float = _t * _t * (3.0 - 2.0 * _t)
 
-		var track: = StyleBoxFlat.new()
+		var track := StyleBoxFlat.new()
 		track.set_corner_radius_all(int(h * 0.5))
-		var off_bg: = Color(1, 1, 1, 0.16 if _hover else 0.1)
-		var on_bg: = Color(on_color.r, on_color.g, on_color.b, 0.62 if _hover else 0.52)
+		var off_bg := Color(1, 1, 1, 0.16 if _hover else 0.10)
+		var on_bg := Color(on_color.r, on_color.g, on_color.b, 0.62 if _hover else 0.52)
 		track.bg_color = off_bg.lerp(on_bg, ease_t)
-		track.border_color = Color(1, 1, 1, 0.2).lerp(Color(on_color.r, on_color.g, on_color.b, 0.95), ease_t)
+		track.border_color = Color(1, 1, 1, 0.20).lerp(Color(on_color.r, on_color.g, on_color.b, 0.95), ease_t)
 		track.set_border_width_all(int(maxf(1.0 * es, 1.0)))
 		draw_style_box(track, Rect2(0, y, w, h))
 
 		var pad: float = 2.5 * es
 		var kr: float = (h - pad * 2.0) * 0.5
 		var kx: float = lerpf(pad + kr, w - pad - kr, ease_t)
-		var kc: = Color(0.86, 0.87, 0.9).lerp(Color(1, 1, 1), ease_t)
+		var kc := Color(0.86, 0.87, 0.90).lerp(Color(1, 1, 1), ease_t)
 		draw_circle(Vector2(kx, y + h * 0.5), kr * (0.86 if _held else 1.0), kc)
 
 
 class ToolSwitch extends Control:
 	signal switched(on: bool)
-	var on: = true
-	var es: = 1.0
+	var on := true
+	var es := 1.0
 
-	func _gui_input(ev: InputEvent) -> void :
+	func _gui_input(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			on = not on
 			queue_redraw()
 			switched.emit(on)
 			accept_event()
 
-	func _draw() -> void :
-		var s: = minf(size.x, size.y)
-		var r: = Rect2((size - Vector2(s, s)) * 0.5, Vector2(s, s))
-		var box: = StyleBoxFlat.new()
+	func _draw() -> void:
+		var s := minf(size.x, size.y)
+		var r := Rect2((size - Vector2(s, s)) * 0.5, Vector2(s, s))
+		var box := StyleBoxFlat.new()
 		box.set_corner_radius_all(int(3 * es))
 		if on:
-			box.bg_color = Color(0.92, 0.92, 0.94, 0.9)
+			box.bg_color = Color(0.92, 0.92, 0.94, 0.90)
 			draw_style_box(box, r)
-			var p: = r.position
-			var check: = PackedVector2Array([
-				p + Vector2(s * 0.26, s * 0.52), 
-				p + Vector2(s * 0.43, s * 0.7), 
-				p + Vector2(s * 0.74, s * 0.3), 
+			var p := r.position
+			var check := PackedVector2Array([
+				p + Vector2(s * 0.26, s * 0.52),
+				p + Vector2(s * 0.43, s * 0.70),
+				p + Vector2(s * 0.74, s * 0.30),
 			])
 			draw_polyline(check, Color(0.12, 0.12, 0.14), maxf(1.6 * es, 1.0), true)
 		else:
@@ -2003,36 +2042,35 @@ class ToolSwitch extends Control:
 
 
 class EffortToolRow extends Label:
-	var tool_name: = ""
-	var tier_head: = ""
-	var tier_color: = Color.WHITE
-	var desc: = ""
-	var es: = 1.0
+	var tool_name := ""
+	var tier_head := ""
+	var tier_color := Color.WHITE
+	var desc := ""
+	var es := 1.0
 	var mono: Font
-	var enabled: = true
+	var enabled := true
 
-
-	func set_enabled_look(on: bool) -> void :
+	## Dim the name when the tool is switched off, so the list reads on/off at a glance.
+	func set_enabled_look(on: bool) -> void:
 		enabled = on
-		var base: = Color(0.84, 0.85, 0.9)
+		var base := Color(0.84, 0.85, 0.90)
 		add_theme_color_override("font_color", base if on else Color(base.r, base.g, base.b, 0.38))
 
 	func _make_custom_tooltip(_for_text: String) -> Object:
-		var col: = VBoxContainer.new()
+		var col := VBoxContainer.new()
 		col.add_theme_constant_override("separation", int(5 * es))
 
-
-		var header: = HBoxContainer.new()
+		var header := HBoxContainer.new()
 		header.add_theme_constant_override("separation", int(14 * es))
 		col.add_child(header)
-		var name_lbl: = Label.new()
+		var name_lbl := Label.new()
 		name_lbl.text = tool_name
 		name_lbl.add_theme_font_size_override("font_size", int(12 * es))
 		name_lbl.add_theme_color_override("font_color", Color(0.96, 0.96, 0.98))
 		if mono != null:
 			name_lbl.add_theme_font_override("font", mono)
 		header.add_child(name_lbl)
-		var tier_lbl: = Label.new()
+		var tier_lbl := Label.new()
 		tier_lbl.text = tier_head
 		tier_lbl.add_theme_font_size_override("font_size", int(10 * es))
 		tier_lbl.add_theme_color_override("font_color", tier_color)
@@ -2041,13 +2079,12 @@ class EffortToolRow extends Label:
 		tier_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		header.add_child(tier_lbl)
 
-
 		if desc != "":
-			var body: = Label.new()
+			var body := Label.new()
 			body.text = desc
 			body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			body.custom_minimum_size.x = 340.0 * es
 			body.add_theme_font_size_override("font_size", int(11 * es))
-			body.add_theme_color_override("font_color", Color(0.8, 0.82, 0.88))
+			body.add_theme_color_override("font_color", Color(0.80, 0.82, 0.88))
 			col.add_child(body)
 		return col

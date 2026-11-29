@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "godot-gdscript-mastery": {
+      "source": "thedivergentai/Game-Dev-Agentic-Skills",
+      "commit": "db004d74c40686ca2f7a35fe067b119a9cda593e",
+      "sourceType": "github",
+      "skillPath": "skills/godot-gdscript-mastery/SKILL.md",
+      "computedHash": "7eb22d05e74b9db4e85e22de06a9fc69e37b7729a6ce374a4675550fa9270665"
+    }
+  }
+}

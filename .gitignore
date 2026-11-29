@@ -16,3 +16,4 @@ gdre_export.log
 *.so
 *.dylib
 *.TMP
+.mcp.json

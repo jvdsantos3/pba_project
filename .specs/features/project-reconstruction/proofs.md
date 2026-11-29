@@ -1,9 +1,9 @@
 # project-reconstruction proofs
 
-**HEAD**: afc2cc1
-**Tree**: dirty - addons/webrtc_native/lib/
+**HEAD**: eff9147
+**Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 19 pass, 1 fail
+**Result**: 20 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 | C3 | `bash tools/checks/check_recovery.sh species` | pass |
 | C4 | `bash tools/checks/check_report.sh unconverted` | pass |
 | C5 | `bash tools/checks/check_recovery.sh nonempty` | pass |
-| C6 | `bash tools/checks/check_import.sh` | **fail** |
+| C6 | `bash tools/checks/check_import.sh` | pass |
 | C7 | `bash tools/checks/check_scripts.sh parse` | pass |
 | C8 | `bash tools/checks/check_scripts.sh listed` | pass |
 | C9 | `bash tools/checks/check_report.sh version` | pass |
@@ -60,14 +60,10 @@ PASS unconverted: report lists every unconverted file (1)
 PASS nonempty: refused and wrote nothing
 ```
 
-`bash tools/checks/check_import.sh` - exit 1
+`bash tools/checks/check_import.sh` - exit 0
 
 ```
-FAIL import: exit=0 errors=4 (log: /tmp/tmp.wf5hSCrw5k)
-      1 ERROR: Failed to open 'C:/dev/pba_project/addons/webrtc_native/lib/~libwebrtc_native.windows.template_debug.x86_64.dll'.
-      1 ERROR: Error loading extension: 'res://addons/webrtc_native/webrtc_native.gdextension'.
-      1 ERROR: Error copying library: C:/dev/pba_project/addons/webrtc_native/lib/libwebrtc_native.windows.template_debug.x86_64.dll
-      1 ERROR: Can't open GDExtension dynamic library: 'res://addons/webrtc_native/webrtc_native.gdextension'.
+PASS import: exit 0, 0 ERROR lines
 ```
 
 `bash tools/checks/check_scripts.sh parse` - exit 0
