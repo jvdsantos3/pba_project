@@ -33,6 +33,6 @@
 
 | Finding | Evidence | Fix | Closed |
 | --- | --- | --- | --- |
-| C18 asserted only text markers, not behaviour | `check_privacy.sh` network grepped for strings | add `network_harness.tscn` that calls `Net.host/join` and the offline services and asserts the answers | the commit that adds `tools/checks/network_harness.gd`; C18 proves it |
-| The history held the original `data/analytics.json` with a token, a key and a personal endpoint | found while applying T10 | `git filter-branch` replaced the file with `{}` in every commit, reflog expired, `git log -S jetson-xavier` is empty | the history rewrite before T10's commit; C16 proves the tree |
+| C18 asserted only text markers, not behaviour | `check_privacy.sh` network grepped for strings | add `network_harness.tscn` that calls `Net.host/join` and the offline services and asserts the answers | 50ac7cc - C18 |
+| The history held the original `data/analytics.json` with a token, a key and a personal endpoint | found while applying T10 | `git filter-branch` replaced the file with `{}` in every commit, reflog expired, `git log -S jetson-xavier` is empty | 24194bf - C16 |
 | Own examples: `.gitignore` check with the entry written without the trailing slash would fail correctly (`grep -x`); a species folder without `pmd` other than `egg` fails C3 | tried by reading the code, not by a throwaway test | none | none needed |
