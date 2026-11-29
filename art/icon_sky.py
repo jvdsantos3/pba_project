@@ -1,4 +1,4 @@
-"""Sky Guardians icon (option B): the game's own Poke Ball rising over a cloud bank with sun rays.
+"""Sky Guardians icon (option B): a glossy Poke Ball rising over a cloud bank with sun rays.
 Run: python art/icon_sky.py -> art/out/icon_sky.png (512x512)"""
 import math
 import os
@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from pixel import *  # noqa: E402,F403
+from ball import make_ball  # noqa: E402
 
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "out")
@@ -39,9 +40,10 @@ def build():
     # far clouds peeking beside the ball
     puffy_cloud(img, -6, 33, 22, 10, *FAR, seed=3)
     puffy_cloud(img, 46, 30, 24, 11, *FAR, seed=5)
-    # the ball: the exact sprite from the original icon, at 8x so it sits on the same pixel scale
+    # the ball: drawn on a finer grid (4px cells) than the scenery (8px cells), so it keeps its detail
     big = img.resize((S * SCALE, S * SCALE), Image.NEAREST)
-    ball = Image.open(os.path.join(HERE, "src", "ball_original.png")).convert("RGBA")
+    ball = make_ball(R=27)
+    ball = ball.resize((ball.width * 4, ball.height * 4), Image.NEAREST)
     bw, bh = ball.size
     big.alpha_composite(ball, (256 - bw // 2, 244 - bh // 2))
     # cloud bank in front of the ball, drawn on the 64 grid and scaled
