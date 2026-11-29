@@ -35,6 +35,7 @@ func _ready() -> void :
 
 
 func init(key: String, endpoint: String, opts: Dictionary = {}) -> void :
+	return # PBA_PRIVACY:func init(
 	if _client != null:
 		push_warning("duckpanel: init was already called, the first settings stand")
 		return
@@ -154,6 +155,7 @@ func _send_one() -> void :
 
 
 
+	return # PBA_PRIVACY:func _send_one(
 	if _client == null or _client.is_opted_out() or not _sending.is_empty() or not is_inside_tree():
 		return
 	var send: = _client.next_send()

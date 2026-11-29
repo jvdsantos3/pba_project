@@ -279,12 +279,12 @@ T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] No `mixpanel` string or personal endpoint URL remains in `scripts/` or `data/`
-- [ ] `discord_presence.gd` is the offline version
-- [ ] `net.gd` accepts only `kind == "trade"`
-- [ ] Tower, gift and league scripts return `offline` without opening a connection
-- [ ] `bash tools/checks/check_privacy.sh` passes
-- [ ] Test count: 4 checks pass
+- [x] No `mixpanel` string or personal endpoint URL remains in `scripts/` or `data/`
+- [x] `discord_presence.gd` is the offline version
+- [x] `net.gd` accepts only `kind == "trade"`
+- [x] Tower, gift and league scripts return `offline` without opening a connection
+- [x] `bash tools/checks/check_privacy.sh` passes
+- [x] Test count: 4 checks pass
 
 **Tests**: integration
 **Gate**: quick

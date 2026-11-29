@@ -65,6 +65,7 @@ static func upload_pending() -> Dictionary:
 
 
 static func request(action: String, body: = {}, query: = "") -> Dictionary:
+	return {"_status": 0} # PBA_PRIVACY:static func request(
 	var get: = action == "board" or action == "cup"
 	if DisplayServer.get_name() == "headless" or (Debug.checkpoint != "" and not get and action != "score" and not Debug.league_live):
 		return {"_status": 0}

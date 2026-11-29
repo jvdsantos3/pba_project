@@ -564,6 +564,7 @@ func _value_text(entry: Dictionary) -> String:
 
 
 func _net(action: String, body: = {}, query: = "") -> Dictionary:
+	return {} # PBA_PRIVACY:func _net(
 	if DisplayServer.get_name() == "headless" or Debug.checkpoint != "":
 		return {}
 	BattleTower._identity()

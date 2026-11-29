@@ -35,6 +35,7 @@ const PING_SECS: = 1.0
 const SILENCE_SECS: = 10.0
 const MAX_ICE: = 32
 const HTTP_TIMEOUT: = 10.0
+const TRADE_ONLY_KIND: = "trade"
 
 const QUIET_REASONS: = ["left", "cancelled", "timeout"]
 
@@ -84,6 +85,9 @@ func _process(delta: float) -> void :
 
 
 func host(kind_: String, pin_: String) -> void :
+	if kind_ != TRADE_ONLY_KIND: # PBA_PRIVACY:func host(
+		closed.emit.call_deferred("http") # PBA_PRIVACY:func host(
+		return # PBA_PRIVACY:func host(
 	if busy() or not NetCodec.valid_pin(pin_):
 		return
 	role = "host"
@@ -93,6 +97,9 @@ func host(kind_: String, pin_: String) -> void :
 
 
 func join(kind_: String, id: String, pin_: String) -> void :
+	if kind_ != TRADE_ONLY_KIND: # PBA_PRIVACY:func join(
+		closed.emit.call_deferred("http") # PBA_PRIVACY:func join(
+		return # PBA_PRIVACY:func join(
 	if busy() or not NetCodec.valid_pin(pin_):
 		return
 	role = "guest"

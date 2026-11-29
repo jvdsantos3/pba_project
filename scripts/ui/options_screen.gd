@@ -106,7 +106,7 @@ func _init() -> void :
 		_reset_row = PkOptionRow.make("RESET POSITION", PkOptionRow.Kind.ACTION, 0)
 		_reset_row.activated.connect(_reset_position)
 		rows.append(_reset_row)
-	if OS.has_feature("no_analytics"):
+	if true:
 		rows.erase(_analytics)
 		_analytics.free()
 	if OS.has_feature("mobile"):

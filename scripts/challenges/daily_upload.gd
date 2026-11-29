@@ -10,6 +10,7 @@ func _ready() -> void :
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func submit(server: String, payload: Dictionary) -> Dictionary:
+	return {} # PBA_PRIVACY:func submit(
 	var id: = String(payload.get("attempt_id", ""))
 	if id.length() != 32 or not id.is_valid_hex_number(false):
 		return {}
@@ -40,6 +41,7 @@ func _pending() -> PackedStringArray:
 
 func _process(_delta: float) -> void :
 
+	return # PBA_PRIVACY:func _process(
 	if _busy or Time.get_ticks_msec() < _retry_at or DisplayServer.get_name() == "headless" or Debug.checkpoint != "":
 		return
 	_retry_at = Time.get_ticks_msec() + 30000
@@ -48,6 +50,7 @@ func _process(_delta: float) -> void :
 		_send(paths[0])
 
 func _send(path: String) -> Dictionary:
+	return {} # PBA_PRIVACY:func _send(
 	if DisplayServer.get_name() == "headless" or Debug.checkpoint != "":
 		return {}
 	_busy = true

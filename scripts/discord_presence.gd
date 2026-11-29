@@ -34,6 +34,8 @@ static func asset_key(species: String) -> String:
 
 
 func _ready() -> void :
+	set_process(false) # PBA_PRIVACY:func _ready(
+	return # PBA_PRIVACY:func _ready(
 	if DisplayServer.get_name() == "headless" or not OS.has_feature("pc") or not Engine.has_singleton("DiscordRPC"):
 		set_process(false)
 		return

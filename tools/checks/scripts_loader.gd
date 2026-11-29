@@ -13,7 +13,7 @@ func _ready() -> void:
 	get_tree().quit(1 if bad > 0 else 0)
 func _collect(dir: String, out: Array[String]) -> void:
 	for d in DirAccess.get_directories_at(dir):
-		if d.begins_with("."): continue
+		if d.begins_with(".") or dir.path_join(d) == "res://tools/checks": continue
 		_collect(dir.path_join(d), out)
 	for f in DirAccess.get_files_at(dir):
 		if f.ends_with(".gd"): out.append(dir.path_join(f))

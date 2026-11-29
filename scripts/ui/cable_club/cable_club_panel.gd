@@ -164,7 +164,7 @@ func open() -> void :
 	while _open:
 		var m: String = await _choose("mode", [
 			{"id": "trade", "label": "TRADE", "disabled": Game.party.size() < 2}, 
-			{"id": "battle", "label": "BATTLE", "disabled": Game.party.size() < 2}, 
+			{"id": "battle", "label": "BATTLE", "disabled": true}, 
 			{"id": "cancel", "label": "CANCEL"}])
 		if not _open or m == "cancel" or m == "back":
 			close()

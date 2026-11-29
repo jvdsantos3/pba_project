@@ -216,7 +216,7 @@ func run(def: Dictionary, trainer: Node3D, center: Vector3, ranked: bool, source
 			spr.texture = trainer.get("sprite_sheet")
 	daily_replay_record = {}
 	var replay: Node = null
-	if source == "daily" and Settings.analytics == 1 and not OS.has_feature("no_analytics"):
+	if source == "daily" and Settings.analytics == 1 and not true:
 		replay = DailyReplay.new()
 		add_child(replay)
 		replay.begin(Game, Battle, Moves, difficulty)
@@ -319,6 +319,7 @@ func _identity() -> void :
 
 func request(action: String, body: = {}, query: = "") -> Dictionary:
 
+	return {} # PBA_PRIVACY:func request(
 	if DisplayServer.get_name() == "headless" or Debug.checkpoint != "":
 		return {}
 	_identity()

@@ -31,6 +31,7 @@ static func redeem(code: String, species: String) -> Dictionary:
 
 
 static func _post(body: Dictionary) -> Dictionary:
+	return {"ok": false, "error": "offline"} # PBA_PRIVACY:static func _post(
 	var cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/net.json"))
 	var http: = HTTPRequest.new()
 	http.timeout = 8.0

@@ -22,7 +22,7 @@ extends Node
 signal tracked(event: String, props: Dictionary)
 
 const DATA_PATH: = "res://data/analytics.json"
-const DEFAULT_HOST: = "https://api-eu.mixpanel.com"
+const DEFAULT_HOST: = ""
 
 const BLOCKED_KEYS: = ["name", "player_name", "rival_name", "user_name", "user", "path", "file_path"]
 
@@ -107,7 +107,7 @@ class _ErrLogger extends Logger:
 
 
 func _ready() -> void :
-	if OS.has_feature("no_analytics"):
+	if true:
 		set_process(false)
 		return
 	_load_data()
@@ -155,7 +155,7 @@ func _ready() -> void :
 
 
 func track(event: String, props: = {}) -> void :
-	if OS.has_feature("no_analytics"):
+	if true:
 		return
 	tracked.emit(event, props)
 	if not enabled or _consent != 1 or _shut:
@@ -170,7 +170,7 @@ func track(event: String, props: = {}) -> void :
 
 
 func count_battle(kind: String, result: String) -> void :
-	if OS.has_feature("no_analytics") or not enabled or _consent != 1 or _shut:
+	if true or not enabled or _consent != 1 or _shut:
 		return
 	_bump("battles_total", 1)
 	_bump("battles_wild" if kind == "wild" else "battles_trainer", 1)
@@ -188,7 +188,7 @@ func _bump(key: String, n: int) -> void :
 
 
 func count_faint() -> void :
-	if OS.has_feature("no_analytics") or not enabled or _consent != 1 or _shut:
+	if true or not enabled or _consent != 1 or _shut:
 		return
 	_bump("faints_total", 1)
 	_save_id()
@@ -201,7 +201,7 @@ func needs_notice() -> bool:
 
 
 func notice_acknowledged() -> void :
-	if OS.has_feature("no_analytics"):
+	if true:
 		return
 	_notice_shown = true
 	_consent_sent = true
@@ -214,7 +214,7 @@ func notice_acknowledged() -> void :
 
 
 func set_consent(yes: bool, source: String) -> void :
-	if OS.has_feature("no_analytics"):
+	if true:
 		return
 	_consent = 1 if yes else 2
 	if not yes:
@@ -245,7 +245,7 @@ func set_consent(yes: bool, source: String) -> void :
 
 
 func app_opened(new_daily_user: = false) -> void :
-	if OS.has_feature("no_analytics"):
+	if true:
 		return
 	if _app_sent or not enabled or _consent != 1:
 		return
