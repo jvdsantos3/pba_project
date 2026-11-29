@@ -48,6 +48,7 @@ WaterReflections="*res://scripts/world/water_reflections.gd"
 Net="*res://scripts/net/net.gd"
 BattleTower="*res://scripts/challenges/battle_tower.gd"
 DiscordPresence="*res://scripts/discord_presence.gd"
+BeckettRuntime="*uid://do68dqybesb7r"
 
 [beckett]
 
