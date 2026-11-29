@@ -24,7 +24,11 @@ func _ready() -> void:
 	if species == "":
 		var list := species_list()
 		if not list.is_empty():
-			set_species("pikachu" if "pikachu" in list else list[0])
+			var first: String = "pikachu" if "pikachu" in list else list[0]
+			set_species(first)
+			var sel := get_node_or_null("Species") as OptionButton
+			if sel:
+				sel.select(list.find(first))
 
 static func species_list() -> Array[String]:
 	var out: Array[String] = []
