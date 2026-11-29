@@ -18,7 +18,6 @@ config/use_custom_user_dir=true
 config/custom_user_dir_name="PBA_dev"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0.149, 0.118, 0.376, 1)
-boot_splash/stretch_mode=0
 boot_splash/image="res://splash.png"
 config/icon="res://icon.png"
 run/main_scene.daily_tower_build="res://scenes/front/daily_boot.tscn"

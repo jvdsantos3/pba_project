@@ -31,6 +31,12 @@ Failed conversions:                     1
 - `res://scripts/ui/trainer_card.gd`: added TrainerCard.BadgeSlot, which demo_end_card.gd needs
 - `res://addons/discord-rpc-gd`: removed: its native library is not in the package and Discord stays off
 - `res://scripts/front/splash.gd`: branding: the studio splash reads "Ares Games presents"
+- `res://scripts/front/game_links.gd`: branding: Patreon link removed
+- `res://scripts/front/front_end.gd`: branding: Patreon menu action removed
+- `res://scripts/front/save_slots_menu.gd`: branding: Patreon menu entry removed
+- `res://scripts/front/main_menu.gd`: branding: Patreon devlog entry removed
+- `res://scripts/challenges/crowd.gd`: branding: arena banner reads @AresGames
+- `res://scripts/ui/daily_share_card.gd`: branding: share card handle reads @aresgames
 
 <!-- manual sections -->
 

@@ -135,6 +135,67 @@ def build():
     return img
 
 
+def banded_gradient(w, h, stops, bands):
+    """Vertical gradient quantised into flat bands, on a w x h grid."""
+    img = Image.new("RGBA", (w, h))
+    d = ImageDraw.Draw(img)
+    for y in range(h):
+        t = min(int(y / h * bands) / max(bands - 1, 1), 1.0)
+        seg = min(int(t * (len(stops) - 1)), len(stops) - 2)
+        d.line([(0, y), (w, y)], fill=logo.lerp(stops[seg], stops[seg + 1], t * (len(stops) - 1) - seg))
+    return img
+
+
+def build_wide():
+    """The same splash in 16:9 (1920x1080), for the engine boot screen of a 1280x720 window."""
+    W, H, C = 1920, 1080, 4
+    gw, gh = W // C, H // C
+    rnd = random.Random(9)
+    grid = banded_gradient(gw, gh, [(38, 30, 96, 255), (92, 58, 150, 255), (170, 82, 160, 255), (240, 120, 130, 255),
+                                    (255, 170, 96, 255), (255, 214, 140, 255)], 32)
+    d = ImageDraw.Draw(grid)
+    sx, sy = gw // 2, 190
+    for r, col in [(60, (255, 190, 120, 255)), (47, (255, 208, 134, 255)), (36, (255, 228, 160, 255)), (27, (255, 244, 200, 255))]:
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=col)
+    for _ in range(90):
+        d.point((rnd.randint(2, gw - 3), rnd.randint(2, 70)), fill=(255, 244, 220, 255))
+    cloud_bank(grid, [(-20, 40, 130, 30), (140, 30, 110, 26), (330, 52, 140, 32), (210, 14, 100, 22), (420, 30, 90, 24)], FAR, 1)
+    cloud_bank(grid, [(-30, 150, 160, 36), (300, 168, 170, 38), (120, 196, 190, 34), (400, 150, 120, 30)], MID, 20)
+    img = grid.resize((W, H), Image.NEAREST)
+
+    far = [("spearow", "Hover", 6, 4, 120, 330, False), ("spearow", "Hover", 6, 4, 190, 358, False), ("pidgeotto", "Fly", 2, 4, 1760, 330, False),
+           ("pidgeotto", "Fly", 2, 4, 1830, 362, False), ("golbat", "Hover", 6, 4, 600, 300, False), ("butterfree", "Fly", 2, 4, 1330, 290, False),
+           ("fearow", "Hover", 2, 4, 110, 780, False), ("spearow", "Hover", 2, 4, 1810, 790, False), ("golbat", "Hover", 2, 4, 1380, 790, False),
+           ("pidgeotto", "Fly", 6, 4, 560, 800, False)]
+    for sp, an, dr, sc, x, y, fl in far:
+        place(img, sprite(sp, an, dr, scale=sc, flip=fl, haze=0.45), x, y, shadow=False)
+
+    text = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+    logo.lettering(text, "POKÉMON", 250, (960, 450), 6, YELLOW, outline=logo.NAVY, rim=BLUE_RIM, outer=24, rim_w=15)
+    logo.lettering(text, "SKY GUARDIANS", 138, (960, 690), 3, WHITE_FILL, outline=LIGHT_BLUE, rim=(214, 238, 255, 255), outer=21, rim_w=10)
+    img.alpha_composite(text)
+
+    streaks(img, 420, 190, 170, +1, rnd)
+    place(img, sprite("moltres", "Hover", 2, scale=8), 420, 190)
+    streaks(img, 1500, 170, 170, -1, rnd)
+    place(img, sprite("zapdos", "Charge", 6, scale=8), 1500, 180)
+    place(img, sprite("articuno", "Charge", 2, scale=6), 960, 130)
+    place(img, sprite("dragonair", "Charge", 6, scale=5), 1190, 250)
+    streaks(img, 480, 900, 170, +1, rnd)
+    place(img, sprite("dragonite", "Special0", 6, scale=9, flip=True), 480, 905)
+    streaks(img, 1450, 890, 170, -1, rnd)
+    place(img, sprite("charizard", "Charge", 6, scale=9), 1450, 880)
+    place(img, sprite("pidgeot", "Charge", 6, scale=7), 960, 950)
+    place(img, sprite("aerodactyl", "Hover", 2, scale=6), 130, 540)
+    place(img, sprite("fearow", "Hover", 6, scale=6), 1800, 560)
+
+    front = Image.new("RGBA", (gw, gh), (0, 0, 0, 0))
+    cloud_bank(front, [(-30, 250, 150, 40), (90, 258, 160, 34), (230, 252, 170, 40), (370, 256, 150, 36), (440, 250, 120, 40), (30, 262, 200, 26), (270, 264, 220, 24)], NEAR, 40)
+    img.alpha_composite(front.resize((W, H), Image.NEAREST))
+    return img
+
+
 if __name__ == "__main__":
     build().convert("RGB").save(os.path.join(OUT, "splash_pokemon.png"))
-    print("wrote splash_pokemon.png")
+    build_wide().convert("RGB").save(os.path.join(OUT, "splash_wide.png"))
+    print("wrote splash_pokemon.png and splash_wide.png")

@@ -21,7 +21,7 @@ func build(data: Dictionary) -> void :
 	_rule(Vector2(32, 30), Vector2(W - 64, 6), RED)
 	_label("POKÉMON", 86, UiKit.header_font(), Rect2(40, 53, W - 80, 105), UiKit.INK)
 	_label("BATTLE ADVANCED", 47, UiKit.header_font(), Rect2(40, 150, W - 80, 62), RED)
-	_label("@daigangames", 24, UiKit.small_font(), Rect2(40, 220, W - 80, 38), UiKit.INK)
+	_label("@aresgames", 24, UiKit.small_font(), Rect2(40, 220, W - 80, 38), UiKit.INK)
 	_label("DAILY CHALLENGE", 23, UiKit.small_font(), Rect2(40, 292, W - 80, 36), UiKit.SLATE_500)
 	_label(String(data.get("day", "")), 28, UiKit.header_font(), Rect2(40, 333, W - 80, 40), UiKit.INK)
 	var outcome: = String(data.get("result", ""))

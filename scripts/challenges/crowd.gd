@@ -16,7 +16,7 @@ const SPACING: = 0.86
 const SPRITES: = ["npc_youngster", "npc_lass", "npc_camper", "npc_girl", "npc_super_nerd", 
 	"npc_cooltrainer_f", "npc_black_belt", "npc_bug_catcher", "npc_kid", "npc_woman", 
 	"npc_worker", "npc_gentleman", "npc_channeler", "npc_hiker"]
-const BANNER_TEXT: = "@DaiganGames"
+const BANNER_TEXT: = "@AresGames"
 
 var _crowd: Array[Sprite3D] = []
 var _home: Array[Vector3] = []

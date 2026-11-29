@@ -211,8 +211,6 @@ func _on_menu(id: String, slot: int) -> void :
 			_open_credits()
 		"gift":
 			_open_gift()
-		"patreon":
-			GameLinks.open(GameLinks.PATREON)
 		"discord":
 			GameLinks.open(GameLinks.DISCORD)
 		"quit":

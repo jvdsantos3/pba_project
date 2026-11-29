@@ -3,7 +3,6 @@ extends RefCounted
 
 
 
-const PATREON: = "https://www.patreon.com/cw/DaiganGames"
 const DISCORD: = "https://discord.gg/3NkqtGPAPP"
 
 

@@ -151,7 +151,7 @@ def puffy_cloud(img, x, y, w, h, light, mid, shadow, seed=1, unit=1):
     (x, y) is the top-left of its bounding box, flat bottom at y + h."""
     import random
     rnd = random.Random(seed)
-    layer = new(img.width)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     base = y + h
     n = max(3, int(w // (8 * unit)))
     for i in range(n):
