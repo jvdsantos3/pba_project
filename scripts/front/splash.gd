@@ -18,7 +18,7 @@ func _init() -> void :
 	add_child(_box)
 	_label = Label.new()
 	_label.theme_type_variation = "TitleLabel"
-	_label.text = "Daigan Games"
+	_label.text = "Ares Games"
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box.add_child(_label)
 	_sub = Label.new()

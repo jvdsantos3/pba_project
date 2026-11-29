@@ -30,6 +30,7 @@ Failed conversions:                     1
 - `res://scripts/tests/test_kit.gd`: new stub: the tests/ folder was not exported; makes ball_lab, move_lab and move_feel_lab parse
 - `res://scripts/ui/trainer_card.gd`: added TrainerCard.BadgeSlot, which demo_end_card.gd needs
 - `res://addons/discord-rpc-gd`: removed: its native library is not in the package and Discord stays off
+- `res://scripts/front/splash.gd`: branding: the studio splash reads "Ares Games presents"
 
 <!-- manual sections -->
 
