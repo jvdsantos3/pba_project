@@ -16,16 +16,15 @@ const CLOUDS := [["clouds_far", 5.0], ["clouds_mid", 12.0], ["clouds_near", 24.0
 # "glide" is for a species whose sheets hold no wing beat at all (Charizard has a single gliding
 # frame): it soars on that frame, tilting more with the bob instead of flapping.
 const FLYERS := [
-	{"sp": "moltres", "anim": "Walk", "rate": 0.8},
-	{"sp": "articuno", "anim": "Walk", "rate": 0.8},
-	{"sp": "zapdos", "anim": "Walk", "rate": 0.6},
-	{"sp": "dragonite", "anim": "Fly", "rate": 0.8},
+	{"sp": "moltres", "anim": "Walk", "rate": 0.8, "rare": true},
+	{"sp": "articuno", "anim": "Walk", "rate": 0.8, "rare": true},
+	{"sp": "zapdos", "anim": "Walk", "rate": 0.6, "rare": true},
+	{"sp": "dragonite", "anim": "Fly", "rate": 0.8, "rare": true},
 	{"sp": "charizard", "anim": "Charge", "glide": true},
 	{"sp": "pidgeot", "anim": "Fly", "rate": 0.35},
 	{"sp": "pidgeotto", "anim": "Fly", "rate": 0.35},
 	{"sp": "aerodactyl", "anim": "Idle", "rate": 1.0},
 	{"sp": "fearow", "anim": "Walk", "rate": 0.6},
-	{"sp": "dragonair", "anim": "Walk", "rate": 0.8},
 	{"sp": "golbat", "anim": "Walk", "rate": 0.8},
 	{"sp": "spearow", "anim": "Hover", "rate": 0.5},
 ]
@@ -37,10 +36,17 @@ const TIERS := [
 	{"scale": 4, "speed": Vector2(66, 92), "haze": 0.0, "band": Vector2(50, 400)},
 ]
 const HAZE := Color(0.93, 0.59, 0.59)
+# Rare flyers (the legendary birds and Dragonite) are a special sighting: never at the start, at most
+# one on screen, a long pause between sightings, and each one shows up once before any repeats.
+const RARE_FIRST := 12.0
+const RARE_PAUSE := Vector2(40.0, 70.0)
 
 var _flyer_layers: Array[Control] = []
 var _cloud_strips: Array = []          # [[TextureRect, TextureRect, speed], ...]
 var _flyers: Array = []                # active Flyer dictionaries
+var _rare_wait := RARE_FIRST           # seconds until a rare flyer may appear
+var _rare_seen := {}                   # rare species already shown in the current round
+var _last_rare := ""                   # never the same rare twice in a row, even across rounds
 var _next_spawn := 1.0
 var _meta_cache := {}
 var _tex_cache := {}
@@ -95,6 +101,7 @@ func _process(delta: float) -> void:
 			a.position.x += VIEW.x * 2.0
 		if b.position.x <= -VIEW.x:
 			b.position.x += VIEW.x * 2.0
+	_rare_wait -= delta
 	_next_spawn -= delta
 	if _next_spawn <= 0.0 and _flyers.size() < MAX_FLYERS:
 		_spawn(false)
@@ -128,10 +135,25 @@ func _spawn(anywhere: bool, at_x: float = -1.0) -> void:
 	var on_screen := {}
 	for f in _flyers:
 		on_screen[f.sp] = true
-	var free: Array = FLYERS.filter(func(e): return not on_screen.has(e.sp))
-	if free.is_empty():
+	var rare_out := false
+	for f in _flyers:
+		rare_out = rare_out or bool(f.rare)
+	var rare_ok := _rare_wait <= 0.0 and not rare_out and not anywhere
+	var free: Array = FLYERS.filter(func(e): return not on_screen.has(e.sp) and not e.get("rare", false))
+	var rares: Array = FLYERS.filter(func(e): return e.get("rare", false) and not _rare_seen.has(e.sp))
+	if rares.is_empty():
+		_rare_seen.clear()
+		rares = FLYERS.filter(func(e): return e.get("rare", false) and e.sp != _last_rare)
+	var pick: Dictionary
+	if rare_ok:
+		pick = rares[_rng.randi() % rares.size()]
+		_rare_seen[pick.sp] = true
+		_last_rare = String(pick.sp)
+		_rare_wait = _rng.randf_range(RARE_PAUSE.x, RARE_PAUSE.y)
+	elif free.is_empty():
 		return
-	var pick: Dictionary = free[_rng.randi() % free.size()]
+	else:
+		pick = free[_rng.randi() % free.size()]
 	var row := 2 if _rng.randf() < 0.5 else 6
 	var tier_i: int = [0, 0, 1, 1, 1, 2][_rng.randi() % 6]
 	var tier: Dictionary = TIERS[tier_i]
@@ -171,7 +193,7 @@ func _spawn(anywhere: bool, at_x: float = -1.0) -> void:
 		y = _rng.randf_range(tier.band.x, tier.band.y)
 	node.position = Vector2(x, y)
 	_flyer_layers[tier_i].add_child(node)
-	_flyers.append({"sp": String(pick.sp), "node": node, "atlas": atlas, "meta": meta, "row": row, "dir": dir, "base_y": y,
+	_flyers.append({"sp": String(pick.sp), "rare": bool(pick.get("rare", false)), "node": node, "atlas": atlas, "meta": meta, "row": row, "dir": dir, "base_y": y,
 			"speed": _rng.randf_range(tier.speed.x, tier.speed.y), "t": _rng.randf() * 3.0,
 			"seq": seq, "secs": secs, "i": _rng.randi() % seq.size(), "ft": 0.0,
 			"bob": _rng.randf_range(4.0, 10.0) * sc / 3.0, "tilt": 0.10 if pick.get("glide", false) else 0.04})
