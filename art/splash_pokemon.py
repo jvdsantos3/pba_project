@@ -1,13 +1,14 @@
-"""Sky Guardians splash with the POKEMON wordmark, SKY GUARDIANS below it and Dragonite, Charizard and
-Pidgeot flying around. The sprites are the game's own PMD sheets (assets/pokemon/*/pmd), scaled with nearest
-neighbour so they stay crisp pixel art.
+"""Sky Guardians splash: POKEMON wordmark and SKY GUARDIANS centred, a sunset sky full of clouds and a flock
+of flying Pokemon around them. The sprites are the game's own PMD sheets (assets/pokemon/*/pmd), scaled with
+nearest neighbour so they stay crisp pixel art.
 Run: python art/splash_pokemon.py  ->  art/out/splash_pokemon.png (1024x1024)"""
 import json
+import math
 import os
 import random
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, HERE)
@@ -17,15 +18,22 @@ import pixel  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 N = 1024
+G = 256            # background grid; one cell = 4px at 1024
 
 YELLOW = [(255, 236, 90, 255), (255, 206, 20, 255), (246, 166, 0, 255)]
 WHITE_FILL = [(255, 255, 255, 255), (255, 255, 255, 255), (226, 242, 255, 255)]
 BLUE_RIM = (52, 100, 190, 255)
 LIGHT_BLUE = (92, 176, 240, 255)
 
+# sunset palettes for the clouds: far (lilac), middle (peach), near (cream with violet shadow)
+FAR = ((255, 214, 222, 255), (226, 150, 190, 255), (160, 98, 160, 255))
+MID = ((255, 238, 214, 255), (255, 190, 150, 255), (214, 120, 140, 255))
+NEAR = ((255, 250, 240, 255), (255, 222, 200, 255), (176, 126, 176, 255))
+HAZE = (236, 150, 150)       # far flyers fade towards this colour
 
-def sprite(species, anim, direction, frame=0, scale=6, flip=False):
-    """One frame of a PMD sheet, trimmed and scaled up."""
+
+def sprite(species, anim, direction, frame=0, scale=6, flip=False, haze=0.0):
+    """One frame of a PMD sheet, trimmed, scaled up and optionally faded into the sky."""
     base = os.path.join(ROOT, "assets", "pokemon", species, "pmd")
     meta = json.load(open(os.path.join(base, "anims.json"), encoding="utf-8"))[anim]
     sheet = Image.open(os.path.join(base, meta["file"])).convert("RGBA")
@@ -34,70 +42,99 @@ def sprite(species, anim, direction, frame=0, scale=6, flip=False):
     fr = fr.crop(fr.getbbox())
     if flip:
         fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
-    return fr.resize((fr.width * scale, fr.height * scale), Image.NEAREST)
+    fr = fr.resize((fr.width * scale, fr.height * scale), Image.NEAREST)
+    if haze:
+        r, g, b, a = fr.split()
+        tint = Image.new("RGB", fr.size, HAZE)
+        rgb = Image.blend(Image.merge("RGB", (r, g, b)), tint, haze)
+        fr = Image.merge("RGBA", (*rgb.split(), a))
+    return fr
 
 
 def place(canvas, spr, cx, cy, shadow=True):
     if shadow:
-        mask = spr.getchannel("A")
-        sh = Image.new("RGBA", canvas.size, (20, 40, 110, 255))
         big = Image.new("L", canvas.size, 0)
-        big.paste(mask, (cx - spr.width // 2 + 10, cy - spr.height // 2 + 16))
-        sh.putalpha(big.filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.35)))
+        big.paste(spr.getchannel("A"), (cx - spr.width // 2 + 10, cy - spr.height // 2 + 16))
+        sh = Image.new("RGBA", canvas.size, (70, 30, 90, 255))
+        sh.putalpha(big.filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.30)))
         canvas.alpha_composite(sh)
     canvas.alpha_composite(spr, (cx - spr.width // 2, cy - spr.height // 2))
 
 
-def streaks(canvas, x, y, length, direction, rnd):
-    """Short white wind lines trailing behind a flyer (direction = +1 flies right, so lines go left)."""
+def streaks(canvas, x, y, length, direction, rnd, n=4):
+    """White wind lines trailing behind a flyer (direction = +1 flies right, so the lines sit on its left)."""
     d = ImageDraw.Draw(canvas)
-    for i in range(4):
-        yy = y + rnd.randint(-70, 70)
+    for _ in range(n):
+        yy = y + rnd.randint(-60, 60)
         ln = length * rnd.uniform(0.5, 1.0)
-        x0 = x - direction * rnd.randint(40, 90)
-        d.rounded_rectangle([x0 - direction * ln if direction > 0 else x0, yy, x0 if direction > 0 else x0 + ln, yy + 6],
-                            radius=3, fill=(255, 255, 255, 170))
+        x0 = x - direction * rnd.randint(30, 80)
+        xa, xb = (x0 - ln, x0) if direction > 0 else (x0, x0 + ln)
+        d.rounded_rectangle([xa, yy, xb, yy + 5], radius=2, fill=(255, 245, 235, 150))
 
 
-def background():
-    img = pixel.gradient([(40, 104, 220, 255), (84, 160, 240, 255), (156, 210, 250, 255), (222, 240, 255, 255)], bands=20, size=256)
-    # soft pixel clouds drawn on the 256 grid and scaled up
-    far = ((255, 255, 255, 255), (232, 244, 255, 255), (178, 208, 240, 255))
-    near = ((255, 255, 255, 255), (240, 246, 255, 255), (168, 192, 236, 255))
-    for x, y, w, h, sd in [(6, 24, 70, 22, 1), (150, 36, 80, 24, 2), (96, 96, 60, 18, 3), (186, 112, 66, 20, 4)]:
-        pixel.puffy_cloud(img, x, y, w, h, *far, seed=sd, unit=1)
-    big = img.resize((N, N), Image.NEAREST)
-    return big, near
+def sunset():
+    """Banded sunset on the 256 grid: violet top, magenta, orange and a pale gold horizon, with a low sun."""
+    img = pixel.gradient([(38, 30, 96, 255), (92, 58, 150, 255), (170, 82, 160, 255), (240, 120, 130, 255),
+                          (255, 170, 96, 255), (255, 214, 140, 255)], bands=28, size=G)
+    d = ImageDraw.Draw(img)
+    # sun with a pixel halo
+    sx, sy = G // 2, 168
+    for r, col in [(46, (255, 190, 120, 255)), (36, (255, 208, 134, 255)), (27, (255, 228, 160, 255)), (20, (255, 244, 200, 255))]:
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=col)
+    rnd = random.Random(2)
+    for _ in range(46):                                   # a few stars in the dark band
+        x, y = rnd.randint(2, G - 3), rnd.randint(2, 62)
+        d.point((x, y), fill=(255, 244, 220, 255))
+    return img
 
 
-def front_clouds(canvas, near):
-    layer = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
-    for x, y, w, h, sd in [(-20, 218, 110, 34, 11), (70, 224, 120, 32, 12), (170, 216, 110, 36, 13), (20, 238, 150, 26, 14), (140, 240, 130, 24, 15)]:
-        pixel.puffy_cloud(layer, x, y, w, h, *near, seed=sd, unit=1)
-    canvas.alpha_composite(layer.resize((N, N), Image.NEAREST))
+def cloud_bank(img, spots, palette, seed0):
+    for i, (x, y, w, h) in enumerate(spots):
+        pixel.puffy_cloud(img, x, y, w, h, *palette, seed=seed0 + i, unit=1)
 
 
 def build():
     rnd = random.Random(5)
-    img, near = background()
-    # Pidgeot in the background: small, high and far, so it reads as distance
-    place(img, sprite("pidgeot", "Charge", 2, scale=3), 120, 560, shadow=False)
-    place(img, sprite("pidgeot", "Charge", 6, scale=5), 520, 760)
-    # the lettering sits in front of the far birds
+    grid = sunset()
+    # clouds behind the flyers: far lilac banks high up, peach banks across the sun
+    cloud_bank(grid, [(-12, 36, 80, 22), (176, 44, 90, 24), (84, 22, 70, 18)], FAR, 1)
+    cloud_bank(grid, [(-18, 140, 96, 28), (182, 150, 100, 30), (70, 176, 120, 26)], MID, 20)
+    img = grid.resize((N, N), Image.NEAREST)
+
+    # distant flock, faded into the haze
+    far = [("spearow", "Hover", 6, 3, 140, 330, False), ("spearow", "Hover", 6, 3, 190, 352, False), ("pidgeotto", "Fly", 2, 3, 862, 318, False),
+           ("pidgeotto", "Fly", 2, 3, 912, 346, False), ("golbat", "Hover", 6, 3, 300, 262, False), ("butterfree", "Fly", 2, 3, 720, 262, False),
+           ("fearow", "Hover", 2, 3, 60, 700, False), ("spearow", "Hover", 2, 3, 965, 705, False), ("golbat", "Hover", 2, 3, 700, 700, False)]
+    for sp, an, dr, sc, x, y, fl in far:
+        place(img, sprite(sp, an, dr, scale=sc, flip=fl, haze=0.45), x, y, shadow=False)
+
+    # the lettering, centred in the middle of the canvas
     text = Image.new("RGBA", (N, N), (255, 255, 255, 0))
-    logo.lettering(text, "POKÉMON", 176, (512, 215), 4, YELLOW, outline=logo.NAVY, rim=BLUE_RIM, outer=17, rim_w=11)
-    logo.lettering(text, "SKY GUARDIANS", 98, (512, 392), 2, WHITE_FILL, outline=LIGHT_BLUE, rim=(214, 238, 255, 255), outer=15, rim_w=7)
+    logo.lettering(text, "POKÉMON", 176, (512, 440), 4, YELLOW, outline=logo.NAVY, rim=BLUE_RIM, outer=17, rim_w=11)
+    logo.lettering(text, "SKY GUARDIANS", 98, (512, 620), 2, WHITE_FILL, outline=LIGHT_BLUE, rim=(214, 238, 255, 255), outer=15, rim_w=7)
     img.alpha_composite(text)
-    # the two big flyers at the sides
-    streaks(img, 190, 700, 110, +1, rnd)
-    place(img, sprite("dragonite", "Special0", 6, scale=7, flip=True), 215, 690)
-    streaks(img, 830, 650, 110, -1, rnd)
-    place(img, sprite("charizard", "Charge", 6, scale=6), 820, 640)
-    front_clouds(img, near)
+
+    # the big flyers around the title: legendary birds above, Dragonite and Charizard below, Pidgeot between
+    streaks(img, 230, 170, 120, +1, rnd)
+    place(img, sprite("moltres", "Hover", 2, scale=5), 230, 170)
+    streaks(img, 800, 140, 120, -1, rnd)
+    place(img, sprite("zapdos", "Charge", 6, scale=5), 790, 150)
+    place(img, sprite("articuno", "Charge", 2, scale=4), 520, 120)
+    streaks(img, 215, 790, 120, +1, rnd)
+    place(img, sprite("dragonite", "Special0", 6, scale=6, flip=True), 225, 795)
+    streaks(img, 840, 780, 120, -1, rnd)
+    place(img, sprite("charizard", "Charge", 6, scale=6), 830, 780)
+    place(img, sprite("pidgeot", "Charge", 6, scale=5), 520, 850)
+    place(img, sprite("aerodactyl", "Hover", 2, scale=4), 440, 725)
+    place(img, sprite("dragonair", "Charge", 6, scale=4), 512, 268)
+
+    # near clouds in front of everything at the bottom edge
+    front = Image.new("RGBA", (G, G), (0, 0, 0, 0))
+    cloud_bank(front, [(-20, 226, 110, 34), (70, 232, 120, 30), (170, 224, 110, 36), (20, 240, 150, 26), (140, 242, 130, 24)], NEAR, 40)
+    img.alpha_composite(front.resize((N, N), Image.NEAREST))
     return img
 
 
 if __name__ == "__main__":
-    out = build()
-    out.convert("RGB").save(os.path.join(OUT, "splash_pokemon.png"))
+    build().convert("RGB").save(os.path.join(OUT, "splash_pokemon.png"))
     print("wrote splash_pokemon.png")
