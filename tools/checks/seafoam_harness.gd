@@ -45,6 +45,8 @@ func _ready() -> void:
 	await _wait(5)
 	_manifest()
 	_new_floors()
+	await _lake()
+	await _stairs()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -121,3 +123,115 @@ func _new_floors() -> void:
 		root.free()
 	_ok(problems.is_empty(), "seafoam_new_floors_load", str(problems))
 	_ok(zones == 3, "seafoam_floors_have_wild_zones", "%d of 3 new floors have a SpawnZone on the Seafoam table" % zones)
+
+
+const CELL := 0.5
+const SOLID := 1
+const WATER := 8
+
+
+# Walks the room on a 0.5 m grid with the player's capsule: true when `to` can be reached from `from` (global points).
+# `rect` is the room's local rectangle (x, z, w, h) around `origin`; `with_water` lets the walker cross water bodies.
+func _reach(from: Vector3, to: Vector3, origin: Vector3, rect: Rect2, with_water: bool) -> bool:
+	var space := get_viewport().world_3d.direct_space_state
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.3
+	cap.height = 1.4
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cap
+	q.collide_with_areas = false
+	q.collision_mask = SOLID if with_water else (SOLID | WATER)
+	var w := int(ceil(rect.size.x / CELL))
+	var h := int(ceil(rect.size.y / CELL))
+	var x0 := origin.x + rect.position.x
+	var z0 := origin.z + rect.position.y
+	var cell_of := func(p: Vector3) -> Vector2i:
+		return Vector2i(clampi(int((p.x - x0) / CELL), 0, w - 1), clampi(int((p.z - z0) / CELL), 0, h - 1))
+	var free := func(c: Vector2i) -> bool:
+		q.transform = Transform3D(Basis(), Vector3(x0 + (c.x + 0.5) * CELL, 1.3, z0 + (c.y + 0.5) * CELL))
+		return space.intersect_shape(q, 1).is_empty()
+	var start: Vector2i = cell_of.call(from)
+	var goal: Vector2i = cell_of.call(to)
+	var seen := {start: true}
+	var queue := [start]
+	var i := 0
+	while i < queue.size():
+		var c: Vector2i = queue[i]
+		i += 1
+		if c == goal:
+			return true
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or seen.has(n):
+				continue
+			seen[n] = true
+			if n == goal or free.call(n):
+				queue.append(n)
+	return false
+
+const LAKE := "res://scenes/interiors/seafoam/SeafoamLake.tscn"
+const LAKE_RECT := Rect2(-23.4, -15.3, 46.8, 30.6)
+
+
+# The Lake is the B1F: the stair down sits on the south nook that only the water reaches, and Articuno is gone from it.
+func _lake() -> void:
+	await _load(LAKE, {"silph_finale_won": true})
+	await _wait(60)
+	var r: Node3D = _scene_root
+	var down: Node3D = r.find_child("sf_b1f_down", true, false)
+	var east: Node3D = r.find_child("sf_east_stair", true, false)
+	var west: Node3D = r.find_child("sf_west_stair", true, false)
+	_ok(r.find_child("Static_sf_articuno", true, false) == null, "articuno_not_in_lake", "Articuno is still in the Lake room")
+	var ok := down != null and east != null and west != null
+	var walk_e := true
+	var walk_w := true
+	var swim_e := false
+	var swim_w := false
+	if ok:
+		walk_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, false)
+		walk_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, false)
+		swim_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, true)
+		swim_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, true)
+	_ok(ok and not walk_e and not walk_w and swim_e and swim_w, "b1f_south_stair_needs_water",
+		"markers ok=%s; on foot from east=%s west=%s (must be false); through water east=%s west=%s (must be true)" % [ok, walk_e, walk_w, swim_e, swim_w])
+	await _drop()
+
+
+# Every stair between the floors lands on its exact marker and the stairs that go down have a stair that comes back; the old
+# spawns and the Route 19 and Route 20 doors are unchanged.
+func _stairs() -> void:
+	var markers := {}
+	var doors := []
+	for room in ["SeafoamEast", "SeafoamLake", "SeafoamWest", "SeafoamB2F", "SeafoamB3F", "SeafoamB4F"]:
+		var root: Node = (load(SEAFOAM_DIR + room + ".tscn") as PackedScene).instantiate()
+		var all := []
+		_walk(root, all)
+		for n in all:
+			if n is Marker3D:
+				markers[String(n.name)] = room
+			if "target_spawn" in n and "target_scene" in n and String(n.target_scene) == SEAFOAM_SET:
+				doors.append([room, String(n.name), String(n.target_spawn)])
+		root.free()
+	var expected := {"SeafoamLake/SfStairDown": "sf_b2f_up", "SeafoamB2F/SfStairUp": "sf_b1f_down", "SeafoamB2F/SfStairDown": "sf_b3f_up", "SeafoamB3F/SfStairUp": "sf_b2f_down",
+		"SeafoamB3F/SfStairDown": "sf_b4f_up", "SeafoamB4F/SfStairUp": "sf_b3f_down"}
+	var found := {}
+	var wrong := []
+	for d in doors:
+		var key: String = "%s/%s" % [d[0], d[1]]
+		found[key] = d[2]
+		if expected.has(key) and expected[key] != d[2]:
+			wrong.append("%s -> %s" % [key, d[2]])
+	var missing := []
+	for key in expected:
+		if not found.has(key):
+			missing.append(key)
+		elif markers.get(expected[key], "") == "" or markers[expected[key]] == key.split("/")[0]:
+			wrong.append("%s lands on %s which is missing or on the same floor" % [key, expected[key]])
+	_ok(wrong.is_empty() and missing.is_empty(), "seafoam_stairs_connect", "missing=%s wrong=%s" % [missing, wrong])
+	var old_ok: bool = markers.get("sf_east_in", "") == "SeafoamEast" and markers.get("sf_west_in", "") == "SeafoamWest" and markers.get("sf_east_stair", "") == "SeafoamLake" and markers.get("sf_west_stair", "") == "SeafoamLake" 		and markers.get("sf_east_up", "") == "SeafoamEast" and markers.get("sf_west_up", "") == "SeafoamWest"
+	var r20 = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/route_20.json"))
+	var targets := {}
+	for dd in r20.get("doors", []):
+		if String(dd.get("id", "")).begins_with("seafoam"):
+			targets[String(dd["id"])] = String(dd.get("target_spawn", ""))
+	_ok(old_ok and targets.get("seafoam_east", "") == "sf_east_in" and targets.get("seafoam_west", "") == "sf_west_in", "seafoam_old_spawns_kept", "old markers ok=%s route 20 door targets=%s" % [old_ok, targets])

@@ -43,7 +43,7 @@ Spawns e escadas (nome da escada -> spawn de destino):
 
 ### B1F: escada do sul só pela água
 
-O nicho sul (hoje no chão da sala, ao lado da margem) ganha a escada para baixo e é cercado por uma faixa de água (`Room.water`) com 2 m de largura, ligada ao lago. O teste faz um flood fill por sondagens de física em células de 0,5 m a partir do marcador `sf_east_stair`: o marcador `sf_b1f_down` não é alcançável a pé e é alcançável quando a água conta como passável. A margem e as zonas selvagens atuais não mudam.
+Uma sondagem de física (células de 0,5 m, cápsula do jogador) mostrou que o nicho sul do Lago já é uma ilha: as margens leste e oeste não chegam a ele a pé e a água chega. Por isso a escada para baixo (`SfStairDown`, em (-2,2, 13,2)) e o marcador `sf_b1f_down` entram no nicho sem faixa de água nova. O teste repete a sondagem a partir dos marcadores `sf_east_stair` e `sf_west_stair`: o marcador `sf_b1f_down` não é alcançável a pé e é alcançável quando a água conta como passável.
 
 ### B2F: portão, interruptor e puzzle
 

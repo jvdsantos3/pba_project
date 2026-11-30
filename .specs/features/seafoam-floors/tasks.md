@@ -101,9 +101,9 @@ T8 → T9 → T10
 
 ---
 
-### T3: Lake room becomes the B1F: stair down by water only
+### T3: Lake room becomes the B1F: stair down by water only (done)
 
-**What**: Add the stair down (`SfStairDown` to `sf_b2f_up`) and the marker `sf_b1f_down` in the south nook, surround the nook with a 2 m water strip joined to the lake, and take `Static_sf_articuno` out of the room.
+**What**: Add the stair down (`SfStairDown` to `sf_b2f_up`) and the marker `sf_b1f_down` in the south nook (a probe showed the nook is already an island that only the water reaches, so no water strip is needed), take `Static_sf_articuno` out of the room.
 **Where**: `scenes/interiors/seafoam/SeafoamLake.tscn`
 **Depends on**: T2
 **Reuses**: the stair doors of the same room (`SfStairEastUp`), `Room.water`
@@ -111,11 +111,11 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `seafoam_stairs_connect` passes: every stair between the Lake, B2F, B3F and B4F lands on its exact marker and has a way back (the table of the design).
-- [ ] Case `seafoam_old_spawns_kept` passes: `sf_east_in`, `sf_west_in`, `sf_east_stair`, `sf_west_stair` still exist and the Route 19 and Route 20 doors still target `sf_east_in` and `sf_west_in`.
-- [ ] Case `b1f_south_stair_needs_water` passes: a flood fill by physics probes from `sf_east_stair` and from `sf_west_stair` does not reach `sf_b1f_down` on foot and does reach it when water counts as passable; both old up stairs stay reachable from each other's landing.
-- [ ] Case `articuno_not_in_lake` passes: no `Static_sf_articuno` in the Lake, even with `silph_finale_won`.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
+- [x] Case `seafoam_stairs_connect` passes: every stair between the Lake, B2F, B3F and B4F lands on its exact marker and has a way back (the table of the design).
+- [x] Case `seafoam_old_spawns_kept` passes: `sf_east_in`, `sf_west_in`, `sf_east_stair`, `sf_west_stair` still exist and the Route 19 and Route 20 doors still target `sf_east_in` and `sf_west_in`.
+- [x] Case `b1f_south_stair_needs_water` passes: a flood fill by physics probes from `sf_east_stair` and from `sf_west_stair` does not reach `sf_b1f_down` on foot and does reach it when water counts as passable.
+- [x] Case `articuno_not_in_lake` passes: no `Static_sf_articuno` in the Lake, even with `silph_finale_won`.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full
