@@ -425,7 +425,7 @@ func _professor() -> void:
 	var wired: bool = n != null and n.story_event == "mew_quest_start" and n.lines.size() >= 2 and (r == null or r.is_queued_for_deletion())
 	Game.flags["league_champion"] = true
 	if wired:
-		get_node("/root/Story").trigger(n.story_event, n)
+		await n.finish_talk()
 	_ok(wired and Game.flags.get("mew_quest_started", false) == true, "professor_starts_quest", "the professor NPC is missing, not wired to mew_quest_start, or talking to him does not start the quest")
 	await _drop()
 	n = await _load(LAB, {"league_champion": true, "mew_quest_started": true}, "NPC_OakMew")
@@ -450,7 +450,7 @@ func _clues() -> void:
 		n = await _load(c[0], {"mew_quest_started": true}, c[1])
 		var wired: bool = n != null and n.story_event == c[2] and n.lines.size() >= 2
 		if wired:
-			get_node("/root/Story").trigger(n.story_event, n)
+			await n.finish_talk()
 		_ok(wired and Game.flags.get(c[2], false) == true, c[3] + "_gives_clue", "%s is missing, not wired to %s, or talking to it does not record the clue" % [c[1], c[2]])
 		await _drop()
 
