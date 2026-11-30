@@ -240,5 +240,5 @@ Proof: walk - start the fight, end it as caught: `static_cc_mewtwo` is set
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 4c73ba5, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, `silph_finale_won` and `league_champion` set, a Lv20 Charmander). The three cave floors load through `Transitions.go_to` (`cc_1f_in`, `cc_2f_up`, `cc_b1f_up`) with ladders, wild Pokemon and the cave look; B1F shows Mewtwo with its purple aura 4.5 m east of the player. Real fight: started with `Battle.start_battle`, Mewtwo wounded to 3 HP and ended as `fled` prints `LW ok caveb1f_fled_full_hp hp=281/281 flag=false`; a second fight ended as `caught` prints `LW ok caveb1f_caught_sets_flag`. Leaving the cave: `go_to` the overworld at `ce_cave_exit` puts the player at (435.0, -444.4) in front of the cave mouth, next to the open-guard NPC. Not played: walking the ladders by hand (the stairs are checked by `cave_stairs_connect`), and losing a fight (same `end_battle` branch as fled).
