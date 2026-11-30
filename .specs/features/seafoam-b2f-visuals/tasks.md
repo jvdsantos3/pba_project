@@ -77,7 +77,7 @@ T5 → T6 → T7
 
 ---
 
-### T2: Install ProtonScatter
+### T2: Install ProtonScatter (done)
 
 **What**: Download ProtonScatter from its official repository into `addons/proton_scatter` with its LICENSE, enable it in `project.godot`, and check it loads in Godot 4.7 with no errors.
 **Where**: `addons/proton_scatter/plugin.cfg`
@@ -87,9 +87,9 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Case `proton_scatter_installed` passes: `plugin.cfg`, a license file and the plugin entry in `project.godot` exist, and the `ProtonScatter` script loads.
-- [ ] `check_import.sh` and `check_boot.sh` pass with the add-on present.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
+- [x] Case `proton_scatter_installed` passes: `plugin.cfg`, a license file and the plugin entry in `project.godot` exist, and the `ProtonScatter` script loads.
+- [x] `check_import.sh` and `check_boot.sh` pass with the add-on present.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full

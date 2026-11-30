@@ -56,6 +56,7 @@ func _ready() -> void:
 	await _items_and_b4f_water()
 	await _flags_and_stairs()
 	await _b2f_visuals()
+	_scatter_installed()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -710,3 +711,13 @@ func _b2f_visuals() -> void:
 	var room = _scene_root.find_child("Room", true, false)
 	_ok(room != null and room.floor_band_texture == null, "b2f_floor_has_no_band", "the Room still draws the dark floor band texture (cave_band_*)")
 	await _drop()
+
+
+# ProtonScatter is installed with its license, enabled in the project, and its scripts load.
+func _scatter_installed() -> void:
+	var dir := "res://addons/proton_scatter/"
+	var cfg_ok := FileAccess.file_exists(dir + "plugin.cfg")
+	var license_ok := FileAccess.file_exists(dir + "LICENSE") and FileAccess.get_file_as_string(dir + "LICENSE").findn("Permission is hereby granted") >= 0
+	var enabled := String(FileAccess.get_file_as_string("res://project.godot")).find("res://addons/proton_scatter/plugin.cfg") >= 0
+	var loads := ResourceLoader.exists(dir + "src/scatter.gd") and load(dir + "src/scatter.gd") != null and load(dir + "src/scatter_item.gd") != null and load(dir + "src/scatter_shape.gd") != null
+	_ok(cfg_ok and license_ok and enabled and loads, "proton_scatter_installed", "plugin.cfg=%s license=%s enabled in project.godot=%s scripts load=%s" % [cfg_ok, license_ok, enabled, loads])
