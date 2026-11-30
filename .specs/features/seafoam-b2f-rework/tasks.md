@@ -272,7 +272,7 @@ Proof: run seafoam | SEA ok b2f_decor_skips_without_addon
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier for seafoam-b2f-rework at HEAD after T8
 **Walked:** none
 
 ---
