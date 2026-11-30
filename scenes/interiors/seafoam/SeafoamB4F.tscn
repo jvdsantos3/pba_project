@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/spawn_zone.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/world/static_mon.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/world/item_pickup.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/interiors/sea_current.gd" id="12"]
 
 [node name="SeafoamB4F" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 280.0, 0, 0)
@@ -110,3 +112,45 @@ adds = [{
 "tier": "mid"
 }]
 ai_tier = "high"
+
+[node name="Item_UltraBall" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.2, 0, -12)
+script = ExtResource("11")
+uid = "sf_b4f_ultra_ball"
+item_id = "ultra_ball"
+hidden = true
+
+[node name="SeaCurrentN" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -12.5)
+script = ExtResource("12")
+flags = PackedStringArray("sf_current_1", "sf_current_2")
+size = Vector2(30, 3)
+blocks = false
+
+[node name="SeaCurrentS" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12.5)
+script = ExtResource("12")
+flags = PackedStringArray("sf_current_1", "sf_current_2")
+size = Vector2(30, 3)
+blocks = false
+
+[node name="SeaCurrentE" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 0)
+script = ExtResource("12")
+flags = PackedStringArray("sf_current_1", "sf_current_2")
+size = Vector2(4, 22)
+blocks = false
+
+[node name="SeaCurrentW1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -7)
+script = ExtResource("12")
+flags = PackedStringArray("sf_current_1", "sf_current_2")
+size = Vector2(2, 8)
+blocks = false
+
+[node name="SeaCurrentW2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 5.8)
+script = ExtResource("12")
+flags = PackedStringArray("sf_current_1", "sf_current_2")
+size = Vector2(2, 10.4)
+blocks = false

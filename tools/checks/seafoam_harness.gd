@@ -51,6 +51,7 @@ func _ready() -> void:
 	await _b2f()
 	await _current()
 	await _b3f()
+	await _items_and_b4f_water()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -460,3 +461,52 @@ func _b3f() -> void:
 		await _drop()
 	_ok(not results["none"] and not results["one"] and results["both"], "b3f_river_blocked_then_bridge", "reach with no flag=%s, one flag=%s (both must be false), both flags=%s (must be true)" % [results["none"], results["one"], results["both"]])
 	_ok(flows["none"] > 0.0 and flows["one"] > 0.0 and is_zero_approx(flows["both"]), "b3f_current_water_follows_flags", "water flow with no flag=%s, one flag=%s, both flags=%s" % [flows["none"], flows["one"], flows["both"]])
+
+
+func _item_of(root: Node, uid: String) -> Node:
+	var all := []
+	_walk(root, all)
+	for n in all:
+		var sc = n.get_script()
+		if sc != null and String(sc.resource_path).ends_with("/item_pickup.gd") and String(n.get("uid")) == uid:
+			return n
+	return null
+
+
+# The Ultra Ball is hidden on the B4F shore, the Water Stone stays in the Lake room, and the lake water of the B4F follows the flags.
+func _items_and_b4f_water() -> void:
+	var flows := {}
+	var balls := []
+	for key in ["none", "both"]:
+		await _load(B4F, {} if key == "none" else {"sf_current_1": true, "sf_current_2": true})
+		await _wait(30)
+		var currents := []
+		var all := []
+		_walk(_scene_root, all)
+		for n in all:
+			var sc = n.get_script()
+			if sc != null and String(sc.resource_path).ends_with("/sea_current.gd"):
+				currents.append(n)
+		var moving := 0
+		for c in currents:
+			if c.water_flow > 0.0:
+				moving += 1
+		flows[key] = [currents.size(), moving]
+		if key == "none":
+			balls.append(_item_of(_scene_root, "sf_b4f_ultra_ball"))
+			var ball = balls[0]
+			var uniq: bool = ball != null and ball.item_id == "ultra_ball" and ball.hidden
+			var count := 0
+			for n in all:
+				var sc2 = n.get_script()
+				if sc2 != null and String(sc2.resource_path).ends_with("/item_pickup.gd"):
+					count += 1
+			_ok(uniq and count == 1, "b4f_hidden_ultra_ball", "ball=%s hidden item_id ok=%s item nodes on the B4F=%d" % [ball != null, uniq, count])
+		await _drop()
+	_ok(flows["none"][0] >= 5 and flows["none"][1] == flows["none"][0] and flows["both"][1] == 0, "b4f_current_water_follows_flags",
+		"currents and moving ones with no flag=%s, with both flags=%s" % [flows["none"], flows["both"]])
+	await _load(LAKE, {})
+	await _wait(20)
+	var stone = _item_of(_scene_root, "sf_water_stone")
+	_ok(stone != null and stone.item_id == "water_stone", "lake_has_water_stone", "the Water Stone is not in the Lake room")
+	await _drop()

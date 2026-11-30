@@ -200,7 +200,7 @@ T8 → T9 → T10
 
 ---
 
-### T8: Ultra Ball and current water on the B4F
+### T8: Ultra Ball and current water on the B4F (done)
 
 **What**: A hidden `item_pickup` (`ultra_ball`) in the north-west corner of the B4F shore and a `SeaCurrent` on the lake around the platform.
 **Where**: `scenes/interiors/seafoam/SeafoamB4F.tscn`
@@ -210,9 +210,9 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `b4f_hidden_ultra_ball` passes: an item with `item_id = ultra_ball`, `hidden = true` and a unique uid, outside the arena; case `lake_has_water_stone` passes: the Lake room keeps `sf_water_stone` with `item_id = water_stone`.
-- [ ] Case `b4f_current_water_follows_flags` passes.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b4f_hidden_ultra_ball` passes: an item with `item_id = ultra_ball`, `hidden = true` and a unique uid, outside the arena; case `lake_has_water_stone` passes: the Lake room keeps `sf_water_stone` with `item_id = water_stone`.
+- [x] Case `b4f_current_water_follows_flags` passes.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick
