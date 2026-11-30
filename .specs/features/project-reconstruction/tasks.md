@@ -403,7 +403,7 @@ Proof: `bash tools/checks/check_git.sh ignore`
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (independent sub-agent) at HEAD ef0da89, 2026-11-29 - sent; screens sub-agent not needed (no criterion cites a design capture).
 **Walked:** RECON-04 AC 2 - `check_walk.sh` on 2026-11-29: title in 5.0 s, NEW GAME in slot 0, intro skipped, first overworld map (Pallet Town, player in front of the house at x -8.3, z -4.2), screenshot 2_overworld.png shows the town. RECON-03 AC 4 - the viewer scene in a window drew pikachu from Idle-Anim.png.
 
 ---
