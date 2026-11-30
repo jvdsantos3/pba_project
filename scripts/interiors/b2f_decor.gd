@@ -12,12 +12,13 @@ const MARGINS: = [Rect2(-10.8, -7.2, 21.6, 1.8), Rect2(-10.8, 5.4, 21.6, 1.8), R
 # Where nothing may stand: the stairs, the push route of boulder A and the gate corridor, the routes of boulders B and C and the holes.
 const KEEP_CLEAR: = [Rect2(-10.8, -1.8, 3.6, 4.5), Rect2(7.2, -1.8, 3.6, 4.5), Rect2(-8.55, -0.9, 9.9, 2.7), Rect2(0.9, -5.4, 9.0, 2.7), Rect2(0.9, 2.7, 9.0, 2.7)]
 
+@export var addon_path: = "res://addons/proton_scatter/src/scatter.gd"
 var scatter: Node3D
 var built: = false
 
 
 func _ready() -> void :
-	if not ResourceLoader.exists("res://addons/proton_scatter/src/scatter.gd"):
+	if not ResourceLoader.exists(addon_path):
 		return                                   # the add-on is missing: the room stays as it is, without decoration
 	_atmosphere()
 	_build.call_deferred()

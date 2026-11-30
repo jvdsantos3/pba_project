@@ -811,6 +811,11 @@ func _b2f_kit_walls() -> void:
 			if not _is_kit_wall(model):
 				why.append("%s is not a kit piece (%s)" % [n.name, model])
 			seen[Vector2i(c, rr)] = true
+		for n in group.get_children():
+			var pc := Vector2i(int(floor((n.position.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE)), int(floor((n.position.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE)))
+			var pm := String(n.get("model"))
+			if B2F_PILLARS.has(pc) and not (pm == "hgss/seafoam/rock_fill" or (pm.begins_with("hgss/seafoam/wall_env") and pm.ends_with("_hi"))):
+				why.append("pillar %s is not a rock block (%s)" % [pc, pm])
 		for cell in want:
 			if not seen.has(cell):
 				why.append("no kit piece on cell %s" % [cell])
@@ -866,7 +871,7 @@ func _b2f_decor() -> void:
 			var p: Vector3 = decor.scatter.global_transform * t.origin - _scene_root.global_position
 			var c := int(floor((p.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
 			var r := int(floor((p.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
-			var on_route: bool = r >= 7 and r <= 9 and (c <= 11 or c >= 20)     # push route of boulder A, gate corridor, stairs
+			var on_route: bool = (r >= 7 and r <= 9) or (r >= 2 and r <= 4 and c >= 13 and c <= 21) or (r >= 11 and r <= 13 and c >= 13 and c <= 21)     # push route of boulder A, gate corridor, stairs
 			var near_hole: bool = c >= 20 and c <= 22 and ((r >= 3 and r <= 5) or (r >= 10 and r <= 12))
 			var near_stair: bool = false
 			for m in [up_m, down_m]:
@@ -875,6 +880,12 @@ func _b2f_decor() -> void:
 			if on_route or near_hole or near_stair:
 				bad.append(Vector2i(c, r))
 	_ok(bad.is_empty(), "b2f_scatter_outside_puzzle_cells", "instances on puzzle cells: %s" % [bad.slice(0, 6)])
+	var bare = load("res://scripts/interiors/b2f_decor.gd").new()
+	bare.addon_path = "res://addons/proton_scatter/missing.gd"
+	_scene_root.add_child(bare)
+	await _wait(10)
+	_ok(bare.scatter == null and bare.transform_count() == 0, "b2f_decor_skips_without_addon", "Decor built a scatter although the add-on path is missing")
+	bare.queue_free()
 	if decor != null:
 		decor.queue_free()
 	await _wait(3)
@@ -906,14 +917,25 @@ func _b2f_atmosphere() -> void:
 				glow += 1
 	_ok(mist == 1 and blue >= 2 and glow >= 3 and drips >= 4, "b2f_atmosphere_nodes", "mist=%d blue lights=%d glowing crystals=%d drips=%d" % [mist, blue, glow, drips])
 	await _wait(10)
+	var lights := 0
+	var all := []
+	_walk(decor, all)
+	for n in all:
+		if n is Light3D:
+			lights += 1
+	var shadows := 0
+	for n in all:
+		if n is Light3D and n.shadow_enabled:
+			shadows += 1
 	var with_decor := Time.get_ticks_usec()
 	await _wait(120)
 	with_decor = Time.get_ticks_usec() - with_decor
-	if decor != null:
-		decor.queue_free()
+	var nodes: int = all.size()
+	decor.queue_free()
 	await _wait(10)
 	var without := Time.get_ticks_usec()
 	await _wait(120)
 	without = Time.get_ticks_usec() - without
-	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0, "b2f_frame_budget", "120 frames: %d us with Decor, %d us without" % [with_decor, without])
+	# headless draws nothing, so the render cost is bounded by structure too: few lights, none casting shadows, a few hundred nodes
+	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0 and lights <= 6 and shadows == 0 and nodes <= 400, "b2f_frame_budget", "120 frames: %d us with Decor, %d us without; lights=%d shadows=%d nodes=%d" % [with_decor, without, lights, shadows, nodes])
 	await _drop()
