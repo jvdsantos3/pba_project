@@ -123,7 +123,7 @@ T8 → T9 → T10
 
 ### T4: Articuno on the B4F
 
-**What**: Move `Static_sf_articuno` (same uid, fields and flag) to a large platform of `SeafoamB4F` (platform 24 x 22 m, arena 22 x 20 m, room 32 x 28 m, so a big flier has room to move), and move the Articuno cases of the legendary harness to the new scene.
+**What**: Move `Static_sf_articuno` (same uid, fields and flag) to a large platform of `SeafoamB4F` (platform 24 x 22 m, arena 22 x 20 m, room 38 x 28 m, so a big flier has room to move), and move the Articuno cases of the legendary harness to the new scene.
 **Where**: `scenes/interiors/seafoam/SeafoamB4F.tscn`
 **Depends on**: T3
 **Reuses**: the node as it was in `SeafoamLake.tscn` (commit 3acb9f9)

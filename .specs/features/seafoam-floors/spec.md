@@ -37,7 +37,7 @@ No FireRed, o Articuno fica no fundo do Seafoam Islands: 5 andares (1F, B1F, B2F
 | Onde fica o puzzle | Na B2F: duas pedras e dois buracos (dois nós `strength_puzzle`), flags `sf_current_1` e `sf_current_2` | O FireRed tem pedras e buracos em andares acima da correnteza; dois buracos mantêm o puzzle curto | n |
 | Onde fica a correnteza | Na B3F: uma barreira entre a escada que chega da B2F e a escada que desce para a B4F, aberta quando as duas flags estão ligadas | Segue o FireRed (a correnteza bloqueia a descida) | n |
 | Articuno | Mesmo nó `Static_sf_articuno`, movido para uma plataforma na B4F, mesma flag (`silph_finale_won`), mesmo nível e apoio | Só muda o lugar | y |
-| Tamanho da plataforma | Arena de luta de 22 x 20 m (o Zapdos tem 13 x 13) dentro de uma plataforma de 24 x 22 m, numa sala B4F de 32 x 28 m | user: "Faça uma plataforma para o articuno grande, como é um pokemon grande, se a plataforma de batalha dele for pequena vai ser difícil"; os números são meus | n |
+| Tamanho da plataforma | Arena de luta de 22 x 20 m (o Zapdos tem 13 x 13) dentro de uma plataforma de 24 x 22 m, numa sala B4F de 38 x 28 m | user: "Faça uma plataforma para o articuno grande, como é um pokemon grande, se a plataforma de batalha dele for pequena vai ser difícil"; os números são meus | n |
 | Quem já derrotou o Articuno | A flag `static_sf_articuno` continua valendo: ele não volta | Saves existentes não mudam | y |
 | Quem salvou dentro do Lago | A sala do Lago vira a B1F e o save continua válido | O nome do nó `SeafoamLake` e os spawns do Lago não mudam | n |
 | Estrelinha da Ultra Ball | O item escondido usa a estrelinha dos itens escondidos já existente | Feature anterior do jogo | y |
