@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/room.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/textures/interior/cave_floor_ice.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/interior/cave_band_sf_east.png" id="3"]
 [ext_resource type="Texture2D" path="res://assets/textures/interior/cave_wall.png" id="4"]
 [ext_resource type="Script" path="res://scripts/prop.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="6"]
@@ -22,7 +21,6 @@ metadata/field = "rock"
 script = ExtResource("1")
 size = Vector2(21.6, 14.4)
 floor_texture = ExtResource("2")
-floor_band_texture = ExtResource("3")
 wall_texture = ExtResource("4")
 wall_tint = Color(0, 0, 0, 1)
 exit_width = 0.0

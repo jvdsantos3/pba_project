@@ -70,8 +70,9 @@ A B2F do Seafoam (Boulder Hall) funciona, mas está crua: não tem paredes (só 
 
 **Acceptance Criteria**:
 
-1. WHEN the player stands at any of five test positions in the B2F, THEN fewer than 3% of the pixels of the floor within 3 m around the player SHALL be pure black.
-2. The cause of the black cutout SHALL be written in the task notes, and the fix SHALL be in the scene or script that caused it.
+1. The B2F floor SHALL be one continuous material: the Room SHALL NOT draw the dark floor band texture.
+2. WHEN the player stands at any of five test positions in the B2F, THEN fewer than 3% of the pixels within 3 m around the player SHALL be pure black.
+3. The cause of the black cutout SHALL be written in the task notes, and the fix SHALL be in the scene or script that caused it.
 
 **Independent Test**: Capturas do jogo nos 5 pontos, medidas por script.
 

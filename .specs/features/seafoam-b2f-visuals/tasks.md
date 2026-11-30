@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/seafoam-b2f-visuals/design.md`
-**Status**: Draft
-**Approved**:
+**Status**: Approved
+**Approved**: 2026-11-30 - user: "Aprovo"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run seafoam**: `bash tools/checks/check_seafoam.sh`
 
@@ -56,7 +56,7 @@ T5 → T6 → T7
 
 ## Task Breakdown
 
-### T1: Find and fix the black cutout in the floor
+### T1: Find and fix the black cutout in the floor (done)
 
 **What**: Capture the B2F from the five test positions, compare with the SeafoamEast using the Beckett `unshaded` and `wireframe` views, find what draws the black shape, write the cause in the task notes and fix it in the scene or script that causes it. Add the measuring step to the walk harness (fraction of pure black pixels in a circle around the player).
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -66,11 +66,11 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] The cause is written in this task's notes below.
-- [ ] The walk harness prints `LW ok b2f_floor_black_<n> ratio=<r>` for 5 positions, each below 3%.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] The cause is written in this task's notes below.
+- [x] The walk harness prints `LW ok b2f_floor_black_<n> ratio=<r>` for 5 positions, each below 3%.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
-**Notes (cause found)**: -
+**Notes (cause found)**: the dark stepped outline in the floor is the Room's `floor_band_texture` (`cave_band_sf_east`), a ring band that the original Seafoam rooms hide under their wall pieces; with no pieces it shows as a black cutout. Confirmed by removing the texture in a test run (`no_band` variant: the outline is gone) while removing shadows or the blue boxes changed nothing. The black wedge at the room edge is the Room wall tinted black with no wall pieces in front (fixed by the walls of T3). Fix: the B2F scene no longer sets `floor_band_texture`.
 
 **Tests**: integration
 **Gate**: quick
@@ -207,7 +207,7 @@ Proof: run seafoam | SEA ok b2f_no_flat_boxes
 Proof: run seafoam | SEA ok b2f_collisions_unchanged
 
 **C5** - In five positions fewer than 3% of the floor pixels around the player are pure black (B2V-02, AC 1)
-Proof: walk - take five captures in the B2F and measure the black pixels in a circle around the player
+Proof: walk - run the look harness: five captures in the B2F, black pixels in a circle around the player, `LOOK ok b2f_floor_black_<position>` for each
 
 **C6** - The cause of the black cutout is written and fixed in the scene or script that caused it (B2V-02, AC 2)
 Proof: walk - read the cause in the T1 notes and see the cutout gone in the captures

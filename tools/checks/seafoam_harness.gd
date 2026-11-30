@@ -55,6 +55,7 @@ func _ready() -> void:
 	await _b3f()
 	await _items_and_b4f_water()
 	await _flags_and_stairs()
+	await _b2f_visuals()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -700,4 +701,12 @@ func _flags_and_stairs() -> void:
 	var untouched: bool = Game.flags == before
 	var plain: bool = stair != null and String(stair.pass_flag) == "" and String(stair.requires_flag) == "" and String(stair.requires_item) == ""
 	_ok(untouched and plain, "stair_up_keeps_flags", "the stair up has pass/requires settings or flags changed while on the B4F (plain=%s untouched=%s)" % [plain, untouched])
+	await _drop()
+
+
+# B2F looks: the floor is one continuous material (the dark floor band that outlined the room is gone).
+func _b2f_visuals() -> void:
+	await _load(B2F, {})
+	var room = _scene_root.find_child("Room", true, false)
+	_ok(room != null and room.floor_band_texture == null, "b2f_floor_has_no_band", "the Room still draws the dark floor band texture (cave_band_*)")
 	await _drop()
