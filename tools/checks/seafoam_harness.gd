@@ -28,6 +28,8 @@ func _load(scene: String, flags: Dictionary) -> Node:
 	_scene_root = (load(scene) as PackedScene).instantiate()
 	add_child(_scene_root)
 	await _wait(12)
+	for i in 20:                                      # let the colliders the rooms build at runtime settle in the physics server
+		await get_tree().physics_frame
 	return _scene_root
 
 
@@ -128,7 +130,16 @@ func _new_floors() -> void:
 			zones += 1
 		root.free()
 	_ok(problems.is_empty(), "seafoam_new_floors_load", str(problems))
-	_ok(zones == 3, "seafoam_floors_have_wild_zones", "%d of 3 new floors have a SpawnZone on the Seafoam table" % zones)
+	var lake_root: Node = (load(SEAFOAM_DIR + "SeafoamLake.tscn") as PackedScene).instantiate()
+	var lake_all := []
+	_walk(lake_root, lake_all)
+	for n in lake_all:
+		var sc = n.get_script()
+		if sc != null and String(sc.resource_path).ends_with("/spawn_zone.gd") and String(n.get("encounter_table")).begins_with("res://data/encounters/seafoam"):
+			zones += 1
+			break
+	lake_root.free()
+	_ok(zones == 4, "seafoam_floors_have_wild_zones", "%d of 4 floors (B1F to B4F) have a SpawnZone on a Seafoam table" % zones)
 
 
 const CELL := 0.5
@@ -156,8 +167,13 @@ func _reach(from: Vector3, to: Vector3, origin: Vector3, rect: Rect2, with_water
 	var free := func(c: Vector2i) -> bool:
 		q.transform = Transform3D(Basis(), Vector3(x0 + (c.x + 0.5) * CELL, 1.3, z0 + (c.y + 0.5) * CELL))
 		return space.intersect_shape(q, 1).is_empty()
+	var raw_goal := Vector2i(int(floor((to.x - x0) / CELL)), int(floor((to.z - z0) / CELL)))
+	if raw_goal.x < 0 or raw_goal.y < 0 or raw_goal.x >= w or raw_goal.y >= h:
+		return false                                   # a goal outside the room is never reached
 	var start: Vector2i = cell_of.call(from)
-	var goal: Vector2i = cell_of.call(to)
+	var goal: Vector2i = raw_goal
+	if not free.call(goal):
+		return false                                   # the goal cell itself must be walkable
 	var seen := {start: true}
 	var queue := [start]
 	var i := 0
@@ -171,7 +187,7 @@ func _reach(from: Vector3, to: Vector3, origin: Vector3, rect: Rect2, with_water
 			if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or seen.has(n):
 				continue
 			seen[n] = true
-			if n == goal or free.call(n):
+			if free.call(n):
 				queue.append(n)
 	return false
 
@@ -185,55 +201,103 @@ func _lake() -> void:
 	await _wait(60)
 	var r: Node3D = _scene_root
 	var down: Node3D = r.find_child("sf_b1f_down", true, false)
+	var down_door: Node3D = r.find_child("SfStairDown", true, false)
 	var east: Node3D = r.find_child("sf_east_stair", true, false)
 	var west: Node3D = r.find_child("sf_west_stair", true, false)
 	_ok(r.find_child("Static_sf_articuno", true, false) == null, "articuno_not_in_lake", "Articuno is still in the Lake room")
-	var ok := down != null and east != null and west != null
+	var ok := down != null and down_door != null and east != null and west != null
 	var walk_e := true
 	var walk_w := true
 	var swim_e := false
 	var swim_w := false
 	if ok:
-		walk_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, false)
-		walk_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, false)
-		swim_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, true)
-		swim_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, true)
+		walk_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, false) or _reach(east.global_position, down_door.global_position, r.global_position, LAKE_RECT, false)
+		walk_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, false) or _reach(west.global_position, down_door.global_position, r.global_position, LAKE_RECT, false)
+		swim_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, true) and _reach(east.global_position, down_door.global_position, r.global_position, LAKE_RECT, true)
+		swim_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, true) and _reach(west.global_position, down_door.global_position, r.global_position, LAKE_RECT, true)
 	_ok(ok and not walk_e and not walk_w and swim_e and swim_w, "b1f_south_stair_needs_water",
 		"markers ok=%s; on foot from east=%s west=%s (must be false); through water east=%s west=%s (must be true)" % [ok, walk_e, walk_w, swim_e, swim_w])
 	await _drop()
 
 
-# Every stair between the floors lands on its exact marker and the stairs that go down have a stair that comes back; the old
-# spawns and the Route 19 and Route 20 doors are unchanged.
+# Every stair lands on its exact marker, in the right floor and next to the stair that comes back; the manifest agrees with the
+# scenes (spawns, links, rects); the old spawns and the Route 19 and Route 20 doors are unchanged.
 func _stairs() -> void:
-	var markers := {}
-	var doors := []
+	var markers := {}                # marker name -> room
+	var marker_pos := {}             # marker name -> local position
+	var doors := []                  # [room, door name, target spawn, local position]
+	var room_pos := {}               # room -> root position
+	var room_size := {}
+	var room_markers := {}           # room -> [marker names]
 	for room in ["SeafoamEast", "SeafoamLake", "SeafoamWest", "SeafoamB2F", "SeafoamB3F", "SeafoamB4F"]:
-		var root: Node = (load(SEAFOAM_DIR + room + ".tscn") as PackedScene).instantiate()
+		var root: Node3D = (load(SEAFOAM_DIR + room + ".tscn") as PackedScene).instantiate()
 		var all := []
 		_walk(root, all)
+		room_pos[room] = root.position
+		room_markers[room] = []
 		for n in all:
 			if n is Marker3D:
 				markers[String(n.name)] = room
+				marker_pos[String(n.name)] = n.position
+				room_markers[room].append(String(n.name))
+			if n.name == "Room" and "size" in n:
+				room_size[room] = n.size
 			if "target_spawn" in n and "target_scene" in n and String(n.target_scene) == SEAFOAM_SET:
-				doors.append([room, String(n.name), String(n.target_spawn)])
+				doors.append([room, String(n.name), String(n.target_spawn), n.position])
 		root.free()
-	var expected := {"SeafoamLake/SfStairDown": "sf_b2f_up", "SeafoamB2F/SfStairUp": "sf_b1f_down", "SeafoamB2F/SfStairDown": "sf_b3f_up", "SeafoamB3F/SfStairUp": "sf_b2f_down",
-		"SeafoamB3F/SfStairDown": "sf_b4f_up", "SeafoamB4F/SfStairUp": "sf_b3f_down"}
+	var expected := {"SeafoamLake/SfStairDown": ["sf_b2f_up", "SeafoamB2F"], "SeafoamB2F/SfStairUp": ["sf_b1f_down", "SeafoamLake"], "SeafoamB2F/SfStairDown": ["sf_b3f_up", "SeafoamB3F"],
+		"SeafoamB3F/SfStairUp": ["sf_b2f_down", "SeafoamB2F"], "SeafoamB3F/SfStairDown": ["sf_b4f_up", "SeafoamB4F"], "SeafoamB4F/SfStairUp": ["sf_b3f_down", "SeafoamB3F"]}
 	var found := {}
 	var wrong := []
 	for d in doors:
 		var key: String = "%s/%s" % [d[0], d[1]]
-		found[key] = d[2]
-		if expected.has(key) and expected[key] != d[2]:
-			wrong.append("%s -> %s" % [key, d[2]])
+		found[key] = d
+		if not expected.has(key):
+			continue
+		var want: Array = expected[key]
+		if d[2] != want[0]:
+			wrong.append("%s -> %s, expected %s" % [key, d[2], want[0]])
+		elif markers.get(want[0], "") != want[1]:
+			wrong.append("%s lands on %s which belongs to %s, expected %s" % [key, want[0], markers.get(want[0], "no floor"), want[1]])
+		else:
+			# the landing must be next to the stair that goes back to this floor
+			var back_ok := false
+			for e in doors:
+				if e[0] == want[1] and markers.get(e[2], "") == d[0]:
+					var dist: float = (marker_pos[want[0]] as Vector3).distance_to(e[3] as Vector3)
+					if dist <= 3.2:
+						back_ok = true
+			if not back_ok:
+				wrong.append("%s lands on %s, which is not within 3.2 m of the stair back" % [key, want[0]])
 	var missing := []
 	for key in expected:
 		if not found.has(key):
 			missing.append(key)
-		elif markers.get(expected[key], "") == "" or markers[expected[key]] == key.split("/")[0]:
-			wrong.append("%s lands on %s which is missing or on the same floor" % [key, expected[key]])
-	_ok(wrong.is_empty() and missing.is_empty(), "seafoam_stairs_connect", "missing=%s wrong=%s" % [missing, wrong])
+	# the manifest agrees with the scenes
+	var m = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	var manifest_wrong := []
+	for r in m.get("rooms", []):
+		var node: String = r.get("node", "")
+		for sp in r.get("spawns", []):
+			if markers.get(sp, "") != node:
+				manifest_wrong.append("%s lists spawn %s that is not a marker of that room" % [node, sp])
+		if ["SeafoamB2F", "SeafoamB3F", "SeafoamB4F"].has(node):
+			for mk in room_markers[node]:
+				if not (r.get("spawns", []) as Array).has(mk):
+					manifest_wrong.append("%s marker %s is missing from the manifest spawns" % [node, mk])
+		var rect: Array = r.get("rect", [0, 0, 0, 0])
+		var pos: Vector3 = room_pos.get(node, Vector3.ZERO)
+		var size: Vector2 = room_size.get(node, Vector2.ZERO)
+		if not (is_equal_approx(float(rect[0]) + float(rect[2]) * 0.5, pos.x) and is_equal_approx(float(rect[2]), size.x) and is_equal_approx(float(rect[3]), size.y)):
+			manifest_wrong.append("%s rect %s does not match the room (x %s, size %s)" % [node, rect, pos.x, size])
+		var links := []
+		for d in doors:
+			if d[0] == node and markers.has(d[2]) and not links.has(markers[d[2]]):
+				links.append(markers[d[2]])
+		for nx in r.get("next", []):
+			if ["SeafoamB2F", "SeafoamB3F", "SeafoamB4F", "SeafoamLake"].has(node) and not links.has(nx):
+				manifest_wrong.append("%s next %s has no stair to it" % [node, nx])
+	_ok(wrong.is_empty() and missing.is_empty() and manifest_wrong.is_empty(), "seafoam_stairs_connect", "missing=%s wrong=%s manifest=%s" % [missing, wrong, manifest_wrong])
 	var old_ok: bool = markers.get("sf_east_in", "") == "SeafoamEast" and markers.get("sf_west_in", "") == "SeafoamWest" and markers.get("sf_east_stair", "") == "SeafoamLake" and markers.get("sf_west_stair", "") == "SeafoamLake" 		and markers.get("sf_east_up", "") == "SeafoamEast" and markers.get("sf_west_up", "") == "SeafoamWest"
 	var r20 = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/route_20.json"))
 	var targets := {}
@@ -282,8 +346,43 @@ func _b4f() -> void:
 		var reach: float = float(zone.roam_radius)
 		if Rect2(zc.x - zone.size.x * 0.5 - reach, zc.z - zone.size.y * 0.5 - reach, zone.size.x + 2.0 * reach, zone.size.y + 2.0 * reach).intersects(arena):
 			why.append("the wild zone reaches the arena")
-		if ball != null and arena.has_point(Vector2(ball.global_position.x, ball.global_position.z)):
+		if ball == null:
+			why.append("the Ultra Ball (uid sf_b4f_ultra_ball, node Item_UltraBall) is missing")
+		elif arena.has_point(Vector2(ball.global_position.x, ball.global_position.z)):
 			why.append("the Ultra Ball is inside the arena")
+	var arena_rect := Rect2()
+	if art != null:
+		arena_rect = Rect2(r.to_global(art.arena_center).x - art.arena_size.x * 0.5, r.to_global(art.arena_center).z - art.arena_size.y * 0.5, art.arena_size.x, art.arena_size.y)
+	await _drop()
+	# floor checks without the boss (a creature has a body of its own)
+	await _load(B4F, {})
+	await _wait(30)
+	r = _scene_root
+	var arena := arena_rect
+	if art != null:
+		var space := get_viewport().world_3d.direct_space_state
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.3
+		cap.height = 1.4
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = cap
+		q.collision_mask = SOLID | WATER
+		var blocked := 0
+		var yy := arena.position.y + 0.5
+		while yy < arena.end.y:
+			var xx := arena.position.x + 0.5
+			while xx < arena.end.x:
+				q.transform = Transform3D(Basis(), Vector3(xx, 1.3, yy))
+				if not space.intersect_shape(q, 1).is_empty():
+					blocked += 1
+				xx += 1.0
+			yy += 1.0
+		if blocked > 0:
+			why.append("%d one-metre samples of the arena are blocked or water" % blocked)
+		var up_m: Node3D = r.find_child("sf_b4f_up", true, false)
+		var centre := Vector3(arena.get_center().x, 0.0, arena.get_center().y)
+		if up_m == null or not _reach(up_m.global_position, centre, r.global_position, Rect2(-19.0, -14.0, 38.0, 28.0), false):
+			why.append("the arena centre is not reachable on foot from sf_b4f_up")
 	_ok(why.is_empty(), "b4f_arena_large_and_inside", str(why))
 	await _drop()
 
@@ -360,12 +459,52 @@ func _b2f() -> void:
 			solvable = false
 			why += " the switch side of the gate is closed;"
 	_ok(solvable, "b2f_boulders_solvable", why)
+	# the routes of the two puzzle nodes never touch the other node's boulders (they cannot see each other)
+	var routes_ok := shape_ok
+	if shape_ok:
+		var tiles_a := []
+		var tiles_b := []
+		for t in range(4, 10):
+			tiles_a.append(Vector2i(t, 8))
+		for t in range(14, 22):
+			tiles_a.append(Vector2i(t, 4))
+		tiles_a.append(Vector2i(14, 3))
+		tiles_a.append(Vector2i(14, 2))
+		tiles_a.append(Vector2i(13, 4))
+		for t in range(14, 22):
+			tiles_b.append(Vector2i(t, 11))
+		tiles_b.append(Vector2i(14, 12))
+		tiles_b.append(Vector2i(14, 13))
+		tiles_b.append(Vector2i(13, 11))
+		for t in tiles_a:
+			if tiles_b.has(t):
+				routes_ok = false
+		for bt in a.boulders:
+			if tiles_b.has(Vector2i(bt)):
+				routes_ok = false
+		for bt in b.boulders:
+			if tiles_a.has(Vector2i(bt)):
+				routes_ok = false
+	_ok(routes_ok, "b2f_routes_do_not_cross", "a route or a start tile of one puzzle node overlaps the other node")
 	# the gate: from the stair up the stair down cannot be reached on foot until the switch flag opens the gate
 	var up_m: Node3D = r.find_child("sf_b2f_up", true, false)
 	var down_m: Node3D = r.find_child("sf_b2f_down", true, false)
 	var closed_reach := true
 	if up_m != null and down_m != null:
 		closed_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
+	await _drop()
+	# the holes stay filled: with both hole flags set the two dropped boulders do not come back
+	await _load(B2F, {"sf_current_1": true, "sf_current_2": true, "sf_b2f_switch_1": true, "sf_b2f_switch_1_b4_8": true})
+	await _wait(40)
+	var pa = null
+	var pb = null
+	for pz in _puzzles(_scene_root):
+		if String(pz.hole_flag) == "sf_current_1":
+			pa = pz
+		elif String(pz.hole_flag) == "sf_current_2":
+			pb = pz
+	_ok(pa != null and pb != null and pa.boulder_tiles() == [Vector2i(9, 8)] and pb.boulder_tiles().is_empty(), "b2f_filled_holes_stay_gone",
+		"after both holes were used A holds %s (expected only the one on the switch) and B holds %s (expected none)" % [pa.boulder_tiles() if pa != null else "?", pb.boulder_tiles() if pb != null else "?"])
 	await _drop()
 	await _load(B2F, {"sf_b2f_switch_1": true})
 	await _wait(40)
@@ -375,6 +514,10 @@ func _b2f() -> void:
 	var open_reach := false
 	if up_m != null and down_m != null:
 		open_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
+	var push_spot_ok := false
+	if up_m != null:
+		push_spot_ok = _reach(up_m.global_position, r.global_position + Vector3(-7.65, 0, 0.45), r.global_position, B2F_RECT, false)
+	_ok(push_spot_ok, "b2f_start_area_reachable", "the tile behind boulder A is not reachable on foot from the stair up")
 	_ok(up_m != null and not closed_reach and open_reach, "b2f_gate_blocks_until_switch", "markers ok=%s; reach with the gate closed=%s (must be false), with the switch flag set=%s (must be true)" % [up_m != null, closed_reach, open_reach])
 	await _drop()
 
@@ -424,16 +567,41 @@ func _current() -> void:
 	await _drop()
 	# the warning
 	c = await _make_current({})
-	var first: bool = c.try_warn()
-	var again: bool = c.try_warn()
+	# the real warning area: a body of the player group walks into it
+	c = await _make_current({})
+	var stub := CharacterBody3D.new()
+	stub.add_to_group("player")
+	stub.collision_layer = 1
+	var shape := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.3
+	cap.height = 1.4
+	shape.shape = cap
+	stub.add_child(shape)
+	_scene_root.add_child(stub)
+	stub.global_position = c.global_position + Vector3(-9.0, 1.0, 0.0)
+	await _wait(5)
+	stub.global_position = c.global_position + Vector3(-4.4, 1.0, 0.0)
+	await _wait(10)
+	var entered: int = c.warn_count
+	stub.global_position = c.global_position + Vector3(-9.0, 1.0, 0.0)
+	await _wait(5)
+	stub.global_position = c.global_position + Vector3(-4.4, 1.0, 0.0)
+	await _wait(10)
+	var reentered: int = c.warn_count
+	_ok(entered == 1 and reentered == 1, "current_warning_area_triggers", "warnings after walking into the edge=%d, after walking in again at once=%d (both must be 1)" % [entered, reentered])
+	await _drop()
+	c = await _make_current({})
+	var first_w: bool = c.try_warn()
+	var again_w: bool = c.try_warn()
 	c._last_warn_ms -= 10000
-	var later: bool = c.try_warn()
+	var later_w: bool = c.try_warn()
 	Game.flags["sf_current_1"] = true
 	Game.flags["sf_current_2"] = true
 	c.refresh()
 	c._last_warn_ms -= 10000
-	var calm: bool = c.try_warn()
-	_ok(first and not again and later and not calm, "current_warns_once_in_a_while", "first=%s repeat at once=%s after the cooldown=%s while calm=%s" % [first, again, later, calm])
+	var calm_w: bool = c.try_warn()
+	_ok(first_w and not again_w and later_w and not calm_w, "current_warns_once_in_a_while", "first=%s repeat at once=%s after the cooldown=%s while calm=%s" % [first_w, again_w, later_w, calm_w])
 	await _drop()
 
 
@@ -478,8 +646,8 @@ func _item_of(root: Node, uid: String) -> Node:
 func _items_and_b4f_water() -> void:
 	var flows := {}
 	var balls := []
-	for key in ["none", "both"]:
-		await _load(B4F, {} if key == "none" else {"sf_current_1": true, "sf_current_2": true})
+	for key in ["none", "one", "both"]:
+		await _load(B4F, {} if key == "none" else ({"sf_current_1": true} if key == "one" else {"sf_current_1": true, "sf_current_2": true}))
 		await _wait(30)
 		var currents := []
 		var all := []
@@ -504,12 +672,14 @@ func _items_and_b4f_water() -> void:
 					count += 1
 			_ok(uniq and count == 1, "b4f_hidden_ultra_ball", "ball=%s hidden item_id ok=%s item nodes on the B4F=%d" % [ball != null, uniq, count])
 		await _drop()
-	_ok(flows["none"][0] >= 5 and flows["none"][1] == flows["none"][0] and flows["both"][1] == 0, "b4f_current_water_follows_flags",
-		"currents and moving ones with no flag=%s, with both flags=%s" % [flows["none"], flows["both"]])
+	_ok(flows["none"][0] >= 5 and flows["none"][1] == flows["none"][0] and flows["one"][1] == flows["one"][0] and flows["both"][1] == 0, "b4f_current_water_follows_flags",
+		"currents and moving ones with no flag=%s, one flag=%s, both flags=%s" % [flows["none"], flows["one"], flows["both"]])
 	await _load(LAKE, {})
 	await _wait(20)
 	var stone = _item_of(_scene_root, "sf_water_stone")
 	_ok(stone != null and stone.item_id == "water_stone", "lake_has_water_stone", "the Water Stone is not in the Lake room")
+	var west_m: Node3D = _scene_root.find_child("sf_west_stair", true, false)
+	_ok(stone != null and west_m != null and _reach(west_m.global_position, stone.global_position, _scene_root.global_position, LAKE_RECT, false), "lake_water_stone_reachable_on_foot", "the Water Stone cannot be reached on foot from the west stair landing")
 	await _drop()
 
 

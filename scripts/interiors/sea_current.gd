@@ -22,6 +22,7 @@ var active: = true
 var blocker_mode: = "none"           # none | full | gap
 var water_flow: = 1.0
 var _last_warn_ms: = -100000
+var warn_count: = 0
 var _t: = 0.0
 var _water: MeshInstance3D
 var _full: CollisionShape3D
@@ -97,6 +98,7 @@ func try_warn() -> bool:
 	if now - _last_warn_ms < WARN_COOLDOWN_MS:
 		return false
 	_last_warn_ms = now
+	warn_count += 1
 	Game._msg("The current is too strong! Something upstairs must block it.", 3.0, "info")
 	return true
 

@@ -305,8 +305,8 @@ Proof: run seafoam | SEA ok b2f_boulders_solvable
 **C16** - Pushing boulder A onto the switch opens the gate, and the gate stays open after a save and load (SEA-03, AC 2)
 Proof: walk - on the B2F push boulder A onto the switch with `push()`: the gate opens; reload the room with the switch flag set: the gate is open
 
-**C17** - A boulder pushed into a hole sets that hole's flag and fills the hole (SEA-03, AC 3)
-Proof: walk - on the B2F push boulders B and C into their holes with `push()`: `sf_current_1` and `sf_current_2` are set and the boulders are gone
+**C17** - A boulder pushed into a hole sets that hole's flag, falls through and stays gone after the room is loaded again (SEA-03, AC 3)
+Proof: walk - on the B2F push boulders B and C into their holes with `push()`: `sf_current_1` and `sf_current_2` are set, only boulder A is left (on the switch), and after leaving and entering the room the boulders are still gone
 
 **C18** - While the flags are not both set the current is active, the river is blocked and the water moves; with both it is calm (SEA-03, AC 4, AC 5)
 Proof: run seafoam | SEA ok current_follows_flags
@@ -337,6 +337,30 @@ Proof: walk - push the boulders in the B2F, see the B3F bridge and the Articuno 
 
 **C27** - Without a water Pokemon the B1F south stair stays out of reach and the 1F doors still lead out (edge case)
 Proof: run seafoam | SEA ok b1f_south_stair_needs_water
+
+**C28** - The tile behind boulder A, where the player starts pushing, is reachable on foot from the B2F stair up (SEA-01, AC 5)
+Proof: run seafoam | SEA ok b2f_start_area_reachable
+
+**C29** - The routes of the two puzzle nodes never touch each other's boulders (SEA-03, AC 1, AC 3)
+Proof: run seafoam | SEA ok b2f_routes_do_not_cross
+
+**C30** - With both holes used the two dropped boulders do not come back and the boulder on the switch stays (SEA-03, AC 3)
+Proof: run seafoam | SEA ok b2f_filled_holes_stay_gone
+
+**C31** - A player body walking into the river edge while the current is on triggers the warning, once (SEA-03, AC 6)
+Proof: run seafoam | SEA ok current_warning_area_triggers
+
+**C32** - The Water Stone of the B1F can be reached on foot from the west stair landing (SEA-04, AC 2)
+Proof: run seafoam | SEA ok lake_water_stone_reachable_on_foot
+
+**C33** - The arena is walkable ground and the Articuno platform is reachable on foot from the B4F stair (SEA-02, AC 6)
+Proof: run seafoam | SEA ok b4f_arena_large_and_inside
+
+**C34** - Losing to Articuno leaves it at full HP and not marked as gone (SEA-02, AC 5)
+Proof: walk - on the B4F start the Articuno fight, wound it, end it as lost: HP back to max and no `static_sf_articuno` flag
+
+**C35** - Taking the stair down of the B2F and of the B3F, the player lands next to the stair up of the floor below and the B4F has Articuno (SEA-01, AC 2)
+Proof: walk - trigger the B2F stair door, then the B3F stair door: the player arrives within 3 m of `sf_b3f_up`, then of `sf_b4f_up`, and `Static_sf_articuno` is there
 
 ---
 

@@ -101,7 +101,7 @@ No FireRed, o Articuno fica no fundo do Seafoam Islands: 5 andares (1F, B1F, B2F
 
 1. The B2F SHALL be split by an ice wall into a west half (stair up, boulder A, the switch) and an east half (boulders B and C, two holes, stair down), with a gate in the wall that is closed at the start.
 2. WHEN boulder A is pushed onto the switch, THEN the system SHALL open the gate and the gate SHALL stay open when the game is saved and loaded.
-3. WHEN a boulder is pushed into a hole, THEN the system SHALL set the flag of that hole (`sf_current_1` or `sf_current_2`) and the boulder SHALL fill the hole.
+3. WHEN a boulder is pushed into a hole, THEN the system SHALL set the flag of that hole (`sf_current_1` or `sf_current_2`) and the boulder SHALL fall through the hole and stay gone, also after the game is saved and loaded.
 4. WHILE the flags `sf_current_1` and `sf_current_2` are not both set, the system SHALL make the B3F river impassable and SHALL show moving water on the B3F river and on the B4F water.
 5. WHEN both flags are set, THEN the system SHALL stop the moving water and SHALL form an ice bridge that lets the player cross the B3F river on foot, to the stair down.
 6. IF the player tries to cross the B3F river while the current is on, THEN the system SHALL tell the player that the current is too strong.
