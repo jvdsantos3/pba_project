@@ -1,6 +1,6 @@
 # legendary-docs proofs
 
-**HEAD**: cc5ef48c
+**HEAD**: 05c4e245
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 5 pass, 0 fail
