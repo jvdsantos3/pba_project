@@ -74,7 +74,7 @@ func _ready() -> void:
 			l.shadow_enabled = false
 		for l in get_tree().current_scene.find_children("*", "DirectionalLight3D", true, false):
 			l.shadow_enabled = false
-	var spots := [["landing", Vector3(-8.15, 0, 0.45)], ["push_a", Vector3(-7.65, 0, 0.45)], ["gate", Vector3(-1.35, 0, 0.45)], ["east_mid", Vector3(4.5, 0, 0.45)], ["holes", Vector3(7.0, 0, 3.15)]]
+	var spots := [["landing", Vector3(-13.55, 0, 0.45)], ["chamber1", Vector3(-11.0, 0, -4.5)], ["gate1", Vector3(-8.5, 0, 5.85)], ["chamber2", Vector3(-1.0, 0, 0.45)], ["chamber3", Vector3(8.0, 0, -3.0)], ["exit_hall", Vector3(13.5, 0, 0.45)]]
 	for sp in spots:
 		Game.get_player().global_position = room.to_global(sp[1])
 		await _wait(45)

@@ -202,7 +202,7 @@ T6 → T7 → T8
 
 ---
 
-### T8: Walk, look and register
+### T8: Walk, look and register (done)
 
 **What**: Capture the room from several positions, register the new scripts, refresh the report and update the docs.
 **Where**: `tools/corrected_scripts.txt`
@@ -212,8 +212,8 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
-- [ ] The captures are saved for the user.
+- [x] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
+- [x] The captures are saved for the user.
 
 **Tests**: none
 **Gate**: build
