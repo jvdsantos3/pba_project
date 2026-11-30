@@ -49,6 +49,7 @@ func _ready() -> void:
 	SaveGame.path = "user://legendary_harness/save.json"
 	await _wait(5)
 	await _zapdos()
+	await _articuno()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -62,4 +63,29 @@ func _zapdos() -> void:
 	await _drop()
 	n = await _load(ROUTE_10, {"silph_finale_won": true}, "Static_r10_zapdos")
 	_ok(n != null and n.species == "Zapdos" and n.level == 65, "zapdos_spawns_with_flag", "node missing or wrong species/level")
+	await _drop()
+
+
+const SEAFOAM_LAKE := "res://scenes/interiors/seafoam/SeafoamLake.tscn"
+
+
+func _adds_of(n: Node, species: String) -> int:
+	var c := 0
+	for a in n.adds:
+		if String(a.get("species", "")) == species:
+			c += 1
+	return c
+
+
+func _articuno() -> void:
+	var n := await _load(SEAFOAM_LAKE, {}, "Static_sf_articuno")
+	_ok(n == null, "articuno_hidden_without_flag", "Articuno was placed with silph_finale_won unset")
+	await _drop()
+	n = await _load(SEAFOAM_LAKE, {"silph_finale_won": true}, "Static_sf_articuno")
+	_ok(n != null and n.species == "Articuno" and n.level == 65 and n.terrain == "ice" and _adds_of(n, "Dewgong") == 2 and n.adds.size() == 2,
+		"articuno_spawns_with_flag", "node missing or not Articuno Lv65, ice terrain and 2 Dewgong adds")
+	_ok(n != null and n.uid == "sf_articuno" and n.battle and not n.hidden, "articuno_capturable", "not a plain fightable static (uid sf_articuno, battle true, not hidden)")
+	await _drop()
+	n = await _load(SEAFOAM_LAKE, {"silph_finale_won": true, "static_sf_articuno": true}, "Static_sf_articuno")
+	_ok(n == null, "articuno_gone_after_static_flag", "Articuno was placed although static_sf_articuno is set")
 	await _drop()

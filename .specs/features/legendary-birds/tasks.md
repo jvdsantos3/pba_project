@@ -69,7 +69,7 @@ T1 → T2 → T3
 
 ---
 
-### T2: Articuno in the Seafoam lake room
+### T2: Articuno in the Seafoam lake room (done)
 
 **What**: Add `Static_sf_articuno` (uid `sf_articuno`, Lv 65, `requires_flag = silph_finale_won`, `terrain = ice`, 2 Dewgong adds, Articuno's moves) to the lake room, with its arena.
 **Where**: `scenes/interiors/seafoam/SeafoamLake.tscn`
@@ -79,9 +79,9 @@ T1 → T2 → T3
 
 **Done when**:
 
-- [ ] Cases `articuno_hidden_without_flag`, `articuno_spawns_with_flag`, `articuno_gone_after_static_flag`, `articuno_capturable` pass.
-- [ ] The two Dewgong adds are in the node's `adds`; `terrain` is `ice`.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh` (6 cases)
+- [x] Cases `articuno_hidden_without_flag`, `articuno_spawns_with_flag`, `articuno_gone_after_static_flag`, `articuno_capturable` pass.
+- [x] The two Dewgong adds are in the node's `adds`; `terrain` is `ice`.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (6 cases)
 
 **Tests**: integration
 **Gate**: full
