@@ -57,6 +57,7 @@ func _ready() -> void:
 	await _flags_and_stairs()
 	await _b2f_visuals()
 	_scatter_installed()
+	await _b2f_ring()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -390,7 +391,8 @@ func _b4f() -> void:
 
 
 const B2F := "res://scenes/interiors/seafoam/SeafoamB2F.tscn"
-const B2F_RECT := Rect2(-10.8, -7.2, 21.6, 14.4)
+# the probe grid is aligned so that a cell centre falls in the middle of the 0.9 m gate (z 0.45)
+const B2F_RECT := Rect2(-12.6, -9.2, 25.2, 18.4)
 
 
 func _puzzles(root: Node) -> Array:
@@ -721,3 +723,55 @@ func _scatter_installed() -> void:
 	var enabled := String(FileAccess.get_file_as_string("res://project.godot")).find("res://addons/proton_scatter/plugin.cfg") >= 0
 	var loads := ResourceLoader.exists(dir + "src/scatter.gd") and load(dir + "src/scatter.gd") != null and load(dir + "src/scatter_item.gd") != null and load(dir + "src/scatter_shape.gd") != null
 	_ok(cfg_ok and license_ok and enabled and loads, "proton_scatter_installed", "plugin.cfg=%s license=%s enabled in project.godot=%s scripts load=%s" % [cfg_ok, license_ok, enabled, loads])
+
+
+const B2F_TILE := 0.9
+const B2F_COLS := 24
+const B2F_ROWS := 16
+
+
+func _is_kit_wall(model: String) -> bool:
+	return model.begins_with("hgss/seafoam/wall_env") or model == "hgss/seafoam/rock_fill"
+
+
+# The wall ring: two cells thick, on every cell just outside the room rectangle, one kit piece per cell, none inside.
+func _b2f_ring() -> void:
+	await _load(B2F, {})
+	var ring = _scene_root.find_child("WallRing", true, false)
+	var why := []
+	if ring == null:
+		why.append("no WallRing node")
+	else:
+		var seen := {}
+		for n in ring.get_children():
+			var model := String(n.get("model")) if "model" in n else ""
+			var p: Vector3 = n.position
+			var c := int(floor((p.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
+			var r := int(floor((p.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
+			if not _is_kit_wall(model):
+				why.append("%s is not a kit wall piece (%s)" % [n.name, model])
+			if c >= 0 and c < B2F_COLS and r >= 0 and r < B2F_ROWS:
+				why.append("%s lies inside the room rectangle" % n.name)
+			var key := Vector2i(c, r)
+			if seen.has(key):
+				why.append("two pieces on cell %s" % [key])
+			seen[key] = true
+		var missing := 0
+		for c in range(-2, B2F_COLS + 2):
+			for r in range(-2, B2F_ROWS + 2):
+				if c >= 0 and c < B2F_COLS and r >= 0 and r < B2F_ROWS:
+					continue
+				if not seen.has(Vector2i(c, r)):
+					missing += 1
+		if missing > 0:
+			why.append("%d ring cells have no piece" % missing)
+	_ok(why.is_empty(), "b2f_wall_ring_complete", str(why.slice(0, 6)))
+	# the ring is scenery: the invisible blocks at the old edge keep the player on the original floor
+	var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
+	var edge_ok := up_m != null
+	if edge_ok:
+		for off in [Vector3(-10.8 - 0.45, 0, 0.45), Vector3(10.8 + 0.45, 0, 0.45), Vector3(0.45, 0, -7.2 - 0.45), Vector3(0.45, 0, 7.2 + 0.45)]:
+			if _reach(up_m.global_position, _scene_root.global_position + off, _scene_root.global_position, B2F_RECT, false):
+				edge_ok = false
+	_ok(edge_ok, "b2f_ring_not_walkable", "a ring cell next to the old room edge can be reached on foot")
+	await _drop()

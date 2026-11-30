@@ -96,7 +96,7 @@ T5 → T6 → T7
 
 ---
 
-### T3: Wall generator and the ring
+### T3: Wall generator and the ring (done)
 
 **What**: A script writes the two-layer ring of kit wall pieces just outside the room rectangle into a `WallRing` node of the B2F, choosing each piece from the exposed sides of its cell. The ring has no gap and no collision.
 **Where**: `tools/gen_b2f_walls.py`
@@ -106,9 +106,9 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Case `b2f_wall_ring_complete` passes: every cell of the two-cell ring outside the 24 x 16 rectangle has exactly one kit piece (model path starts with `hgss/seafoam/wall_env` or is `rock_fill`), and no piece lies inside the rectangle.
-- [ ] The puzzle and reach cases of `seafoam-floors` still pass.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
+- [x] Case `b2f_wall_ring_complete` passes: every cell of the two-cell ring outside the 24 x 16 rectangle has exactly one kit piece (model path starts with `hgss/seafoam/wall_env` or is `rock_fill`), and no piece lies inside the rectangle.
+- [x] The puzzle and reach cases of `seafoam-floors` still pass.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full
