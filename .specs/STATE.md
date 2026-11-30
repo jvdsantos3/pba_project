@@ -18,3 +18,5 @@
 - **Branch**: main
 
 - seafoam-b2f-visuals: Done (walls, ice wall/pillars from kit, floor band fix, ProtonScatter decor, atmosphere). B3F and B4F visual passes are the next micro features. Push still with the user.
+
+- seafoam-b2f-rework: Done (36 x 24 room, three solvable chambers with gates, grounded crystals, varied walls, 80+ decor). B3F and B4F visual passes remain. Push still with the user.
