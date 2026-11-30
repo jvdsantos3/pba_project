@@ -21,6 +21,8 @@
 | C11 | `legendary_harness.gd` `_mewtwo` / `mewtwo_has_no_adds` | yes, but `n != null and n.adds.is_empty()` only; the node is the one loaded by the spawn test |
 | C12 | `legendary_harness.gd` `_cave_rooms` / `cave_floors_have_encounters` | yes - three floors each with a `spawn_zone.gd` node whose table is the cave table |
 | C13 | `legendary_walk_harness.gd` `_fight_outcomes` (`caveb1f_caught_sets_flag`) | yes for the claim as now worded: a fight that ends as caught sets the static flag. The real throw path is not run |
+| C14 | `legendary_harness.gd` `mewtwo_arena_clear_of_wild_zone` | yes (added in round 2, judged by the author: the zone rect plus roam radius must not intersect the arena rect; the zone was moved to make it true) |
+| C15 | `legendary_harness.gd` `mewtwo_terrain_kind_is_supported` | yes (added in round 2, judged by the author: `apply` with the node's terrain must set a non-empty field multiplier) |
 
 ## Findings
 
