@@ -82,9 +82,11 @@ Failed conversions:                     1
 - `res://scripts/progression.gd`: EXP rate and Lucky Egg applied to Pokemon EXP; add_caught_mon() holds the party/PC placement of a capture
 - `res://scripts/combat/combatant.gd`: EXP rate applied to EVs
 - `res://scripts/battle.gd`: EXP rate applied to trainer EXP and prize money
-- `res://scripts/game.gd`: debug jump points for the legendary encounters (Articuno, Moltres, Mewtwo)
+- `res://scripts/game.gd`: debug jump points for the legendary encounters (Articuno, Moltres, Mewtwo); Seafoam B4F and Boulder Hall jump points
 - `res://scripts/story/finale_terrain.gd`: psychic arena terrain for Mewtwo
 - `res://scripts/world/mew_hunt.gd`: new: the Mew hunt of the Pallet Woods (feature mew-quest)
+- `res://scripts/interiors/sea_current.gd`: new: sea current of the Seafoam floors (feature seafoam-floors)
+- `res://scripts/interiors/sea_current.gd.uid`: new: uid of sea_current.gd
 
 <!-- manual sections -->
 

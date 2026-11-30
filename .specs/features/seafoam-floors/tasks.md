@@ -219,7 +219,7 @@ T8 → T9 → T10
 
 ---
 
-### T9: Debug jump and walk harness
+### T9: Debug jump and walk harness (done)
 
 **What**: Point the `seafoam_articuno` jump at `sf_b4f_up` with the two puzzle flags and the gate flag set, and update the jump-point test and the walk harness to the B4F.
 **Where**: `scripts/game.gd`
@@ -229,8 +229,8 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `jump_points_valid` (legendary harness) passes with the new spawn `sf_b4f_up` listed by the manifest.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
+- [x] Case `jump_points_valid` (legendary harness) passes with the new spawn `sf_b4f_up` listed by the manifest.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
 
 **Tests**: integration
 **Gate**: full

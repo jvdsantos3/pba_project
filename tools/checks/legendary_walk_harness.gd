@@ -54,7 +54,7 @@ func _ready() -> void:
 		Game.receive_starter("Charmander", 20, null)
 	Game.flags["league_champion"] = true
 	var targets := [
-		["articuno", "res://scenes/interiors/seafoam_interiors.tscn", "sf_east_stair", Vector3(3.4, 0, 1.6)],
+		["articuno", "res://scenes/interiors/seafoam_interiors.tscn", "sf_b4f_up", Vector3(-2.5, 0, 1.0)],
 		["moltres", "res://scenes/interiors/volcano_interiors.tscn", "vc_lava_in", Vector3(0.0, 0, 4.2)],
 		["cave1f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_1f_in", Vector3.ZERO],
 		["cave2f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_2f_up", Vector3.ZERO],
@@ -77,6 +77,7 @@ func _ready() -> void:
 	await _wait(150)
 	get_viewport().get_texture().get_image().save_png(out.path_join("cerulean_mouth.png"))
 	print("LW cerulean exit at ", Game.get_player().global_position)
+	await _seafoam_walk()
 	await _mew_walk()
 	print("LW done failed=", _walk_failed)
 	get_tree().quit(1 if _walk_failed > 0 else 0)
@@ -188,3 +189,51 @@ func _intro_done() -> void:
 	var t0 := Time.get_ticks_msec()
 	while Battle._intro and Time.get_ticks_msec() - t0 < 10000:
 		await _wait(5)
+
+
+func _puzzle_of(flag: String) -> Node:
+	for pz in get_tree().get_nodes_in_group("strength_puzzle"):
+		if String(pz.hole_flag) == flag:
+			return pz
+	return null
+
+
+# The Seafoam Boulder Hall for real: push boulder A onto the switch (the gate opens and stays open after the room is
+# loaded again), push B and C into their holes (flags set, boulders gone), then look at the B3F bridge.
+func _seafoam_walk() -> void:
+	for k in ["sf_current_1", "sf_current_2", "sf_b2f_switch_1"]:
+		Game.flags.erase(k)
+	Game.flags["silph_finale_won"] = true
+	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b2f_up", true)
+	await _wait(90)
+	var a = _puzzle_of("sf_current_1")
+	var b = _puzzle_of("sf_current_2")
+	if a == null or b == null:
+		_lw(false, "seafoam_walk_puzzles_found")
+		return
+	get_viewport().get_texture().get_image().save_png(out.path_join("seafoam_b2f.png"))
+	_lw(a._barrier[0].open == false, "seafoam_walk_gate_starts_closed")
+	for i in 5:
+		await a.push(Vector2i(4 + i, 8), Vector2i(1, 0))
+	await _wait(60)
+	_lw(Game.flags.get("sf_b2f_switch_1", false) == true and a._barrier[0].open == true, "seafoam_walk_switch_opens_the_gate")
+	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b3f_up", true)
+	await _wait(30)
+	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b2f_up", true)
+	await _wait(90)
+	a = _puzzle_of("sf_current_1")
+	b = _puzzle_of("sf_current_2")
+	_lw(a != null and a._barrier[0].open == true and a.has_boulder(Vector2i(9, 8)), "seafoam_walk_gate_stays_open_after_reload")
+	await a.push(Vector2i(14, 3), Vector2i(0, 1))
+	for i in 7:
+		await a.push(Vector2i(14 + i, 4), Vector2i(1, 0))
+	await b.push(Vector2i(14, 12), Vector2i(0, -1))
+	for i in 7:
+		await b.push(Vector2i(14 + i, 11), Vector2i(1, 0))
+	await _wait(60)
+	_lw(Game.flags.get("sf_current_1", false) == true and Game.flags.get("sf_current_2", false) == true and not a.has_boulder(Vector2i(21, 4)) and not b.has_boulder(Vector2i(21, 11)), "seafoam_walk_holes_set_the_flags")
+	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b3f_up", true)
+	await _wait(90)
+	var cur = get_tree().current_scene.find_child("SeaCurrent", true, false)
+	_lw(cur != null and not cur.active and cur.bridge_visible(), "seafoam_walk_b3f_bridge_after_holes")
+	get_viewport().get_texture().get_image().save_png(out.path_join("seafoam_b3f.png"))

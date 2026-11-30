@@ -351,7 +351,8 @@ func _cave_entrance() -> void:
 
 
 const JUMPS := {
-	"seafoam_articuno": ["silph_finale_won"],
+	"seafoam_articuno": ["silph_finale_won", "sf_current_1", "sf_current_2", "sf_b2f_switch_1"],
+	"seafoam_boulder_hall": ["silph_finale_won"],
 	"volcano_moltres": ["silph_finale_won"],
 	"cerulean_cave_mewtwo": ["league_champion"],
 }
