@@ -67,7 +67,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ---
 
-### T2: Professor Carvalho tells about the Mew
+### T2: Professor Carvalho tells about the Mew (done)
 
 **What**: An NPC in the Pallet lab, shown once `league_champion` is set and `mew_quest_started` is not, with `story_event = mew_quest_start`; a second NPC with reminder lines once the quest started.
 **Where**: `scenes/interiors/pallet/PalletLab.tscn`
@@ -77,8 +77,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Cases `professor_hidden_without_champion`, `professor_starts_quest` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
+- [x] Cases `professor_hidden_without_champion`, `professor_starts_quest` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full

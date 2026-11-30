@@ -62,6 +62,7 @@ func _ready() -> void:
 	await _cave_entrance()
 	_jump_points()
 	await _mew_events()
+	await _professor()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -400,3 +401,26 @@ func _mew_events() -> void:
 		story.trigger("mew_clue_%d" % n, null)
 	_ok(Game.flags.get("mew_clue_1", false) and Game.flags.get("mew_clue_2", false) and Game.flags.get("mew_clue_3", false), "mew_three_clues", "the three clues were not all recorded")
 	await _wait(2)
+
+
+const LAB := "res://scenes/interiors/pallet/Lab.tscn"
+
+
+# The professor in the Pallet lab: shown only to the champion, starts the quest, then a second NPC reminds the player.
+func _professor() -> void:
+	var n := await _load(LAB, {}, "NPC_OakMew")
+	var r := _scene_root.find_child("NPC_OakMewReminder", true, false)
+	_ok(n == null and r == null, "professor_hidden_without_champion", "a Mew professor NPC is placed before league_champion")
+	await _drop()
+	n = await _load(LAB, {"league_champion": true}, "NPC_OakMew")
+	r = _scene_root.find_child("NPC_OakMewReminder", true, false)
+	var wired: bool = n != null and n.story_event == "mew_quest_start" and n.lines.size() >= 2 and (r == null or r.is_queued_for_deletion())
+	Game.flags["league_champion"] = true
+	if wired:
+		get_node("/root/Story").trigger(n.story_event, n)
+	_ok(wired and Game.flags.get("mew_quest_started", false) == true, "professor_starts_quest", "the professor NPC is missing, not wired to mew_quest_start, or talking to him does not start the quest")
+	await _drop()
+	n = await _load(LAB, {"league_champion": true, "mew_quest_started": true}, "NPC_OakMew")
+	r = _scene_root.find_child("NPC_OakMewReminder", true, false)
+	_ok(n == null and r != null and not r.is_queued_for_deletion(), "professor_reminds_after_start", "after the start the start NPC must go and the reminder must stand")
+	await _drop()

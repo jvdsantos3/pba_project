@@ -319,6 +319,24 @@ lines = PackedStringArray("Now, {PLAYER}.", "Inside those three POKé BALLS are\
 start_facing = 1
 requires_flag = "oak_stopped"
 
+[node name="NPC_OakMew" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -4.2)
+npc_name = "Prof. Oak"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("Ah, {PLAYER}! The new CHAMPION!", "Tell me, do you remember the night before you got your first POKéMON?", "A strange pink POKéMON circled you in the dark. It was a MEW.", "No one has ever caught one. But people around KANTO have seen it.", "Ask around in CERULEAN, LAVENDER and PALLET. Then look for it in the woods, at night.")
+start_facing = 1
+requires_flag = "league_champion"
+hidden_by_flag = "mew_quest_started"
+story_event = "mew_quest_start"
+
+[node name="NPC_OakMewReminder" parent="." instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -4.2)
+npc_name = "Prof. Oak"
+sprite_sheet = ExtResource("12")
+lines = PackedStringArray("Any news about the MEW, {PLAYER}?", "Three people know something. Ask around in CERULEAN, LAVENDER and PALLET, then look in the woods at night.")
+start_facing = 1
+requires_flag = "mew_quest_started"
+
 [node name="NPC_Rival" parent="." unique_id=375790879 instance=ExtResource("10")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -2.2)
 npc_name = "Blue"
