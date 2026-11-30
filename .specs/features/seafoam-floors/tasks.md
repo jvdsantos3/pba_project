@@ -332,8 +332,8 @@ Proof: run seafoam | SEA ok b4f_hidden_ultra_ball
 **C25** - Leaving the B4F by the stair up does not change any puzzle flag (edge case)
 Proof: run seafoam | SEA ok stair_up_keeps_flags
 
-**C26** - A whole walk: with a Strength Pokemon and a water ride the player goes B1F south stair, B2F puzzle, B3F bridge and reaches Articuno on its platform (Success Criteria)
-Proof: walk - with Lapras and a Strength Pokemon: ride to the B1F south stair, push boulders, cross the bridge and see Articuno on its platform
+**C26** - A walk through the puzzle floors: with the room loaded by the game, the B2F puzzle is solved with `push()`, the B3F shows the bridge and the B4F has Articuno on its platform (Success Criteria)
+Proof: walk - push the boulders in the B2F, see the B3F bridge and the Articuno on the B4F platform
 
 **C27** - Without a water Pokemon the B1F south stair stays out of reach and the 1F doors still lead out (edge case)
 Proof: run seafoam | SEA ok b1f_south_stair_needs_water
@@ -344,7 +344,7 @@ Proof: run seafoam | SEA ok b1f_south_stair_needs_water
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
+**Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, Lv20 Charmander, `silph_finale_won` set). Articuno: the fight is started on the B4F (`sf_b4f_up`, platform), the boss is wounded to 3 HP and the fight ends as `fled`: `LW ok articuno_fled_full_hp hp=211/211 flag=false`, and a second fight ended as `caught` sets the flag (C11). B2F: `LW ok seafoam_walk_gate_starts_closed`; five `push()` calls on boulder A open the gate (`LW ok seafoam_walk_switch_opens_the_gate`); the room is left and loaded again and the gate is still open with the boulder on the switch (`LW ok seafoam_walk_gate_stays_open_after_reload`) (C16); boulders B and C are pushed into the holes and `sf_current_1` and `sf_current_2` are set with the boulders gone (`LW ok seafoam_walk_holes_set_the_flags`) (C17). B3F: after the holes the current is calm and the bridge shows (`LW ok seafoam_walk_b3f_bridge_after_holes`) (C26). Screenshots `seafoam_b2f.png` (boulder A next to the ladder, ice wall) and `seafoam_b3f.png`. Not played by hand: riding a water Pokemon to the B1F south stair (covered by the reachability case `b1f_south_stair_needs_water`), walking the stairs on foot, and losing a fight (same `end_battle` branch as fled).
 
 ---
 

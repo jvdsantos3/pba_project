@@ -52,6 +52,7 @@ func _ready() -> void:
 	await _current()
 	await _b3f()
 	await _items_and_b4f_water()
+	await _flags_and_stairs()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -509,4 +510,24 @@ func _items_and_b4f_water() -> void:
 	await _wait(20)
 	var stone = _item_of(_scene_root, "sf_water_stone")
 	_ok(stone != null and stone.item_id == "water_stone", "lake_has_water_stone", "the Water Stone is not in the Lake room")
+	await _drop()
+
+
+# The puzzle flags survive a save and load, and the stair up of the B4F touches no flag.
+func _flags_and_stairs() -> void:
+	Game.flags.clear()
+	Game.flags["sf_b2f_switch_1"] = true
+	Game.flags["sf_current_1"] = true
+	var text := JSON.stringify(Game.state.to_dict())
+	Game.flags.clear()
+	Game.state.from_dict(JSON.parse_string(text))
+	_ok(Game.flags.get("sf_b2f_switch_1", false) == true and Game.flags.get("sf_current_1", false) == true and not Game.flags.get("sf_current_2", false), "puzzle_flags_survive_save", "flags after a save round trip: %s" % [Game.flags])
+	await _load(B4F, {"sf_current_1": true})
+	await _wait(30)
+	var stair = _scene_root.find_child("SfStairUp", true, false)
+	var before := Game.flags.duplicate()
+	await _wait(40)
+	var untouched: bool = Game.flags == before
+	var plain: bool = stair != null and String(stair.pass_flag) == "" and String(stair.requires_flag) == "" and String(stair.requires_item) == ""
+	_ok(untouched and plain, "stair_up_keeps_flags", "the stair up has pass/requires settings or flags changed while on the B4F (plain=%s untouched=%s)" % [plain, untouched])
 	await _drop()
