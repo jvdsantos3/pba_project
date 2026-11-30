@@ -87,6 +87,7 @@ Failed conversions:                     1
 - `res://scripts/world/mew_hunt.gd`: new: the Mew hunt of the Pallet Woods (feature mew-quest)
 - `res://scripts/interiors/sea_current.gd`: new: sea current of the Seafoam floors (feature seafoam-floors)
 - `res://scripts/interiors/sea_current.gd.uid`: new: uid of sea_current.gd
+- `res://scripts/interiors/b2f_decor.gd`: new: ProtonScatter decoration of the Seafoam B2F (feature seafoam-b2f-visuals)
 
 <!-- manual sections -->
 
