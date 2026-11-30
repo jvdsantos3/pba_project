@@ -47,6 +47,7 @@ Failed conversions:                     1
 - `res://scripts/ui/kit/pk_window.gd`: i18n: window titles translated and redrawn on a language change
 - `res://scripts/ui/kit/pk_hint_bar.gd`: i18n: hint labels translated and rebuilt on a language change
 - `res://scripts/ui/kit/pk_loading.gd`: i18n: loading label translated
+- `res://scripts/ui/options_screen.gd`: i18n: LANGUAGE row; rows shrink to keep the window inside the 720 px screen
 
 <!-- manual sections -->
 

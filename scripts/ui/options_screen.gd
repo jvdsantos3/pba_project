@@ -120,6 +120,11 @@ func _init() -> void :
 
 	if rows.size() > 13:
 		_list.add_theme_constant_override("separation", 0)
+	# keep the window inside the 720 px screen however many rows there are: the rows share ~500 px
+	var row_h: = clampi(int(500.0 / maxf(rows.size(), 1.0)), 26, 40)
+	for r in rows:
+		r.custom_minimum_size.y = row_h
+		r._view.custom_minimum_size.y = maxf(row_h - 6.0, 22.0)
 	_resolution_info = Label.new()
 	_resolution_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_resolution_info.add_theme_font_size_override("font_size", 14)
