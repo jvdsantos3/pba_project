@@ -60,6 +60,7 @@ func _ready() -> void:
 	await _b2f_ring()
 	await _b2f_kit_walls()
 	await _b2f_decor()
+	await _b2f_atmosphere()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -882,4 +883,37 @@ func _b2f_decor() -> void:
 	var dn2: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
 	var reach_ok: bool = still and _reach(up2.global_position, _scene_root.global_position + Vector3(-7.65, 0, 0.45), _scene_root.global_position, B2F_RECT, false)
 	_ok(still and reach_ok, "b2f_works_without_decor", "puzzle/stairs missing or the push spot is unreachable without Decor")
+	await _drop()
+
+
+# Atmosphere under Decor, and its frame cost against the same room with Decor removed (headless, 120 process frames).
+func _b2f_atmosphere() -> void:
+	await _load(B2F, {})
+	var decor = _scene_root.find_child("Decor", true, false)
+	var mist := 0
+	var blue := 0
+	var glow := 0
+	var drips := 0
+	if decor != null:
+		for n in decor.get_children():
+			if n.get_script() != null and String(n.get_script().resource_path).ends_with("floor_mist.gd"):
+				mist += 1
+			elif n is OmniLight3D and n.light_color.b > n.light_color.r + 0.2:
+				blue += 1
+			elif n is CPUParticles3D:
+				drips += 1
+			elif n is MeshInstance3D and n.material_override is StandardMaterial3D and n.material_override.emission_enabled:
+				glow += 1
+	_ok(mist == 1 and blue >= 2 and glow >= 3 and drips >= 4, "b2f_atmosphere_nodes", "mist=%d blue lights=%d glowing crystals=%d drips=%d" % [mist, blue, glow, drips])
+	await _wait(10)
+	var with_decor := Time.get_ticks_usec()
+	await _wait(120)
+	with_decor = Time.get_ticks_usec() - with_decor
+	if decor != null:
+		decor.queue_free()
+	await _wait(10)
+	var without := Time.get_ticks_usec()
+	await _wait(120)
+	without = Time.get_ticks_usec() - without
+	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0, "b2f_frame_budget", "120 frames: %d us with Decor, %d us without" % [with_decor, without])
 	await _drop()

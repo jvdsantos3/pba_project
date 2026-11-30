@@ -155,7 +155,7 @@ T5 → T6 → T7
 
 ---
 
-### T6: Atmosphere
+### T6: Atmosphere (done)
 
 **What**: Under `Decor`: a low floor mist, two blue lights, emissive crystals with a small light, and four drip particle emitters near the walls.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -165,9 +165,9 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Case `b2f_atmosphere_nodes` passes: one `floor_mist.gd` node, at least two blue `OmniLight3D`, at least three crystals with an emissive material, at least four `CPUParticles3D`.
-- [ ] Case `b2f_frame_budget` passes: the time the harness spends on 120 process frames of the room is at most 130% of the same measure taken before this feature (stored in the case as a constant).
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_atmosphere_nodes` passes: one `floor_mist.gd` node, at least two blue `OmniLight3D`, at least three crystals with an emissive material, at least four `CPUParticles3D`.
+- [x] Case `b2f_frame_budget` passes: the time the harness spends on 120 process frames of the room is at most 130% of the same measure taken before this feature (stored in the case as a constant).
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

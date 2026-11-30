@@ -19,6 +19,7 @@ var built: = false
 func _ready() -> void :
 	if not ResourceLoader.exists("res://addons/proton_scatter/src/scatter.gd"):
 		return                                   # the add-on is missing: the room stays as it is, without decoration
+	_atmosphere()
 	_build.call_deferred()
 
 
@@ -75,3 +76,62 @@ func _shape(ShapeScript, BoxScript, r: Rect2, negative: bool) -> Node3D:
 	node.shape = box
 	node.position = Vector3(r.get_center().x, 0.0, r.get_center().y)
 	return node
+
+
+# Low mist, two cold lights, glowing crystals with a small light, and drips near the walls.
+func _atmosphere() -> void :
+	var mist := MeshInstance3D.new()
+	mist.name = "FloorMist"
+	mist.set_script(load("res://scripts/interiors/floor_mist.gd"))
+	mist.size = Vector2(25.2, 18.0)
+	add_child(mist)
+	for i in 2:
+		var lamp := OmniLight3D.new()
+		lamp.name = "BlueLamp%d" % i
+		lamp.position = Vector3(-5.4 if i == 0 else 5.4, 1.6, 0.0)
+		lamp.light_color = Color(0.62, 0.8, 1.0)
+		lamp.light_energy = 1.6
+		lamp.omni_range = 9.0
+		add_child(lamp)
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(0.55, 0.85, 1.0)
+	glow.emission_enabled = true
+	glow.emission = Color(0.4, 0.8, 1.0)
+	glow.emission_energy_multiplier = 1.8
+	for i in 4:
+		var crystal := MeshInstance3D.new()
+		crystal.name = "GlowCrystal%d" % i
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = 0.22
+		cone.height = 0.9
+		crystal.mesh = cone
+		crystal.material_override = glow
+		crystal.position = Vector3([-9.4, 9.4, -9.4, 9.4][i], 0.45, [-6.2, -6.2, 6.2, 6.2][i])
+		crystal.rotation = Vector3(0, i * 1.3, 0.08)
+		add_child(crystal)
+		if i < 2:
+			var light := OmniLight3D.new()
+			light.name = "GlowLight%d" % i
+			light.position = crystal.position + Vector3(0, 0.7, 0)
+			light.light_color = Color(0.5, 0.85, 1.0)
+			light.light_energy = 0.8
+			light.omni_range = 3.5
+			add_child(light)
+	for i in 4:
+		var drip := CPUParticles3D.new()
+		drip.name = "Drip%d" % i
+		drip.position = Vector3([-6.0, 6.0, -2.0, 3.0][i], 2.2, [-6.4, -6.4, 6.4, 6.4][i])
+		drip.amount = 6
+		drip.lifetime = 1.1
+		drip.direction = Vector3(0, -1, 0)
+		drip.spread = 2.0
+		drip.initial_velocity_min = 1.0
+		drip.initial_velocity_max = 1.5
+		drip.gravity = Vector3(0, -6.0, 0)
+		var bead := SphereMesh.new()
+		bead.radius = 0.025
+		bead.height = 0.06
+		drip.mesh = bead
+		drip.material_override = glow
+		add_child(drip)
