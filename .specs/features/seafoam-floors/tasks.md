@@ -237,7 +237,7 @@ T8 → T9 → T10
 
 ---
 
-### T10: Register scripts and update the docs
+### T10: Register scripts and update the docs (done)
 
 **What**: List `sea_current.gd` and the `game.gd` change in `tools/corrected_scripts.txt`, add `check_seafoam` to `run_all.sh`, refresh the report and update the Articuno row of `docs/mapeamento_firered.md` (five floors, puzzle, big platform).
 **Where**: `tools/corrected_scripts.txt`
@@ -247,8 +247,8 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
-- [ ] `run_all.sh` lists `check_seafoam`; the mapping document row of the Articuno names the B4F.
+- [x] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
+- [x] `run_all.sh` lists `check_seafoam`; the mapping document row of the Articuno names the B4F.
 
 **Tests**: none
 **Gate**: build
