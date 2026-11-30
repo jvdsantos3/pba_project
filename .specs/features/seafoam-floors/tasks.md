@@ -82,7 +82,7 @@ T8 → T9 → T10
 
 ---
 
-### T2: Generator and the three new floors
+### T2: Generator and the three new floors (done)
 
 **What**: A script writes `SeafoamB2F`, `SeafoamB3F` and `SeafoamB4F` (Room with the seafoam textures, lamps, stair props, stair doors, spawn markers, a wild `SpawnZone` with `seafoam.json`) following the design tables. The generated scenes are committed and edited by hand afterwards.
 **Where**: `tools/gen_seafoam_floors.py`
@@ -92,9 +92,9 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `seafoam_new_floors_load` passes: the three scenes load, each holds the markers and doors of the design table, no node uses `trainer.gd`.
-- [ ] Case `seafoam_floors_have_wild_zones` passes: B2F, B3F and B4F each have a `SpawnZone` whose table is `seafoam.json` (the Lake already has its own zones, checked in the same case).
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
+- [x] Case `seafoam_new_floors_load` passes: the three scenes load, each holds the markers and doors of the design table, no node uses `trainer.gd`.
+- [x] Case `seafoam_floors_have_wild_zones` passes: B2F, B3F and B4F each have a `SpawnZone` whose table is `seafoam.json` (the Lake already has its own zones, checked in the same case).
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full
