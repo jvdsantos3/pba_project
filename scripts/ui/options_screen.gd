@@ -16,6 +16,7 @@ var _list: PkOptionList
 var _language: PkOptionRow
 var _speed: PkOptionRow
 var _battle_speed: PkOptionRow
+var _exp_rate: PkOptionRow
 var _ai_diff: PkOptionRow
 var _music: PkOptionRow
 var _sound: PkOptionRow
@@ -63,6 +64,8 @@ func _init() -> void :
 	_speed.changed.connect( func(v): Settings.set_value("text_speed", v))
 	_battle_speed = PkOptionRow.make("BATTLE SPEED", PkOptionRow.Kind.CHOICE, Settings.battle_speed, Settings.BATTLE_SPEED_NAMES)
 	_battle_speed.changed.connect( func(v): Settings.set_value("battle_speed", v))
+	_exp_rate = PkOptionRow.make("EXP RATE", PkOptionRow.Kind.CHOICE, Settings.exp_rate, Settings.EXP_RATE_NAMES)
+	_exp_rate.changed.connect( func(v): Settings.set_value("exp_rate", v))
 	_ai_diff = PkOptionRow.make("TRAINER AI", PkOptionRow.Kind.CHOICE, Settings.ai_difficulty, Settings.AI_DIFFICULTY_NAMES)
 	_ai_diff.changed.connect( func(v): Settings.set_value("ai_difficulty", v))
 	_music = PkOptionRow.make("MUSIC", PkOptionRow.Kind.VOLUME, 8)
@@ -92,7 +95,7 @@ func _init() -> void :
 	_bindings_row.activated.connect(_open_bindings)
 	_controls_row = PkOptionRow.make("CONTROLS", PkOptionRow.Kind.ACTION, 0)
 	_controls_row.activated.connect(_open_controls)
-	var rows: = [_language, _speed, _battle_speed, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
+	var rows: = [_language, _speed, _battle_speed, _exp_rate, _ai_diff, _music, _sound, _window, _quality, _resolution, _tips, _first_mon, _zoom_battle, _analytics, _bindings_row, _controls_row]
 	if DiscordPresence.available:
 		rows.insert(rows.find(_analytics) + 1, _discord)
 
@@ -168,6 +171,7 @@ func _refresh_display_info(_key: = "") -> void :
 func open() -> void :
 	_speed.set_value_silent(Settings.text_speed)
 	_battle_speed.set_value_silent(Settings.battle_speed)
+	_exp_rate.set_value_silent(Settings.exp_rate)
 	_ai_diff.set_value_silent(Settings.ai_difficulty)
 	_music.set_value_silent(roundi(Audio.get_volume("Music") * 10.0))
 	_sound.set_value_silent(roundi(Audio.get_volume("SFX") * 10.0))

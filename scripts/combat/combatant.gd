@@ -750,7 +750,7 @@ func gain_evs_from(defeated: Node, show_popup: = true) -> Dictionary:
 		return {}
 	var old_max: = body.max_hp
 	var gain: Dictionary = defeated.mon.ev_yield().duplicate()
-	var mult: int = Game.state.ev_multiplier() if Game.state != null else 1
+	var mult: int = (Game.state.ev_multiplier() if Game.state != null else 1) * Settings.exp_rate_value()
 	for k in gain:
 		gain[k] = int(gain[k]) * mult
 	var got: Dictionary = body.mon.add_evs(gain)

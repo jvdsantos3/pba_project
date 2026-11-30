@@ -2098,7 +2098,7 @@
    "category": "battle",
    "price": 200,
    "effect": {},
-   "description": "An egg filled with joy that raises the experience the holder earns. (No held effect yet.)",
+   "description": "An egg filled with joy that raises the experience the holder earns by 50%.",
    "icon": {
     "shape": "device",
     "color": "#f0e0b0"

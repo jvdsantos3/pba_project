@@ -746,5 +746,6 @@
   "Key Items": "Itens-chave",
   "3D: %d × %d · Output/UI: %d × %d\n%s · %s": "3D: %d × %d · Saída/Interface: %d × %d\n%s · %s",
   "FSR upscale": "Ampliação FSR",
-  "Native rendering": "Renderização nativa"
+  "Native rendering": "Renderização nativa",
+  "EXP RATE": "TAXA DE EXP"
 }

@@ -3309,7 +3309,7 @@ func end_battle(result: String) -> void :
 	var trainer_levels: Array = []
 	var trainer_gain: = 0
 	if show_results:
-		trainer_gain = _trainer_exp_reward()
+		trainer_gain = _trainer_exp_reward() * Settings.exp_rate_value()
 		trainer_levels = Game.state.add_trainer_exp(trainer_gain)
 	var whiteout: = whiteout_for(result)
 
@@ -3333,7 +3333,7 @@ func end_battle(result: String) -> void :
 	elif result == "won" and not trainer_battle.is_empty() and not online and not challenge and not is_spar():
 
 
-		payout = Game.state.trainer_payout(String(trainer_battle.get("class", "")), _prize_level())
+		payout = Game.state.trainer_payout(String(trainer_battle.get("class", "")), _prize_level()) * Settings.exp_rate_value()
 		Game.state.money += payout
 	roster_lost = false
 	if result == "lost" and int(trainer_battle.get("roster", 0)) > 0 and not whiteout:
@@ -3344,8 +3344,9 @@ func end_battle(result: String) -> void :
 		if forfeit > 0:
 			text["lost"] = "You lost to %s...\nYou paid %s." % [String(trainer_battle.get("name", "the trainer")), Game.GameStateScript.format_money(forfeit)]
 	if result == "won" and not online and not challenge and not is_spar() and pay_day_money > 0:
-		payout += pay_day_money
-		Game.state.money += pay_day_money
+		var pd: = pay_day_money * Settings.exp_rate_value()
+		payout += pd
+		Game.state.money += pd
 	pay_day_money = 0
 	if result != "won" and text.get(result, "") != "":
 		Dialogue.msg(text[result], 2.5, "trainer" if not trainer_battle.is_empty() else "info")

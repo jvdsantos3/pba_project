@@ -27,6 +27,8 @@ const RESOLUTION_HEIGHTS: = [0.0, 720.0, 1080.0, 1440.0, 100000.0]
 
 
 
+const EXP_RATE_NAMES: = ["1x", "2x", "3x", "4x", "5x", "10x", "20x", "50x"]
+const EXP_RATE_MULT: = [1, 2, 3, 4, 5, 10, 20, 50]
 const BATTLE_SPEED_NAMES: = ["Slow", "Fast"]
 const BATTLE_SPEED_MULT: = [0.8, 1.0]
 
@@ -54,6 +56,7 @@ var zoom_battle: = true
 var quality: = 1
 var resolution: = 0
 var battle_speed: = 0
+var exp_rate: = 0
 var ai_difficulty: = 1
 var analytics: = 1
 var language: = 0
@@ -182,6 +185,8 @@ func set_value(key: String, v) -> void :
 		"resolution":
 			resolution = clampi(int(v), 0, RESOLUTION_NAMES.size() - 1)
 			apply_render_scale()
+		"exp_rate":
+			exp_rate = clampi(int(v), 0, EXP_RATE_MULT.size() - 1)
 		"battle_speed":
 			battle_speed = clampi(int(v), 0, BATTLE_SPEED_MULT.size() - 1)
 		"ai_difficulty":
@@ -241,6 +246,7 @@ func load_cfg() -> void :
 	quality = default_quality()
 	resolution = 0
 	battle_speed = 0
+	exp_rate = 0
 	ai_difficulty = 1
 	analytics = 1
 	language = I18n.default_index()
@@ -259,6 +265,7 @@ func load_cfg() -> void :
 	quality = clampi(int(cfg.get_value("options", "quality", quality)), 0, QUALITY_NAMES.size() - 1)
 	resolution = clampi(int(cfg.get_value("options", "resolution", 0)), 0, RESOLUTION_NAMES.size() - 1)
 	battle_speed = clampi(int(cfg.get_value("options", "battle_speed", 0)), 0, BATTLE_SPEED_MULT.size() - 1)
+	exp_rate = clampi(int(cfg.get_value("options", "exp_rate", 0)), 0, EXP_RATE_MULT.size() - 1)
 	ai_difficulty = clampi(int(cfg.get_value("options", "ai_difficulty", 1)), 0, AI_DIFFICULTY_MULT.size() - 1)
 	apply_ai_difficulty()
 	analytics = clampi(int(cfg.get_value("options", "analytics", 1)), 0, ANALYTICS_MAX)
@@ -277,11 +284,17 @@ func save_cfg() -> void :
 	cfg.set_value("options", "quality", quality)
 	cfg.set_value("options", "resolution", resolution)
 	cfg.set_value("options", "battle_speed", battle_speed)
+	cfg.set_value("options", "exp_rate", exp_rate)
 	cfg.set_value("options", "ai_difficulty", ai_difficulty)
 	cfg.set_value("options", "analytics", analytics)
 	cfg.set_value("options", "language", language)
 	cfg.save(path)
 
+
+
+# Multiplier for everything earned at the end of a battle (EXP, EVs, trainer EXP, prize money).
+func exp_rate_value() -> int:
+	return EXP_RATE_MULT[clampi(exp_rate, 0, EXP_RATE_MULT.size() - 1)]
 
 
 func battle_speed_value() -> float:

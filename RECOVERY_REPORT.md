@@ -79,6 +79,9 @@ Failed conversions:                     1
 - `res://scripts/ui/ui_draw.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
 - `res://scripts/ui/wild_nameplate.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
 - `res://scripts/world/item_pickup.gd`: hidden items show a twinkling star so they can be found (and the pick-up prompt works)
+- `res://scripts/progression.gd`: EXP rate and Lucky Egg applied to Pokemon EXP
+- `res://scripts/combat/combatant.gd`: EXP rate applied to EVs
+- `res://scripts/battle.gd`: EXP rate applied to trainer EXP and prize money
 
 <!-- manual sections -->
 

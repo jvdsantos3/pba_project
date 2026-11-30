@@ -193,6 +193,9 @@ func award_exp(defeated: RefCounted, trainer: = false, quiet: = false) -> Array:
 		m.ensure_ot_id(Game.state.trainer_id, Game.state.player_name)
 		if m.ot_id != Game.state.trainer_id:
 			gain = maxi(1, int(gain * 1.5))
+		if m.held == "lucky_egg":
+			gain = maxi(1, int(gain * 1.5))
+		gain = maxi(1, gain * Settings.exp_rate_value())
 		var events: Array = m.add_exp(gain)
 		if quiet:
 			_apply_exp(m, events, gain)
