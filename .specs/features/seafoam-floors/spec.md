@@ -1,6 +1,6 @@
 # Seafoam Floors Specification
 
-**Approved**:
+**Approved**: 2026-11-30 - user: "Pode seguir"
 
 ## Problem Statement
 
