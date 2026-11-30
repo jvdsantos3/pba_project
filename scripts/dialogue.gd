@@ -9,7 +9,8 @@ var _closed_ms: = 0
 
 
 func fill_text(text: String) -> String:
-	return text.replace("{PLAYER}", Game.state.player_name).replace("{RIVAL}", Game.state.rival_name)
+	# translate the English key first (it still holds {PLAYER} / {RIVAL}), then put the names in
+	return tr(text).replace("{PLAYER}", Game.state.player_name).replace("{RIVAL}", Game.state.rival_name)
 
 
 func fill_lines(lines) -> PackedStringArray:

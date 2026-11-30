@@ -87,8 +87,8 @@ func wait(secs: float) -> void :
 func receive_item(id: String, n: int, label: String, from: = "") -> void :
 	Game.add_item(id, n)
 	Audio.jingle(receive_jingle(id))
-	var tail: = (" from %s" % from) if from != "" else ""
-	await say("", ["%s received %s%s!" % [Game.state.player_name, label, tail]])
+	var tail: = (tr(" from %s") % tr(from)) if from != "" else ""
+	await say("", [tr("%s received %s%s!") % [Game.state.player_name, tr(label), tail]])
 
 
 func goto(scene_path: String, spawn: String) -> void :

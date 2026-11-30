@@ -21,3 +21,6 @@ res://scripts/ui/kit/pk_loading.gd | i18n: loading label translated
 res://scripts/ui/options_screen.gd | i18n: LANGUAGE row; rows shrink to keep the window inside the 720 px screen
 res://scripts/front/oak_welcome.gd | i18n: the line after the player name goes through tr()
 res://scripts/state/save_game.gd | feature: delete_slot() removes a slot's save file
+res://scripts/dialogue.gd | i18n: every dialog line is translated before {PLAYER} and {RIVAL} are filled in
+res://scripts/story/cutscene.gd | i18n: received-item messages translated
+res://scripts/story/story.gd | i18n: Pallet Town story texts go through tr() (Mom, starter, rival)

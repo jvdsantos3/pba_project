@@ -237,8 +237,8 @@ func _lines_for(npc_name: String) -> PackedStringArray:
 	match npc_name:
 		"Mom":
 			if not f.get("starter_chosen", false):
-				var kids: = "girls" if Game.state.is_green() else "boys"
-				return PackedStringArray(["…Right.\nAll %s leave home someday.\nIt said so on TV." % kids, 
+				var kids: = tr("girls") if Game.state.is_green() else tr("boys")
+				return PackedStringArray([tr("…Right.\nAll %s leave home someday.\nIt said so on TV.") % kids, 
 					"Oh, yes. PROF. OAK, next door, was\nlooking for you."])
 		"Mr. Fuji":
 
@@ -1171,7 +1171,7 @@ func pick_starter(ball: Node3D) -> void :
 		await say("Poké Ball", ["Those are POKé BALLS.\nThey contain POKéMON!"])
 		return
 	if Game.flags.get("starter_chosen", false):
-		await say("Poké Ball", ["It's a Poké Ball with %s inside." % sp, "It's waiting for another trainer."])
+		await say("Poké Ball", [tr("It's a Poké Ball with %s inside.") % sp, "It's waiting for another trainer."])
 		return
 	await begin(false)
 	var p: = player()
@@ -1190,7 +1190,7 @@ func pick_starter(ball: Node3D) -> void :
 	Game.state.mark_seen(sp)
 	var t: String = String(Dex.species(sp).get("types", ["normal"])[0]).capitalize()
 
-	var yes: bool = await ask(OAK, STARTER_QUESTIONS.get(sp, "So! You want the %s-type Pokémon, %s?" % [t, sp]))
+	var yes: bool = await ask(OAK, STARTER_QUESTIONS.get(sp, tr("So! You want the %s-type Pokémon, %s?") % [t, sp]))
 	card.close()
 	if is_instance_valid(body):
 		body.queue_free()
@@ -1219,7 +1219,7 @@ func pick_starter(ball: Node3D) -> void :
 		rball.take()
 	Game.flags["rival_starter"] = rsp
 	Game.flags["starter_" + rsp.to_lower()] = true
-	await say("", ["%s received the %s\nfrom PROF. OAK!" % [rival_display_name(), rsp]])
+	await say("", [tr("%s received the %s\nfrom PROF. OAK!") % [rival_display_name(), rsp]])
 	end()
 
 
