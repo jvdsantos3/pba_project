@@ -4,6 +4,9 @@ extends Node
 var out := ""
 
 
+var _walk_failed := 0
+
+
 func _wait(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
@@ -74,8 +77,8 @@ func _ready() -> void:
 	await _wait(150)
 	get_viewport().get_texture().get_image().save_png(out.path_join("cerulean_mouth.png"))
 	print("LW cerulean exit at ", Game.get_player().global_position)
-	print("LW done")
-	get_tree().quit(0)
+	print("LW done failed=", _walk_failed)
+	get_tree().quit(1 if _walk_failed > 0 else 0)
 
 
 # Starts the real fight with the static, wounds it, ends it as "fled": it must be back at full HP and not marked as
@@ -90,9 +93,13 @@ func _fight_outcomes(label: String, stat: Node) -> void:
 	pet.sync_from_mon()
 	Battle.end_battle("fled")
 	await _wait(150)
-	print("LW ", "ok " if (pet.mon.hp == pet.mon.max_hp and not Game.flags.get(key, false)) else "FAIL ", label, "_fled_full_hp hp=", pet.mon.hp, "/", pet.mon.max_hp, " flag=", Game.flags.get(key, false))
+	var fled_ok: bool = pet.mon.hp == pet.mon.max_hp and not Game.flags.get(key, false)
+	_walk_failed += 0 if fled_ok else 1
+	print("LW ", "ok " if fled_ok else "FAIL ", label, "_fled_full_hp hp=", pet.mon.hp, "/", pet.mon.max_hp, " flag=", Game.flags.get(key, false))
 	Battle.start_battle(pet)
 	await _wait(120)
 	Battle.end_battle("caught")
 	await _wait(60)
-	print("LW ", "ok " if Game.flags.get(key, false) else "FAIL ", label, "_caught_sets_flag")
+	var caught_ok: bool = Game.flags.get(key, false)
+	_walk_failed += 0 if caught_ok else 1
+	print("LW ", "ok " if caught_ok else "FAIL ", label, "_caught_sets_flag")

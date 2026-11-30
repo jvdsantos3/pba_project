@@ -211,7 +211,7 @@ Proof: run legend | LEG ok mewtwo_spawns_with_champion
 **C5** - After `static_cc_mewtwo` is set, Mewtwo is not placed (LEG-03, AC 5)
 Proof: run legend | LEG ok mewtwo_gone_after_static_flag
 
-**C6** - Mewtwo is capturable (LEG-03, AC 6)
+**C6** - Mewtwo is capturable: not `capture_blocked`, a positive catch rate, and a Master Ball catches it (LEG-03, AC 6)
 Proof: run legend | LEG ok mewtwo_capturable
 
 **C7** - Fleeing from Mewtwo leaves it at full HP and not marked as gone (LEG-03, AC 7)
@@ -232,8 +232,14 @@ Proof: run legend | LEG ok mewtwo_has_no_adds
 **C12** - Every floor has wild encounters from the cave table (LEG-03, AC 8)
 Proof: run legend | LEG ok cave_floors_have_encounters
 
-**C13** - Capturing Mewtwo sets `static_cc_mewtwo` so it does not respawn (edge case)
+**C13** - A fight with Mewtwo that ends as caught sets `static_cc_mewtwo` so it does not respawn (edge case)
 Proof: walk - start the fight, end it as caught: `static_cc_mewtwo` is set
+
+**C14** - The B1F wild zone, with its roam radius, stays out of the Mewtwo arena (LEG-03, AC 4)
+Proof: run legend | LEG ok mewtwo_arena_clear_of_wild_zone
+
+**C15** - The terrain kind the Mewtwo node asks for is one `finale_terrain` supports (LEG-03, AC 4)
+Proof: run legend | LEG ok mewtwo_terrain_kind_is_supported
 
 ---
 

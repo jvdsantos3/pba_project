@@ -2,6 +2,7 @@ extends Node
 # Checks of the legendary encounters (feature legendary-events). Each case instantiates a scene with chosen
 # story flags and reads which Static_* nodes survive their _ready. Prints "LEG ok <case>" or "LEG FAIL <case>: <why>".
 # usage: godot --headless --path . res://tools/checks/legendary_harness.tscn
+const CaptureRules := preload("res://scripts/stats/capture.gd")
 var failed := 0
 
 
@@ -232,7 +233,7 @@ func _cave_rooms() -> void:
 			if n is Marker3D:
 				markers[String(n.name)] = room
 			if "target_spawn" in n and "target_scene" in n:
-				doors.append([room, String(n.target_spawn), String(n.target_scene)])
+				doors.append([room, String(n.target_spawn), String(n.target_scene), String(n.name)])
 			var sc = n.get_script()
 			if sc != null and String(sc.resource_path).ends_with("/trainer.gd"):
 				no_trainers = false
@@ -258,7 +259,13 @@ func _cave_rooms() -> void:
 	for d in doors:
 		if d[2] == "res://scenes/interiors/cerulean_cave_interiors.tscn":
 			stairs += 1
-	_ok(loaded and linked and stairs == 4, "cave_stairs_connect", "loaded=%s stairs=%d unlinked=%s" % [loaded, stairs, bad])
+	var expected := {"CeruleanCave1F/CcStairDown": "cc_2f_up", "CeruleanCave2F/CcStairUp": "cc_1f_down", "CeruleanCave2F/CcStairDown": "cc_b1f_up", "CeruleanCaveB1F/CcStairUp": "cc_2f_down"}
+	var wrong := []
+	for d in doors:
+		var key: String = "%s/%s" % [d[0], d[3]]
+		if d[2] == "res://scenes/interiors/cerulean_cave_interiors.tscn" and expected.get(key, "") != d[1]:
+			wrong.append("%s -> %s" % [key, d[1]])
+	_ok(loaded and linked and stairs == 4 and wrong.is_empty(), "cave_stairs_connect", "loaded=%s stairs=%d unlinked=%s wrong landing=%s" % [loaded, stairs, bad, wrong])
 	_ok(loaded and no_trainers, "cave_has_no_trainers", "a floor holds a Trainer node or did not load")
 	_ok(floors_with_enc == 3, "cave_floors_have_encounters", "%d of 3 floors have a SpawnZone using the cave table" % floors_with_enc)
 
@@ -272,9 +279,26 @@ func _mewtwo() -> void:
 	await _drop()
 	n = await _load(CAVE_B1F, {"league_champion": true}, "Static_cc_mewtwo")
 	_ok(n != null and n.species == "Mewtwo" and n.level == 80 and n.terrain == "psychic", "mewtwo_spawns_with_champion", "node missing or not Mewtwo Lv80 in a psychic arena")
+	var zone := _scene_root.find_child("CaveZone", true, false)
+	var arena_clear := false
+	if n != null and zone != null:
+		var zc: Vector3 = zone.get_parent().to_global(zone.position)
+		var reach: float = float(zone.roam_radius)
+		var zr := Rect2(zc.x - zone.size.x * 0.5 - reach, zc.z - zone.size.y * 0.5 - reach, zone.size.x + 2.0 * reach, zone.size.y + 2.0 * reach)
+		arena_clear = not zr.intersects(_arena_rect(n))
+	_ok(arena_clear, "mewtwo_arena_clear_of_wild_zone", "the B1F wild zone (with its roam radius) overlaps the Mewtwo arena")
+	var terr: Node3D = preload("res://scripts/story/finale_terrain.gd").new()
+	add_child(terr)
+	await _wait(2)
+	terr.apply(n.terrain if n != null else "-")
+	var terrain_works := not Battle.field_type_mult.is_empty()
+	terr.clear()
+	terr.queue_free()
+	_ok(terrain_works, "mewtwo_terrain_kind_is_supported", "finale_terrain does not know the kind the Mewtwo node asks for")
 	_ok(n != null and n.adds.is_empty(), "mewtwo_has_no_adds", "Mewtwo has support Pokémon")
-	_ok(n != null and n.uid == "cc_mewtwo" and n.battle and not n.hidden and n._pet != null and n._pet.mon != null and n._pet.static_uid == "cc_mewtwo" and not n._pet.get_meta("capture_blocked", false),
-		"mewtwo_capturable", "the placed creature is missing, has no mon, has the wrong static uid or is capture_blocked")
+	_ok(n != null and n.uid == "cc_mewtwo" and n.battle and not n.hidden and n._pet != null and n._pet.mon != null and n._pet.static_uid == "cc_mewtwo" and not n._pet.get_meta("capture_blocked", false)
+		and n._pet.mon.catch_rate() > 0 and bool(CaptureRules.throw_ball(n._pet.max_hp, 1, n._pet.mon.catch_rate(), "master_ball", "", n._pet.level).get("caught", false)),
+		"mewtwo_capturable", "the placed creature is missing, has no mon, has the wrong static uid, is capture_blocked, has no catch rate or a Master Ball does not catch it")
 	await _drop()
 	n = await _load(CAVE_B1F, {"league_champion": true, "static_cc_mewtwo": true}, "Static_cc_mewtwo")
 	_ok(n == null, "mewtwo_gone_after_static_flag", "Mewtwo was placed although static_cc_mewtwo is set")
@@ -291,14 +315,17 @@ func _cave_entrance() -> void:
 	var guard := await _load(CERULEAN_ZONE, {}, "NPC_CaveGuard")
 	var open_guard := _scene_root.find_child("NPC_CaveGuardOpen", true, false)
 	var door := _scene_root.find_child("Door_cerulean_cave", true, false)
-	var said_closed: bool = guard != null and guard.lines.size() > 0 and String(guard.lines[0]).findn("CERULEAN CAVE") >= 0
+	var said_closed: bool = guard != null and guard.lines.size() > 0 and String(guard.lines[0]).findn("has collapsed") >= 0
 	_ok(guard != null and said_closed and open_guard == null and door != null and not door._flags_met(), "guard_blocks_without_champion",
 		"guard=%s says closed=%s open guard=%s door=%s door open=%s" % [guard != null, said_closed, open_guard != null, door != null, door != null and door._flags_met()])
 	await _drop()
 	guard = await _load(CERULEAN_ZONE, {"league_champion": true}, "NPC_CaveGuard")
 	open_guard = _scene_root.find_child("NPC_CaveGuardOpen", true, false)
 	door = _scene_root.find_child("Door_cerulean_cave", true, false)
-	_ok(guard == null and open_guard != null and not open_guard.is_queued_for_deletion() and door != null and door._flags_met() and door.target_scene == CAVE_SET and door.target_spawn == "cc_1f_in",
+	var open_text_ok: bool = open_guard != null and open_guard.lines.size() > 0 and String("
+".join(open_guard.lines)).findn("collapsed") < 0 and String("
+".join(open_guard.lines)).findn("open") >= 0
+	_ok(guard == null and open_guard != null and open_text_ok and not open_guard.is_queued_for_deletion() and door != null and door._flags_met() and door.target_scene == CAVE_SET and door.target_spawn == "cc_1f_in",
 		"door_opens_with_champion", "closed guard gone=%s open guard=%s door open=%s target=%s/%s" % [guard == null, open_guard != null, door != null and door._flags_met(), door.target_scene if door != null else "", door.target_spawn if door != null else ""])
 	await _drop()
 	var one_f: Node = (load(CAVE_DIR + "CeruleanCave1F.tscn") as PackedScene).instantiate()
