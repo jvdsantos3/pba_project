@@ -151,7 +151,7 @@ Proof: run legend | LEG ok old_save_flags_enough
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 6cf61fe, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed): with `silph_finale_won` set, the Seafoam lake room shows Articuno hovering over the lake centre (pale on the blue water, 3 m from the player) and the lava room shows Moltres at the top of the walkway, 3 m ahead. Reach: new game, then `Transitions.go_to` the Seafoam or volcano interior (`sf_east_stair`, `vc_lava_in`). Flee/lose (C6, C11): not played; read in `battle.gd` `end_battle`: only `won` and `caught` write `static_<uid>`, `fled` and `lost` call `heal_full()` on the static, the same path as Zapdos.
 
 ---

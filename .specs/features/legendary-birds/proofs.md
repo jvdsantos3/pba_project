@@ -1,7 +1,7 @@
 # legendary-birds proofs
 
-**HEAD**: 78a708b
-**Tree**: dirty - tools/checks/legendary_harness.gd.uid, tools/checks/legendary_walk_harness.gd.uid
+**HEAD**: 6cf61fe
+**Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 15 pass, 0 fail
 
