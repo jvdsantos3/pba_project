@@ -1,0 +1,31 @@
+{
+ "town": "cerulean_cave",
+ "scene": "res://scenes/interiors/cerulean_cave_interiors.tscn",
+ "spacing": 56.0,
+ "rooms": [
+  {
+   "node": "CeruleanCave1F",
+   "scene": "res://scenes/interiors/cerulean_cave/CeruleanCave1F.tscn",
+   "rect": [-10.0, -7.0, 20.0, 14.0],
+   "spawns": ["cc_1f_in", "cc_1f_down"],
+   "next": ["CeruleanCave2F"],
+   "field": "rock"
+  },
+  {
+   "node": "CeruleanCave2F",
+   "scene": "res://scenes/interiors/cerulean_cave/CeruleanCave2F.tscn",
+   "rect": [46.0, -7.0, 20.0, 14.0],
+   "spawns": ["cc_2f_up", "cc_2f_down"],
+   "next": ["CeruleanCave1F", "CeruleanCaveB1F"],
+   "field": "rock"
+  },
+  {
+   "node": "CeruleanCaveB1F",
+   "scene": "res://scenes/interiors/cerulean_cave/CeruleanCaveB1F.tscn",
+   "rect": [100.0, -8.0, 24.0, 16.0],
+   "spawns": ["cc_b1f_up"],
+   "next": ["CeruleanCave2F"],
+   "field": "rock"
+  }
+ ]
+}

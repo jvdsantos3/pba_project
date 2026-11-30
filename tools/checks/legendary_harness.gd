@@ -54,6 +54,7 @@ func _ready() -> void:
 	await _old_save()
 	await _terrain()
 	_cave_table()
+	_cave_manifest()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -164,3 +165,25 @@ func _cave_table() -> void:
 		if not species.has(String(e.get("species", ""))) or int(r[0]) < 46 or int(r[1]) > 58 or int(r[0]) > int(r[1]) or float(e.get("weight", 0)) <= 0.0:
 			bad.append(e.get("species", "?"))
 	_ok(entries.size() == 10 and bad.is_empty(), "cave_table_valid", "%d entries, invalid: %s" % [entries.size(), bad])
+
+
+const CAVE_MANIFEST := "res://data/interiors/cerulean_cave.json"
+const CAVE_ROOMS := ["CeruleanCave1F", "CeruleanCave2F", "CeruleanCaveB1F"]
+const CAVE_SPAWNS := ["cc_1f_in", "cc_1f_down", "cc_2f_up", "cc_2f_down", "cc_b1f_up"]
+
+
+# The manifest lists the three floors in order, each with its scene path and spawns, and the spawns of the design.
+func _cave_manifest() -> void:
+	var m = JSON.parse_string(FileAccess.get_file_as_string(CAVE_MANIFEST))
+	var rooms: Array = m.get("rooms", []) if m is Dictionary else []
+	var names := []
+	var spawns := []
+	var scenes_ok := true
+	for r in rooms:
+		names.append(r.get("node", ""))
+		spawns.append_array(r.get("spawns", []))
+		scenes_ok = scenes_ok and String(r.get("scene", "")) == "res://scenes/interiors/cerulean_cave/%s.tscn" % r.get("node", "")
+	var spawns_ok := true
+	for sp in CAVE_SPAWNS:
+		spawns_ok = spawns_ok and spawns.has(sp)
+	_ok(names == CAVE_ROOMS and scenes_ok and spawns_ok and spawns.size() == CAVE_SPAWNS.size(), "cave_manifest_rooms", "rooms=%s spawns=%s scene paths ok=%s" % [names, spawns, scenes_ok])

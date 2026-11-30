@@ -85,7 +85,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T3: Cerulean Cave manifest
+### T3: Cerulean Cave manifest (done)
 
 **What**: Interior manifest with the three rooms, their rects, spawns and `next` links.
 **Where**: `data/interiors/cerulean_cave.json`
@@ -95,8 +95,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] The manifest lists `CeruleanCave1F`, `CeruleanCave2F`, `CeruleanCaveB1F` and the spawns of the design (case `cave_manifest_rooms`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh` (14 cases)
+- [x] The manifest lists `CeruleanCave1F`, `CeruleanCave2F`, `CeruleanCaveB1F` and the spawns of the design (case `cave_manifest_rooms`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (14 cases)
 
 **Tests**: integration
 **Gate**: quick
