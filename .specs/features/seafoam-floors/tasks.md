@@ -181,7 +181,7 @@ T8 → T9 → T10
 
 ---
 
-### T7: River and ice bridge on the B3F
+### T7: River and ice bridge on the B3F (done)
 
 **What**: Add the `SeaCurrent` (flags `sf_current_1`, `sf_current_2`) across the 7 m river of `SeafoamB3F`, with the stair down on the east bank.
 **Where**: `scenes/interiors/seafoam/SeafoamB3F.tscn`
@@ -191,9 +191,9 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `b3f_river_blocked_then_bridge` passes: a flood fill by physics probes from `sf_b3f_up` does not reach `sf_b3f_down` with no flag or one flag, and reaches it with both flags.
-- [ ] Case `b3f_current_water_follows_flags` passes: the river water scrolls without the flags and not with both.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
+- [x] Case `b3f_river_blocked_then_bridge` passes: a flood fill by physics probes from `sf_b3f_up` does not reach `sf_b3f_down` with no flag or one flag, and reaches it with both flags.
+- [x] Case `b3f_current_water_follows_flags` passes: the river water scrolls without the flags and not with both.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full

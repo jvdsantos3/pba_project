@@ -50,6 +50,7 @@ func _ready() -> void:
 	await _b4f()
 	await _b2f()
 	await _current()
+	await _b3f()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -432,3 +433,30 @@ func _current() -> void:
 	var calm: bool = c.try_warn()
 	_ok(first and not again and later and not calm, "current_warns_once_in_a_while", "first=%s repeat at once=%s after the cooldown=%s while calm=%s" % [first, again, later, calm])
 	await _drop()
+
+
+const B3F := "res://scenes/interiors/seafoam/SeafoamB3F.tscn"
+const B3F_RECT := Rect2(-11.0, -7.0, 22.0, 14.0)
+
+
+# The B3F river: from the stair up the stair down is out of reach until both flags are set, then the ice bridge opens the way.
+func _b3f() -> void:
+	var results := {}
+	var flows := {}
+	for key in ["none", "one", "both"]:
+		var flags := {}
+		if key == "one":
+			flags = {"sf_current_1": true}
+		elif key == "both":
+			flags = {"sf_current_1": true, "sf_current_2": true}
+		await _load(B3F, flags)
+		await _wait(40)
+		var r: Node3D = _scene_root
+		var up_m: Node3D = r.find_child("sf_b3f_up", true, false)
+		var down_m: Node3D = r.find_child("sf_b3f_down", true, false)
+		var cur = r.find_child("SeaCurrent", true, false)
+		results[key] = up_m != null and down_m != null and _reach(up_m.global_position, down_m.global_position, r.global_position, B3F_RECT, false)
+		flows[key] = cur.water_flow if cur != null else -1.0
+		await _drop()
+	_ok(not results["none"] and not results["one"] and results["both"], "b3f_river_blocked_then_bridge", "reach with no flag=%s, one flag=%s (both must be false), both flags=%s (must be true)" % [results["none"], results["one"], results["both"]])
+	_ok(flows["none"] > 0.0 and flows["one"] > 0.0 and is_zero_approx(flows["both"]), "b3f_current_water_follows_flags", "water flow with no flag=%s, one flag=%s, both flags=%s" % [flows["none"], flows["one"], flows["both"]])
