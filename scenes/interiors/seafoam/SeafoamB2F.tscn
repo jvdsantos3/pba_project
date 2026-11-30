@@ -62,7 +62,7 @@ model_scale = 0.45
 collide = false
 
 [node name="Hole1Shadow" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0.01, 8.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0.01, -5.85)
 script = ExtResource("5")
 shape = 1
 size = Vector3(1.3, 0.02, 1.3)
@@ -70,7 +70,7 @@ color = Color(0.04, 0.04, 0.045, 1)
 collide = false
 
 [node name="Hole1Pit" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, -0.48, 8.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, -0.48, -5.85)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/stair_hole"
@@ -79,7 +79,7 @@ model_stretch = Vector3(1, 0.35, 1)
 collide = false
 
 [node name="Hole2Shadow" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0.01, -5.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.01, 5.85)
 script = ExtResource("5")
 shape = 1
 size = Vector3(1.3, 0.02, 1.3)
@@ -87,7 +87,7 @@ color = Color(0.04, 0.04, 0.045, 1)
 collide = false
 
 [node name="Hole2Pit" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, -0.48, -5.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, -0.48, 5.85)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/stair_hole"
@@ -140,81 +140,81 @@ script = ExtResource("5")
 size = Vector3(1.8, 1.8, 25.2)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_1_13_17" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 1.1, 3.15)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 4.5)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_1_21_21" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 1.1, 8.55)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_2_6_6" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 1.1, -4.95)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_2_14_15" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 1.1, 2.7)
+[node name="Solid_1_1_2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 1.1, -9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 1.8)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_2_21_21" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 1.1, 8.55)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_3_6_7" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 1.1, -4.5)
+[node name="Solid_2_1_2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 1.1, -9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 1.8)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_4_12_16" type="Node3D" parent="Props"]
+[node name="Solid_3_8_9" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 1.1, -2.7)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 1.8)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_3_14_15" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 1.1, 2.7)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 1.8)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_4_14_14" type="Node3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 1.1, 2.25)
 visible = false
 script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_4_20_22" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 1.1, 8.55)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 2.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_5_9_9" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.1, -2.25)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_6_9_10" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 1.1, -1.8)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 1.8)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_6_15_19" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 1.1, 4.95)
+visible = false
+script = ExtResource("5")
 size = Vector3(0.9, 2.2, 4.5)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_6_1_1" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 1.1, -9.45)
+[node name="Solid_7_15_17" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 1.1, 4.05)
 visible = false
 script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
+size = Vector3(0.9, 2.2, 2.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_7_1_1" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 1.1, -9.45)
+[node name="Solid_7_19_20" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 1.1, 7.2)
 visible = false
 script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_7_14_14" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 1.1, 2.25)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_8_14_17" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 1.1, 3.6)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 3.6)
+size = Vector3(0.9, 2.2, 1.8)
 color = Color(0, 0, 0, 1)
 
 [node name="Solid_9_0_17" type="Node3D" parent="Props"]
@@ -231,106 +231,127 @@ script = ExtResource("5")
 size = Vector3(0.9, 2.2, 4.5)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_11_11_11" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 1.1, -0.45)
+[node name="Solid_10_9_10" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.1, -1.8)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 1.8)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_10_22_22" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.1, 9.45)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 0.9)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_12_8_10" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 1.1, -2.25)
+[node name="Solid_11_6_6" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 1.1, -4.95)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_11_9_11" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 1.1, -1.35)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 2.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_13_7_10" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.1, -2.7)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 3.6)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_14_7_10" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 1.1, -2.7)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 3.6)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_14_15_16" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 1.1, 3.6)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 1.8)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_14_18_18" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 1.1, 5.85)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_14_20_20" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 1.1, 7.65)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_15_13_13" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.1, 1.35)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 0.9)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_15_15_16" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.1, 3.6)
-visible = false
-script = ExtResource("5")
-size = Vector3(0.9, 2.2, 1.8)
-color = Color(0, 0, 0, 1)
-
-[node name="Solid_15_19_21" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.1, 7.65)
+[node name="Solid_11_20_22" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 1.1, 8.55)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 2.7)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_16_13_13" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.1, 1.35)
+[node name="Solid_12_6_8" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 1.1, -4.05)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 2.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_12_17_17" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 1.1, 4.95)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 0.9)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_16_15_15" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.1, 3.15)
+[node name="Solid_12_22_22" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 1.1, 9.45)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 0.9)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_16_18_19" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.1, 6.3)
+[node name="Solid_13_7_9" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.1, -3.15)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 2.7)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_14_8_8" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 1.1, -3.15)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_16_14_14" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.1, 2.25)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_17_9_9" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.1, -2.25)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_17_14_14" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.1, 2.25)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_17_18_18" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.1, 5.85)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_17_21_22" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.1, 9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 1.8)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_17_7_7" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.1, -4.05)
+[node name="Solid_18_9_9" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, -2.25)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 0.9)
 color = Color(0, 0, 0, 1)
 
-[node name="Solid_18_7_8" type="Node3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, -3.6)
+[node name="Solid_18_14_14" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, 2.25)
+visible = false
+script = ExtResource("5")
+size = Vector3(0.9, 2.2, 0.9)
+color = Color(0, 0, 0, 1)
+
+[node name="Solid_18_21_22" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, 9)
 visible = false
 script = ExtResource("5")
 size = Vector3(0.9, 2.2, 1.8)
@@ -544,33 +565,33 @@ facing = 1
 [node name="StrengthPuzzleA" type="Node3D" parent="."]
 script = ExtResource("10")
 origin = Vector2(-16.2, -10.8)
-levels = PackedStringArray("####################################", "#33333##3#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#3333#3333#33333#", "#33333333#3333333332333333333#33333#", "#3##33333#333333333#333333333#33333#", "#33#33333#333##33###3###333###33333#", "#33333333#33###333##3333333###33333#", "#33333333#33###3333###3333##3#33333#", "#33333333#33###3333###33333#3#33333#", "#33333333#3#3333333#333333333#33333#", "#333#3333#333333333#333333333233333#", "##33#3333#33333##33#333333333#33333#", "###3#33###333333333#333###333#33333#", "###3#333##3333###33#333333333#33333#", "##33#333##3333##333#333333333#33333#", "##333333##333333333#333333333#33333#", "#3333333323333#3#33#333333333#33333#", "#33333333#33333##33#333##3333#33333#", "#33333333#3333##333#333333333#33333#", "###333333#33333#333#333##3333#33333#", "#33333333#333333333#33##33333#33333#", "####################################")
-boulders = PackedVector2Array(4, 7, 1, 18)
+levels = PackedStringArray("####################################", "###333333#333333333#33333333##33333#", "###333333#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#3333#3333#33333#", "#33333333#3333333332333333333#33333#", "#33333333#3##333333#333333333#33333#", "#33333333#33##33333#3###333###33333#", "#33#33333#33###3333#3333333###33333#", "#33#3##33###3#333#####3333##3#33333#", "#33333#33###3333333###33333#3#33333#", "#33333333#3#3333333#333333333#33333#", "#33333333#333333333#333333333233333#", "#33333333#333333333#333333333#33333#", "#33##3333#333333####333###333#33333#", "#33#33##3#333333333#333333333#33333#", "#33333##3#333333333#333333333#33333#", "#33333##3#33#333333#333333333#33333#", "#33333#3323333333#3#333333333#33333#", "#33333##3#333333333#333##3333#33333#", "#333#33#3#3#3333333#333333333#33333#", "#333#3333#3#33333###333##3333#33333#", "#333#3333####3333###33##33333#33333#", "####################################")
+boulders = PackedVector2Array(5, 16, 2, 4)
 boulder_rules = PackedStringArray("", "hidden_by:sf_b2f_hole_1")
-switches = PackedVector2Array(6, 3)
+switches = PackedVector2Array(1, 20)
 switch_flags = PackedStringArray("sf_b2f_switch_1")
 barriers = PackedVector2Array(9, 18)
 barrier_switch = PackedInt32Array(0)
-hole = Vector2(6, 21)
+hole = Vector2(2, 5)
 hole_flag = "sf_b2f_hole_1"
 
 [node name="StrengthPuzzleB" type="Node3D" parent="."]
 script = ExtResource("10")
 origin = Vector2(-16.2, -10.8)
-levels = PackedStringArray("####################################", "#33333##3#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#3333#3333#33333#", "#33333333#3333333332333333333#33333#", "#3##33333#333333333#333333333#33333#", "#33#33333#333##33###3###333###33333#", "#33333333#33###333##3333333###33333#", "#33333333#33###3333###3333##3#33333#", "#33333333#33###3333###33333#3#33333#", "#33333333#3#3333333#333333333#33333#", "#333#3333#333333333#333333333233333#", "##33#3333#33333##33#333333333#33333#", "###3#33###333333333#333###333#33333#", "###3#333##3333###33#333333333#33333#", "##33#333##3333##333#333333333#33333#", "##333333##333333333#333333333#33333#", "#3333333323333#3#33#333333333#33333#", "#33333333#33333##33#333##3333#33333#", "#33333333#3333##333#333333333#33333#", "###333333#33333#333#333##3333#33333#", "#33333333#333333333#33##33333#33333#", "####################################")
-boulders = PackedVector2Array(18, 13, 15, 17)
+levels = PackedStringArray("####################################", "###333333#333333333#33333333##33333#", "###333333#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#3333#3333#33333#", "#33333333#3333333332333333333#33333#", "#33333333#3##333333#333333333#33333#", "#33333333#33##33333#3###333###33333#", "#33#33333#33###3333#3333333###33333#", "#33#3##33###3#333#####3333##3#33333#", "#33333#33###3333333###33333#3#33333#", "#33333333#3#3333333#333333333#33333#", "#33333333#333333333#333333333233333#", "#33333333#333333333#333333333#33333#", "#33##3333#333333####333###333#33333#", "#33#33##3#333333333#333333333#33333#", "#33333##3#333333333#333333333#33333#", "#33333##3#33#333333#333333333#33333#", "#33333#3323333333#3#333333333#33333#", "#33333##3#333333333#333##3333#33333#", "#333#33#3#3#3333333#333333333#33333#", "#333#3333#3#33333###333##3333#33333#", "#333#3333####3333###33##33333#33333#", "####################################")
+boulders = PackedVector2Array(17, 3, 11, 15)
 boulder_rules = PackedStringArray("", "hidden_by:sf_current_1")
-switches = PackedVector2Array(16, 4)
+switches = PackedVector2Array(16, 11)
 switch_flags = PackedStringArray("sf_b2f_switch_2")
 barriers = PackedVector2Array(19, 5)
 barrier_switch = PackedInt32Array(0)
-hole = Vector2(11, 5)
+hole = Vector2(15, 18)
 hole_flag = "sf_current_1"
 
 [node name="StrengthPuzzleC" type="Node3D" parent="."]
 script = ExtResource("10")
 origin = Vector2(-16.2, -10.8)
-levels = PackedStringArray("####################################", "#33333##3#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#3333#3333#33333#", "#33333333#3333333332333333333#33333#", "#3##33333#333333333#333333333#33333#", "#33#33333#333##33###3###333###33333#", "#33333333#33###333##3333333###33333#", "#33333333#33###3333###3333##3#33333#", "#33333333#33###3333###33333#3#33333#", "#33333333#3#3333333#333333333#33333#", "#333#3333#333333333#333333333233333#", "##33#3333#33333##33#333333333#33333#", "###3#33###333333333#333###333#33333#", "###3#333##3333###33#333333333#33333#", "##33#333##3333##333#333333333#33333#", "##333333##333333333#333333333#33333#", "#3333333323333#3#33#333333333#33333#", "#33333333#33333##33#333##3333#33333#", "#33333333#3333##333#333333333#33333#", "###333333#33333#333#333##3333#33333#", "#33333333#333333333#33##33333#33333#", "####################################")
+levels = PackedStringArray("####################################", "###333333#333333333#33333333##33333#", "###333333#333333333#33333333##33333#", "#33333333#333333333#33333333##33333#", "#33333333#333333333#3333#3333#33333#", "#33333333#3333333332333333333#33333#", "#33333333#3##333333#333333333#33333#", "#33333333#33##33333#3###333###33333#", "#33#33333#33###3333#3333333###33333#", "#33#3##33###3#333#####3333##3#33333#", "#33333#33###3333333###33333#3#33333#", "#33333333#3#3333333#333333333#33333#", "#33333333#333333333#333333333233333#", "#33333333#333333333#333333333#33333#", "#33##3333#333333####333###333#33333#", "#33#33##3#333333333#333333333#33333#", "#33333##3#333333333#333333333#33333#", "#33333##3#33#333333#333333333#33333#", "#33333#3323333333#3#333333333#33333#", "#33333##3#333333333#333##3333#33333#", "#333#33#3#3#3333333#333333333#33333#", "#333#3333#3#33333###333##3333#33333#", "#333#3333####3333###33##33333#33333#", "####################################")
 boulders = PackedVector2Array(26, 7, 23, 9, 20, 11)
 boulder_rules = PackedStringArray("", "", "hidden_by:sf_current_2")
 switches = PackedVector2Array(28, 15)
@@ -2632,115 +2653,67 @@ collide = false
 
 [node name="IceWall" type="Node3D" parent="."]
 
-[node name="Cell_1_13" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 1.35)
+[node name="Cell_1_1" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_new_hi"
+model = "hgss/seafoam/wall_env_nw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_1_14" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 2.25)
+[node name="Cell_1_2" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, -8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_w_hi"
+model = "hgss/seafoam/wall_env_sw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_1_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 3.15)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_w_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_1_16" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 4.05)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_1_17" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 4.95)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_sew_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_1_21" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.85, 0, 8.55)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_2_6" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -4.95)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_2_14" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, 2.25)
+[node name="Cell_2_1" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_ne_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_2_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, 3.15)
+[node name="Cell_2_2" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, -8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_se_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_2_21" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.95, 0, 8.55)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nse_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_3_6" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -4.95)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ne_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_3_7" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -4.05)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_sew_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_4_12" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 0.45)
+[node name="Cell_3_8" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_new_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_4_13" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 1.35)
+[node name="Cell_3_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_sew_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_3_14" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, 2.25)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_nw_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_3_15" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.05, 0, 3.15)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_sew_hi"
 model_scale = 0.9
 collide = false
 
@@ -2748,79 +2721,135 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_nse_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_4_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 3.15)
+[node name="Cell_4_20" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 7.65)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_new_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_4_21" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_4_16" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 4.05)
+[node name="Cell_4_22" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, 0, 9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_sew_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_6_1" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -9.45)
+[node name="Cell_5_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_nsw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_7_1" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, -9.45)
+[node name="Cell_6_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nse_hi"
+model = "hgss/seafoam/wall_env_ne_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_7_14" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 2.25)
+[node name="Cell_6_10" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, -1.35)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsw_hi"
+model = "hgss/seafoam/wall_env_sew_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_8_14" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, 2.25)
+[node name="Cell_6_15" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_n_hi"
+model = "hgss/seafoam/wall_env_nw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_8_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, 3.15)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_w_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_8_16" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, 4.05)
+[node name="Cell_6_16" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 4.05)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_w_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_8_17" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, 4.95)
+[node name="Cell_6_17" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 4.95)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_w_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_6_18" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 5.85)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ew_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_6_19" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.35, 0, 6.75)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_7_15" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 3.15)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_7_16" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 4.05)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/rock_fill"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_7_17" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 4.95)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_se_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_7_19" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 6.75)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_7_20" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.45, 0, 7.65)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_sew_hi"
 model_scale = 0.9
 collide = false
 
@@ -2900,7 +2929,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_w_hi"
 model_scale = 0.9
 collide = false
 
@@ -2908,7 +2937,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, -1.35)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_w_hi"
 model_scale = 0.9
 collide = false
 
@@ -2940,7 +2969,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -2948,7 +2977,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -2956,7 +2985,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 4.05)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -2964,7 +2993,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 4.95)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_se_hi"
+model = "hgss/seafoam/wall_env_sew_hi"
 model_scale = 0.9
 collide = false
 
@@ -2996,7 +3025,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3004,7 +3033,55 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 10.35)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_ew_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_10_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -2.25)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_n_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_10_10" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, -1.35)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_10_22" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, 9.45)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ns_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_11_6" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -4.95)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_nsw_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_11_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -2.25)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_11_10" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -1.35)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3012,7 +3089,47 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, -0.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsew_hi"
+model = "hgss/seafoam/wall_env_sew_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_11_20" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 7.65)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_new_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_11_21" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 8.55)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ew_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_11_22" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, 0, 9.45)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_s_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_12_6" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -4.95)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_ne_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_12_7" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -4.05)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_w_hi"
 model_scale = 0.9
 collide = false
 
@@ -3020,23 +3137,23 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_12_9" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -2.25)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_w_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_12_10" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, -1.35)
-script = ExtResource("6")
-base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_sw_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_12_17" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 4.95)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_nsew_hi"
+model_scale = 0.9
+collide = false
+
+[node name="Cell_12_22" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.95, 0, 9.45)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/wall_env_nse_hi"
 model_scale = 0.9
 collide = false
 
@@ -3044,7 +3161,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -4.05)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nw_hi"
+model = "hgss/seafoam/wall_env_ne_hi"
 model_scale = 0.9
 collide = false
 
@@ -3060,23 +3177,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_13_10" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0, -1.35)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_s_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_14_7" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -4.05)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ne_hi"
+model = "hgss/seafoam/wall_env_sew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3084,159 +3185,87 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/wall_env_nse_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_14_9" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -2.25)
+[node name="Cell_16_14" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/wall_env_nsw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_14_10" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, -1.35)
+[node name="Cell_17_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_se_hi"
+model = "hgss/seafoam/wall_env_nsw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_14_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 3.15)
+[node name="Cell_17_14" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nw_hi"
+model = "hgss/seafoam/wall_env_ns"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_14_16" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 4.05)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_sw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_14_18" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 5.85)
+[node name="Cell_17_18" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 5.85)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_nsew_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_14_20" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0, 7.65)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_15_13" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 1.35)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_15_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 3.15)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_15_16" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 4.05)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_se_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_15_19" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 6.75)
+[node name="Cell_17_21" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_nw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_15_20" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 7.65)
+[node name="Cell_17_22" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/wall_env_sw_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_15_21" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 8.55)
+[node name="Cell_18_9" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_sew_hi"
+model = "hgss/seafoam/wall_env_ns_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_16_13" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 1.35)
+[node name="Cell_18_14" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nse_hi"
+model = "hgss/seafoam/wall_env_ns_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_16_15" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 3.15)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nse_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_16_18" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 5.85)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_new_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_16_19" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 6.75)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_se_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_17_7" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, -4.05)
-script = ExtResource("6")
-base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_nsw_hi"
-model_scale = 0.9
-collide = false
-
-[node name="Cell_18_7" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -4.05)
+[node name="Cell_18_21" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_n_hi"
 model_scale = 0.9
 collide = false
 
-[node name="Cell_18_8" type="Node3D" parent="IceWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -3.15)
+[node name="Cell_18_22" type="Node3D" parent="IceWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, 9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_sw_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3252,7 +3281,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3260,7 +3289,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3292,7 +3321,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -4.05)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3300,7 +3329,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3308,7 +3337,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_w_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3324,7 +3353,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -0.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3340,7 +3369,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 1.35)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_ew"
 model_scale = 0.9
 collide = false
 
@@ -3348,7 +3377,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 2.25)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3364,7 +3393,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 4.05)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3380,7 +3409,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 5.85)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3388,7 +3417,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 6.75)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3404,7 +3433,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 8.55)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
+model = "hgss/seafoam/wall_env_e_hi"
 model_scale = 0.9
 collide = false
 
@@ -3412,7 +3441,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_e_hi"
 model_scale = 0.9
 collide = false
 
@@ -3676,7 +3705,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -6.75)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3708,7 +3737,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -3.15)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_e_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3724,7 +3753,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, -1.35)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/rock_fill"
+model = "hgss/seafoam/wall_env_ew"
 model_scale = 0.9
 collide = false
 
@@ -3764,7 +3793,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 4.05)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3772,7 +3801,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 4.95)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_ew"
 model_scale = 0.9
 collide = false
 
@@ -3780,7 +3809,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 5.85)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/wall_env_ew_hi"
 model_scale = 0.9
 collide = false
 
@@ -3796,7 +3825,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 7.65)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/wall_env_ew"
 model_scale = 0.9
 collide = false
 
@@ -3812,7 +3841,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 9.45)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 
@@ -3820,7 +3849,7 @@ collide = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0, 10.35)
 script = ExtResource("6")
 base = "res://assets/models/"
-model = "hgss/seafoam/wall_env_ew_hi"
+model = "hgss/seafoam/rock_fill"
 model_scale = 0.9
 collide = false
 

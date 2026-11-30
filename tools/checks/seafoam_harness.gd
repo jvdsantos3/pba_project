@@ -226,11 +226,16 @@ func _lake() -> void:
 	var walk_w := true
 	var swim_e := false
 	var swim_w := false
-	if ok:
-		walk_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, false) or _reach(east.global_position, down_door.global_position, r.global_position, LAKE_RECT, false)
-		walk_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, false) or _reach(west.global_position, down_door.global_position, r.global_position, LAKE_RECT, false)
-		swim_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, true) and _reach(east.global_position, down_door.global_position, r.global_position, LAKE_RECT, true)
-		swim_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, true) and _reach(west.global_position, down_door.global_position, r.global_position, LAKE_RECT, true)
+	for attempt in 3:                                  # the first physics frames after a cold start can miss the water bodies: measure again
+		if ok:
+			walk_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, false) or _reach(east.global_position, down_door.global_position, r.global_position, LAKE_RECT, false)
+			walk_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, false) or _reach(west.global_position, down_door.global_position, r.global_position, LAKE_RECT, false)
+			swim_e = _reach(east.global_position, down.global_position, r.global_position, LAKE_RECT, true) and _reach(east.global_position, down_door.global_position, r.global_position, LAKE_RECT, true)
+			swim_w = _reach(west.global_position, down.global_position, r.global_position, LAKE_RECT, true) and _reach(west.global_position, down_door.global_position, r.global_position, LAKE_RECT, true)
+		if not ok or (not walk_e and not walk_w and swim_e and swim_w):
+			break
+		for i in 30:
+			await get_tree().physics_frame
 	_ok(ok and not walk_e and not walk_w and swim_e and swim_w, "b1f_south_stair_needs_water",
 		"markers ok=%s; on foot from east=%s west=%s (must be false); through water east=%s west=%s (must be true)" % [ok, walk_e, walk_w, swim_e, swim_w])
 	await _drop()
@@ -755,7 +760,7 @@ func _state_key(bs: Dictionary, reg: Dictionary, sw: bool, hh: bool) -> String:
 
 
 # Breadth-first push search over one chamber node, the player starting at `entry` with the gate closed. The goal is the switch
-# pressed, a boulder dropped in the hole and the gate reachable on foot afterwards. Returns {pushes, dirs} or {} when unsolvable.
+# held down by a boulder, another boulder dropped in the hole and the gate reachable on foot afterwards. Returns {pushes, dirs} or {} when unsolvable.
 func _solve(pz: Node, entry: Vector2i, limit: int = 250000) -> Dictionary:
 	var gate := Vector2i(pz.barriers[0])
 	var sw := Vector2i(pz.switches[0])
@@ -772,7 +777,7 @@ func _solve(pz: Node, entry: Vector2i, limit: int = 250000) -> Dictionary:
 		i += 1
 		var bs: Dictionary = st[0]
 		var reg: Dictionary = st[1]
-		if st[2] and st[3] and reg.has(gate):
+		if st[2] and st[3] and bs.has(sw) and reg.has(gate):          # the switch is still held by a boulder, so two boulders are needed
 			var n := 0
 			for k in 4:
 				if (int(st[5]) >> k) & 1 == 1:
@@ -824,7 +829,9 @@ func _load_b2f(flags: Dictionary) -> void:
 		wz.free()
 	for n in get_tree().get_nodes_in_group("wild_mon"):
 		n.free()
-	await _wait(20)
+	await _wait(40)                                    # gates opened by a flag finish moving, boulders settle
+	for i in 30:
+		await get_tree().physics_frame
 
 
 func _b2f_chambers() -> void:
@@ -931,7 +938,8 @@ func _b2f_whole_puzzle() -> void:
 	var moved: bool = pz1.has_boulder(cur) and not pz1.has_boulder(start1)
 	up_m = _scene_root.find_child("sf_b2f_up", true, false)
 	var door_up: Node3D = _scene_root.find_child("SfStairUp", true, false)
-	var stair_ok := _reach(up_m.global_position, door_up.global_position + Vector3(0.9, 0, 0), _scene_root.global_position, B2F_RECT, false, B2F_STEP)
+	var trapped_at: Vector3 = pz1.to_global(pz1.tile_pos(cur + Vector2i(0, 1)))      # where the player stands after the last push
+	var stair_ok := _reach(trapped_at, door_up.global_position + Vector3(0.9, 0, 0), _scene_root.global_position, B2F_RECT, false, B2F_STEP)
 	await _drop()
 	await _load_b2f({})
 	pz1 = _chamber_nodes(_scene_root)[0]
@@ -962,7 +970,15 @@ func _b2f_wall_variety() -> void:
 			var c := int(floor((n.position.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
 			var r := int(floor((n.position.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
 			var horizontal: bool = group_name == "WallRing" and (r < 0 or r >= B2F_ROWS)
-			var line := "%s h%d" % [group_name, r] if horizontal else "%s v%d" % [group_name, c]
+			var vertical_line := "%s v%d" % [group_name, c]
+			var horizontal_line := "%s h%d" % [group_name, r]
+			if group_name == "IceWall":                  # inner walls run both ways: count along rows and along columns
+				for pair in [[vertical_line, r], [horizontal_line, c]]:
+					if not lines.has(pair[0]):
+						lines[pair[0]] = {}
+					lines[pair[0]][pair[1]] = model
+				continue
+			var line := horizontal_line if horizontal else vertical_line
 			if not lines.has(line):
 				lines[line] = {}
 			lines[line][c if horizontal else r] = model
@@ -1008,9 +1024,18 @@ func _b2f_decor() -> void:
 			var cell: Vector2i = chambers[0].tile_of(p)
 			var special := false
 			for pz in chambers:
-				special = special or pz.level(cell) != "#" or Vector2i(pz.switches[0]) == cell or Vector2i(pz.barriers[0]) == cell or Vector2i(pz.hole) == cell
+				var lv: String = pz.level(cell)
+				if lv == "3":                              # walkable floor is allowed only on a dead corner (blocked side on both axes)
+					var vert: bool = pz.level(cell + Vector2i(0, -1)) != "3" or pz.level(cell + Vector2i(0, 1)) != "3"
+					var horiz: bool = pz.level(cell + Vector2i(-1, 0)) != "3" or pz.level(cell + Vector2i(1, 0)) != "3"
+					special = special or not (vert and horiz)
+				elif lv != "#":
+					special = true
+				var keys := [Vector2i(pz.switches[0]), Vector2i(pz.barriers[0]), Vector2i(pz.hole)]
 				for bt in pz.boulders:
-					special = special or Vector2i(bt) == cell
+					keys.append(Vector2i(bt))
+				for k in keys:                              # never within one cell of a boulder start, switch, gate or hole
+					special = special or maxi(absi(k.x - cell.x), absi(k.y - cell.y)) <= 1
 			for m in [up_m, down_m]:
 				if m != null and Vector2(p.x, p.z).distance_to(Vector2(m.global_position.x, m.global_position.z)) < 2.0:
 					special = true
@@ -1064,11 +1089,14 @@ func _b2f_atmosphere() -> void:
 	_ok(mist == 1 and blue >= 2 and glow >= 3 and drips >= 4, "b2f_atmosphere_nodes", "mist=%d blue lights=%d glowing crystals=%d drips=%d" % [mist, blue, glow, drips])
 	await _wait(10)
 	var lights := 0
+	var blue_lights := 0
 	var all := []
 	_walk(decor, all)
 	for n in all:
 		if n is Light3D:
 			lights += 1
+			if n.light_color.b > n.light_color.r + 0.2:
+				blue_lights += 1
 	var shadows := 0
 	for n in all:
 		if n is Light3D and n.shadow_enabled:
@@ -1083,5 +1111,5 @@ func _b2f_atmosphere() -> void:
 	await _wait(120)
 	without = Time.get_ticks_usec() - without
 	# headless draws nothing, so the render cost is bounded by structure too: few lights, none casting shadows, a few hundred nodes
-	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0 and lights >= 8 and lights <= 12 and shadows == 0 and nodes <= 400, "b2f_lights_and_budget", "120 frames: %d us with Decor, %d us without; lights=%d shadows=%d nodes=%d" % [with_decor, without, lights, shadows, nodes])
+	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0 and blue_lights >= 8 and lights <= 12 and shadows == 0 and nodes <= 400, "b2f_lights_and_budget", "120 frames: %d us with Decor, %d us without; lights=%d (blue %d) shadows=%d nodes=%d" % [with_decor, without, lights, blue_lights, shadows, nodes])
 	await _drop()

@@ -63,6 +63,8 @@ func _build() -> void :
 		scatter.add_child(_shape(ShapeScript, BoxScript, r, false))
 	for r in KEEP_CLEAR:
 		scatter.add_child(_shape(ShapeScript, BoxScript, r, true))
+	for pair in _puzzle_rects():                 # dead corners of the chambers get decoration; the cells the puzzle uses stay clear
+		scatter.add_child(_shape(ShapeScript, BoxScript, pair[0], pair[1]))
 	scatter.rebuild()
 	await scatter.build_completed
 	built = true
@@ -136,3 +138,34 @@ func _atmosphere() -> void :
 		drip.mesh = bead
 		drip.material_override = glow
 		add_child(drip)
+
+
+# Rects (x, z, w, d) from the chamber nodes of this room, with the flag "negative": a 3 x 3 cell keep-clear block around every boulder start,
+# switch, gate and hole, and a one-cell patch on every dead corner (floor with a blocked side along each axis) of the chambers.
+func _puzzle_rects() -> Array:
+	var out := []
+	var done := {}
+	for pz in get_parent().get_children():
+		var sc = pz.get_script()
+		if sc == null or not String(sc.resource_path).ends_with("strength_puzzle.gd"):
+			continue
+		var tile: float = pz.tile
+		var specials := [Vector2i(pz.switches[0]), Vector2i(pz.barriers[0]), Vector2i(pz.hole)]
+		for b in pz.boulders:
+			specials.append(Vector2i(b))
+		for c in specials:
+			var at: Vector2 = pz.origin + (Vector2(c) + Vector2(0.5, 0.5)) * tile
+			out.append([Rect2(at.x - 1.5 * tile, at.y - 1.5 * tile, 3.0 * tile, 3.0 * tile), true])
+		if done.is_empty():
+			done[0] = true
+			for y in range(1, 23):
+				for x in range(1, 35):
+					var cell := Vector2i(x, y)
+					if pz.level(cell) != "3":
+						continue
+					var vert: bool = pz.level(cell + Vector2i(0, -1)) != "3" or pz.level(cell + Vector2i(0, 1)) != "3"
+					var horiz: bool = pz.level(cell + Vector2i(-1, 0)) != "3" or pz.level(cell + Vector2i(1, 0)) != "3"
+					if vert and horiz:
+						var at: Vector2 = pz.origin + (Vector2(cell) + Vector2(0.5, 0.5)) * tile
+						out.append([Rect2(at.x - 0.5 * tile, at.y - 0.5 * tile, tile, tile), false])
+	return out
