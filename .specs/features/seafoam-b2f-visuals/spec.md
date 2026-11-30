@@ -1,6 +1,6 @@
 # Seafoam B2F Visuals Specification
 
-**Approved**:
+**Approved**: 2026-11-30 - user: "Aprovo"
 
 ## Problem Statement
 
@@ -33,7 +33,7 @@ A B2F do Seafoam (Boulder Hall) funciona, mas está crua: não tem paredes (só 
 | Nível | Paredes, pilares, cristais, luz azulada, mais gotejamento, névoa baixa no piso e cristais que brilham | user: "Um pouco acima" | y |
 | ProtonScatter | Instalado em `addons/proton_scatter` (MIT, com a licença), baixado do repositório oficial; vai para o git do projeto | O jogo não faz download em execução; só o desenvolvimento usa a rede uma vez | n |
 | Recorte preto | A causa é achada por captura de tela e modos de depuração do Beckett antes de corrigir; a hipótese é sombra da parede alta ou sobra de parede preta da sala | Ainda não sabemos | n |
-| Onde cabem as peças | O anel de paredes fica nas casas de borda da grade de 24 x 16; as escadas ficam livres; a parede interna usa a coluna 11, com o portão na linha 8 | O puzzle já usa essa grade | y |
+| Onde cabem as peças | O anel de paredes fica logo fora do retângulo da sala (duas casas de espessura), para não mexer na grade do puzzle nem nas colisões; a parede interna usa a coluna 11, com o portão na linha 8 | O puzzle já usa essa grade; o anel de fora só aparece por trás das paredes da sala | y |
 | Decoração só nas margens | Cristais e estalagmites ficam fora das casas de rota das pedras, dos pontos de empurrar, das escadas e do corredor do portão | Não pode atrapalhar o puzzle | y |
 | Medida do recorte | Em 5 pontos de câmera, menos de 3% dos pixels do piso, num círculo de 3 m em volta do jogador, ficam pretos puros | Critério mensurável para "sem recorte preto" | n |
 | Textos novos | Nenhum | Só visual | y |
@@ -52,7 +52,7 @@ A B2F do Seafoam (Boulder Hall) funciona, mas está crua: não tem paredes (só 
 
 **Acceptance Criteria**:
 
-1. The B2F SHALL have a wall piece from the `hgss/seafoam` kit on every border cell of its 24 x 16 grid, except the two stair cells.
+1. The B2F SHALL have a ring of wall pieces from the `hgss/seafoam` kit, two cells thick, on every cell just outside the room rectangle (24 x 16 cells), with no gap on any side.
 2. The inner ice wall (column 11) SHALL be built from kit wall pieces on every cell except the gate cell, and SHALL NOT contain any flat colored box.
 3. The B2F SHALL contain no flat colored box prop (`prop.gd` box) other than invisible collision helpers.
 4. The collisions of the room SHALL stay the same: the puzzle and reachability checks of `seafoam-floors` SHALL keep passing.
