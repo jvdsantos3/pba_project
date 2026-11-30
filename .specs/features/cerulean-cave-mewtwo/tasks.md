@@ -67,7 +67,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T2: Cerulean Cave encounter table
+### T2: Cerulean Cave encounter table (done)
 
 **What**: Wild encounter table for the cave floors: Golbat, Machoke, Parasect, Arbok, Kadabra, Dodrio, Raichu, Ditto, Electrode, Wigglytuff (FRLG list, levels 46-58).
 **Where**: `data/encounters/cerulean_cave.json`
@@ -77,8 +77,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] The table parses through `Encounters.load_table` and every species exists in `data/species.json` (case `cave_table_valid`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh` (13 cases)
+- [x] The table parses through `Encounters.load_table` and every species exists in `data/species.json` (case `cave_table_valid`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (13 cases)
 
 **Tests**: integration
 **Gate**: quick

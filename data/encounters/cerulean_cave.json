@@ -1,0 +1,17 @@
+{
+  "area": "Cerulean Cave",
+  "_doc": "FireRed/LeafGreen Cerulean Cave land_mons (1F, 2F and B1F share one table here): Golbat, Machoke, Parasect, Arbok, Kadabra, Dodrio, Raichu, Ditto, Electrode, Wigglytuff, levels 46-58, the strongest wild table in the game. Visible roamers only. Wigglytuff is the rare slot.",
+  "rate": 10,
+  "entries": [
+    {"species": "Golbat",     "level_range": [49, 55], "weight": 25, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Machoke",    "level_range": [46, 52], "weight": 15, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Parasect",   "level_range": [46, 52], "weight": 12, "mode": "visible", "time": "any", "behaviour": "passive"},
+    {"species": "Arbok",      "level_range": [46, 52], "weight": 12, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Kadabra",    "level_range": [49, 55], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Dodrio",     "level_range": [49, 55], "weight": 10, "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Raichu",     "level_range": [49, 55], "weight": 8,  "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Ditto",      "level_range": [46, 58], "weight": 5,  "mode": "visible", "time": "any", "behaviour": "flee"},
+    {"species": "Electrode",  "level_range": [49, 55], "weight": 5,  "mode": "visible", "time": "any", "behaviour": "aggressive"},
+    {"species": "Wigglytuff", "level_range": [49, 55], "weight": 1,  "mode": "visible", "time": "any", "behaviour": "passive"}
+  ]
+}

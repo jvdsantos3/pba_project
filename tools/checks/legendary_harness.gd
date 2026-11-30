@@ -53,6 +53,7 @@ func _ready() -> void:
 	await _moltres()
 	await _old_save()
 	await _terrain()
+	_cave_table()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -147,3 +148,19 @@ func _terrain() -> void:
 	_ok(on.size() == 1 and is_equal_approx(float(on.get("psychic", 0.0)), 1.25) and off.is_empty(), "terrain_psychic_boosts_psychic", "multiplier while on=%s, after clear=%s" % [on, off])
 	t.queue_free()
 	await _wait(2)
+
+
+const CAVE_TABLE := "res://data/encounters/cerulean_cave.json"
+
+
+# The cave's wild table loads through the game's own loader, uses real species and the FRLG level band 46-58.
+func _cave_table() -> void:
+	var entries: Array = Encounters.load_table(CAVE_TABLE)
+	var raw = JSON.parse_string(FileAccess.get_file_as_string("res://data/species.json"))
+	var species: Dictionary = raw.get("species", raw)
+	var bad := []
+	for e in entries:
+		var r: Array = e.get("level_range", [0, 0])
+		if not species.has(String(e.get("species", ""))) or int(r[0]) < 46 or int(r[1]) > 58 or int(r[0]) > int(r[1]) or float(e.get("weight", 0)) <= 0.0:
+			bad.append(e.get("species", "?"))
+	_ok(entries.size() == 10 and bad.is_empty(), "cave_table_valid", "%d entries, invalid: %s" % [entries.size(), bad])
