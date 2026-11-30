@@ -189,9 +189,9 @@ Dos 5 lendários de Kanto, só o Zapdos pode ser capturado no Sky Guardians (che
 
 A feature foi dividida em quatro, na ordem abaixo. Cada uma tem spec, design e tasks próprios e roda sozinha.
 
-| # | Micro feature | Requisitos | Entrega |
-| - | ------------- | ---------- | ------- |
-| 1 | `legendary-birds` | LEG-01, LEG-02 | Harness de teste, Articuno e Moltres |
-| 2 | `cerulean-cave-mewtwo` | LEG-03 | Terreno psíquico, Cerulean Cave, porta e guarda, Mewtwo |
-| 3 | `mew-quest` | LEG-04 | Eventos, professor, 3 pistas, Mew na Pallet Woods |
-| 4 | `legendary-docs` | LEG-05 | Registro dos scripts, `run_all.sh`, documento de mapeamento |
+| # | Micro feature | Requisitos | Entrega | Status (2026-11-30) |
+| - | ------------- | ---------- | ------- | ------ |
+| 1 | `legendary-birds` | LEG-01, LEG-02 | Harness de teste, Articuno e Moltres | Done (Verifier closed, gate 0 erros) |
+| 2 | `cerulean-cave-mewtwo` | LEG-03 | Terreno psíquico, Cerulean Cave, porta e guarda, Mewtwo | Done (Verifier closed, gate 0 erros) |
+| 3 | `mew-quest` | LEG-04 | Eventos, professor, 3 pistas, Mew na Pallet Woods | Implementada (7/7 tarefas, 21 provas verdes); Verifier interrompido por limite de uso, falta rodar de novo e fechar |
+| 4 | `legendary-docs` | LEG-05 | Registro dos scripts, `run_all.sh`, documento de mapeamento | Nao iniciada (tarefas aguardam aprovacao) |
