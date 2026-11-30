@@ -9,6 +9,9 @@ identificadores de código em inglês, como no jogo. Leia tudo antes de mexer em
 Um jogo Pokémon 3D (HD-2D) em tempo real, feito com **Godot 4.7** (recuperado do pacote exportado com o GDRE
 Tools; editado com o Godot 4.7.2). É um projeto de fãs, privado e sem fins comerciais.
 
+**O jogo é só para PC.** Ignore tudo o que for de Android, toque (touch) e celular: não implemente, não teste e não
+avise sobre falta de suporte. O código mobile que já existe fica como está até a gente removê-lo.
+
 - Pasta do projeto: `C:\dev\pba_project` (fora do OneDrive de propósito; os assets são grandes).
 - O jogo original e o repositório de mods ficam em `C:\Users\<usuário>\OneDrive\Documentos\sky-guardians` e são
   **somente leitura** aqui: nunca edite o `.pck` original e nunca toque nos saves reais do jogador.
