@@ -1,0 +1,67 @@
+extends Node
+# Walk of the legendary encounters: goes to each room with the story flags set and screenshots what the player sees.
+# usage: godot --path . res://tools/checks/legendary_walk_harness.tscn -- <out dir>
+var out := ""
+
+
+func _wait(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _shot(name: String) -> void:
+	await _wait(60)
+	get_viewport().get_texture().get_image().save_png(out.path_join(name + ".png"))
+	print("LW shot ", name)
+
+
+func _ready() -> void:
+	out = OS.get_cmdline_user_args()[0]
+	DirAccess.make_dir_recursive_absolute(out)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://lw_harness"))
+	for f in DirAccess.get_files_at("user://lw_harness"):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://lw_harness/" + f))
+	SaveGame._platform_done = true
+	SaveGame.legacy_path = ""
+	SaveGame.path = "user://lw_harness/save.json"
+	Settings.set_value("text_speed", 3)
+	reparent.call_deferred(get_tree().root)
+	await get_tree().process_frame
+	get_tree().current_scene = null
+	get_tree().change_scene_to_file("res://scenes/front/boot.tscn")
+	await _wait(5)
+	var fe = get_tree().current_scene
+	while int(fe.state) != 1:
+		await _wait(5)
+	fe._open_menu()
+	await _wait(10)
+	fe.new_game(0)
+	var t := 0.0
+	while t < 60.0 and not (int(fe.state) == 4 and not fe._intro_skipped and t > 6.0):
+		await _wait(10)
+		t += 0.17
+	fe._skip_intro()
+	while get_tree().current_scene == null or get_tree().current_scene.scene_file_path != "res://scenes/world/overworld.tscn" or Game.get_player() == null:
+		await _wait(10)
+	await _wait(240)
+	Game.flags["night_prologue_done"] = true
+	await _shot("0_start")
+	Game.flags["silph_finale_won"] = true
+	Game.flags["league_champion"] = true
+	var targets := [
+		["articuno", "res://scenes/interiors/seafoam_interiors.tscn", "sf_east_stair", Vector3(3.4, 0, 1.6)],
+		["moltres", "res://scenes/interiors/volcano_interiors.tscn", "vc_lava_in", Vector3(0.0, 0, 4.2)],
+	]
+	for tg in targets:
+		await Transitions.go_to(tg[1], tg[2], true)
+		await _wait(30)
+		var room_stat := get_tree().current_scene.find_child("Static_sf_articuno" if tg[0] == "articuno" else "Static_vc_moltres", true, false)
+		if room_stat != null:
+			Game.get_player().global_position = room_stat.get_parent().to_global(tg[3])
+		await _wait(90)
+		if room_stat != null and room_stat._pet != null:
+			print("LW pet ", tg[0], " pos ", room_stat._pet.global_position, " player ", Game.get_player().global_position, " visible ", room_stat._pet.visible, " scale ", room_stat._pet.sprite.scale)
+		get_viewport().get_texture().get_image().save_png(out.path_join(tg[0] + ".png"))
+		print("LW shot ", tg[0])
+	print("LW done")
+	get_tree().quit(0)
