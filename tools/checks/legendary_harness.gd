@@ -50,6 +50,8 @@ func _ready() -> void:
 	await _wait(5)
 	await _zapdos()
 	await _articuno()
+	await _moltres()
+	await _old_save()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -89,3 +91,38 @@ func _articuno() -> void:
 	n = await _load(SEAFOAM_LAKE, {"silph_finale_won": true, "static_sf_articuno": true}, "Static_sf_articuno")
 	_ok(n == null, "articuno_gone_after_static_flag", "Articuno was placed although static_sf_articuno is set")
 	await _drop()
+
+
+const VOLCANO_LAVA := "res://scenes/interiors/volcano/VolcanoLava.tscn"
+
+
+func _arena_rect(n: Node3D) -> Rect2:
+	var c: Vector3 = n.get_parent().to_global(n.arena_center)
+	return Rect2(c.x - n.arena_size.x * 0.5, c.z - n.arena_size.y * 0.5, n.arena_size.x, n.arena_size.y)
+
+
+func _moltres() -> void:
+	var n := await _load(VOLCANO_LAVA, {}, "Static_vc_moltres")
+	_ok(n == null, "moltres_hidden_without_flag", "Moltres was placed with silph_finale_won unset")
+	await _drop()
+	n = await _load(VOLCANO_LAVA, {"silph_finale_won": true}, "Static_vc_moltres")
+	_ok(n != null and n.species == "Moltres" and n.level == 65 and n.terrain == "fire" and _adds_of(n, "Magmar") == 2 and n.adds.size() == 2,
+		"moltres_spawns_with_flag", "node missing or not Moltres Lv65, fire terrain and 2 Magmar adds")
+	_ok(n != null and n.uid == "vc_moltres" and n.battle and not n.hidden, "moltres_capturable", "not a plain fightable static (uid vc_moltres, battle true, not hidden)")
+	var magmar := _scene_root.find_child("Static_Magmar", true, false)
+	_ok(n != null and magmar != null and not _arena_rect(n).intersects(_arena_rect(magmar)), "moltres_arena_clear_of_magmar", "the Moltres arena overlaps the Magmar arena")
+	await _drop()
+	n = await _load(VOLCANO_LAVA, {"silph_finale_won": true, "static_vc_moltres": true}, "Static_vc_moltres")
+	_ok(n == null, "moltres_gone_after_static_flag", "Moltres was placed although static_vc_moltres is set")
+	await _drop()
+
+
+# A save made before this feature that already has the Silph Co. finale won gets both birds with no other flag.
+func _old_save() -> void:
+	var a := await _load(SEAFOAM_LAKE, {"silph_finale_won": true}, "Static_sf_articuno")
+	var a_ok := a != null
+	await _drop()
+	var m := await _load(VOLCANO_LAVA, {"silph_finale_won": true}, "Static_vc_moltres")
+	var m_ok := m != null
+	await _drop()
+	_ok(a_ok and m_ok, "old_save_flags_enough", "with only silph_finale_won Articuno placed=%s, Moltres placed=%s" % [a_ok, m_ok])

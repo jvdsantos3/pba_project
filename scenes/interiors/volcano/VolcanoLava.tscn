@@ -1363,3 +1363,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 12.87)
 target_scene = "res://scenes/interiors/volcano_interiors.tscn"
 target_spawn = "vc_gallery_from_lava"
+
+[node name="Static_vc_moltres" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1)
+script = ExtResource("9")
+uid = "vc_moltres"
+species = "Moltres"
+level = 65
+arena_center = Vector3(0, 0, 1)
+arena_size = Vector2(6, 6)
+requires_flag = "silph_finale_won"
+terrain = "fire"
+moves = PackedStringArray("flamethrower", "wing_attack", "agility", "fire_spin")
+specimen = {
+"evs": {
+"hp": 6,
+"spa": 252,
+"spe": 252
+},
+"ivs_min": 20,
+"nature": "modest"
+}
+adds = [{
+"at_hp": 0.5,
+"level": 58,
+"species": "Magmar",
+"tier": "midhigh"
+}, {
+"at_hp": 0.5,
+"level": 56,
+"species": "Magmar",
+"tier": "mid"
+}]
+ai_tier = "high"

@@ -88,7 +88,7 @@ T1 → T2 → T3
 
 ---
 
-### T3: Moltres in the volcano lava room
+### T3: Moltres in the volcano lava room (done)
 
 **What**: Add `Static_vc_moltres` (uid `vc_moltres`, Lv 65, `silph_finale_won`, `terrain = fire`, 2 Magmar adds, 6x6 arena near the entrance so it does not overlap the Magmar's arena).
 **Where**: `scenes/interiors/volcano/VolcanoLava.tscn`
@@ -98,9 +98,10 @@ T1 → T2 → T3
 
 **Done when**:
 
-- [ ] Cases `moltres_hidden_without_flag`, `moltres_spawns_with_flag`, `moltres_gone_after_static_flag`, `moltres_capturable` pass.
-- [ ] The two arenas do not overlap (case `moltres_arena_clear_of_magmar`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh` (11 cases)
+- [x] Cases `moltres_hidden_without_flag`, `moltres_spawns_with_flag`, `moltres_gone_after_static_flag`, `moltres_capturable` pass.
+- [x] The two arenas do not overlap (case `moltres_arena_clear_of_magmar`).
+- [x] A save with only `silph_finale_won` gets both birds (case `old_save_flags_enough`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (12 cases)
 
 **Tests**: integration
 **Gate**: full
