@@ -59,6 +59,7 @@ func _ready() -> void:
 	_cave_rooms()
 	await _mewtwo()
 	await _cave_entrance()
+	_jump_points()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -313,3 +314,34 @@ func _cave_entrance() -> void:
 		"exit door=%s marker in Cerulean=%s listed in world.json=%s" % [exit_door != null, spawn_marker != null, listed])
 	one_f.free()
 	zone.free()
+
+
+const JUMPS := {
+	"seafoam_articuno": ["silph_finale_won"],
+	"volcano_moltres": ["silph_finale_won"],
+	"cerulean_cave_mewtwo": ["league_champion"],
+}
+
+
+# Debug jump points for the walk: each puts the player in the right room with the flag that unlocks the boss, and the
+# spawn it names is listed by that room set's manifest.
+func _jump_points() -> void:
+	var bad := []
+	for key in JUMPS:
+		var j: Dictionary = Game.CHECKPOINTS.get(key, {})
+		if j.is_empty():
+			bad.append(key + ": missing")
+			continue
+		for f in JUMPS[key]:
+			if not (j.get("flags", []) as Array).has(f):
+				bad.append("%s: flag %s missing" % [key, f])
+		var found := false
+		for path in DirAccess.get_files_at("res://data/interiors"):
+			var m = JSON.parse_string(FileAccess.get_file_as_string("res://data/interiors/" + path))
+			if m is Dictionary and m.get("scene", "") == j.get("scene", "-"):
+				for r in m.get("rooms", []):
+					if (r.get("spawns", []) as Array).has(j.get("spawn", "-")):
+						found = true
+		if not found:
+			bad.append("%s: spawn %s not in the manifest of %s" % [key, j.get("spawn", ""), j.get("scene", "")])
+	_ok(bad.is_empty(), "jump_points_valid", str(bad))

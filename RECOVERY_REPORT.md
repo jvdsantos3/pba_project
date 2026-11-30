@@ -82,6 +82,8 @@ Failed conversions:                     1
 - `res://scripts/progression.gd`: EXP rate and Lucky Egg applied to Pokemon EXP
 - `res://scripts/combat/combatant.gd`: EXP rate applied to EVs
 - `res://scripts/battle.gd`: EXP rate applied to trainer EXP and prize money
+- `res://scripts/game.gd`: debug jump points for the legendary encounters (Articuno, Moltres, Mewtwo)
+- `res://scripts/story/finale_terrain.gd`: psychic arena terrain for Mewtwo
 
 <!-- manual sections -->
 

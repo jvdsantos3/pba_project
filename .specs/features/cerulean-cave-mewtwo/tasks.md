@@ -176,7 +176,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T8: Debug jump points for the walk
+### T8: Debug jump points for the walk (done)
 
 **What**: Entries in the debug jump list that put the player next to each legendary with the right flags (`silph_finale_won`, `league_champion`).
 **Where**: `scripts/game.gd`
@@ -186,8 +186,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Entries `seafoam_articuno`, `volcano_moltres`, `cerulean_cave_mewtwo` exist and the spawn each names exists (case `jump_points_valid`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
+- [x] Entries `seafoam_articuno`, `volcano_moltres`, `cerulean_cave_mewtwo` exist and the spawn each names exists (case `jump_points_valid`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
 
 **Tests**: integration
 **Gate**: full
