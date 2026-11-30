@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/seafoam-floors/design.md`
-**Status**: Approved
+**Status**: In Progress (all 10 tasks done; verification pending)
 **Approved**: 2026-11-30 - user: "Aprovo"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run seafoam**: `bash tools/checks/check_seafoam.sh`
@@ -343,7 +343,7 @@ Proof: run seafoam | SEA ok b1f_south_stair_needs_water
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 3fb9b7d1, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, Lv20 Charmander, `silph_finale_won` set). Articuno: the fight is started on the B4F (`sf_b4f_up`, platform), the boss is wounded to 3 HP and the fight ends as `fled`: `LW ok articuno_fled_full_hp hp=211/211 flag=false`, and a second fight ended as `caught` sets the flag (C11). B2F: `LW ok seafoam_walk_gate_starts_closed`; five `push()` calls on boulder A open the gate (`LW ok seafoam_walk_switch_opens_the_gate`); the room is left and loaded again and the gate is still open with the boulder on the switch (`LW ok seafoam_walk_gate_stays_open_after_reload`) (C16); boulders B and C are pushed into the holes and `sf_current_1` and `sf_current_2` are set with the boulders gone (`LW ok seafoam_walk_holes_set_the_flags`) (C17). B3F: after the holes the current is calm and the bridge shows (`LW ok seafoam_walk_b3f_bridge_after_holes`) (C26). Screenshots `seafoam_b2f.png` (boulder A next to the ladder, ice wall) and `seafoam_b3f.png`. Not played by hand: riding a water Pokemon to the B1F south stair (covered by the reachability case `b1f_south_stair_needs_water`), walking the stairs on foot, and losing a fight (same `end_battle` branch as fled).
 
 ---
