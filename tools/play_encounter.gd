@@ -52,13 +52,16 @@ func _ready() -> void:
 	Game.flags["has_pokedex"] = true
 	Game.flags["silph_finale_won"] = true
 	Game.flags["league_champion"] = true
-	var mon = preload("res://scripts/stats/mon.gd").create("Charizard", 100)
-	mon.heal_full()
+	var MonCls = preload("res://scripts/stats/mon.gd")
+	var team := [["Charizard", ["flamethrower", "fire_blast", "fire_spin", "wing_attack"]], ["Arcanine", ["flamethrower", "fire_blast", "fire_fang", "extreme_speed"]],
+		["Lapras", []], ["Machamp", []]]
 	Game.state.party.clear()
-	Game.state.party.append(mon)
-	var lapras = preload("res://scripts/stats/mon.gd").create("Lapras", 100)
-	lapras.heal_full()
-	Game.state.party.append(lapras)
+	for entry in team:
+		var m = MonCls.create(entry[0], 100)
+		if not (entry[1] as Array).is_empty():
+			m.moves = Array(entry[1])
+		m.heal_full()
+		Game.state.party.append(m)
 	for badge in ["boulder_badge", "cascade_badge", "thunder_badge", "rainbow_badge", "soul_badge", "marsh_badge", "volcano_badge", "earth_badge"]:
 		Game.flags[badge] = true
 	Game.add_item("ultra_ball", 30)
@@ -68,4 +71,4 @@ func _ready() -> void:
 	var stat := get_tree().current_scene.find_child("Static_sf_articuno", true, false)
 	if stat != null:
 		Game.get_player().global_position = stat.get_parent().to_global(Vector3(9.0, 0, 0.5))
-	print("PLAY ready: Charizard Lv100 at the Seafoam lake, Articuno in the middle. The game stays open.")
+	print("PLAY ready: Seafoam B1F east landing, party Charizard, Arcanine, Lapras, Machamp at Lv100. The game stays open.")
