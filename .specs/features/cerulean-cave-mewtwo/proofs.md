@@ -1,9 +1,9 @@
 # cerulean-cave-mewtwo proofs
 
-**HEAD**: 4c73ba5
+**HEAD**: 0c1ed93
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 16 pass, 0 fail
+**Result**: 18 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -20,6 +20,8 @@
 | C11 | `run legend / LEG ok mewtwo_has_no_adds` | pass |
 | C12 | `run legend / LEG ok cave_floors_have_encounters` | pass |
 | C13 | `walk - start the fight, end it as caught: static_cc_mewtwo is set` | pass (Walked) |
+| C14 | `run legend / LEG ok mewtwo_arena_clear_of_wild_zone` | pass |
+| C15 | `run legend / LEG ok mewtwo_terrain_kind_is_supported` | pass |
 | Build | `bash tools/checks/check_scripts.sh` | pass |
 | Build | `bash tools/checks/check_boot.sh` | pass |
 | Build | `bash tools/checks/check_import.sh` | pass |
@@ -29,12 +31,12 @@
 `Run legend` - exit 0
 
 ```
-LEG ok cave_set_scene_loads
-LEG ok cave_stairs_connect
 LEG ok cave_has_no_trainers
 LEG ok cave_floors_have_encounters
 LEG ok mewtwo_hidden_without_champion
 LEG ok mewtwo_spawns_with_champion
+LEG ok mewtwo_arena_clear_of_wild_zone
+LEG ok mewtwo_terrain_kind_is_supported
 LEG ok mewtwo_has_no_adds
 LEG ok mewtwo_capturable
 LEG ok mewtwo_gone_after_static_flag
@@ -43,5 +45,5 @@ LEG ok door_opens_with_champion
 LEG ok cave_exit_returns_to_cerulean
 LEG ok jump_points_valid
 LEG done failed=0
-PASS legendary: 30 cases
+PASS legendary: 32 cases
 ```
