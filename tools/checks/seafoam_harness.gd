@@ -59,6 +59,7 @@ func _ready() -> void:
 	await _b2f_ring()
 	await _b2f_kit_walls()
 	await _b2f_manifest_and_stairs()
+	await _b2f_chambers()
 	await _b2f_decor()
 	await _b2f_atmosphere()
 	print("SEA done failed=", failed)
@@ -155,7 +156,7 @@ const WATER := 8
 
 # Walks the room on a 0.5 m grid with the player's capsule: true when `to` can be reached from `from` (global points).
 # `rect` is the room's local rectangle (x, z, w, h) around `origin`; `with_water` lets the walker cross water bodies.
-func _reach(from: Vector3, to: Vector3, origin: Vector3, rect: Rect2, with_water: bool) -> bool:
+func _reach(from: Vector3, to: Vector3, origin: Vector3, rect: Rect2, with_water: bool, step: float = CELL) -> bool:
 	var space := get_viewport().world_3d.direct_space_state
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.3
@@ -164,16 +165,16 @@ func _reach(from: Vector3, to: Vector3, origin: Vector3, rect: Rect2, with_water
 	q.shape = cap
 	q.collide_with_areas = false
 	q.collision_mask = SOLID if with_water else (SOLID | WATER)
-	var w := int(ceil(rect.size.x / CELL))
-	var h := int(ceil(rect.size.y / CELL))
+	var w := int(ceil(rect.size.x / step))
+	var h := int(ceil(rect.size.y / step))
 	var x0 := origin.x + rect.position.x
 	var z0 := origin.z + rect.position.y
 	var cell_of := func(p: Vector3) -> Vector2i:
-		return Vector2i(clampi(int((p.x - x0) / CELL), 0, w - 1), clampi(int((p.z - z0) / CELL), 0, h - 1))
+		return Vector2i(clampi(int((p.x - x0) / step), 0, w - 1), clampi(int((p.z - z0) / step), 0, h - 1))
 	var free := func(c: Vector2i) -> bool:
-		q.transform = Transform3D(Basis(), Vector3(x0 + (c.x + 0.5) * CELL, 1.3, z0 + (c.y + 0.5) * CELL))
+		q.transform = Transform3D(Basis(), Vector3(x0 + (c.x + 0.5) * step, 1.3, z0 + (c.y + 0.5) * step))
 		return space.intersect_shape(q, 1).is_empty()
-	var raw_goal := Vector2i(int(floor((to.x - x0) / CELL)), int(floor((to.z - z0) / CELL)))
+	var raw_goal := Vector2i(int(floor((to.x - x0) / step)), int(floor((to.z - z0) / step)))
 	if raw_goal.x < 0 or raw_goal.y < 0 or raw_goal.x >= w or raw_goal.y >= h:
 		return false                                   # a goal outside the room is never reached
 	var start: Vector2i = cell_of.call(from)
@@ -395,7 +396,8 @@ func _b4f() -> void:
 
 const B2F := "res://scenes/interiors/seafoam/SeafoamB2F.tscn"
 # the probe grid is aligned so that a cell centre falls in the middle of the 0.9 m gate (z 0.45)
-const B2F_RECT := Rect2(-18.0, -12.4, 36.0, 24.8)
+const B2F_RECT := Rect2(-18.0, -12.3, 36.0, 24.6)
+const B2F_STEP := 0.3                              # 0.9 m cells: a 0.3 m probe grid centres a probe on every cell and every gate
 
 
 func _puzzles(root: Node) -> Array:
@@ -658,7 +660,7 @@ func _b2f_ring() -> void:
 	var edge_ok := up_m != null
 	if edge_ok:
 		for off in [Vector3(-16.2 - 0.45, 0, 0.45), Vector3(16.2 + 0.45, 0, 0.45), Vector3(0.45, 0, -10.8 - 0.45), Vector3(0.45, 0, 10.8 + 0.45)]:
-			if _reach(up_m.global_position, _scene_root.global_position + off, _scene_root.global_position, B2F_RECT, false):
+			if _reach(up_m.global_position, _scene_root.global_position + off, _scene_root.global_position, B2F_RECT, false, B2F_STEP):
 				edge_ok = false
 	_ok(edge_ok, "b2f_ring_not_walkable", "a ring cell next to the old room edge can be reached on foot")
 	await _drop()
@@ -707,6 +709,154 @@ func _b2f_manifest_and_stairs() -> void:
 	await _drop()
 
 
+const DIRS4 := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+
+
+# Cells the player can walk to from `start` with the boulders in `bs` (a dictionary cell -> true) and the gate open or closed.
+func _flood(pz: Node, start: Vector2i, bs: Dictionary, hole: Vector2i, gate: Vector2i, open_gate: bool) -> Dictionary:
+	var seen := {start: true}
+	var queue := [start]
+	var i := 0
+	while i < queue.size():
+		var p: Vector2i = queue[i]
+		i += 1
+		for d in DIRS4:
+			var n: Vector2i = p + d
+			if seen.has(n) or bs.has(n) or n == hole:
+				continue
+			if n == gate:
+				if not open_gate:
+					continue
+			elif pz.level(n) != "3":
+				continue
+			seen[n] = true
+			queue.append(n)
+	return seen
+
+
+func _state_key(bs: Dictionary, reg: Dictionary, sw: bool, hh: bool) -> String:
+	var cells := []
+	for c in bs:
+		cells.append(c.x * 100 + c.y)
+	cells.sort()
+	var low := 1000000
+	for c in reg:
+		low = mini(low, c.x * 100 + c.y)
+	return "%s|%d|%d%d" % [cells, low, int(sw), int(hh)]
+
+
+# Breadth-first push search over one chamber node, the player starting at `entry` with the gate closed. The goal is the switch
+# pressed, a boulder dropped in the hole and the gate reachable on foot afterwards. Returns {pushes, dirs} or {} when unsolvable.
+func _solve(pz: Node, entry: Vector2i, limit: int = 250000) -> Dictionary:
+	var gate := Vector2i(pz.barriers[0])
+	var sw := Vector2i(pz.switches[0])
+	var hole := Vector2i(pz.hole)
+	var bs0 := {}
+	for b in pz.boulders:
+		bs0[Vector2i(b)] = true
+	var reg0 := _flood(pz, entry, bs0, hole, gate, false)
+	var seen := {_state_key(bs0, reg0, false, false): true}
+	var queue := [[bs0, reg0, false, false, 0, 0]]
+	var i := 0
+	while i < queue.size() and seen.size() < limit:
+		var st: Array = queue[i]
+		i += 1
+		var bs: Dictionary = st[0]
+		var reg: Dictionary = st[1]
+		if st[2] and st[3] and reg.has(gate):
+			var n := 0
+			for k in 4:
+				if (int(st[5]) >> k) & 1 == 1:
+					n += 1
+			return {"pushes": int(st[4]), "dirs": n}
+		for b in bs.keys():
+			for k in 4:
+				var d: Vector2i = DIRS4[k]
+				if not reg.has(b - d):
+					continue
+				var to: Vector2i = b + d
+				var nb := bs.duplicate()
+				nb.erase(b)
+				var nsw: bool = st[2]
+				var nhh: bool = st[3]
+				if to == hole:
+					nhh = true
+				else:
+					if pz.level(to) != "3" or bs.has(to):
+						continue
+					nb[to] = true
+					if to == sw:
+						nsw = true
+				var nreg := _flood(pz, b, nb, hole, gate, nsw)
+				var key := _state_key(nb, nreg, nsw, nhh)
+				if seen.has(key):
+					continue
+				seen[key] = true
+				queue.append([nb, nreg, nsw, nhh, int(st[4]) + 1, int(st[5]) | (1 << k)])
+	return {}
+
+
+func _chamber_nodes(root: Node) -> Array:
+	var out := _puzzles(root)
+	out.sort_custom(func(a, b): return String(a.name) < String(b.name))
+	return out
+
+
+var solved_pushes := []                              # pushes of each chamber, in order, kept for the whole-room cases
+var solved_dirs := []
+
+
+# Chambers: each one is solvable by a push search, and its gate keeps the next chamber shut until its switch flag is set.
+func _b2f_chambers() -> void:
+	await _load(B2F, {})
+	await _wait(20)
+	var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
+	var chambers := _chamber_nodes(_scene_root)
+	solved_pushes.clear()
+	solved_dirs.clear()
+	for i in chambers.size():
+		var pz = chambers[i]
+		var entry: Vector2i = pz.tile_of(up_m.global_position) if i == 0 else Vector2i(chambers[i - 1].barriers[0]) + Vector2i(1, 0)
+		var res := _solve(pz, entry)
+		solved_pushes.append(int(res.get("pushes", 0)))
+		solved_dirs.append(int(res.get("dirs", 0)))
+		_ok(not res.is_empty() and (i > 0 or int(res["dirs"]) >= 2), "b2f_chamber_%d_solvable" % (i + 1), "no solution by push search (or chamber 1 needs fewer than two push directions): %s" % [res])
+	await _drop()
+	# gates: closed until the switch flag, open after it
+	for i in chambers.size():
+		var flags := {}
+		for j in i:
+			var pj = chambers[j]
+			flags[String(pj.switch_flags[0])] = true
+			flags["%s_b%d_%d" % [pj.switch_flags[0], int(pj.boulders[0].x), int(pj.boulders[0].y)]] = true
+			flags[String(pj.hole_flag)] = true
+		await _load(B2F, flags)
+		await _wait(20)
+		var r: Node3D = _scene_root
+		var cs := _chamber_nodes(r)
+		var pz = cs[i]
+		var um: Node3D = r.find_child("sf_b2f_up", true, false)
+		var beyond: Vector3 = pz.to_global(pz.tile_pos(Vector2i(pz.barriers[0]) + Vector2i(1, 0)))
+		var closed_reach := _reach(um.global_position, beyond, r.global_position, B2F_RECT, false, B2F_STEP)
+		var sw_flag := String(pz.switch_flags[0])
+		var boulder_key := "%s_b%d_%d" % [sw_flag, int(pz.boulders[0].x), int(pz.boulders[0].y)]
+		var hole_flag := String(pz.hole_flag)
+		await _drop()
+		flags[sw_flag] = true
+		flags[boulder_key] = true
+		flags[hole_flag] = true
+		await _load(B2F, flags)
+		await _wait(20)
+		r = _scene_root
+		cs = _chamber_nodes(r)
+		pz = cs[i]
+		um = r.find_child("sf_b2f_up", true, false)
+		beyond = pz.to_global(pz.tile_pos(Vector2i(pz.barriers[0]) + Vector2i(1, 0)))
+		var open_reach := _reach(um.global_position, beyond, r.global_position, B2F_RECT, false, B2F_STEP)
+		_ok(not closed_reach and open_reach, "b2f_gate_%d_blocks_until_switch" % (i + 1), "beyond gate %d: reach while closed=%s (must be false), with its switch flag set=%s (must be true)" % [i + 1, closed_reach, open_reach])
+		await _drop()
+
+
 # Scattered decoration: at least 12 instances, none on a puzzle cell, and the room works without the Decor node.
 func _b2f_decor() -> void:
 	await _load(B2F, {})
@@ -752,10 +902,11 @@ func _b2f_decor() -> void:
 		decor.queue_free()
 	await _wait(3)
 	var up2: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
-	var dn2: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
-	var still: bool = up2 != null and dn2 != null and _scene_root.find_child("SfStairDown", true, false) != null
-	var reach_ok: bool = still and _reach(up2.global_position, dn2.global_position, _scene_root.global_position, B2F_RECT, false)
-	_ok(still and reach_ok, "b2f_works_without_decor", "stairs missing or the down stair is unreachable without Decor")
+	var pz1 = _chamber_nodes(_scene_root)[0]
+	var still: bool = up2 != null and _scene_root.find_child("SfStairDown", true, false) != null and pz1 != null
+	var before_gate: Vector3 = pz1.to_global(pz1.tile_pos(Vector2i(pz1.barriers[0]) - Vector2i(1, 0)))
+	var reach_ok: bool = still and _reach(up2.global_position, before_gate, _scene_root.global_position, B2F_RECT, false, B2F_STEP)
+	_ok(still and reach_ok, "b2f_works_without_decor", "stairs or chamber 1 missing, or the tile before gate 1 is unreachable without Decor")
 	await _drop()
 
 

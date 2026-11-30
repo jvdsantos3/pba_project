@@ -15,11 +15,26 @@ HALF_X, HALF_Z = COLS * T / 2, ROWS * T / 2
 STAIR_ROW = ROWS // 2                      # the stairs sit on this row, 1.5 cells from the west / east wall
 STAIR_X = HALF_X - 1.5 * T
 
-# Inner walls: columns that split the room into chambers. Cells listed in OBSTACLES are extra solid cells (pillars, ledges).
-DIVIDERS = []
-OBSTACLES = []
-# One dict per chamber, see build_puzzle(): switch, flag, gate, boulders (cell, rule), hole, hole_flag
-CHAMBERS = []
+# Chambers west to east, designed and proved solvable with a push search (see tools/checks/seafoam_harness.gd). Cells are (column, row).
+# Dividers at columns 9, 19 and 29 each hold one gate; the chamber before a divider owns its gate, switch and hole.
+ALL_CHAMBERS = [
+    {"gate": (9, 18), "switch": (6, 3), "flag": "sf_b2f_switch_1", "hole": (6, 21), "hole_flag": "sf_b2f_hole_1",
+     "boulders": [((4, 7), ""), ((1, 18), "hidden_by:sf_b2f_hole_1")],
+     "solid": [(1, 13), (1, 14), (1, 15), (1, 16), (1, 17), (1, 21), (2, 6), (2, 14), (2, 15), (2, 21), (3, 6), (3, 7), (4, 12), (4, 13), (4, 14), (4, 15),
+               (4, 16), (6, 1), (7, 1), (7, 14), (8, 14), (8, 15), (8, 16), (8, 17)]},
+    {"gate": (19, 5), "switch": (16, 4), "flag": "sf_b2f_switch_2", "hole": (11, 5), "hole_flag": "sf_current_1",
+     "boulders": [((18, 13), ""), ((15, 17), "hidden_by:sf_current_1")],
+     "solid": [(11, 11), (12, 8), (12, 9), (12, 10), (13, 7), (13, 8), (13, 9), (13, 10), (14, 7), (14, 8), (14, 9), (14, 10), (14, 15), (14, 16), (14, 18),
+               (14, 20), (15, 13), (15, 15), (15, 16), (15, 19), (15, 20), (15, 21), (16, 13), (16, 15), (16, 18), (16, 19), (17, 7), (18, 7), (18, 8)]},
+    {"gate": (29, 12), "switch": (28, 15), "flag": "sf_b2f_switch_3", "hole": (21, 14), "hole_flag": "sf_current_2",
+     "boulders": [((26, 7), ""), ((23, 9), ""), ((20, 11), "hidden_by:sf_current_2")],
+     "solid": [(20, 9), (20, 10), (21, 7), (21, 9), (21, 10), (22, 7), (22, 22), (23, 7), (23, 14), (23, 19), (23, 21), (23, 22), (24, 4), (24, 14), (24, 19),
+               (24, 21), (25, 14), (26, 9), (27, 7), (27, 8), (27, 9), (27, 10), (28, 1), (28, 2), (28, 3), (28, 7), (28, 8)]},
+]
+ACTIVE = 1                                 # how many chambers the scene holds (the rework adds them one task at a time)
+CHAMBERS = ALL_CHAMBERS[:ACTIVE]
+DIVIDERS = [9, 19, 29][:ACTIVE]
+OBSTACLES = [c for ch in CHAMBERS for c in ch["solid"]]
 
 
 def centre(c, r):
@@ -80,10 +95,11 @@ def exposure_model(cell, walls):
 def levels():
     rows = []
     walls = solid_cells()
+    gate_set = set(gates())            # gate tiles carry level 2 so that a boulder never crosses a gate
     for r in range(ROWS):
         row = ""
         for c in range(COLS):
-            row += "#" if (c in (0, COLS - 1) or r in (0, ROWS - 1) or (c, r) in walls) else "3"
+            row += "#" if (c in (0, COLS - 1) or r in (0, ROWS - 1) or (c, r) in walls) else ("2" if (c, r) in gate_set else "3")
         rows.append(row)
     return rows
 
@@ -112,9 +128,9 @@ def solid_blocks():
     for c in range(COLS):
         r = 0
         while r < ROWS:
-            if (c, r) in walls and 0 < c < COLS - 1 and 0 < r < ROWS - 1:
+            if (c, r) in walls:
                 r2 = r
-                while (c, r2 + 1) in walls and r2 + 1 < ROWS - 1:
+                while (c, r2 + 1) in walls:
                     r2 += 1
                 x, z0 = centre(c, r)
                 _, z1 = centre(c, r2)

@@ -104,7 +104,7 @@ T6 → T7 → T8
 
 ---
 
-### T3: Chamber 1 and the push solver
+### T3: Chamber 1 and the push solver (done)
 
 **What**: Divider walls and gate at column 11, chamber 1 with one boulder, a switch that needs two push directions and a hole with flag `sf_b2f_hole_1`; the push-search solver in the harness.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -114,9 +114,9 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `b2f_chamber_1_solvable` passes: the search reaches the switch and the hole, with a push in two directions.
-- [ ] Case `b2f_gate_1_blocks_until_switch` passes: the next chamber is unreachable on foot with the gate closed and reachable once `sf_b2f_switch_1` is set.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_chamber_1_solvable` passes: the search reaches the switch and the hole, with a push in two directions.
+- [x] Case `b2f_gate_1_blocks_until_switch` passes: the next chamber is unreachable on foot with the gate closed and reachable once `sf_b2f_switch_1` is set.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick
