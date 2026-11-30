@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/seafoam-b2f-rework/design.md`
-**Status**: Draft
-**Approved**: pending
+**Status**: Approved
+**Approved**: 2026-11-30 - user: "Aprovo"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run seafoam**: `bash tools/checks/check_seafoam.sh`
 
@@ -62,7 +62,7 @@ T6 → T7 → T8
 
 ## Task Breakdown
 
-### T1: Find the crystal bug and ground the decor models
+### T1: Find the crystal bug and ground the decor models (done) (done)
 
 **What**: Measure the crystal and rock models (lowest point against their origin), write the cause in the notes, generate scenes whose models stand on y=0 and use them as the ProtonScatter sources.
 **Where**: `scripts/interiors/b2f_decor.gd`
@@ -72,10 +72,12 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] The cause is written in this task's notes.
-- [ ] Case `b2f_decor_grounded` passes: the lowest point of every scattered model is within 0.05 m of y=0.
-- [ ] The earlier decor cases still pass.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] The cause is written in this task's notes.
+- [x] Case `b2f_decor_grounded` passes: the lowest point of every scattered model is within 0.05 m of y=0.
+- [x] The earlier decor cases still pass.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
+
+**Notes (cause found)**: the models already have their base at y=0 (measured: crystals y 0..0.73, rocks y 0..0.98). The bug was the scatter shapes: boxes 1.0 m thick centred on the floor made `create_inside_random` pick heights between -0.5 and +0.5, so crystals floated or sank (the case first failed with offsets from -0.37 to +0.42 m). Fix: the shapes are 0.02 m thick, so every instance lies on y=0 (`scripts/interiors/b2f_decor.gd`). No wrapper scenes were needed.
 
 **Tests**: integration
 **Gate**: quick

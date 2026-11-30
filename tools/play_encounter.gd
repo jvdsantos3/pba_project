@@ -66,9 +66,6 @@ func _ready() -> void:
 		Game.flags[badge] = true
 	Game.add_item("ultra_ball", 30)
 	Game.add_item("full_restore", 10)
-	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_east_stair", true)
+	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b2f_up", true)
 	await _wait(60)
-	var stat := get_tree().current_scene.find_child("Static_sf_articuno", true, false)
-	if stat != null:
-		Game.get_player().global_position = stat.get_parent().to_global(Vector3(9.0, 0, 0.5))
-	print("PLAY ready: Seafoam B1F east landing, party Charizard, Arcanine, Lapras, Machamp at Lv100. The game stays open.")
+	print("PLAY ready: Seafoam B2F landing, party Charizard, Arcanine, Lapras, Machamp at Lv100. The game stays open.")

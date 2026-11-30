@@ -73,7 +73,7 @@ func _shape(ShapeScript, BoxScript, r: Rect2, negative: bool) -> Node3D:
 	node.name = ("Clear_" if negative else "Margin_") + str(int(r.position.x * 10)) + "_" + str(int(r.position.y * 10))
 	node.negative = negative
 	var box = BoxScript.new()
-	box.size = Vector3(r.size.x, 1.0, r.size.y)
+	box.size = Vector3(r.size.x, 0.02, r.size.y)
 	node.shape = box
 	node.position = Vector3(r.get_center().x, 0.0, r.get_center().y)
 	return node

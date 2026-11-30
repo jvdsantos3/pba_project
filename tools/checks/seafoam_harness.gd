@@ -879,6 +879,14 @@ func _b2f_decor() -> void:
 					near_stair = true
 			if on_route or near_hole or near_stair:
 				bad.append(Vector2i(c, r))
+	# grounded: the lowest vertex of each instance (both source models have their base at y=0) sits on the floor
+	var floating := []
+	if n > 0:
+		for tr in decor.scatter.transforms.list:
+			var low: float = (decor.scatter.global_transform * tr).origin.y - _scene_root.global_position.y
+			if absf(low) > 0.05:
+				floating.append(snappedf(low, 0.01))
+	_ok(n > 0 and floating.is_empty(), "b2f_decor_grounded", "instances off the floor by (m): %s" % [floating.slice(0, 8)])
 	_ok(bad.is_empty(), "b2f_scatter_outside_puzzle_cells", "instances on puzzle cells: %s" % [bad.slice(0, 6)])
 	var bare = load("res://scripts/interiors/b2f_decor.gd").new()
 	bare.addon_path = "res://addons/proton_scatter/missing.gd"
