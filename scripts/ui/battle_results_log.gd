@@ -144,7 +144,7 @@ func _draw() -> void :
 		UI.text(self, Vector2(48, y + 16), name, 17, UiKit.WHITE, 0, HORIZONTAL_ALIGNMENT_LEFT, 145, UiKit.header_font())
 		UI.text(self, Vector2(200, y + 16), "+%d EXP" % row.gain, 16, UiKit.AMBER, 0, HORIZONTAL_ALIGNMENT_RIGHT, 100, UiKit.header_font())
 		UI.bar(self, Rect2(48, y + 29, WIDTH - 68, 6), ExpMath.ratio(row.growth, xp), UiKit.AMBER)
-		UI.text(self, Vector2(48, y + 53), "Lv. %d" % lv, 12, UiKit.SLATE_200, 0, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.body_font())
+		UI.text(self, Vector2(48, y + 53), TranslationServer.translate("Lv. %d") % lv, 12, UiKit.SLATE_200, 0, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.body_font())
 		var progress: = "MAX LEVEL"
 		if lv < Growth.MAX_LEVEL:
 			var lo: = Growth.exp_for_level(row.growth, lv)

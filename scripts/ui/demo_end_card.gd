@@ -154,7 +154,7 @@ func _party_cell(m) -> Control:
 	col.add_child(icon)
 	var lv: = Label.new()
 	lv.theme_type_variation = "SmallLabel"
-	lv.text = "Lv %d" % int(m.level)
+	lv.text = TranslationServer.translate("Lv %d") % int(m.level)
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(lv)
 	return col

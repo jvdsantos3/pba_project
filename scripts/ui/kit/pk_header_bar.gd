@@ -51,5 +51,5 @@ func _draw() -> void :
 	var fs: = 18
 	var x: = em.end.x + 18.0
 	var baseline: = h * 0.5 + fs * 0.36
-	draw_string(f, Vector2(x, baseline), screen_title.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 
+	draw_string(f, Vector2(x, baseline), TranslationServer.translate(screen_title.to_upper()), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 
 		UiKit.SLATE_100)

@@ -80,14 +80,14 @@ class QuickSlot extends Control:
 		draw_style_box(UiKit.pill(UiKit.SLATE_800, UiKit.SLATE_700, 10), box)
 		var key: = Controls.context_key_label("move_%d" % (index + 1), "battle")
 		draw_style_box(UiKit.pill(UiKit.INK, UiKit.SLATE_700, 5), Rect2(3, 3, 16, 15))
-		draw_string(UiKit.header_font(), Vector2(3, 14.5), key, HORIZONTAL_ALIGNMENT_CENTER, 18, 11, 
+		draw_string(UiKit.header_font(), Vector2(3, 14.5), TranslationServer.translate(key), HORIZONTAL_ALIGNMENT_CENTER, 18, 11, 
 			UiKit.SLATE_100)
 		var id: String = Game.quick_slots[index] if index < Game.quick_slots.size() else ""
 		if id == "":
 			return
 		UI.item_icon(self, id, Rect2(8, 8, box.size.x - 16, box.size.x - 16), 
 			Game.item_count(id) <= 0)
-		draw_string(UiKit.header_font(), Vector2(0, box.size.y - 5), "×%d" % Game.item_count(id), 
+		draw_string(UiKit.header_font(), Vector2(0, box.size.y - 5), TranslationServer.translate("×%d") % Game.item_count(id), 
 			HORIZONTAL_ALIGNMENT_RIGHT, box.size.x - 4, 12, UiKit.WHITE)
 
 
@@ -128,7 +128,7 @@ class ActionButton extends Control:
 		var f: = base.lightened(0.08) if _hover and enabled else base
 		var b: = rim if enabled else UiKit.SLATE_300
 		UiKit.skew_rect(self, Rect2(Vector2.ZERO, Vector2(size.x, H)), f if enabled else UiKit.SLATE_200, b)
-		draw_string(UiKit.header_font(), Vector2(0, H * 0.5 + 4.5), text, 
+		draw_string(UiKit.header_font(), Vector2(0, H * 0.5 + 4.5), TranslationServer.translate(text), 
 			HORIZONTAL_ALIGNMENT_CENTER, size.x - UiKit.skew_dx(H) * 0.5, 12, 
 			ink if enabled else UiKit.DIM)
 
@@ -188,10 +188,10 @@ class BagList extends Control:
 
 	func _fit(text: String, fs: int, maxw: float) -> String:
 		var f: = UiKit.header_font()
-		if f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= maxw:
+		if f.get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= maxw:
 			return text
 		var t: = text
-		while t.length() > 1 and f.get_string_size(t + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > maxw:
+		while t.length() > 1 and f.get_string_size(TranslationServer.translate(t + "…"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > maxw:
 			t = t.substr(0, t.length() - 1)
 		return t + "…"
 
@@ -228,28 +228,28 @@ class BagList extends Control:
 			UI.item_icon(self, String(items[i].get("icon", "")), Rect2(x, rr.position.y + 9, 32, 32))
 			x += 42.0
 			var qty: = "×%d" % int(items[i].get("qty", 0))
-			var qw: = UiKit.header_font().get_string_size(qty, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16.0
+			var qw: = UiKit.header_font().get_string_size(TranslationServer.translate(qty), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16.0
 			var maxw: = rr.size.x - (x - rr.position.x) - qw - 34.0
 			draw_string(UiKit.header_font(), Vector2(x, rr.position.y + 22), 
-				_fit(String(items[i].get("name", "")), 16, maxw), 
+				TranslationServer.translate(_fit(String(items[i].get("name", "")), 16, maxw)), 
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UiKit.SLATE_900)
 			draw_string(UiKit.header_font(), Vector2(x, rr.position.y + 39), 
-				_fit(String(items[i].get("kind", "")), 11, maxw), 
+				TranslationServer.translate(_fit(String(items[i].get("kind", "")), 11, maxw)), 
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
 			var slot: = int(items[i].get("slot", -1))
 			if slot >= 0:
 				var key: = Controls.key_label("move_%d" % (slot + 1))
 				if key != "":
 					var nw: = UiKit.header_font().get_string_size(
-						_fit(String(items[i].get("name", "")), 16, maxw), 
+						TranslationServer.translate(_fit(String(items[i].get("name", "")), 16, maxw)), 
 						HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 					draw_string(UiKit.header_font(), Vector2(x + nw + 7.0, rr.position.y + 22), 
-						"[%s]" % key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.accent())
+						TranslationServer.translate("[%s]") % key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.accent())
 
 			var qr: = Rect2(rr.end.x - qw - 26.0, rr.position.y + 15, qw, 22)
 			draw_style_box(UiKit.pill(UiKit.SLATE_100, UiKit.SLATE_200, 6), qr)
 			draw_string(UiKit.header_font(), Vector2(qr.position.x, qr.position.y + 16), 
-				qty, HORIZONTAL_ALIGNMENT_CENTER, qr.size.x, 12, UiKit.SLATE_800)
+				TranslationServer.translate(qty), HORIZONTAL_ALIGNMENT_CENTER, qr.size.x, 12, UiKit.SLATE_800)
 			if on:
 				var c: = Vector2(rr.end.x - 12.0, rr.get_center().y)
 				draw_colored_polygon(PackedVector2Array([c + Vector2(-5, -7), c + Vector2(6, 0), 
@@ -679,9 +679,9 @@ func open_give(i: int) -> void :
 	_give_to = i
 	pocket = Items.POCKETS.find(["berries", "Berries"])
 	var m = Game.party[i]
-	_note = "Give an item to %s." % m.display_name
+	_note = TranslationServer.translate("Give an item to %s.") % m.display_name
 	if m.held != "":
-		_note += " Holding: %s (returned to the Bag when replaced)." % Items.item_name(m.held)
+		_note += TranslationServer.translate(" Holding: %s (returned to the Bag when replaced).") % Items.item_name(m.held)
 	refresh()
 
 
@@ -931,7 +931,7 @@ func assign_slot(k: int) -> void :
 	else:
 		Game.set_quick_slot(k, id)
 		Audio.ui("sfx/ui/quick_slot")
-		_note = "%s → quick slot %s" % [Items.item_name(id), Controls.context_key_label("move_%d" % (k + 1), "battle")]
+		_note = TranslationServer.translate("%s → quick slot %s") % [Items.item_name(id), Controls.context_key_label("move_%d" % (k + 1), "battle")]
 	refresh()
 
 
@@ -1029,7 +1029,7 @@ func _ask_toss() -> void :
 	var n: = mini(toss_qty, Game.item_count(id))
 	if n <= 0:
 		return
-	var yes: bool = await _dialog.ask_yes_no("BAG", "Toss %d %s?" % [n, Items.item_name(id)])
+	var yes: bool = await _dialog.ask_yes_no("BAG", TranslationServer.translate("Toss %d %s?") % [n, Items.item_name(id)])
 	if yes:
 		_do_toss(id, n)
 	else:
@@ -1039,7 +1039,7 @@ func _ask_toss() -> void :
 
 func _do_toss(id: String, n: int) -> void :
 	Game.remove_item(id, n)
-	_note = "Tossed %d %s." % [n, Items.item_name(id)]
+	_note = TranslationServer.translate("Tossed %d %s.") % [n, Items.item_name(id)]
 	mode = "items"
 	Audio.ui("sfx/ui/confirm")
 	refresh()
@@ -1105,38 +1105,38 @@ func _effect_text(id: String) -> String:
 	if Items.registrable(id):
 		var key: = Controls.key_label("registered")
 		if String(Game.registered_item) == id:
-			return "Registered: press %s in the world to use it." % key
-		return "REGISTER binds it to %s, the SELECT button." % key
+			return TranslationServer.translate("Registered: press %s in the world to use it.") % key
+		return TranslationServer.translate("REGISTER binds it to %s, the SELECT button.") % key
 	if Items.pocket_of(id) == "balls":
 		var mult: = float(it.get("catch_mult", 1.0))
-		return "Standard catch rate." if mult <= 1.0 else "Catch rate ×%.1f." % mult
+		return "Standard catch rate." if mult <= 1.0 else TranslationServer.translate("Catch rate ×%.1f.") % mult
 	if e.has("pp"):
-		return "Restores %d shared PP." % int(e.pp)
+		return TranslationServer.translate("Restores %d shared PP.") % int(e.pp)
 	if e.has("hp"):
-		return "Fully restores HP." if str(e.hp) == "full" else "Restores +%d HP to one creature." % int(e.hp)
+		return "Fully restores HP." if str(e.hp) == "full" else TranslationServer.translate("Restores +%d HP to one creature.") % int(e.hp)
 	if e.has("cure"):
 		var c: = String(e.cure)
-		return "Cures all status problems." if c == "all" else "Cures %s." % c
+		return "Cures all status problems." if c == "all" else TranslationServer.translate("Cures %s.") % c
 	if e.has("revive"):
 		return "Revives a fainted creature with all HP." if str(e.revive) == "full"\
 		else "Revives a fainted creature with half HP."
 	if e.has("level"):
 		return "Raises a creature's level by 1."
 	if e.has("ev"):
-		return "Raises base %s (+%d, up to %d)." % [String(e.ev.stat).to_upper(), int(e.ev.amount), int(e.ev.cap)]
+		return TranslationServer.translate("Raises base %s (+%d, up to %d).") % [String(e.ev.stat).to_upper(), int(e.ev.amount), int(e.ev.cap)]
 	if e.has("teach"):
-		return "Teaches %s." % String(e.teach).capitalize().replace("_", " ")
+		return TranslationServer.translate("Teaches %s.") % String(e.teach).capitalize().replace("_", " ")
 	if e.has("stat"):
 		var stat: String = String(e.stat)
 		if stat == "crit":
 			return "Raises the critical-hit ratio in battle."
-		return "Raises %s by %d stage in battle." % [BATTLE_STAT_NAMES.get(stat, stat.to_upper()), int(e.stages)]
+		return TranslationServer.translate("Raises %s by %d stage in battle.") % [BATTLE_STAT_NAMES.get(stat, stat.to_upper()), int(e.stages)]
 	if e.has("guard"):
 		return "No stat can be lowered in this battle."
 	if e.has("flee"):
 		return "Ends a battle with a wild creature."
 	if e.has("repel"):
-		return "Repels weak wild Pokémon for %d steps." % int(e.repel)
+		return TranslationServer.translate("Repels weak wild Pokémon for %d steps.") % int(e.repel)
 	if e.has("escape"):
 		return "Warps to the last heal point."
 	if e.has("evolve"):
@@ -1148,12 +1148,12 @@ func _effect_text(id: String) -> String:
 
 	var pays: int = Shop.sell_price(id)
 	if pays > 0:
-		return "Sells for ₽%s." % GameState.format_money(pays).trim_prefix("₽")
+		return TranslationServer.translate("Sells for ₽%s.") % GameState.format_money(pays).trim_prefix("₽")
 	return "No field effect."
 
 
 func _pocket_name() -> String:
-	return String(Items.POCKETS[pocket][1]).to_upper()
+	return TranslationServer.translate(String(Items.POCKETS[pocket][1]).to_upper())
 
 
 func _pocket_tabs() -> Array:
@@ -1164,7 +1164,7 @@ func _pocket_tabs() -> Array:
 		for id in Items.all_ids():
 			if Items.pocket_of(id) == pk and Game.item_count(id) > 0:
 				n += 1
-		out.append({"id": pk, "label": String(Items.POCKETS[i][1]).to_upper(), "count": n, 
+		out.append({"id": pk, "label": TranslationServer.translate(String(Items.POCKETS[i][1]).to_upper()), "count": n, 
 			"icon": POCKET_ICONS.get(pk, "")})
 	return out
 
@@ -1196,10 +1196,10 @@ func refresh() -> void :
 	_tabs.set_tabs(_pocket_tabs(), pocket)
 	var pt: = get_node_or_null("PocketTitle") as Label
 	if pt:
-		pt.text = "HELD ITEMS" if _give_to >= 0 else "%s POCKET" % _pocket_name()
+		pt.text = "HELD ITEMS" if _give_to >= 0 else TranslationServer.translate("%s POCKET") % _pocket_name()
 	var cb: = get_node_or_null("ItemCount") as Label
 	if cb:
-		cb.text = "%d ITEMS" % _ids().size()
+		cb.text = TranslationServer.translate("%d ITEMS") % _ids().size()
 	_update_action_labels()
 	var hint_key: = mode + ("_give" if _give_to >= 0 else "")
 	if _hint_key != hint_key:
@@ -1242,9 +1242,9 @@ func refresh() -> void :
 		_cat_badge.text = _pocket_name()
 		_name.text = Items.item_name(id)
 		_type_tag.text = _kind(id)
-		_qty.text = "IN BAG: ×%d" % Game.item_count(id)
+		_qty.text = TranslationServer.translate("IN BAG: ×%d") % Game.item_count(id)
 		_qty.visible = true
-		_desc.text = "Toss %s?" % Items.item_name(id) if tossing else\
+		_desc.text = TranslationServer.translate("Toss %s?") % Items.item_name(id) if tossing else\
 		String(Items.item(id).get("description", ""))
 		_effect.text = _effect_text(id)
 		_usability.text = _usability_tag(id)
@@ -1296,12 +1296,12 @@ func _draw() -> void :
 
 	var f: = UiKit.header_font()
 	var base: = 65.0
-	draw_string(f, Vector2(126.0, base), "CREATURE INVENTORY", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 
+	draw_string(f, Vector2(126.0, base), TranslationServer.translate("CREATURE INVENTORY"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 
 		UiKit.SLATE_100)
 
 	UiKit.skew_rect(self, Rect2(438, 60, 154, 26), UiKit.SLATE_800, UiKit.SLATE_700)
-	draw_string(f, Vector2(448, 78), "POCKET:", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	draw_string(f, Vector2(500, 78), _pocket_name(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.AMBER)
+	draw_string(f, Vector2(448, 78), TranslationServer.translate("POCKET:"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	draw_string(f, Vector2(500, 78), TranslationServer.translate(_pocket_name()), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.AMBER)
 
 
 	draw_rect(Rect2(66, HEADER_BOTTOM, 1148, NAV_H), UiKit.SLATE_900)
@@ -1323,13 +1323,13 @@ func _draw() -> void :
 		"D-PAD" if Controls.is_pad() else "TAP")
 	var sel_k: = Controls.key_label("pk_ok")
 	var sel_txt: = "SELECT: %s" % (sel_k if sel_k != "" else "TAP")
-	draw_string(f, Vector2(91, 624), "NAV: " + nav_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	var sw: = f.get_string_size(sel_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-	draw_string(f, Vector2(529 - sw, 624), sel_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	draw_string(f, Vector2(91, 624), TranslationServer.translate("NAV: " + nav_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	var sw: = f.get_string_size(TranslationServer.translate(sel_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	draw_string(f, Vector2(529 - sw, 624), TranslationServer.translate(sel_txt), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
 
 	draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_300, 12), SPEC)
 	draw_style_box(UiKit.pill(UiKit.SLATE_900, UiKit.SLATE_800, 12), EFFECT)
-	draw_string(UiKit.header_font(), Vector2(843, 429), "MECHANICAL EFFECT", 
+	draw_string(UiKit.header_font(), Vector2(843, 429), TranslationServer.translate("MECHANICAL EFFECT"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
 
 	draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_200, 12), ACTIONS)
@@ -1337,7 +1337,7 @@ func _draw() -> void :
 
 	draw_rect(Rect2(66, FOOTER_TOP, 1148, FOOTER_H), UiKit.SLATE_900)
 	draw_rect(Rect2(66, FOOTER_TOP, 1148, 2), UiKit.SLATE_700)
-	draw_string(UiKit.pixel_font(), Vector2(1010, 668), "INVENTORY ENGINE v3.5", 
+	draw_string(UiKit.pixel_font(), Vector2(1010, 668), TranslationServer.translate("INVENTORY ENGINE v3.5"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 8, UiKit.SLATE_500)
 
 

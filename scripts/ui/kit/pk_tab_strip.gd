@@ -57,7 +57,7 @@ func _layout() -> void :
 	for t in tabs:
 		var label0: = String(t.get("label", ""))
 		var text0: = "%s (%d)" % [label0, int(t.get("count", 0))]
-		var tw0: = f.get_string_size(text0, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+		var tw0: = f.get_string_size(TranslationServer.translate(text0), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
 		var w0: = tw0 + PAD * 2.0 + UiKit.skew_dx(H) + (20.0 if t.has("icon") else 0.0)
 		widths.append(w0)
 		total += w0 + GAP
@@ -83,7 +83,7 @@ func _draw() -> void :
 		var cy: = r.get_center().y
 		var key: = Controls.key_label(StringName(pair[2]))
 		if key != "":
-			draw_string(f, Vector2(0, cy + 5), key, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 14, 
+			draw_string(f, Vector2(0, cy + 5), TranslationServer.translate(key), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 14, 
 				UiKit.AMBER)
 		else:
 			var tx: = r.get_center().x - dir * 4.0
@@ -101,11 +101,11 @@ func _draw() -> void :
 			UI.item_icon(self, String(tabs[i]["icon"]), Rect2(r.position.x + PAD - 2, 
 				r.get_center().y - 8, 16, 16), not on)
 		var text: = String(tabs[i].get("label", ""))
-		var tw: = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-		draw_string(f, Vector2(x, r.get_center().y + 4.5), text, 
+		var tw: = f.get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+		draw_string(f, Vector2(x, r.get_center().y + 4.5), TranslationServer.translate(text), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, FS, UiKit.WHITE if on else UiKit.SLATE_300)
 		draw_string(f, Vector2(x + tw + 5.0, r.get_center().y + 4.5), 
-			"(%d)" % int(tabs[i].get("count", 0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
+			TranslationServer.translate("(%d)") % int(tabs[i].get("count", 0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 			Color(UiKit.WHITE, 0.7) if on else UiKit.SLATE_500)
 
 

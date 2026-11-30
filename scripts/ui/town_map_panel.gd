@@ -292,7 +292,7 @@ func place_at(pt: Vector2) -> int:
 
 func _open_confirm(p: Dictionary) -> void :
 	UiKit.sfx("confirm")
-	_confirm_label.text = "Quick travel to %s?" % String(p.name)
+	_confirm_label.text = TranslationServer.translate("Quick travel to %s?") % String(p.name)
 	_confirm.set_items([{"id": "yes", "label": "TRAVEL"}, {"id": "no", "label": "CANCEL"}])
 	_confirm.index = 0
 	_confirm_card.visible = true
@@ -337,7 +337,7 @@ func _refresh() -> void :
 	for q in places:
 		if is_town(q):
 			total += 1
-	_header.screen_title = "TOWN MAP   ·   VISITED %d/%d" % [n, total]
+	_header.screen_title = TranslationServer.translate("TOWN MAP   ·   VISITED %d/%d") % [n, total]
 	queue_redraw()
 
 
@@ -379,7 +379,7 @@ func _draw_town(p: Dictionary, c: Vector2, k: float) -> void :
 		draw_colored_polygon(_diamond(c, r * 0.42), Color(1, 1, 1, 0.9))
 	else:
 		var f: = UiKit.header_font()
-		draw_string(f, c + Vector2( - r, 7.0 * k), "?", HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(20 * k), Color.WHITE)
+		draw_string(f, c + Vector2( - r, 7.0 * k), TranslationServer.translate("?"), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(20 * k), Color.WHITE)
 
 
 func _draw_landmark(c: Vector2, k: float) -> void :
@@ -418,7 +418,7 @@ func _draw_tag(p: Dictionary, c: Vector2, k: float) -> void :
 	var f: = UiKit.header_font()
 	var fs: = int(22 * k)
 	var name_text: = String(p.name)
-	var w: = f.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 28.0 * k
+	var w: = f.get_string_size(TranslationServer.translate(name_text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 28.0 * k
 	var h: = 34.0 * k
 	var lift: = (MARKER + 30.0) * k + (26.0 * k if String(p.id) == here else 0.0)
 	var r: = Rect2(c.x - w * 0.5, c.y - lift - h, w, h)
@@ -428,7 +428,7 @@ func _draw_tag(p: Dictionary, c: Vector2, k: float) -> void :
 	var fill: = UiKit.accent() if is_town(p) else UiKit.SLATE_800
 	UiKit.skew_rect(self, r.grow(2.0 * k), Color.WHITE)
 	UiKit.skew_rect(self, r, fill)
-	draw_string(f, Vector2(r.position.x, r.position.y + h * 0.5 + fs * 0.36), name_text, HORIZONTAL_ALIGNMENT_CENTER, w, fs, Color.WHITE)
+	draw_string(f, Vector2(r.position.x, r.position.y + h * 0.5 + fs * 0.36), TranslationServer.translate(name_text), HORIZONTAL_ALIGNMENT_CENTER, w, fs, Color.WHITE)
 
 
 
@@ -441,11 +441,11 @@ func _draw_card(p: Dictionary, k: float) -> void :
 	UiKit.skew_rect(self, Rect2(r.position + Vector2(18, 16) * k, Vector2(10, 30) * k), UiKit.accent())
 	var hf: = UiKit.header_font()
 	var bf: = UiKit.body_font()
-	draw_string(hf, r.position + Vector2(40, 42) * k, String(p.name), HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(28 * k), UiKit.SLATE_900)
+	draw_string(hf, r.position + Vector2(40, 42) * k, TranslationServer.translate(String(p.name)), HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(28 * k), UiKit.SLATE_900)
 	var blurb: = String(p.get("blurb", ""))
 	if not is_town(p) and blurb == "":
 		blurb = "A landmark on your journey."
-	draw_string(bf, r.position + Vector2(40, 76) * k, blurb, HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(19 * k), UiKit.SLATE_500)
+	draw_string(bf, r.position + Vector2(40, 76) * k, TranslationServer.translate(blurb), HORIZONTAL_ALIGNMENT_LEFT, w - 56.0 * k, int(19 * k), UiKit.SLATE_500)
 	var status: = ""
 	var col: = UiKit.SLATE_500
 	if String(p.id) == here:
@@ -460,6 +460,6 @@ func _draw_card(p: Dictionary, k: float) -> void :
 	else:
 		status = "QUICK TRAVEL AVAILABLE"
 		col = UiKit.accent()
-	var cr: = Rect2(r.position + Vector2(40, 92) * k, Vector2(hf.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, int(16 * k)).x + 24.0 * k, 26.0 * k))
+	var cr: = Rect2(r.position + Vector2(40, 92) * k, Vector2(hf.get_string_size(TranslationServer.translate(status), HORIZONTAL_ALIGNMENT_LEFT, -1, int(16 * k)).x + 24.0 * k, 26.0 * k))
 	draw_style_box(UiKit.pill(col, col, 13.0 * k), cr)
-	draw_string(hf, cr.position + Vector2(0, 19.0 * k), status, HORIZONTAL_ALIGNMENT_CENTER, cr.size.x, int(16 * k), Color.WHITE)
+	draw_string(hf, cr.position + Vector2(0, 19.0 * k), TranslationServer.translate(status), HORIZONTAL_ALIGNMENT_CENTER, cr.size.x, int(16 * k), Color.WHITE)

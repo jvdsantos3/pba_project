@@ -110,7 +110,7 @@ func card_rect() -> Rect2:
 func _layout_card() -> void :
 	if not card or _badge == null:
 		return
-	_badge.text = "Lv. %d" % int(mon.level) if mon != null else ""
+	_badge.text = TranslationServer.translate("Lv. %d") % int(mon.level) if mon != null else ""
 	var bw: = _badge.custom_minimum_size.x
 	var lift: = -2.0 if selected else 0.0
 	_badge.size = Vector2(bw, PkBadge.HEIGHT)
@@ -188,25 +188,25 @@ func _draw() -> void :
 		draw_texture_rect(icon, Rect2(Vector2(12, (size.y - 60) * 0.5), Vector2(60, 60)), false, t)
 	var name_s: String = m.display_name.to_upper()
 	var ink: Color = UiKit.INK if (m.hp > 0 or m.egg) else UiKit.DIM
-	draw_string(f, Vector2(84, 40), name_s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY, ink)
-	var x: = 84.0 + f.get_string_size(name_s, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY).x
+	draw_string(f, Vector2(84, 40), TranslationServer.translate(name_s), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY, ink)
+	var x: = 84.0 + f.get_string_size(TranslationServer.translate(name_s), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY).x
 	if m.gender == "male" or m.gender == "female":
 		var male: bool = m.gender == "male"
 		var sym: = "♂" if male else "♀"
 		x += 8.0
-		draw_string(f, Vector2(x, 40), sym, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY, 
+		draw_string(f, Vector2(x, 40), TranslationServer.translate(sym), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY, 
 			UiKit.BLUE if male else UiKit.RED)
-		x += f.get_string_size(sym, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY).x
+		x += f.get_string_size(TranslationServer.translate(sym), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_BODY).x
 	if out:
 		x += 12.0
-		var ow: = f.get_string_size("OUT", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_SMALL).x + 16.0
+		var ow: = f.get_string_size(TranslationServer.translate("OUT"), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.SIZE_SMALL).x + 16.0
 		var orc: = Rect2(Vector2(x, 19), Vector2(ow, 22))
 		draw_style_box(UiKit.pill(UiKit.BLUE, Color.TRANSPARENT, 11), orc)
-		draw_string(f, Vector2(orc.position.x, orc.get_center().y + 5), "OUT", HORIZONTAL_ALIGNMENT_CENTER, 
+		draw_string(f, Vector2(orc.position.x, orc.get_center().y + 5), TranslationServer.translate("OUT"), HORIZONTAL_ALIGNMENT_CENTER, 
 			ow, UiKit.SIZE_SMALL, UiKit.WHITE)
 		x = orc.end.x
 	x = _draw_default_tags(f, x + 6.0, 19.0, UiKit.SIZE_SMALL, 22.0)
-	draw_string(f, Vector2(size.x - 116, 40), "Lv %d" % m.level, HORIZONTAL_ALIGNMENT_RIGHT, 104, 
+	draw_string(f, Vector2(size.x - 116, 40), TranslationServer.translate("Lv %d") % m.level, HORIZONTAL_ALIGNMENT_RIGHT, 104, 
 		UiKit.SIZE_BODY, ink)
 
 	var bar_x: = 84.0
@@ -217,7 +217,7 @@ func _draw() -> void :
 	var ratio: = _hp_ratio()
 	if ratio > 0.0:
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * ratio, bar.size.y)), UiKit.hp_color(ratio))
-	draw_string(f, Vector2(size.x - 126, 67), "HP %d/%d" % [maxi(m.hp, 0), m.max_hp], 
+	draw_string(f, Vector2(size.x - 126, 67), TranslationServer.translate("HP %d/%d") % [maxi(m.hp, 0), m.max_hp], 
 		HORIZONTAL_ALIGNMENT_LEFT, 110, UiKit.SIZE_SMALL, ink)
 
 
@@ -236,9 +236,9 @@ func _draw_default_tags(f: Font, x: float, y: float, fs: int, h: float) -> float
 	for tag in [["WILD", mon.default_wild], ["ASSIST", mon.default_assist]]:
 		if not tag[1]:
 			continue
-		var w: = f.get_string_size(tag[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 16.0
+		var w: = f.get_string_size(TranslationServer.translate(tag[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 16.0
 		draw_style_box(UiKit.pill(UiKit.AMBER, Color.TRANSPARENT, int(h * 0.5)), Rect2(x, y, w, h))
-		draw_string(f, Vector2(x, y + h * 0.5 + fs * 0.35), tag[0], HORIZONTAL_ALIGNMENT_CENTER, w, fs, UiKit.INK)
+		draw_string(f, Vector2(x, y + h * 0.5 + fs * 0.35), TranslationServer.translate(tag[0]), HORIZONTAL_ALIGNMENT_CENTER, w, fs, UiKit.INK)
 		x += w + 6.0
 	return x
 
@@ -281,18 +281,18 @@ func _draw_card() -> void :
 			draw_texture_rect(icon, Rect2(frame.position + Vector2(8, 8), Vector2(64, 64)), false, tint)
 
 	var name_s: String = String(m.display_name).to_upper()
-	draw_string(UiKit.header_font(), Vector2(CARD_PAD, 32.0 + lift), name_s, 
+	draw_string(UiKit.header_font(), Vector2(CARD_PAD, 32.0 + lift), TranslationServer.translate(name_s), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 22, ink)
-	var x: = CARD_PAD + UiKit.header_font().get_string_size(name_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+	var x: = CARD_PAD + UiKit.header_font().get_string_size(TranslationServer.translate(name_s), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 	if m.gender == "male" or m.gender == "female":
 		var male: bool = m.gender == "male"
-		draw_string(UiKit.header_font(), Vector2(x + 8, 32.0 + lift), "♂" if male else "♀", 
+		draw_string(UiKit.header_font(), Vector2(x + 8, 32.0 + lift), TranslationServer.translate("♂" if male else "♀"), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiKit.BLUE if male else UiKit.RED)
 
 	var hx: = 104.0
 	var hy: = 72.0 + lift
-	draw_string(UiKit.small_font(), Vector2(hx, hy), "HP", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.SLATE_500)
-	draw_string(UiKit.body_font(), Vector2(CARD_PAD, hy), "%d / %d" % [maxi(m.hp, 0), m.max_hp], 
+	draw_string(UiKit.small_font(), Vector2(hx, hy), TranslationServer.translate("HP"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.SLATE_500)
+	draw_string(UiKit.body_font(), Vector2(CARD_PAD, hy), TranslationServer.translate("%d / %d") % [maxi(m.hp, 0), m.max_hp], 
 		HORIZONTAL_ALIGNMENT_RIGHT, size.x - CARD_PAD * 2.0, 17, ink)
 
 	var right: = size.x - CARD_PAD
@@ -301,19 +301,19 @@ func _draw_card() -> void :
 	var pp_costs: Array = []
 	for id in m.moves:
 		pp_costs.append(Dex.pp_cost(Dex.move(String(id))))
-	draw_string(UiKit.small_font(), Vector2(104.0, vy + 11.0), "PP", HORIZONTAL_ALIGNMENT_LEFT, 
+	draw_string(UiKit.small_font(), Vector2(104.0, vy + 11.0), TranslationServer.translate("PP"), HORIZONTAL_ALIGNMENT_LEFT, 
 		-1, 12, UiKit.accent_dark())
-	draw_string(UiKit.small_font(), Vector2(104.0, vy + 11.0), "%d / %d" % [int(round(m.pp)), 
+	draw_string(UiKit.small_font(), Vector2(104.0, vy + 11.0), TranslationServer.translate("%d / %d") % [int(round(m.pp)), 
 		int(round(m.pp_base))], HORIZONTAL_ALIGNMENT_RIGHT, split - 8.0 - 104.0, 12, 
 		_pp_colour(pp_costs))
-	draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), "STAMINA", 
+	draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), TranslationServer.translate("STAMINA"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.accent_dark())
 	if stamina >= 0.0:
 		draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), 
-			"%d / %d" % [int(round(stamina)), int(round(m.pp_base))], 
+			TranslationServer.translate("%d / %d") % [int(round(stamina)), int(round(m.pp_base))], 
 			HORIZONTAL_ALIGNMENT_RIGHT, right - split - 8.0, 12, UiKit.INK)
 	else:
-		draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), "rests in ball", 
+		draw_string(UiKit.small_font(), Vector2(split + 8.0, vy + 11.0), TranslationServer.translate("rests in ball"), 
 			HORIZONTAL_ALIGNMENT_RIGHT, right - split - 8.0, 12, UiKit.DIM)
 
 	var mx: = 104.0
@@ -321,9 +321,9 @@ func _draw_card() -> void :
 	if status != "":
 		mx += UiDraw.status_pill(self, Vector2(mx, my), status, 13) + 8.0
 	if out:
-		var ow: = UiKit.small_font().get_string_size("OUT", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16.0
+		var ow: = UiKit.small_font().get_string_size(TranslationServer.translate("OUT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16.0
 		draw_style_box(UiKit.pill(UiKit.BLUE, Color.TRANSPARENT, 10), Rect2(mx, my, ow, 22))
-		draw_string(UiKit.small_font(), Vector2(mx, my + 16), "OUT", HORIZONTAL_ALIGNMENT_CENTER, 
+		draw_string(UiKit.small_font(), Vector2(mx, my + 16), TranslationServer.translate("OUT"), HORIZONTAL_ALIGNMENT_CENTER, 
 			ow, 14, UiKit.WHITE)
 		mx += ow + 6.0
 	_draw_default_tags(UiKit.small_font(), mx, my, 14, 22.0)
@@ -335,21 +335,21 @@ func _draw_card() -> void :
 		var col: Color = Dex.type_color(String(t))
 		if col.get_luminance() > 0.85:
 			col = col.darkened(0.25)
-		var tw: = UiKit.small_font().get_string_size(tname, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 16.0
+		var tw: = UiKit.small_font().get_string_size(TranslationServer.translate(tname), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 16.0
 		draw_style_box(UiKit.pill(col, Color.TRANSPARENT, 6), Rect2(tx, ty, tw, 20))
-		draw_string(UiKit.small_font(), Vector2(tx, ty + 15), tname, HORIZONTAL_ALIGNMENT_CENTER, 
+		draw_string(UiKit.small_font(), Vector2(tx, ty + 15), TranslationServer.translate(tname), HORIZONTAL_ALIGNMENT_CENTER, 
 			tw, 13, UiKit.WHITE if col.get_luminance() < 0.6 else UiKit.INK)
 		tx += tw + 6.0
 
 	if m.held != "":
 		draw_string(UiKit.small_font(), Vector2(tx + 6, ty + 15), 
-			preload("res://scripts/items.gd").item_name(m.held), HORIZONTAL_ALIGNMENT_LEFT, 
+			TranslationServer.translate(preload("res://scripts/items.gd").item_name(m.held)), HORIZONTAL_ALIGNMENT_LEFT, 
 			maxf(0.0, size.x - tx - CARD_PAD - 6), 12, UiKit.SLATE_700)
 
 
 func _draw_empty(r: Rect2) -> void :
 	draw_style_box(UiKit.pill(Color(UiKit.SLATE_200, 0.5), Color(UiKit.SLATE_300, 0.7), 16), r)
-	draw_string(UiKit.header_font(), Vector2(0, r.get_center().y + 6), "EMPTY SLOT", 
+	draw_string(UiKit.header_font(), Vector2(0, r.get_center().y + 6), TranslationServer.translate("EMPTY SLOT"), 
 		HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 18, UiKit.DIM)
 
 

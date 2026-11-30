@@ -216,7 +216,7 @@ func _draw_tabs(breeder: bool) -> void :
 		var accent: = BREEDER_DARK if i == 1 else UiKit.accent()
 		var rim: = Color("a7f3d0") if i == 1 else UiKit.accent_border()
 		_card(r, accent if on else UiKit.SLATE_100, rim if on else UiKit.SLATE_300, 8)
-		draw_string(f, Vector2(r.position.x, r.position.y + 18), labels[i], HORIZONTAL_ALIGNMENT_CENTER, 
+		draw_string(f, Vector2(r.position.x, r.position.y + 18), TranslationServer.translate(labels[i]), HORIZONTAL_ALIGNMENT_CENTER, 
 			r.size.x, 11, UiKit.WHITE if on else UiKit.SLATE_700)
 
 
@@ -263,7 +263,7 @@ func refresh() -> void :
 	_row("ID No.", Game.state.trainer_id)
 	_row("MONEY", GameState.format_money(Game.state.money))
 	if Game.flags.get("has_pokedex", false):
-		_row("POKéDEX", "%d caught" % Game.state.dex_caught_count())
+		_row("POKéDEX", TranslationServer.translate("%d caught") % Game.state.dex_caught_count())
 	_time_value = _row("PLAY TIME", GameState.format_time(Game.state.play_time))
 	var started: = GameState.format_started(Game.state.started_at)
 	if started != "":
@@ -459,10 +459,10 @@ func _draw() -> void :
 
 	draw_line(Vector2(100, 590), Vector2(1180, 590), UiKit.SLATE_200, 1)
 	var f: = UiKit.header_font()
-	draw_string(f, Vector2(100, 611), "TRAINER CARD // KANTO REGION", 
+	draw_string(f, Vector2(100, 611), TranslationServer.translate("TRAINER CARD // KANTO REGION"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
 	draw_string(f, Vector2(780, 611), 
-		"FLIP CARD: [" + Controls.key_label("pk_alt") + "] " + ("TO VIEW PROGRESSION" if _front else "TO VIEW FRONT"), 
+		TranslationServer.translate("FLIP CARD: [" + Controls.key_label("pk_alt") + "] " + ("TO VIEW PROGRESSION" if _front else "TO VIEW FRONT")), 
 		HORIZONTAL_ALIGNMENT_RIGHT, 400, 11, UiKit.SLATE_500)
 
 
@@ -478,11 +478,11 @@ func _draw_chrome(ci: CanvasItem) -> void :
 	var fl: = Rect2(1000 - FRAME.position.x, 48 - FRAME.position.y, 176, 30)
 	_flip_rect = fl
 	UiKit.skew_rect(ci, fl, UiKit.AMBER, Color("fcd34d"))
-	ci.draw_string(f, Vector2(fl.position.x + 10, fl.position.y + 20), "FLIP CARD [" + Controls.key_label("pk_alt") + "]", 
+	ci.draw_string(f, Vector2(fl.position.x + 10, fl.position.y + 20), TranslationServer.translate("FLIP CARD [" + Controls.key_label("pk_alt") + "]"), 
 		HORIZONTAL_ALIGNMENT_CENTER, fl.size.x - UiKit.skew_dx(fl.size.y) - 10, 12, 
 		UiKit.SLATE_950)
 	ci.draw_string(f, Vector2(786 - FRAME.position.x, 67 - FRAME.position.y), 
-		"%d / %d BADGES" % [badge_count(), BADGES.size()], 
+		TranslationServer.translate("%d / %d BADGES") % [badge_count(), BADGES.size()], 
 		HORIZONTAL_ALIGNMENT_RIGHT, 196, 12, UiKit.SLATE_100)
 
 
@@ -492,8 +492,8 @@ func _draw_front() -> void :
 
 
 	UiKit.skew_rect(self, Rect2(96, 124, 84, 30), UiKit.accent(), UiKit.accent_border())
-	draw_string(f, Vector2(104, 144), "TRAINER", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.WHITE)
-	draw_string(f, Vector2(194, 146), "KANTO LEAGUE TRAINER CARD", 
+	draw_string(f, Vector2(104, 144), TranslationServer.translate("TRAINER"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.WHITE)
+	draw_string(f, Vector2(194, 146), TranslationServer.translate("KANTO LEAGUE TRAINER CARD"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UiKit.SLATE_900)
 	var n: = badge_count()
 	draw_line(Vector2(98, 162), Vector2(1182, 162), UiKit.SLATE_200, 1)
@@ -502,11 +502,11 @@ func _draw_front() -> void :
 	_card(PROFILE, Color("f9fafb"), UiKit.SLATE_200, 14)
 	_draw_portrait()
 	var x: = 214.0
-	draw_string(f, Vector2(x, 208), "IDNo. " + Game.state.trainer_id, 
+	draw_string(f, Vector2(x, 208), TranslationServer.translate("IDNo. " + Game.state.trainer_id), 
 		HORIZONTAL_ALIGNMENT_LEFT, 300, 11, UiKit.SLATE_500)
-	draw_string(f, Vector2(x, 236), _fit(Game.state.player_name.to_upper(), f, 26, 300), 
+	draw_string(f, Vector2(x, 236), TranslationServer.translate(_fit(Game.state.player_name.to_upper(), f, 26, 300)), 
 		HORIZONTAL_ALIGNMENT_LEFT, 300, 26, UiKit.SLATE_900)
-	var chip_text: = "LEAGUE CHAMPION" if n >= BADGES.size() else "%d / %d BADGES" % [n, BADGES.size()]
+	var chip_text: = "LEAGUE CHAMPION" if n >= BADGES.size() else TranslationServer.translate("%d / %d BADGES") % [n, BADGES.size()]
 	var chip_col: = Color("ecfdf5") if n >= BADGES.size() else UiKit.SLATE_100
 	var chip_rim: = Color("a7f3d0") if n >= BADGES.size() else UiKit.SLATE_300
 	_chip(Rect2(x, 248, 132, 22), chip_text, chip_col, chip_rim, 
@@ -530,16 +530,16 @@ func _draw_front() -> void :
 
 	draw_style_box(UiKit.pill(UiKit.SLATE_200, UiKit.SLATE_300, 10), RIVAL_STRIP)
 	draw_string(f, Vector2(RIVAL_STRIP.position.x + 12, RIVAL_STRIP.position.y + 21), 
-		"RIVAL:", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+		TranslationServer.translate("RIVAL:"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
 	draw_string(f, Vector2(RIVAL_STRIP.position.x, RIVAL_STRIP.position.y + 22), 
-		_fit(Game.state.rival_name.to_upper(), f, 14, 300), HORIZONTAL_ALIGNMENT_RIGHT, 
+		TranslationServer.translate(_fit(Game.state.rival_name.to_upper(), f, 14, 300)), HORIZONTAL_ALIGNMENT_RIGHT, 
 		RIVAL_STRIP.size.x - 12, 14, UiKit.SLATE_800)
 
 
 	_card(BADGE_PANEL, UiKit.SLATE_900, UiKit.SLATE_700, 14)
-	draw_string(f, Vector2(575, 194), "KANTO BADGES", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
+	draw_string(f, Vector2(575, 194), TranslationServer.translate("KANTO BADGES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
 		UiKit.SLATE_300)
-	draw_string(f, Vector2(575, 194), "%d / %d EARNED" % [n, BADGES.size()], 
+	draw_string(f, Vector2(575, 194), TranslationServer.translate("%d / %d EARNED") % [n, BADGES.size()], 
 		HORIZONTAL_ALIGNMENT_RIGHT, BADGE_PANEL.size.x - 32, 12, UiKit.AMBER)
 	draw_line(Vector2(573, 210), Vector2(1165, 210), UiKit.SLATE_800, 1)
 	for i in BADGES.size():
@@ -553,10 +553,10 @@ func _draw_front() -> void :
 	var inspect: = String(focused[1]) + " BADGE"
 	if not meta.is_empty():
 		inspect += "  ·  " + String(meta.get("leader", ""))
-	draw_string(f, Vector2(575, 545), _fit(inspect, f, 11, 400), 
+	draw_string(f, Vector2(575, 545), TranslationServer.translate(_fit(inspect, f, 11, 400)), 
 		HORIZONTAL_ALIGNMENT_LEFT, 400, 11, UiKit.SLATE_500)
 	var earned: = has_badge(String(focused[0]))
-	draw_string(f, Vector2(575, 545), "EARNED" if earned else "LOCKED", 
+	draw_string(f, Vector2(575, 545), TranslationServer.translate("EARNED" if earned else "LOCKED"), 
 		HORIZONTAL_ALIGNMENT_RIGHT, BADGE_PANEL.size.x - 32, 11, 
 		Color("34d399") if earned else UiKit.SLATE_500)
 
@@ -578,16 +578,16 @@ func _en_level_box(r: Rect2, title: String, level: int, pr: Dictionary, nu: Dict
 	var f: = UiKit.header_font()
 	_card(r, fill, rim, 10)
 	var x: = r.position.x + 12.0
-	draw_string(f, Vector2(x, r.position.y + 22), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	draw_string(f, Vector2(x, r.position.y + 50), str(level), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, dark)
+	draw_string(f, Vector2(x, r.position.y + 22), TranslationServer.translate(title), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	draw_string(f, Vector2(x, r.position.y + 50), TranslationServer.translate(str(level)), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, dark)
 	var exp_txt: = "MAX" if int(pr.need) == 0 else "%d / %d XP" % [pr.into, pr.need]
-	draw_string(f, Vector2(r.position.x, r.position.y + 46), exp_txt, HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 12, 10, UiKit.SLATE_700)
+	draw_string(f, Vector2(r.position.x, r.position.y + 46), TranslationServer.translate(exp_txt), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x - 12, 10, UiKit.SLATE_700)
 	var bar: = Rect2(x, r.position.y + 58, r.size.x - 24, 7)
 	draw_rect(bar, UiKit.SLATE_200)
 	var frac: = 1.0 if int(pr.need) == 0 else float(pr.into) / float(pr.need)
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * frac, bar.size.y)), bar_col)
-	var line: = "Everything unlocked" if nu.is_empty() else "Lv%d: %s" % [nu.level, nu.text]
-	draw_string(f, Vector2(x, r.position.y + 82), _fit(line, f, 10, r.size.x - 24), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.SLATE_700)
+	var line: = "Everything unlocked" if nu.is_empty() else TranslationServer.translate("Lv%d: %s") % [nu.level, nu.text]
+	draw_string(f, Vector2(x, r.position.y + 82), TranslationServer.translate(_fit(line, f, 10, r.size.x - 24)), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.SLATE_700)
 
 
 func _draw_portrait() -> void :
@@ -604,8 +604,8 @@ func _draw_portrait() -> void :
 
 func _info_row(key: String, value: String, y: float) -> float:
 	var f: = UiKit.header_font()
-	draw_string(f, Vector2(116, y), key + ":", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	draw_string(f, Vector2(116, y), _fit(value, f, 14, 400), HORIZONTAL_ALIGNMENT_RIGHT, 
+	draw_string(f, Vector2(116, y), TranslationServer.translate(key + ":"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	draw_string(f, Vector2(116, y), TranslationServer.translate(_fit(value, f, 14, 400)), HORIZONTAL_ALIGNMENT_RIGHT, 
 		RIVAL_STRIP.size.x, 14, UiKit.SLATE_900)
 	draw_line(Vector2(116, y + 8), Vector2(524, y + 8), Color(UiKit.SLATE_200, 0.7), 1)
 	return y + INFO_PITCH
@@ -613,8 +613,8 @@ func _info_row(key: String, value: String, y: float) -> float:
 
 func _info_row_time(y: float) -> void :
 	var f: = UiKit.header_font()
-	draw_string(f, Vector2(116, y), "PLAY TIME:", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	draw_string(f, Vector2(116, y), _last_time, HORIZONTAL_ALIGNMENT_RIGHT, 
+	draw_string(f, Vector2(116, y), TranslationServer.translate("PLAY TIME:"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
+	draw_string(f, Vector2(116, y), TranslationServer.translate(_last_time), HORIZONTAL_ALIGNMENT_RIGHT, 
 		RIVAL_STRIP.size.x, 14, UiKit.accent_dark())
 	draw_line(Vector2(116, y + 8), Vector2(524, y + 8), Color(UiKit.SLATE_200, 0.7), 1)
 
@@ -637,7 +637,7 @@ func _draw_tile(i: int, r: Rect2) -> void :
 	if not earned:
 		ink = UiKit.SLATE_500
 	draw_string(f, Vector2(rr.position.x, rr.position.y + rr.size.y - 12), 
-		String(BADGES[i][1]), HORIZONTAL_ALIGNMENT_CENTER, rr.size.x, 11, ink)
+		TranslationServer.translate(String(BADGES[i][1])), HORIZONTAL_ALIGNMENT_CENTER, rr.size.x, 11, ink)
 
 
 
@@ -647,9 +647,9 @@ func _draw_progression() -> void :
 	UiKit.skew_rect(self, Rect2(96, 124, 112, 30), 
 		BREEDER_DARK if breeder else UiKit.accent(), 
 		Color("a7f3d0") if breeder else UiKit.accent_border())
-	draw_string(f, Vector2(104, 144), "PROGRESSION", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.WHITE)
+	draw_string(f, Vector2(104, 144), TranslationServer.translate("PROGRESSION"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.WHITE)
 	draw_string(f, Vector2(222, 146), 
-		"BREEDER LEVEL - WHAT YOU UNLOCK" if breeder else "TRAINER LEVEL - WHAT YOU UNLOCK", 
+		TranslationServer.translate("BREEDER LEVEL - WHAT YOU UNLOCK" if breeder else "TRAINER LEVEL - WHAT YOU UNLOCK"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UiKit.SLATE_900)
 	_draw_tabs(breeder)
 	draw_line(Vector2(98, 162), Vector2(1182, 162), UiKit.SLATE_200, 1)
@@ -678,16 +678,16 @@ func _draw_trainer_page() -> void :
 		var nxt: = not nu.is_empty() and int(nu.level) == l
 		var rim: = Color("34d399") if done else (UiKit.AMBER if nxt else UiKit.SLATE_200)
 		_card(Rect2(112, y, 594, 36), Color("f0fdf4") if done else UiKit.WHITE, rim, 8)
-		_chip(Rect2(120, y + 7, 54, 22), "Lv%d" % l, UiKit.SLATE_100, UiKit.SLATE_300, UiKit.SLATE_700)
-		draw_string(f, Vector2(186, y + 23), _fit(String(r[1]), f, 12, 420), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
+		_chip(Rect2(120, y + 7, 54, 22), TranslationServer.translate("Lv%d") % l, UiKit.SLATE_100, UiKit.SLATE_300, UiKit.SLATE_700)
+		draw_string(f, Vector2(186, y + 23), TranslationServer.translate(_fit(String(r[1]), f, 12, 420)), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
 			UiKit.SLATE_900 if done or nxt else UiKit.SLATE_500)
-		draw_string(f, Vector2(112, y + 23), "DONE" if done else ("NEXT" if nxt else ""), 
+		draw_string(f, Vector2(112, y + 23), TranslationServer.translate("DONE" if done else ("NEXT" if nxt else "")), 
 			HORIZONTAL_ALIGNMENT_RIGHT, 594 - 12, 11, Color("059669") if done else UiKit.AMBER)
 		y += 42.0
 
 	_card(BACK_RIGHT, UiKit.SLATE_900, UiKit.SLATE_700, 14)
 	var known: Array = Game.state.ev_known()
-	draw_string(f, Vector2(754, 194), "EV READING  %d / 6" % known.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.SLATE_300)
+	draw_string(f, Vector2(754, 194), TranslationServer.translate("EV READING  %d / 6") % known.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.SLATE_300)
 	draw_line(Vector2(752, 210), Vector2(1164, 210), UiKit.SLATE_800, 1)
 	for i in StatCalc.STATS.size():
 		var s: String = StatCalc.STATS[i]
@@ -695,18 +695,18 @@ func _draw_trainer_page() -> void :
 		var rx: = 754.0 + (i % 2) * 206.0
 		var ry: = 226.0 + (i / 2) * 62.0
 		_card(Rect2(rx, ry, 196, 54), UiKit.SLATE_800, UiKit.SLATE_700, 8)
-		draw_string(f, Vector2(rx + 10, ry + 22), StatCalc.STAT_NAMES[s].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
+		draw_string(f, Vector2(rx + 10, ry + 22), TranslationServer.translate(StatCalc.STAT_NAMES[s].to_upper()), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
 		var learn_at: = TrainerLevel.learn_level(order.find(s))
-		draw_string(f, Vector2(rx + 10, ry + 44), "READ" if ok else "unlocks at Lv%d" % learn_at, 
+		draw_string(f, Vector2(rx + 10, ry + 44), TranslationServer.translate("READ" if ok else TranslationServer.translate("unlocks at Lv%d") % learn_at), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("34d399") if ok else UiKit.SLATE_500)
 	var mult: int = Game.state.ev_multiplier()
 	_chip(Rect2(754, 424, 90, 24), "EV x%d" % mult, Color("065f46") if mult > 1 else UiKit.SLATE_800, UiKit.SLATE_700, 
 		UiKit.WHITE)
 	var rs: bool = TrainerLevel.respec_unlocked(tl)
-	_chip(Rect2(852, 424, 170, 24), "EV RESPEC READY" if rs else "EV RESPEC Lv%d" % int(TrainerLevel.table().get("respec_level", 15)), 
+	_chip(Rect2(852, 424, 170, 24), "EV RESPEC READY" if rs else TranslationServer.translate("EV RESPEC Lv%d") % int(TrainerLevel.table().get("respec_level", 15)), 
 		Color("065f46") if rs else UiKit.SLATE_800, UiKit.SLATE_700, UiKit.WHITE)
 	var cap: int = TrainerLevel.obey_cap(tl)
-	_chip(Rect2(1030, 424, 124, 24), "OBEY Lv%d" % cap if tl < TrainerLevel.max_level() else "OBEY ANY LEVEL", 
+	_chip(Rect2(1030, 424, 124, 24), TranslationServer.translate("OBEY Lv%d") % cap if tl < TrainerLevel.max_level() else "OBEY ANY LEVEL", 
 		UiKit.SLATE_800, UiKit.SLATE_700, UiKit.WHITE)
 	draw_multiline_string(f, Vector2(758, 472), _wrap("The total EV count is always visible. EV stats you cannot read yet only show as \"+N EV\" after a fight.\n\nPokémon above your obedience level may ignore you in battle. Friendship moves it by -10 to +20 levels. Trainer level 15 commands every level.", f, 11, 390), 
 		HORIZONTAL_ALIGNMENT_LEFT, 390, 11, 3, UiKit.SLATE_500)
@@ -731,16 +731,16 @@ func _draw_breeder_page() -> void :
 		var nxt: = not nu.is_empty() and int(nu.level) == l
 		var rim: = BREEDER_GREEN if done else (UiKit.AMBER if nxt else UiKit.SLATE_200)
 		_card(Rect2(112, y, 594, 24), Color("f0fdf4") if done else UiKit.WHITE, rim, 7)
-		_chip(Rect2(119, y + 2, 46, 20), "Lv%d" % l, UiKit.SLATE_100, UiKit.SLATE_300, UiKit.SLATE_700)
-		draw_string(f, Vector2(174, y + 16), _fit(String(r[1]), f, 11, 430), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
+		_chip(Rect2(119, y + 2, 46, 20), TranslationServer.translate("Lv%d") % l, UiKit.SLATE_100, UiKit.SLATE_300, UiKit.SLATE_700)
+		draw_string(f, Vector2(174, y + 16), TranslationServer.translate(_fit(String(r[1]), f, 11, 430)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 			UiKit.SLATE_900 if done or nxt else UiKit.SLATE_500)
-		draw_string(f, Vector2(112, y + 16), "DONE" if done else ("NEXT" if nxt else ""), 
+		draw_string(f, Vector2(112, y + 16), TranslationServer.translate("DONE" if done else ("NEXT" if nxt else "")), 
 			HORIZONTAL_ALIGNMENT_RIGHT, 594 - 12, 10, BREEDER_DARK if done else UiKit.AMBER)
 		y += 28.0
 
 	_card(BACK_RIGHT, UiKit.SLATE_900, UiKit.SLATE_700, 14)
 	var known: Array = Game.state.iv_known()
-	draw_string(f, Vector2(754, 194), "IV APPRAISAL  %d / 6" % known.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.SLATE_300)
+	draw_string(f, Vector2(754, 194), TranslationServer.translate("IV APPRAISAL  %d / 6") % known.size(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.SLATE_300)
 	draw_line(Vector2(752, 210), Vector2(1164, 210), UiKit.SLATE_800, 1)
 	for i in StatCalc.STATS.size():
 		var s: String = StatCalc.STATS[i]
@@ -748,20 +748,20 @@ func _draw_breeder_page() -> void :
 		var rx: = 754.0 + (i % 2) * 206.0
 		var ry: = 226.0 + (i / 2) * 62.0
 		_card(Rect2(rx, ry, 196, 54), UiKit.SLATE_800, UiKit.SLATE_700, 8)
-		draw_string(f, Vector2(rx + 10, ry + 22), StatCalc.STAT_NAMES[s].to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
+		draw_string(f, Vector2(rx + 10, ry + 22), TranslationServer.translate(StatCalc.STAT_NAMES[s].to_upper()), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
 		var learn_at: = BreederLevel.learn_level(order.find(s))
-		draw_string(f, Vector2(rx + 10, ry + 44), "READ" if ok else "unlocks at Lv%d" % learn_at, 
+		draw_string(f, Vector2(rx + 10, ry + 44), TranslationServer.translate("READ" if ok else TranslationServer.translate("unlocks at Lv%d") % learn_at), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 14, BREEDER_GREEN if ok else UiKit.SLATE_500)
 	var sex_lv: int = int(BreederLevel.table().get("sex_level", 2))
 	var nat_lv: int = int(BreederLevel.table().get("nature_level", 4))
-	_chip(Rect2(754, 424, 124, 24), "GENDER VISIBLE" if BreederLevel.sex_visible(bl) else "GENDER Lv%d" % sex_lv, 
+	_chip(Rect2(754, 424, 124, 24), "GENDER VISIBLE" if BreederLevel.sex_visible(bl) else TranslationServer.translate("GENDER Lv%d") % sex_lv, 
 		Color("065f46") if BreederLevel.sex_visible(bl) else UiKit.SLATE_800, UiKit.SLATE_700, UiKit.WHITE)
-	_chip(Rect2(886, 424, 124, 24), "NATURE VISIBLE" if BreederLevel.nature_visible(bl) else "NATURE Lv%d" % nat_lv, 
+	_chip(Rect2(886, 424, 124, 24), "NATURE VISIBLE" if BreederLevel.nature_visible(bl) else TranslationServer.translate("NATURE Lv%d") % nat_lv, 
 		Color("065f46") if BreederLevel.nature_visible(bl) else UiKit.SLATE_800, UiKit.SLATE_700, UiKit.WHITE)
 	var plan: = BreederLevel.egg_iv_plan(bl)
 	var egg: = "NO EGG BONUS"
 	if int(plan.get("perfect", 0)) > 0:
-		egg = "EGG %dx31 + %d AVG" % [int(plan.perfect), int(plan.above)]
+		egg = TranslationServer.translate("EGG %dx31 + %d AVG") % [int(plan.perfect), int(plan.above)]
 	_chip(Rect2(1018, 424, 146, 24), egg, Color("065f46") if int(plan.get("perfect", 0)) > 0 else UiKit.SLATE_800, 
 		UiKit.SLATE_700, UiKit.WHITE)
 	draw_multiline_string(f, Vector2(758, 472), _wrap("The potential icon rates all six IVs at once, as precisely as your level allows. Above average counts as IV %d or more. Hold OBSERVE on a wild Pokémon to read the stats you have learned; the rest stay \"?\"." % BreederLevel.above_average_min(), f, 11, 390), 
@@ -865,7 +865,7 @@ func _tile_rect(i: int) -> Rect2:
 func _chip(r: Rect2, text: String, fill: Color, rim: Color, ink: Color) -> void :
 	var sb: = UiKit.pill(fill, rim, 8)
 	draw_style_box(sb, r)
-	draw_string(UiKit.header_font(), Vector2(r.position.x, r.position.y + 16), text, 
+	draw_string(UiKit.header_font(), Vector2(r.position.x, r.position.y + 16), TranslationServer.translate(text), 
 		HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 11, ink)
 
 
@@ -874,10 +874,10 @@ func _card(r: Rect2, fill: Color, border: Color, radius: int) -> void :
 
 
 func _fit(text: String, font: Font, fs: int, width: float) -> String:
-	if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= width:
+	if font.get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= width:
 		return text
 	var out: = text
-	while out.length() > 1 and font.get_string_size(out + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+	while out.length() > 1 and font.get_string_size(TranslationServer.translate(out + "…"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
 		out = out.substr(0, out.length() - 1)
 	return out + "…"
 
@@ -888,7 +888,7 @@ func _wrap(text: String, font: Font, fs: int, width: float) -> String:
 	var out: = PackedStringArray()
 	for w in words:
 		var test: = w if line == "" else line + " " + w
-		if font.get_string_size(test, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width and line != "":
+		if font.get_string_size(TranslationServer.translate(test), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width and line != "":
 			out.append(line)
 			line = w
 		else:

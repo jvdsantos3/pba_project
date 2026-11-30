@@ -86,11 +86,11 @@ class ItemRow extends Control:
 		var ink: = UiKit.WHITE if selected else UiKit.INK
 		var price_col: = UiKit.WHITE if selected else UiKit.BLUE
 		if id == "":
-			draw_string(f, Vector2(16, baseline), "CANCEL", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+			draw_string(f, Vector2(16, baseline), TranslationServer.translate("CANCEL"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
 			return
 		UiDraw.item_icon(self, id, Rect2(Vector2(8, (size.y - 30) * 0.5), Vector2(30, 30)))
-		draw_string(f, Vector2(48, baseline), Items.item_name(id), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
-		draw_string(f, Vector2(size.x - 150, baseline), price_text(), HORIZONTAL_ALIGNMENT_RIGHT, 140, fs, price_col)
+		draw_string(f, Vector2(48, baseline), TranslationServer.translate(Items.item_name(id)), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+		draw_string(f, Vector2(size.x - 150, baseline), TranslationServer.translate(price_text()), HORIZONTAL_ALIGNMENT_RIGHT, 140, fs, price_col)
 
 
 
@@ -250,7 +250,7 @@ func _hand_over(id: String) -> void :
 	_busy = true
 	_yield_to_dialog(true)
 	var line: = Shop.exchange_line(shop_id)
-	await _say(line if line != "" else "%s! Here you go!" % Items.item_name(id))
+	await _say(line if line != "" else TranslationServer.translate("%s! Here you go!") % Items.item_name(id))
 	_busy = false
 	_apply_mode()
 
@@ -363,7 +363,7 @@ func _refresh_desc() -> void :
 	var id: String = _ids[list_sel]
 	_desc_icon.id = id
 	_desc_text.text = String(Items.item(id).get("description", ""))
-	_desc_bag.text = "IN BAG: %d" % Game.item_count(id)
+	_desc_bag.text = TranslationServer.translate("IN BAG: %d") % Game.item_count(id)
 
 
 func _refresh_qty() -> void :
@@ -490,7 +490,7 @@ func _confirm() -> void :
 	_yield_to_dialog(true)
 	if sell_mode:
 		var total: = Shop.sell_price(id) * n
-		if await h.ask_yes_no("Clerk", "I can pay %s. Would that be okay?" % GameState.format_money(total)):
+		if await h.ask_yes_no("Clerk", TranslationServer.translate("I can pay %s. Would that be okay?") % GameState.format_money(total)):
 			var ok: = Shop.sell(Game.state, id, n)
 			await _say("Here's your money. Thank you!" if ok else "Oh, no. I can't buy that.")
 			if ok:

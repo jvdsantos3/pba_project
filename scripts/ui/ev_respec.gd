@@ -188,7 +188,7 @@ func _close(applied: bool) -> void :
 
 
 func _refresh() -> void :
-	_title.text = "REDISTRIBUTE EVs  -  %s" % String(mon.display_name).to_upper()
+	_title.text = TranslationServer.translate("REDISTRIBUTE EVs  -  %s") % String(mon.display_name).to_upper()
 	for i in StatCalc.STATS.size():
 		var s: String = StatCalc.STATS[i]
 		var on: = i == _row
@@ -201,7 +201,7 @@ func _refresh() -> void :
 	if _confirming:
 		_warn.text = "This cannot be undone. Press confirm again to apply."
 	elif pool() > 0:
-		_warn.text = "Place all %d remaining points to continue." % pool()
+		_warn.text = TranslationServer.translate("Place all %d remaining points to continue.") % pool()
 	else:
 		_warn.text = "All points placed. Press confirm to continue."
 	_hints.set_hints([[["pk_up", "pk_down"], "Select stat"], [["pk_left", "pk_right"], "Move 1 EV (hold to repeat)"], 

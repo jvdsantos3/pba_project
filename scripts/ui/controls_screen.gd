@@ -316,7 +316,7 @@ func _show_page(i: int) -> void :
 		_left.add_child(c)
 	for c in _pages[_page].right:
 		_right.add_child(c)
-	_page_label.text = "PAGE %d / %d" % [_page + 1, _pages.size()]
+	_page_label.text = TranslationServer.translate("PAGE %d / %d") % [_page + 1, _pages.size()]
 
 
 func _unhandled_input(e: InputEvent) -> void :
@@ -431,7 +431,7 @@ func _make_row(e: Dictionary) -> Control:
 	if String(e.get("note", "")) != "":
 		var note: = Label.new()
 		note.theme_type_variation = "SmallLabel"
-		note.text = String(e.note).replace("hold Z:", "hold %s:" % Controls.context_key_label("items_page", "battle"))
+		note.text = String(e.note).replace("hold Z:", TranslationServer.translate("hold %s:") % Controls.context_key_label("items_page", "battle"))
 		note.add_theme_color_override("font_color", UiKit.DIM)
 		note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(note)

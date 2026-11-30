@@ -225,7 +225,7 @@ func _show_actions() -> void :
 	switch_from = -1
 	_popover.panel_w = PkPopover.W
 	var held: = String(Game.party[sel].held)
-	_note.text = "Holding: %s" % Items.item_name(held) if held != "" else ""
+	_note.text = TranslationServer.translate("Holding: %s") % Items.item_name(held) if held != "" else ""
 	_popover.set_header(String(Game.party[sel].display_name).to_upper())
 	var actions: Array = [
 		{"id": "summary", "label": "View Summary", "key": ""}, 
@@ -233,9 +233,9 @@ func _show_actions() -> void :
 		{"id": "switch", "label": "Switch Position", "key": ""}, 
 		{"id": "item", "label": "Use Item", "key": ""}, 
 		{"id": "held", "label": "Give Item", "key": ""}, 
-		{"id": "default_wild", "label": "Default Wild — %s" % ("ON" if Game.party[sel].default_wild else "OFF"), "key": ""}, 
-		{"id": "default_assist", "label": "Default Assistant — %s" % ("ON" if Game.party[sel].default_assist else "OFF"), "key": ""}, 
-		{"id": "role", "label": "Battle Role: %s" % _role_of(Game.party[sel]).capitalize(), "key": ""}, 
+		{"id": "default_wild", "label": TranslationServer.translate("Default Wild — %s") % ("ON" if Game.party[sel].default_wild else "OFF"), "key": ""}, 
+		{"id": "default_assist", "label": TranslationServer.translate("Default Assistant — %s") % ("ON" if Game.party[sel].default_assist else "OFF"), "key": ""}, 
+		{"id": "role", "label": TranslationServer.translate("Battle Role: %s") % _role_of(Game.party[sel]).capitalize(), "key": ""}, 
 		{"id": "cancel", "label": "Cancel", "key": ""}, 
 	]
 	if held != "":
@@ -265,7 +265,7 @@ func _cycle_role() -> void :
 func _show_switch() -> void :
 	mode = "switch"
 	switch_from = sel
-	_note.text = "Move %s where? Slot 1 is the lead." % Game.party[sel].display_name
+	_note.text = TranslationServer.translate("Move %s where? Slot 1 is the lead.") % Game.party[sel].display_name
 	_hide_popover()
 	_sync_rows()
 	_update_hints()
@@ -284,7 +284,7 @@ func _show_items(note: = "") -> void :
 		_note.text = note if note != "" else "No items you can use on a Pokémon."
 		return
 	mode = "item"
-	_popover.set_header("USE ON %s" % String(Game.party[sel].display_name).to_upper())
+	_popover.set_header(TranslationServer.translate("USE ON %s") % String(Game.party[sel].display_name).to_upper())
 	var rows: Array = []
 	for id in _item_ids:
 		rows.append({"id": id, "label": "%s  ×%d" % [Items.item_name(id), Game.item_count(id)], "key": ""})

@@ -39,7 +39,7 @@ class ClearButton extends Control:
 	func _draw() -> void :
 		var r: = Rect2(Vector2.ZERO, size)
 		draw_style_box(UiKit.pill(UiKit.SLATE_700, Color.TRANSPARENT, 4), r)
-		draw_string(UiKit.header_font(), Vector2(0, size.y * 0.5 + 3.5), "X", 
+		draw_string(UiKit.header_font(), Vector2(0, size.y * 0.5 + 3.5), TranslationServer.translate("X"), 
 			HORIZONTAL_ALIGNMENT_CENTER, size.x, 10, UiKit.SLATE_300)
 
 	func _gui_input(e: InputEvent) -> void :

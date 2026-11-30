@@ -77,13 +77,13 @@ func open_selection(pool: Array, team: Array, title: String, limit: = 3) -> void
 	focus = "box"
 	move_from = -1
 	_header.screen_title = title
-	_show_browse("Choose %d Pokémon. Slot 1 leads." % limit)
+	_show_browse(TranslationServer.translate("Choose %d Pokémon. Slot 1 leads.") % limit)
 	Game.menu_open = true
 	UiKit.sfx("menu_open")
 
 func _review_selection() -> void :
 	if _selection_team.size() != selection_limit:
-		_show_browse("Choose exactly %d Pokémon first." % selection_limit)
+		_show_browse(TranslationServer.translate("Choose exactly %d Pokémon first.") % selection_limit)
 		return
 	mode = "popover"
 	_popover.index = 0
@@ -240,16 +240,16 @@ class Counter extends Control:
 		UiKit.skew_rect(self, Rect2(Vector2.ZERO, size), UiKit.SLATE_800, UiKit.SLATE_700)
 		var f: = UiKit.header_font()
 		var x: = 6.0 + UiKit.skew_dx(size.y) * 0.5
-		draw_string(UiKit.pixel_font(), Vector2(x, size.y * 0.5 + 4.0), "BOX %d" % (page + 1), 
+		draw_string(UiKit.pixel_font(), Vector2(x, size.y * 0.5 + 4.0), TranslationServer.translate("BOX %d") % (page + 1), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.accent_border())
-		x += UiKit.pixel_font().get_string_size("BOX %d" % (page + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8.0
-		draw_string(f, Vector2(x, size.y * 0.5 + 5.0), "·", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 
+		x += UiKit.pixel_font().get_string_size(TranslationServer.translate("BOX %d") % (page + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 8.0
+		draw_string(f, Vector2(x, size.y * 0.5 + 5.0), TranslationServer.translate("·"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 
 			UiKit.SLATE_500)
 		x += 9.0
-		draw_string(f, Vector2(x, size.y * 0.5 + 5.0), str(count), HORIZONTAL_ALIGNMENT_LEFT, 
+		draw_string(f, Vector2(x, size.y * 0.5 + 5.0), TranslationServer.translate(str(count)), HORIZONTAL_ALIGNMENT_LEFT, 
 			-1, 15, UiKit.SLATE_100)
-		x += f.get_string_size(str(count), HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 5.0
-		draw_string(f, Vector2(x, size.y * 0.5 + 5.0), "/ 30", HORIZONTAL_ALIGNMENT_LEFT, 
+		x += f.get_string_size(TranslationServer.translate(str(count)), HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 5.0
+		draw_string(f, Vector2(x, size.y * 0.5 + 5.0), TranslationServer.translate("/ 30"), HORIZONTAL_ALIGNMENT_LEFT, 
 			-1, 12, UiKit.DIM)
 
 
@@ -562,10 +562,10 @@ func _met(m, sep: = " · Lv ") -> String:
 
 
 func _fit(text: String, font: Font, fs: int, maxw: float) -> String:
-	if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= maxw:
+	if font.get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= maxw:
 		return text
 	var t: = text
-	while t.length() > 1 and font.get_string_size(t + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > maxw:
+	while t.length() > 1 and font.get_string_size(TranslationServer.translate(t + "…"), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > maxw:
 		t = t.substr(0, t.length() - 1)
 	return t + "…"
 
@@ -646,7 +646,7 @@ func _refusal_note() -> String:
 	if m == null:
 		return ""
 	if _is_out(party_sel):
-		return "%s is still out of its ball. Recall it first." % String(m.display_name)
+		return TranslationServer.translate("%s is still out of its ball. Recall it first.") % String(m.display_name)
 	if int(m.hp) > 0 and Game.state.healthy_count() <= 1:
 		return "Can't deposit your last healthy Pokémon."
 	if _box().size() >= GameState.BOX_CAPACITY:
@@ -726,7 +726,7 @@ func _confirm_release() -> void :
 		{"id": "release_yes", "label": "YES", "key": ""}, 
 	])
 	_popover.index = 0
-	_popover.set_note("Once released, %s can never come back." % String(m.display_name))
+	_popover.set_note(TranslationServer.translate("Once released, %s can never come back.") % String(m.display_name))
 	_place_popover()
 	UiKit.sfx("menu_open")
 
@@ -1079,9 +1079,9 @@ func _draw_party() -> void :
 	for ps in _party_pmd:
 		ps.visible = false
 	var f: = UiKit.header_font()
-	draw_string(UiKit.pixel_font(), Vector2(88, 128), "PARTY", HORIZONTAL_ALIGNMENT_LEFT, 
+	draw_string(UiKit.pixel_font(), Vector2(88, 128), TranslationServer.translate("PARTY"), HORIZONTAL_ALIGNMENT_LEFT, 
 		-1, 11, UiKit.SLATE_500)
-	draw_string(UiKit.pixel_font(), Vector2(300, 128), "%d / %d" % [_party().size(), selection_limit if selection else PARTY_CAP], 
+	draw_string(UiKit.pixel_font(), Vector2(300, 128), TranslationServer.translate("%d / %d") % [_party().size(), selection_limit if selection else PARTY_CAP], 
 		HORIZONTAL_ALIGNMENT_RIGHT, 60, 11, UiKit.SLATE_500)
 
 	if selection:
@@ -1094,7 +1094,7 @@ func _draw_party() -> void :
 		draw_style_box(style, confirm_rect)
 		var glyph: = Controls.key_label("pk_ok")
 		var text: = "CONFIRM TEAM" + ("  [%s]" % glyph if selected and glyph != "" else "")
-		draw_string(f, confirm_rect.position + Vector2(0, 25), text, HORIZONTAL_ALIGNMENT_CENTER, 
+		draw_string(f, confirm_rect.position + Vector2(0, 25), TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_CENTER, 
 			confirm_rect.size.x, 14, UiKit.WHITE if selected else UiKit.INK if ready else UiKit.SLATE_500)
 	for i in _party().size():
 		var m = _party()[i]
@@ -1139,12 +1139,12 @@ func _draw_party() -> void :
 
 		var x: = r.position.x + 61.0
 		var name: = _fit(String(m.display_name).to_upper(), f, 14, 108.0)
-		draw_string(f, Vector2(x, r.position.y + 27), name, HORIZONTAL_ALIGNMENT_LEFT, 
+		draw_string(f, Vector2(x, r.position.y + 27), TranslationServer.translate(name), HORIZONTAL_ALIGNMENT_LEFT, 
 			-1, 14, UiKit.SLATE_500 if faint else UiKit.INK)
-		x += f.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 5.0
+		x += f.get_string_size(TranslationServer.translate(name), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 5.0
 		var male: = String(m.gender) == "male"
 		if male or String(m.gender) == "female":
-			draw_string(f, Vector2(x, r.position.y + 27), "♂" if male else "♀", 
+			draw_string(f, Vector2(x, r.position.y + 27), TranslationServer.translate("♂" if male else "♀"), 
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UiKit.BLUE if male else UiKit.RED)
 		_lv_badge(Rect2(r.end.x - 70, r.position.y + 9, 61, 16), int(m.level))
 
@@ -1152,8 +1152,7 @@ func _draw_party() -> void :
 
 		var bar_x: = r.position.x + 61.0
 		_hp_bar(Rect2(bar_x, r.position.y + 40, r.end.x - 70.0 - bar_x, 6), ratio)
-		draw_string(f, Vector2(r.end.x - 66, r.position.y + 47), "%d/%d" %
-			[maxi(int(m.hp), 0), int(m.max_hp)], HORIZONTAL_ALIGNMENT_RIGHT, 58, 11, 
+		draw_string(f, Vector2(r.end.x - 66, r.position.y + 47), TranslationServer.translate("%d/%d") % [maxi(int(m.hp), 0), int(m.max_hp)], HORIZONTAL_ALIGNMENT_RIGHT, 58, 11, 
 			UiKit.SLATE_500)
 
 		var sx: = r.position.x + 61.0
@@ -1161,11 +1160,11 @@ func _draw_party() -> void :
 		if st != "":
 			sx += UI.status_pill(self, Vector2(sx, r.position.y + 51), st, 11) + 5.0
 		if _is_out(i):
-			var ow: = f.get_string_size("OUT", HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12.0
+			var ow: = f.get_string_size(TranslationServer.translate("OUT"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12.0
 			UiKit.skew_rect(self, Rect2(sx, r.position.y + 52, ow, 17), UiKit.BLUE)
-			draw_string(f, Vector2(sx, r.position.y + 64), "OUT", HORIZONTAL_ALIGNMENT_CENTER, 
+			draw_string(f, Vector2(sx, r.position.y + 64), TranslationServer.translate("OUT"), HORIZONTAL_ALIGNMENT_CENTER, 
 				ow, 11, UiKit.WHITE)
-		draw_string(f, Vector2(r.end.x - 16, r.end.y - 5), str(i + 1), 
+		draw_string(f, Vector2(r.end.x - 16, r.end.y - 5), TranslationServer.translate(str(i + 1)), 
 			HORIZONTAL_ALIGNMENT_RIGHT, 10, 11, UiKit.SLATE_300)
 
 
@@ -1178,7 +1177,7 @@ func _draw_selected_tile_labels(ci: CanvasItem) -> void :
 	var male: = String(m.gender) == "male"
 	if male or String(m.gender) == "female":
 		ci.draw_string(UiKit.header_font(), Vector2(tr.end.x - 22, tr.position.y + 35), 
-			"♂" if male else "♀", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
+			TranslationServer.translate("♂" if male else "♀"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
 			UiKit.BLUE if male else UiKit.RED)
 
 
@@ -1187,13 +1186,13 @@ func _draw_box() -> void :
 	_box_pmd.visible = false
 	_box_labels.visible = false
 	var f: = UiKit.header_font()
-	draw_string(UiKit.pixel_font(), Vector2(390, 142), "BOX %d" % (_page() + 1), HORIZONTAL_ALIGNMENT_LEFT, 
+	draw_string(UiKit.pixel_font(), Vector2(390, 142), TranslationServer.translate("BOX %d") % (_page() + 1), HORIZONTAL_ALIGNMENT_LEFT, 
 		-1, 12, UiKit.INK)
 	var sub: = "REORDER PARTY — SLOT 1 LEADS" if mode == "move" else ("RENTAL POOL" if selection else "POKéMON STORAGE")
-	draw_string(f, Vector2(472, 142), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
+	draw_string(f, Vector2(472, 142), TranslationServer.translate(sub), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 		Color("b45309") if mode == "move" else UiKit.DIM)
 
-	draw_string(UiKit.pixel_font(), Vector2(810, 142), "%d / 30" % _page_count(_page()), 
+	draw_string(UiKit.pixel_font(), Vector2(810, 142), TranslationServer.translate("%d / 30") % _page_count(_page()), 
 		HORIZONTAL_ALIGNMENT_RIGHT, 86, 11, UiKit.SLATE_500)
 	_arrow(Rect2(910, 130, 22, 22), "‹")
 	_arrow(Rect2(938, 130, 22, 22), "›")
@@ -1210,7 +1209,7 @@ func _draw_box() -> void :
 		and (mode == "browse" or mode == "popover")
 		if m == null:
 			_dashed_rect(tr.grow(-1.0), UiKit.SLATE_300)
-			draw_string(f, Vector2(tr.position.x, tr.position.y + 45), "%02d" % (j + 1), 
+			draw_string(f, Vector2(tr.position.x, tr.position.y + 45), TranslationServer.translate("%02d") % (j + 1), 
 				HORIZONTAL_ALIGNMENT_CENTER, tr.size.x, 11, UiKit.SLATE_300)
 			continue
 		var sb: = UiKit.pill(UiKit.card_highlight() if is_sel else Color.WHITE, 
@@ -1236,31 +1235,31 @@ func _draw_box() -> void :
 		_lv_badge(Rect2(tr.end.x - 35, tr.position.y + 7, 28, 15), int(m.level), 11, false)
 		var male: = String(m.gender) == "male"
 		if male or String(m.gender) == "female":
-			draw_string(f, Vector2(tr.end.x - 22, tr.position.y + 35), "♂" if male else "♀", 
+			draw_string(f, Vector2(tr.end.x - 22, tr.position.y + 35), TranslationServer.translate("♂" if male else "♀"), 
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.BLUE if male else UiKit.RED)
 		var nm: = _fit(String(m.species).to_upper(), f, 11, tr.size.x - 14.0)
-		draw_string(f, Vector2(tr.position.x + 7, tr.position.y + 58), nm, 
+		draw_string(f, Vector2(tr.position.x + 7, tr.position.y + 58), TranslationServer.translate(nm), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_700)
 		var st: = String(m.status)
 		if st != "" and UI.STATUS_TAGS.has(st):
 			var col: Color = UI.STATUS_TAGS[st][1]
 			draw_circle(tr.position + Vector2(10, 65), 3.5, col)
-		draw_string(f, Vector2(tr.end.x - 13, tr.end.y - 4), "%02d" % (j + 1), 
+		draw_string(f, Vector2(tr.end.x - 13, tr.end.y - 4), TranslationServer.translate("%02d") % (j + 1), 
 			HORIZONTAL_ALIGNMENT_RIGHT, 10, 11, UiKit.SLATE_300)
 
 
 	draw_line(Vector2(390, 589), Vector2(962, 589), UiKit.SLATE_200, 1)
 	draw_circle(Vector2(395, 609), 3.5, Color("22c55e"))
-	draw_string(f, Vector2(403, 613), "FIXED RENTALS" if selection else "HEALED IN BOX", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
+	draw_string(f, Vector2(403, 613), TranslationServer.translate("FIXED RENTALS" if selection else "HEALED IN BOX"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 		UiKit.DIM)
 	draw_circle(Vector2(505, 609), 3.5, Color("f59e0b"))
-	draw_string(f, Vector2(513, 613), "SELECTED", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
+	draw_string(f, Vector2(513, 613), TranslationServer.translate("SELECTED"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 		UiKit.DIM)
 	var tail: = note
 	if tail == "":
 		tail = "MOVE MODE — PICK A PARTY SLOT, THEN CONFIRM" if mode == "move"\
-		else ("CHOOSE THREE · SLOT 1 LEADS" if selection else "Q / W SWITCH BOX — %d BOXES" % GameState.BOX_COUNT)
-	draw_string(f, Vector2(590, 613), tail, HORIZONTAL_ALIGNMENT_RIGHT, 372, 11, 
+		else ("CHOOSE THREE · SLOT 1 LEADS" if selection else TranslationServer.translate("Q / W SWITCH BOX — %d BOXES") % GameState.BOX_COUNT)
+	draw_string(f, Vector2(590, 613), TranslationServer.translate(tail), HORIZONTAL_ALIGNMENT_RIGHT, 372, 11, 
 		UiKit.AMBER if note != "" else UiKit.SLATE_300)
 
 
@@ -1269,26 +1268,26 @@ func _draw_detail() -> void :
 	var m = _focused_mon()
 	var f: = UiKit.header_font()
 	var x: = DETAIL.position.x
-	draw_string(UiKit.pixel_font(), Vector2(x, 131), "PARTY ENTRY" if focus == "party" else "BOX ENTRY", 
+	draw_string(UiKit.pixel_font(), Vector2(x, 131), TranslationServer.translate("PARTY ENTRY" if focus == "party" else "BOX ENTRY"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.DIM)
 	if m == null and _confirm_selected():
-		draw_string(f, Vector2(x, 300), "TEAM %d / %d" % [_party().size(), selection_limit], 
+		draw_string(f, Vector2(x, 300), TranslationServer.translate("TEAM %d / %d") % [_party().size(), selection_limit], 
 			HORIZONTAL_ALIGNMENT_CENTER, DETAIL.size.x, 20, UiKit.INK)
 		var hint: = Controls.key_label("pk_ok")
 		if hint == "": hint = "Confirm Team"
 		draw_multiline_string(UiKit.small_font(), Vector2(x, 330), 
-			"Press %s to review\nyour selected team." % hint if _party().size() == selection_limit else "Choose %d Pokémon\nto confirm your team." % selection_limit, 
+			TranslationServer.translate("Press %s to review\nyour selected team.") % hint if _party().size() == selection_limit else TranslationServer.translate("Choose %d Pokémon\nto confirm your team.") % selection_limit, 
 			HORIZONTAL_ALIGNMENT_CENTER, DETAIL.size.x, 13, 2, UiKit.SLATE_500)
 		return
 	if m == null:
-		draw_string(f, Vector2(x, 300), "BOX IS EMPTY" if focus == "box" else "NO POKéMON", 
+		draw_string(f, Vector2(x, 300), TranslationServer.translate("BOX IS EMPTY" if focus == "box" else "NO POKéMON"), 
 			HORIZONTAL_ALIGNMENT_CENTER, DETAIL.size.x, 14, UiKit.SLATE_300)
 		return
 
 	var no: = "#%03d" % _dex_no(m)
-	var nw: = UiKit.pixel_font().get_string_size(no, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12.0
+	var nw: = UiKit.pixel_font().get_string_size(TranslationServer.translate(no), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12.0
 	UiKit.skew_rect(self, Rect2(DETAIL.end.x - nw, 118, nw, 18), UiKit.SLATE_800, UiKit.SLATE_700)
-	draw_string(UiKit.pixel_font(), Vector2(DETAIL.end.x - nw, 131), no, 
+	draw_string(UiKit.pixel_font(), Vector2(DETAIL.end.x - nw, 131), TranslationServer.translate(no), 
 		HORIZONTAL_ALIGNMENT_CENTER, nw, 11, UiKit.AMBER)
 
 	var art: = Rect2(x, 148, DETAIL.size.x, 88)
@@ -1299,11 +1298,11 @@ func _draw_detail() -> void :
 	_detail_pmd.visible = true
 	_detail_pmd.modulate = Color(1, 1, 1, 0.32 if mode == "boot" else 1.0)
 
-	draw_string(f, Vector2(x, 262), _fit(String(m.display_name).to_upper(), f, 22, 150), 
+	draw_string(f, Vector2(x, 262), TranslationServer.translate(_fit(String(m.display_name).to_upper(), f, 22, 150)), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiKit.INK)
 	var male: = String(m.gender) == "male"
 	if male or String(m.gender) == "female":
-		draw_string(f, Vector2(x, 282), "♂" if male else "♀", HORIZONTAL_ALIGNMENT_LEFT, 
+		draw_string(f, Vector2(x, 282), TranslationServer.translate("♂" if male else "♀"), HORIZONTAL_ALIGNMENT_LEFT, 
 			-1, 14, UiKit.BLUE if male else UiKit.RED)
 	_lv_badge(Rect2(DETAIL.end.x - 66, 266, 66, 17), int(m.level))
 
@@ -1316,9 +1315,9 @@ func _draw_detail() -> void :
 			UI.status_pill(self, Vector2(tx, 293), st, 11)
 
 	var ratio: = clampf(float(m.hp) / maxf(float(m.max_hp), 1.0), 0.0, 1.0)
-	draw_string(UiKit.pixel_font(), Vector2(x, 330), "HP", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
+	draw_string(UiKit.pixel_font(), Vector2(x, 330), TranslationServer.translate("HP"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 
 		UiKit.DIM)
-	draw_string(f, Vector2(x, 331), "%d / %d" % [maxi(int(m.hp), 0), int(m.max_hp)], 
+	draw_string(f, Vector2(x, 331), TranslationServer.translate("%d / %d") % [maxi(int(m.hp), 0), int(m.max_hp)], 
 		HORIZONTAL_ALIGNMENT_RIGHT, DETAIL.size.x, 13, 
 		Color("dc2626") if ratio <= 0.2 else UiKit.INK)
 	_hp_bar(Rect2(x, 338, DETAIL.size.x, 8), ratio)
@@ -1327,7 +1326,7 @@ func _draw_detail() -> void :
 	_fact("NATURE", String(m.nature).capitalize(), 374)
 	var ab: = Rect2(x, 384, DETAIL.size.x, 60)
 	draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_200, 9), ab)
-	draw_string(f, Vector2(x + 8, 401), _fit(String(m.ability_name), f, 12, DETAIL.size.x - 16), 
+	draw_string(f, Vector2(x + 8, 401), TranslationServer.translate(_fit(String(m.ability_name), f, 12, DETAIL.size.x - 16)), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.INK)
 	draw_multiline_string(UiKit.small_font(), Vector2(x + 8, 415), 
 		String(m.ability_desc), HORIZONTAL_ALIGNMENT_LEFT, DETAIL.size.x - 16, 11, 2, 
@@ -1352,35 +1351,35 @@ func _draw_detail() -> void :
 func _draw_detail_moves(mon) -> void :
 	var x: = DETAIL.position.x
 	var font: = UiKit.header_font()
-	draw_string(font, Vector2(x, 464), "MOVES", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.DIM)
+	draw_string(font, Vector2(x, 464), TranslationServer.translate("MOVES"), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.DIM)
 	for i in mini(mon.moves.size(), 4):
 		var move: = Dex.move(String(mon.moves[i]))
 		var type: = String(move.get("type", "normal"))
-		var type_width: = font.get_string_size(type.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12
+		var type_width: = font.get_string_size(TranslationServer.translate(type.to_upper()), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 12
 		var y: = 472.0 + i * 34
 		draw_style_box(UiKit.pill(UiKit.SLATE_100, UiKit.SLATE_200, 5), Rect2(x, y, DETAIL.size.x, 30))
 		draw_string(font, Vector2(x + 6, y + 12), 
-			_fit(String(move.get("name", mon.moves[i])), font, 12, DETAIL.size.x - type_width - 18), 
+			TranslationServer.translate(_fit(String(move.get("name", mon.moves[i])), font, 12, DETAIL.size.x - type_width - 18)), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.INK)
 		_type_tag(Vector2(DETAIL.end.x - type_width - 4, y + 6), type)
 		var category: = String(move.get("category", "status")).capitalize()
-		var specs: = category + (" · PWR %d" % int(move.get("power", 0)) if category != "Status" else "")
-		draw_string(UiKit.small_font(), Vector2(x + 6, y + 25), specs, 
+		var specs: = category + (TranslationServer.translate(" · PWR %d") % int(move.get("power", 0)) if category != "Status" else "")
+		draw_string(UiKit.small_font(), Vector2(x + 6, y + 25), TranslationServer.translate(specs), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.SLATE_500)
 
 
 func _fact(k: String, v: String, y: float) -> void :
 	var f: = UiKit.header_font()
-	draw_string(f, Vector2(DETAIL.position.x, y), k, HORIZONTAL_ALIGNMENT_LEFT, 
+	draw_string(f, Vector2(DETAIL.position.x, y), TranslationServer.translate(k), HORIZONTAL_ALIGNMENT_LEFT, 
 		-1, 11, UiKit.DIM)
-	draw_string(f, Vector2(DETAIL.position.x, y), _fit(v, f, 12, 120), 
+	draw_string(f, Vector2(DETAIL.position.x, y), TranslationServer.translate(_fit(v, f, 12, 120)), 
 		HORIZONTAL_ALIGNMENT_RIGHT, DETAIL.size.x, 12, UiKit.SLATE_800)
 
 
 func _draw_footer() -> void :
 	draw_rect(Rect2(66, FOOTER_TOP, 1148, FOOTER_H), UiKit.SLATE_900)
 	draw_rect(Rect2(66, FOOTER_TOP, 1148, 2), UiKit.SLATE_700)
-	draw_string(UiKit.pixel_font(), Vector2(1064, 670), "RENTAL TEAM" if selection else "STORAGE v1.0", 
+	draw_string(UiKit.pixel_font(), Vector2(1064, 670), TranslationServer.translate("RENTAL TEAM" if selection else "STORAGE v1.0"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
 
 
@@ -1399,16 +1398,16 @@ func _draw_boot() -> void :
 	var f: = UiKit.header_font()
 
 	UiKit.skew_rect(self, Rect2(446, 249, 30, 30), UiKit.accent(), UiKit.accent_border())
-	draw_string(UiKit.pixel_font(), Vector2(446, 269), "PC", HORIZONTAL_ALIGNMENT_CENTER, 
+	draw_string(UiKit.pixel_font(), Vector2(446, 269), TranslationServer.translate("PC"), HORIZONTAL_ALIGNMENT_CENTER, 
 		30, 11, UiKit.WHITE)
-	draw_string(UiKit.pixel_font(), Vector2(486, 261), "POKéMON CENTER TERMINAL", 
+	draw_string(UiKit.pixel_font(), Vector2(486, 261), TranslationServer.translate("POKéMON CENTER TERMINAL"), 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
-	draw_string(UiKit.pixel_font(), Vector2(486, 276), "BOOT SEQUENCE", HORIZONTAL_ALIGNMENT_LEFT, 
+	draw_string(UiKit.pixel_font(), Vector2(486, 276), TranslationServer.translate("BOOT SEQUENCE"), HORIZONTAL_ALIGNMENT_LEFT, 
 		-1, 11, UiKit.SLATE_700)
-	draw_string(f, Vector2(446, 306), "Booted up the PC.", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 
+	draw_string(f, Vector2(446, 306), TranslationServer.translate("Booted up the PC."), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 
 		UiKit.INK)
 	draw_line(Vector2(446, 317), Vector2(834, 317), UiKit.SLATE_200, 1)
-	var items: = ["SOMEONE'S PC", "%s'S PC" % String(Game.state.player_name).to_upper(), "LOG OFF"]
+	var items: = ["SOMEONE'S PC", TranslationServer.translate("%s'S PC") % String(Game.state.player_name).to_upper(), "LOG OFF"]
 	for i in items.size():
 		var r: = Rect2(446, 327 + i * 42, 388, 36)
 		_boot_rects.append(r)
@@ -1419,18 +1418,18 @@ func _draw_boot() -> void :
 		draw_style_box(rsb, r)
 		draw_rect(Rect2(r.position.x + 6, r.position.y + 10, 5, 16), 
 			UiKit.accent() if sel else UiKit.SLATE_300)
-		draw_string(f, Vector2(r.position.x + 19, r.position.y + 23), items[i], 
+		draw_string(f, Vector2(r.position.x + 19, r.position.y + 23), TranslationServer.translate(items[i]), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UiKit.INK if sel else UiKit.SLATE_700)
 		var key: = Controls.key_label("pk_back") if i == 2 else ""
 		if key != "":
-			draw_string(f, Vector2(r.end.x - 28, r.position.y + 23), key, 
+			draw_string(f, Vector2(r.end.x - 28, r.position.y + 23), TranslationServer.translate(key), 
 				HORIZONTAL_ALIGNMENT_RIGHT, 20, 11, UiKit.DIM)
 	var hint: = note
 	if hint == "":
-		hint = "%s/%s CHOOSE · %s SELECT · %s LOG OFF" % [
+		hint = TranslationServer.translate("%s/%s CHOOSE · %s SELECT · %s LOG OFF") % [
 			Controls.key_label("pk_up"), Controls.key_label("pk_down"), 
 			Controls.key_label("pk_ok"), Controls.key_label("pk_back")]
-	draw_string(f, Vector2(446, 477), hint, HORIZONTAL_ALIGNMENT_CENTER, 388, 11, 
+	draw_string(f, Vector2(446, 477), TranslationServer.translate(hint), HORIZONTAL_ALIGNMENT_CENTER, 388, 11, 
 		Color("dc2626") if note != "" else UiKit.DIM)
 
 
@@ -1454,16 +1453,16 @@ func _draw_move_fx() -> void :
 			false, PokemonSprites.tint(String(m.species)))
 	var f: = UiKit.header_font()
 	draw_string(f, Vector2(r.position.x + 61, r.position.y + 27), 
-		_fit(String(m.display_name).to_upper(), f, 14, 150), HORIZONTAL_ALIGNMENT_LEFT, -1, 
+		TranslationServer.translate(_fit(String(m.display_name).to_upper(), f, 14, 150)), HORIZONTAL_ALIGNMENT_LEFT, -1, 
 		14, UiKit.INK)
 	draw_string(f, Vector2(r.position.x + 61, r.position.y + 48), 
-		"Lv %d · PICKED UP — %s" % [int(m.level), ("FAINTED" if int(m.hp) <= 0 else "READY")], 
+		TranslationServer.translate("Lv %d · PICKED UP — %s") % [int(m.level), ("FAINTED" if int(m.hp) <= 0 else "READY")], 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("92400e"))
 	var tag: = "MOVE"
-	var tw: = f.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 10.0
+	var tw: = f.get_string_size(TranslationServer.translate(tag), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 10.0
 	UiKit.skew_rect(self, Rect2(r.end.x - tw - 9, r.position.y + 28, tw, 16), 
 		Color("fde68a"), Color("f59e0b"))
-	draw_string(f, Vector2(r.end.x - tw - 9, r.position.y + 40), tag, 
+	draw_string(f, Vector2(r.end.x - tw - 9, r.position.y + 40), TranslationServer.translate(tag), 
 		HORIZONTAL_ALIGNMENT_CENTER, tw, 11, Color("78350f"))
 
 
@@ -1473,9 +1472,9 @@ func _lv_badge(r: Rect2, level: int, fs: = 11, prefix: = true,
 		ci: CanvasItem = null) -> void :
 	var c: CanvasItem = ci if ci != null else self
 	UiKit.skew_rect(c, r, UiKit.SLATE_800, UiKit.SLATE_700)
-	var label: = ("Lv %d" % level) if prefix else str(level)
+	var label: = (TranslationServer.translate("Lv %d") % level) if prefix else str(level)
 	c.draw_string(UiKit.pixel_font(), Vector2(r.position.x, r.position.y + r.size.y * 0.5 + 4.0), 
-		label, HORIZONTAL_ALIGNMENT_CENTER, r.size.x - UiKit.skew_dx(r.size.y) * 0.5, 
+		TranslationServer.translate(label), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - UiKit.skew_dx(r.size.y) * 0.5, 
 		fs, UiKit.SLATE_100)
 
 
@@ -1489,20 +1488,20 @@ func _hp_bar(r: Rect2, ratio: float) -> void :
 func _type_tag(pos: Vector2, t: String) -> float:
 	var f: = UiKit.header_font()
 	var label: = t.to_upper()
-	var tw: = f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	var tw: = f.get_string_size(TranslationServer.translate(label), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	var w: = tw + 12.0
 	var col: Color = Dex.type_color(t)
 	var ink: = UiKit.WHITE if col.get_luminance() < 0.62 else UiKit.INK
 	if col.get_luminance() > 0.9:
 		col = col.darkened(0.12)
 	UiKit.skew_rect(self, Rect2(pos.x, pos.y, w, 18), col)
-	draw_string(f, Vector2(pos.x, pos.y + 13), label, HORIZONTAL_ALIGNMENT_CENTER, w, 11, ink)
+	draw_string(f, Vector2(pos.x, pos.y + 13), TranslationServer.translate(label), HORIZONTAL_ALIGNMENT_CENTER, w, 11, ink)
 	return w
 
 
 func _arrow(r: Rect2, glyph: String) -> void :
 	draw_style_box(UiKit.pill(UiKit.SLATE_100, UiKit.SLATE_200, 5), r)
-	draw_string(UiKit.header_font(), Vector2(r.position.x, r.position.y + 16), glyph, 
+	draw_string(UiKit.header_font(), Vector2(r.position.x, r.position.y + 16), TranslationServer.translate(glyph), 
 		HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 13, UiKit.DIM)
 
 

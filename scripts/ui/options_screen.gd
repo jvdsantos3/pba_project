@@ -203,8 +203,8 @@ func _reset_position() -> void :
 		_list.active = true
 		return
 	var home: = pick == "home"
-	var question: = "Go home to Pallet Town?" if home else "Go to the last Pokémon Center?"
-	if not await _dialog.ask_yes_no("", question + " Your position will be reset."):
+	var question: = tr("Go home to Pallet Town?") if home else tr("Go to the last Pokémon Center?")
+	if not await _dialog.ask_yes_no("", question + tr(" Your position will be reset.")):
 		_list.active = true
 		return
 	reset_confirmed.emit(home)

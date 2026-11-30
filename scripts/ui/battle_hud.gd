@@ -1315,7 +1315,7 @@ class LoadoutStrip extends Control:
 			_draw_chip(0 if partner().mon.loadout(other_loadout()).is_empty() else 1)
 
 	func _draw_chip(n: int) -> void :
-		var label: = "LOADOUT %d" % (other_loadout() + 1)
+		var label: = TranslationServer.translate("LOADOUT %d") % (other_loadout() + 1)
 		if n == 0:
 			label += " · EMPTY"
 		var keys: String = Controls.key_label("loadout_prev") + " / " + Controls.key_label("loadout_next")\

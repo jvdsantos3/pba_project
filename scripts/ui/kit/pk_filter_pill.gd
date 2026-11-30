@@ -60,7 +60,7 @@ func _init() -> void :
 
 
 func _resize() -> void :
-	var tw: = UiKit.header_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var tw: = UiKit.header_font().get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	custom_minimum_size = Vector2(tw + PAD * 2.0 + UiKit.skew_dx(HEIGHT), HEIGHT)
 
 
@@ -82,7 +82,7 @@ func _draw() -> void :
 		border = UiKit.SLATE_700
 		ink = UiKit.SLATE_500 if muted else UiKit.SLATE_300
 	UiKit.skew_rect(self, r, fill, border)
-	draw_string(UiKit.header_font(), Vector2(0, HEIGHT * 0.5 + 4.5), text, 
+	draw_string(UiKit.header_font(), Vector2(0, HEIGHT * 0.5 + 4.5), TranslationServer.translate(text), 
 		HORIZONTAL_ALIGNMENT_CENTER, size.x - UiKit.skew_dx(HEIGHT) * 0.5, fs, ink)
 
 

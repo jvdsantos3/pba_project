@@ -96,7 +96,7 @@ func choose(m: RefCounted, new_move: String) -> int:
 	_row_move.clear()
 	for k in _moves.size():
 		if two and (k == 0 or k == m.moves.size()):
-			items.append({"id": "hdr", "label": "LOADOUT %d" % (1 if k == 0 else 2), "disabled": true})
+			items.append({"id": "hdr", "label": TranslationServer.translate("LOADOUT %d") % (1 if k == 0 else 2), "disabled": true})
 			_row_move.append("")
 		items.append({"id": str(k), "label": _move_name(_moves[k]).to_upper()})
 		_row_move.append(_moves[k])
@@ -140,7 +140,7 @@ static func row_text(id: String) -> String:
 	var mv: = Dex.move(id)
 	var cat: = {"physical": "PHYS", "special": "SPEC"}.get(String(mv.get("category", "status")), "STAT") as String
 	var power: = int(mv.get("power", 0))
-	return "%s · PWR %s · PP %d" % [cat, str(power) if power > 0 else "—", int(round(Dex.pp_cost(mv)))]
+	return TranslationServer.translate("%s · PWR %s · PP %d") % [cat, str(power) if power > 0 else "—", int(round(Dex.pp_cost(mv)))]
 
 
 

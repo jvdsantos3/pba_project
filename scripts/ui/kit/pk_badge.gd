@@ -48,7 +48,7 @@ func _resize() -> void :
 	var h: float = COMPACT_H if compact else HEIGHT
 	var fs: int = COMPACT_FS if compact else UiKit.SIZE_PIXEL
 	var pad: float = 9.0 if compact else PAD_X
-	var tw: = _font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var tw: = _font().get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	custom_minimum_size = Vector2(tw + pad * 2.0 + UiKit.skew_dx(h), h)
 
 
@@ -82,5 +82,5 @@ func _draw() -> void :
 	var h: float = size.y if size.y > 0.0 else (COMPACT_H if compact else HEIGHT)
 	UiKit.skew_rect(self, Rect2(Vector2.ZERO, Vector2(size.x, h)), c[0], c[2])
 	var fs: int = COMPACT_FS if compact else UiKit.SIZE_PIXEL
-	draw_string(_font(), Vector2(0, h * 0.5 + fs * 0.36), text, 
+	draw_string(_font(), Vector2(0, h * 0.5 + fs * 0.36), TranslationServer.translate(text), 
 		HORIZONTAL_ALIGNMENT_CENTER, size.x - UiKit.skew_dx(h) * 0.5, fs, c[1])

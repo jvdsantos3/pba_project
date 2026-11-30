@@ -180,7 +180,7 @@ func _draw_card(r: Rect2, body, foe: bool) -> void :
 	_draw_portrait(pr, String(body.mon.species), a)
 	var name: = String(body.mon.display_name)
 	_text(Vector2(tx, r.position.y + 74.0), name, 54, PAPER)
-	_text(Vector2(tx + _text_w(name, 54) + 16.0, r.position.y + 74.0), "Lv%d" % int(body.mon.level), 40, DIM)
+	_text(Vector2(tx + _text_w(name, 54) + 16.0, r.position.y + 74.0), TranslationServer.translate("Lv%d") % int(body.mon.level), 40, DIM)
 	var px: = tx
 	for t in body.mon.types:
 		px += _type_pill(Vector2(px, r.position.y + 96.0), String(t), 26.0, a) + 10.0

@@ -50,7 +50,7 @@ class ValueView extends Control:
 				draw_colored_polygon(PackedVector2Array([Vector2(size.x - 8, cy), Vector2(size.x - 18, cy - 8), Vector2(size.x - 18, cy + 8)]), col)
 			PkOptionRow.Kind.TOGGLE:
 				var on: = bool(row.value)
-				var r: = Rect2(Vector2(size.x * 0.5 - 40, cy - 14), Vector2(80, 28))
+				var r: = Rect2(Vector2(size.x * 0.5 - 56, cy - 14), Vector2(112, 28))
 				draw_style_box(UiKit.pill(accent if on else UiKit.SLATE_700, accent if on else UiKit.DIM, 14), r)
 				draw_string(f, Vector2(r.position.x, cy + 7), tr("ON") if on else tr("OFF"), 
 					HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 18, UiKit.WHITE)

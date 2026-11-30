@@ -77,7 +77,7 @@ func update_mon(mon: RefCounted) -> void :
 
 func _relayout() -> void :
 	var name_width: = UiKit.header_font().get_string_size(_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
-	var level_width: = UiKit.body_font().get_string_size("Lv. %d" % _level, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	var level_width: = UiKit.body_font().get_string_size(TranslationServer.translate("Lv. %d") % _level, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 	_width = name_width + level_width + 34.0
 	if _gender != "":
 		_width += UiKit.body_font().get_string_size("♀", HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + GENDER_PAD
@@ -137,7 +137,7 @@ func _draw() -> void :
 		var male: = _gender == "male"
 		draw_string(UiKit.body_font(), Vector2(x + name_width + GENDER_PAD, 22), "♂" if male else "♀", 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 15, UiKit.BLUE if male else Color("fb7185"))
-	var level_text: = "Lv. %d" % _level
+	var level_text: = TranslationServer.translate("Lv. %d") % _level
 	var level_width: = UiKit.body_font().get_string_size(level_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 	draw_string(UiKit.body_font(), Vector2(_width - level_width - 12, 23), level_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, UiKit.SLATE_300)
 	draw_colored_polygon(PackedVector2Array([Vector2(_width * 0.5 - 6, HEIGHT + 3), Vector2(_width * 0.5 + 6, HEIGHT + 3), Vector2(_width * 0.5, HEIGHT + 9)]), UiKit.SLATE_200)

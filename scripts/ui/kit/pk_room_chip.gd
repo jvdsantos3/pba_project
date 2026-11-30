@@ -36,10 +36,10 @@ func _resize() -> void :
 		return
 	var f: = UiKit.header_font()
 	var w: = 11.0 * 2.0
-	w += f.get_string_size("ROOM ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-	w += UiKit.pixel_font().get_string_size(code, HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS).x
-	w += f.get_string_size("  ·  PIN ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-	w += UiKit.pixel_font().get_string_size(_masked(), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS).x
+	w += f.get_string_size(TranslationServer.translate("ROOM "), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+	w += UiKit.pixel_font().get_string_size(TranslationServer.translate(code), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS).x
+	w += f.get_string_size(TranslationServer.translate("  ·  PIN "), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+	w += UiKit.pixel_font().get_string_size(TranslationServer.translate(_masked()), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS).x
 	custom_minimum_size = Vector2(ceilf(w), HEIGHT)
 	size = custom_minimum_size
 
@@ -52,12 +52,12 @@ func _draw() -> void :
 	var pf: = UiKit.pixel_font()
 	var x: = 11.0
 	var base: = size.y * 0.5 + FS * 0.36
-	draw_string(f, Vector2(x, base), "ROOM ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS, UiKit.SLATE_300)
-	x += f.get_string_size("ROOM ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-	draw_string(pf, Vector2(x, base - 1.0), code, HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS, 
+	draw_string(f, Vector2(x, base), TranslationServer.translate("ROOM "), HORIZONTAL_ALIGNMENT_LEFT, -1, FS, UiKit.SLATE_300)
+	x += f.get_string_size(TranslationServer.translate("ROOM "), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+	draw_string(pf, Vector2(x, base - 1.0), TranslationServer.translate(code), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS, 
 		UiKit.accent_border())
-	x += pf.get_string_size(code, HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS).x
-	draw_string(f, Vector2(x, base), "  ·  PIN ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS, UiKit.SLATE_500)
-	x += f.get_string_size("  ·  PIN ", HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
-	draw_string(pf, Vector2(x, base - 1.0), _masked(), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS, 
+	x += pf.get_string_size(TranslationServer.translate(code), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS).x
+	draw_string(f, Vector2(x, base), TranslationServer.translate("  ·  PIN "), HORIZONTAL_ALIGNMENT_LEFT, -1, FS, UiKit.SLATE_500)
+	x += f.get_string_size(TranslationServer.translate("  ·  PIN "), HORIZONTAL_ALIGNMENT_LEFT, -1, FS).x
+	draw_string(pf, Vector2(x, base - 1.0), TranslationServer.translate(_masked()), HORIZONTAL_ALIGNMENT_LEFT, -1, PIXEL_FS, 
 		UiKit.accent_border())

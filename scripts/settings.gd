@@ -119,8 +119,8 @@ func display_summary() -> String:
 	var rendered: = Vector2i(maxi(1, roundi(output.x * scale)), maxi(1, roundi(output.y * scale)))
 	var mode: = DisplayServer.window_get_mode()
 	var fullscreen: = mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	return "3D: %d × %d · Output/UI: %d × %d\n%s · %s" % [rendered.x, rendered.y, output.x, output.y, 
-		"Fullscreen" if fullscreen else "Windowed", "FSR upscale" if scale < 1.0 else "Native rendering"]
+	return tr("3D: %d × %d · Output/UI: %d × %d\n%s · %s") % [rendered.x, rendered.y, output.x, output.y,
+		tr("Fullscreen") if fullscreen else tr("Windowed"), tr("FSR upscale") if scale < 1.0 else tr("Native rendering")]
 
 
 

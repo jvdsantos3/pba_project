@@ -154,10 +154,10 @@ class Row extends Control:
 		var x: = r.position.x + 8.0
 
 		var num: = "#%03d" % int(entry.get("no", 0))
-		var nw: = UiKit.header_font().get_string_size(num, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		var nw: = UiKit.header_font().get_string_size(TranslationServer.translate(num), HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
 		var bw: = nw + 10.0 + UiKit.skew_dx(18.0)
 		UiKit.skew_rect(self, Rect2(x, 17, bw, 18), UiKit.SLATE_800, UiKit.SLATE_700)
-		draw_string(UiKit.header_font(), Vector2(x + 5, 17 + 12), num, 
+		draw_string(UiKit.header_font(), Vector2(x + 5, 17 + 12), TranslationServer.translate(num), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiKit.SLATE_100)
 		x += bw + 8.0
 
@@ -172,11 +172,11 @@ class Row extends Control:
 			var sb2: = UiKit.pill(UiKit.SLATE_200, UiKit.SLATE_300, 7)
 			draw_style_box(sb2, thumb)
 			draw_string(UiKit.header_font(), Vector2(thumb.position.x, thumb.position.y + 21), 
-				"?", HORIZONTAL_ALIGNMENT_CENTER, thumb.size.x, 14, UiKit.SLATE_500)
+				TranslationServer.translate("?"), HORIZONTAL_ALIGNMENT_CENTER, thumb.size.x, 14, UiKit.SLATE_500)
 		x += 42.0
 
 		var name: = species if species != "" else "--- ???"
-		draw_string(UiKit.header_font(), Vector2(x, 24), name, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 
+		draw_string(UiKit.header_font(), Vector2(x, 24), TranslationServer.translate(name), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 
 			UiKit.SLATE_900 if species != "" else UiKit.DIM)
 		var tx: = x
 		if caught:
@@ -193,14 +193,14 @@ class Row extends Control:
 		else:
 			_draw_lock(Vector2(mx + 2, 19))
 		if focused:
-			draw_string(UiKit.header_font(), Vector2(r.end.x - 14, 31), ">", 
+			draw_string(UiKit.header_font(), Vector2(r.end.x - 14, 31), TranslationServer.translate(">"), 
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UiKit.accent())
 
 	func _tag(x: float, y: float, text: String, fill: Color, ink: = UiKit.WHITE) -> float:
-		var tw: = UiKit.header_font().get_string_size(text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		var tw: = UiKit.header_font().get_string_size(TranslationServer.translate(text.to_upper()), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 		var w: = tw + 10.0 + UiKit.skew_dx(17.0)
 		UiKit.skew_rect(self, Rect2(x, y, w, 17), fill.darkened(0.1), fill.lightened(0.2))
-		draw_string(UiKit.header_font(), Vector2(x + 5, y + 12.5), text.to_upper(), 
+		draw_string(UiKit.header_font(), Vector2(x + 5, y + 12.5), TranslationServer.translate(text.to_upper()), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, ink)
 		return w
 
@@ -260,7 +260,7 @@ class StatusBadge extends Control:
 		_resize()
 
 	func _resize() -> void :
-		var tw: = UiKit.header_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		var tw: = UiKit.header_font().get_string_size(TranslationServer.translate(label), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 		custom_minimum_size = Vector2(tw + 32.0, 24)
 
 	func _draw() -> void :
@@ -288,7 +288,7 @@ class StatusBadge extends Control:
 		else:
 			draw_style_box(UiKit.pill(dot, dot, 2), Rect2(c - Vector2(5, 1), Vector2(10, 7)))
 			draw_arc(c + Vector2(0, -1), 3.5, PI, TAU, 10, dot, 1.5, true)
-		draw_string(UiKit.header_font(), Vector2(25, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, ink)
+		draw_string(UiKit.header_font(), Vector2(25, 16), TranslationServer.translate(label), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, ink)
 
 	const UI_ACCENT: = Color("dc2626")
 
@@ -305,10 +305,10 @@ class HtWtStrip extends Control:
 		draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_200, 10), Rect2(Vector2.ZERO, size))
 		var f: = UiKit.header_font()
 		var half: = size.x * 0.5
-		draw_string(f, Vector2(0, size.y * 0.5 + 4), "HT:  " + ht, 
+		draw_string(f, Vector2(0, size.y * 0.5 + 4), TranslationServer.translate("HT:  ") + ht, 
 			HORIZONTAL_ALIGNMENT_CENTER, half - 6, 10, UiKit.SLATE_700)
 		draw_line(Vector2(half, 7), Vector2(half, size.y - 7), UiKit.SLATE_200, 1)
-		draw_string(f, Vector2(half + 6, size.y * 0.5 + 4), "WT:  " + wt, 
+		draw_string(f, Vector2(half + 6, size.y * 0.5 + 4), TranslationServer.translate("WT:  ") + wt, 
 			HORIZONTAL_ALIGNMENT_CENTER, half - 6, 10, UiKit.SLATE_700)
 
 
@@ -377,9 +377,9 @@ class StatsCard extends Control:
 	func _draw() -> void :
 		draw_style_box(UiKit.pill(UiKit.SLATE_900, UiKit.SLATE_700, 12), 
 			Rect2(Vector2.ZERO, size))
-		draw_string(UiKit.header_font(), Vector2(10, 17), "BASE STATS SPECS", 
+		draw_string(UiKit.header_font(), Vector2(10, 17), TranslationServer.translate("BASE STATS SPECS"), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_300)
-		draw_string(UiKit.header_font(), Vector2(0, 17), "MAX 250", HORIZONTAL_ALIGNMENT_RIGHT, 
+		draw_string(UiKit.header_font(), Vector2(0, 17), TranslationServer.translate("MAX 250"), HORIZONTAL_ALIGNMENT_RIGHT, 
 			size.x - 10, 11, UiKit.SLATE_500)
 		draw_line(Vector2(10, 24), Vector2(size.x - 10, 24), UiKit.SLATE_800, 1)
 
@@ -398,7 +398,7 @@ class EvoBox extends Control:
 
 	func _draw() -> void :
 		draw_style_box(UiKit.pill(Color("f8fafc"), UiKit.SLATE_200, 12), Rect2(Vector2.ZERO, size))
-		draw_string(UiKit.header_font(), Vector2(10, 12), "EVOLUTIONARY TREE", 
+		draw_string(UiKit.header_font(), Vector2(10, 12), TranslationServer.translate("EVOLUTIONARY TREE"), 
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, UiKit.SLATE_500)
 		var names: Array = chain if not chain.is_empty() else [""]
 		var widths: Array = []
@@ -406,7 +406,7 @@ class EvoBox extends Control:
 		for n in names:
 			var sp: = String(n)
 			var label: String = dex.evo_label(sp)
-			var tw: = UiKit.header_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			var tw: = UiKit.header_font().get_string_size(TranslationServer.translate(label), HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 			var w: = tw + 18.0 + UiKit.skew_dx(24.0)
 			widths.append(w)
 			total += w
@@ -433,7 +433,7 @@ class EvoBox extends Control:
 				border = UiKit.SLATE_800
 				ink = UiKit.AMBER
 			UiKit.skew_rect(self, Rect2(x, y, w, h), fill, border)
-			draw_string(UiKit.header_font(), Vector2(x, y + h * 0.5 + 5), label, 
+			draw_string(UiKit.header_font(), Vector2(x, y + h * 0.5 + 5), TranslationServer.translate(label), 
 				HORIZONTAL_ALIGNMENT_CENTER, w - UiKit.skew_dx(h) * 0.5, 13, ink)
 			_rects.append({"rect": Rect2(x, y, w, h), "species": sp, "seen": seen})
 			x += w
@@ -1371,14 +1371,14 @@ func _draw() -> void :
 
 	var f: = UiKit.header_font()
 	var base: = 65.0
-	draw_string(f, Vector2(126.0, base), "CREATURE CODEX", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 
+	draw_string(f, Vector2(126.0, base), TranslationServer.translate("CREATURE CODEX"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 
 		UiKit.SLATE_100)
 
 	UiKit.skew_rect(self, COUNTERS, UiKit.SLATE_800, UiKit.SLATE_700)
 	var cx: = COUNTERS.position.x + 4.0
-	cx = _counter(cx, "CAUGHT %d" % count_caught, Color("34d399"), true)
-	cx = _counter(cx, "SEEN %d" % count_seen, Color("fbbf24"), false)
-	_counter(cx, "UNSEEN %d" % count_unseen, Color("fb7185"), false)
+	cx = _counter(cx, TranslationServer.translate("CAUGHT %d") % count_caught, Color("34d399"), true)
+	cx = _counter(cx, TranslationServer.translate("SEEN %d") % count_seen, Color("fbbf24"), false)
+	_counter(cx, TranslationServer.translate("UNSEEN %d") % count_unseen, Color("fb7185"), false)
 
 
 	draw_rect(Rect2(66, HEADER_BOTTOM, 1148, FILTER_H), UiKit.SLATE_900)
@@ -1406,11 +1406,11 @@ func _draw() -> void :
 
 func _counter(x: float, text: String, col: Color, first: bool) -> float:
 	if not first:
-		draw_string(UiKit.header_font(), Vector2(x, 72), "|", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
+		draw_string(UiKit.header_font(), Vector2(x, 72), TranslationServer.translate("|"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
 			UiKit.SLATE_500)
 		x += 6.0
-	draw_string(UiKit.header_font(), Vector2(x, 72), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
-	return x + UiKit.header_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 7.0
+	draw_string(UiKit.header_font(), Vector2(x, 72), TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+	return x + UiKit.header_font().get_string_size(TranslationServer.translate(text), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 7.0
 
 
 func _card(r: Rect2, fill: = Color.WHITE, border: = UiKit.SLATE_300, radius: = 12) -> void :

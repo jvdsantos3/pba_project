@@ -73,6 +73,7 @@ static func rounded(ci: CanvasItem, r: Rect2, col: Color, radius: = 6.0, border:
 
 
 static func text(ci: CanvasItem, pos: Vector2, s: String, size: int, col: = COL_WHITE, outline: = 4, align: = HORIZONTAL_ALIGNMENT_LEFT, width: = -1.0, f: Font = null) -> void :
+	s = TranslationServer.translate(s)
 	var fnt: = f if f != null else font()
 	if outline > 0:
 		ci.draw_string_outline(fnt, pos, s, align, width, size, outline, Color(0, 0, 0, 0.85 * col.a))
@@ -80,6 +81,7 @@ static func text(ci: CanvasItem, pos: Vector2, s: String, size: int, col: = COL_
 
 
 static func text_width(s: String, size: int, f: Font = null) -> float:
+	s = TranslationServer.translate(s)
 	return (f if f != null else font()).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 
 
@@ -87,6 +89,7 @@ static func text_width(s: String, size: int, f: Font = null) -> float:
 
 
 static func text_center(ci: CanvasItem, center: Vector2, s: String, size: int, col: = COL_WHITE, outline: = 4, f: Font = null) -> void :
+	s = TranslationServer.translate(s)
 	var fnt: = f if f != null else font()
 	var w: = fnt.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	text(ci, Vector2(center.x - w * 0.5, center.y), s, size, col, outline, HORIZONTAL_ALIGNMENT_LEFT, -1.0, fnt)

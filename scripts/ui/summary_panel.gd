@@ -363,9 +363,9 @@ func _refresh_nav_caps() -> void :
 	var left: = Controls.key_label("pk_prev")
 	var right: = Controls.key_label("pk_next")
 	if _prev_btn != null:
-		_prev_btn.text = ("◄  PREV [%s]" % left) if left != "" else "◄  PREV"
+		_prev_btn.text = (TranslationServer.translate("◄  PREV [%s]") % left) if left != "" else "◄  PREV"
 	if _next_btn != null:
-		_next_btn.text = ("NEXT [%s]  ►" % right) if right != "" else "NEXT  ►"
+		_next_btn.text = (TranslationServer.translate("NEXT [%s]  ►") % right) if right != "" else "NEXT  ►"
 
 
 func _process(_delta: float) -> void :
@@ -702,7 +702,7 @@ func refresh() -> void :
 	if m == null:
 		return
 	var sp: = Dex.species(m.species)
-	_team_value.text = "[ %d OF %d ]" % [index + 1, maxi(Game.party.size(), 1)]
+	_team_value.text = TranslationServer.translate("[ %d OF %d ]") % [index + 1, maxi(Game.party.size(), 1)]
 	_footer_text.text = footer
 	_footer_text.visible = footer != ""
 	_build_left(m, sp)
@@ -741,7 +741,7 @@ func _build_left(m, sp: Dictionary) -> void :
 	head.add_child(hgap)
 	var lv: = PkBadge.new()
 	lv.kind = &"level"
-	lv.text = "Lv. %d" % int(m.level)
+	lv.text = TranslationServer.translate("Lv. %d") % int(m.level)
 	lv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(lv)
 	if m.gender == "male" or m.gender == "female":
@@ -774,14 +774,14 @@ func _build_left(m, sp: Dictionary) -> void :
 	_memo.add_theme_constant_override("separation", 1)
 	_memo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_art_area.add_child(_memo)
-	var memo1: = _small("OT %s   ·   ID No. %s   ·   MET %s" % [_ot(m), _trainer_id(), _met_text(m)], 
+	var memo1: = _small(TranslationServer.translate("OT %s   ·   ID No. %s   ·   MET %s") % [_ot(m), _trainer_id(), _met_text(m)], 
 		UiKit.SLATE_500, 11)
 	memo1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_memo.add_child(memo1)
 
 	var obey_cap: int = TrainerLevel.effective_cap(Game.state.trainer_level(), int(m.friend))
-	var obey_txt: = "IGNORES YOU above Lv%d" % obey_cap if int(m.level) > obey_cap else "OBEYS up to Lv%d" % obey_cap
-	var memo2: = _small("MOOD %s   ·   %s   ·   EVs %d / %d" % [
+	var obey_txt: = TranslationServer.translate("IGNORES YOU above Lv%d") % obey_cap if int(m.level) > obey_cap else TranslationServer.translate("OBEYS up to Lv%d") % obey_cap
+	var memo2: = _small(TranslationServer.translate("MOOD %s   ·   %s   ·   EVs %d / %d") % [
 		MonScript.mood(int(m.friend)), obey_txt, m.ev_total(), StatCalc.EV_MAX_TOTAL], 
 		UiKit.accent_dark() if int(m.level) > obey_cap else UiKit.SLATE_500, 11)
 	memo2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -814,7 +814,7 @@ func _build_left(m, sp: Dictionary) -> void :
 		types_row.add_child(sb)
 	types_row.add_child(_item_marker(m))
 	if Cooking.active(m.meal_buff, Clock.minutes):
-		var meal: = _small("MEAL · %s · %s" % [Cooking.description(m.meal_buff), Cooking.time_left(m.meal_buff, Clock.minutes)], UiKit.GREEN, 11)
+		var meal: = _small(TranslationServer.translate("MEAL · %s · %s") % [Cooking.description(m.meal_buff), Cooking.time_left(m.meal_buff, Clock.minutes)], UiKit.GREEN, 11)
 		meal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_left_inner.add_child(meal)
 
@@ -939,7 +939,7 @@ func _build_moves(m) -> void :
 	_move_slots.clear()
 	_move_slots2.clear()
 	var two: int = m.loadout(1).size() if unlocked else 0
-	_moves_title.text = "KNOWN MOVES (%d)" % (mini(m.loadout(0).size(), MAX_MOVES) + mini(two, MAX_MOVES))
+	_moves_title.text = TranslationServer.translate("KNOWN MOVES (%d)") % (mini(m.loadout(0).size(), MAX_MOVES) + mini(two, MAX_MOVES))
 
 	_move_head1.text = _head_text(m, 0)
 	_fill_grid(_moves_grid, _move_slots, _move_cards, m, 0)
@@ -955,7 +955,7 @@ func _build_moves(m) -> void :
 			var ph: = _locked_slot(i == 0)
 			_moves_grid2.add_child(ph)
 			_move_slots2.append(ph)
-		_move_locklabel.text = "UNLOCKS AT TRAINER LV %d" % TrainerLevel.loadout2_level()
+		_move_locklabel.text = TranslationServer.translate("UNLOCKS AT TRAINER LV %d") % TrainerLevel.loadout2_level()
 	_move_head2.modulate = Color(1, 1, 1) if unlocked else Color(1, 1, 1, 0.7)
 	_move_lockbox.visible = not unlocked
 	if _vitals_card != null:
@@ -1041,9 +1041,9 @@ func _card_rect(lo: int, slot: int) -> Rect2:
 func _head_text(m, lo: int) -> String:
 	if lo == 1 and not loadout2_unlocked():
 		return "LOADOUT 2"
-	var t: = "LOADOUT %d  ·  %d/4" % [lo + 1, m.loadout(lo).size()]
+	var t: = TranslationServer.translate("LOADOUT %d  ·  %d/4") % [lo + 1, m.loadout(lo).size()]
 	if int(m.active_loadout) == lo:
-		t += "  ·  ACTIVE"
+		t += TranslationServer.translate("  ·  ACTIVE")
 	return t
 
 
@@ -1153,7 +1153,7 @@ func _move_card(m, lo: int, i: int) -> Control:
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(gap)
 	var cost: = int(round(Dex.pp_cost(mv)))
-	h.add_child(_small("PP COST %d" % cost, 
+	h.add_child(_small(TranslationServer.translate("PP COST %d") % cost, 
 		_pp_color(m, cost), 14))
 	var h2: = HBoxContainer.new()
 	h2.add_theme_constant_override("separation", 5)
@@ -1172,7 +1172,7 @@ func _move_card(m, lo: int, i: int) -> Control:
 	h2.add_child(gap2)
 	var power: = int(mv.get("power", 0))
 	var acc: = int(mv.get("accuracy", 0))
-	h2.add_child(_small("%s · ACC %d%%" % ["—" if power <= 0 else "PWR %d" % power, acc], 
+	h2.add_child(_small(TranslationServer.translate("%s · ACC %d%%") % ["—" if power <= 0 else TranslationServer.translate("PWR %d") % power, acc], 
 		UiKit.SLATE_500, 12))
 	var h3: = HBoxContainer.new()
 	h3.add_theme_constant_override("separation", 6)
@@ -1182,7 +1182,7 @@ func _move_card(m, lo: int, i: int) -> Control:
 	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h3.add_child(desc)
-	h3.add_child(_small("CD %.1fs · HIT %d" % [Dex.cooldown(mv), Dex.hit_count(mv)], UiKit.SLATE_500, 11))
+	h3.add_child(_small(TranslationServer.translate("CD %.1fs · HIT %d") % [Dex.cooldown(mv), Dex.hit_count(mv)], UiKit.SLATE_500, 11))
 	return card
 
 
@@ -1380,8 +1380,8 @@ func _met_text(m) -> String:
 	if m.met_zone == "":
 		return "—"
 	if m.met_level <= 0:
-		return "In %s" % m.met_zone
-	return "Lv %d in %s" % [m.met_level, m.met_zone]
+		return TranslationServer.translate("In %s") % m.met_zone
+	return TranslationServer.translate("Lv %d in %s") % [m.met_level, m.met_zone]
 
 
 

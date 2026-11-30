@@ -245,7 +245,7 @@ func _battle_items() -> Array:
 		return [{"id": "abandon_challenge", "label": "ABANDON CHALLENGE"}, {"id": "resume", "label": "RESUME"}]
 	var items: Array = []
 	if Battle.ai_ally() != null:
-		items.append({"id": "ally_mode", "label": "ALLY ROLE: %s" % _ally_role_name()})
+		items.append({"id": "ally_mode", "label": TranslationServer.translate("ALLY ROLE: %s") % _ally_role_name()})
 	if Battle.allies.size() >= 2:
 		items.append({"id": "control_other", "label": "CONTROL OTHER FIGHTER"})
 	items.append({"id": "run", "label": "RUN"})
@@ -290,7 +290,7 @@ func _save() -> void :
 		if ok:
 			SaveGame.enabled = true
 			Game.get_hud().show_saving()
-		await _dialog.say("", ["%s saved the game." % Game.state.player_name if ok else "The game could not be saved."])
+		await _dialog.say("", [TranslationServer.translate("%s saved the game.") % Game.state.player_name if ok else "The game could not be saved."])
 	_list.active = true
 
 

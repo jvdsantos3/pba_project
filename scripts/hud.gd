@@ -941,7 +941,7 @@ func show_message(text: String, secs: = 2.5, kind: = "info") -> void :
 	if battle_log.active():
 		battle_log.push(text, kind)
 		return
-	_msg.text = text
+	_msg.text = tr(text)
 	_msg_t = secs
 
 

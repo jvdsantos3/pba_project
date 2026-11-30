@@ -713,7 +713,7 @@ class MonCard extends Control:
 		var w: = size.x - x - 12.0
 		draw_string(f, Vector2(x, 36), String(mon.display_name), HORIZONTAL_ALIGNMENT_LEFT, w, 22, 
 			UiKit.SLATE_900)
-		draw_string(UiKit.body_font(), Vector2(x, 60), "Lv %d" % int(mon.level), 
+		draw_string(UiKit.body_font(), Vector2(x, 60), TranslationServer.translate("Lv %d") % int(mon.level), 
 			HORIZONTAL_ALIGNMENT_LEFT, w, 13, UiKit.SLATE_500)
 		var ratio: = float(mon.hp) / maxf(float(mon.max_hp), 1.0)
 		draw_style_box(ClubUi.box(ClubUi.HP_TRACK, Color.TRANSPARENT, 0, 6), Rect2(x, 102, w, 8))
@@ -811,7 +811,7 @@ class PartyRail extends Control:
 			var x: = r.position.x + 64.0
 			draw_string(f, Vector2(x, r.position.y + 24), String(m.display_name), 
 				HORIZONTAL_ALIGNMENT_LEFT, 150, 16, UiKit.SLATE_900)
-			draw_string(UiKit.body_font(), Vector2(x, r.position.y + 42), "Lv %d" % int(m.level), 
+			draw_string(UiKit.body_font(), Vector2(x, r.position.y + 42), TranslationServer.translate("Lv %d") % int(m.level), 
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiKit.SLATE_500)
 			var ratio: = float(m.hp) / maxf(float(m.max_hp), 1.0)
 			draw_style_box(ClubUi.box(ClubUi.HP_TRACK, Color.TRANSPARENT, 0, 4), 
@@ -924,7 +924,7 @@ class OfferCard extends Control:
 		var w: = size.x - x - 18.0
 		draw_string(f, Vector2(x, 52), String(mon.display_name), HORIZONTAL_ALIGNMENT_LEFT, w, 24, 
 			UiKit.SLATE_900)
-		draw_string(UiKit.body_font(), Vector2(x, 76), "Lv %d" % int(mon.level), 
+		draw_string(UiKit.body_font(), Vector2(x, 76), TranslationServer.translate("Lv %d") % int(mon.level), 
 			HORIZONTAL_ALIGNMENT_LEFT, w, 13, UiKit.SLATE_500)
 		var ry: = 158.0
 		draw_string(UiKit.body_font(), Vector2(20, ry), "HP", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 
