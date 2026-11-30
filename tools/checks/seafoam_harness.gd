@@ -821,15 +821,19 @@ func _b2f_chambers() -> void:
 		solved_pushes.append(int(res.get("pushes", 0)))
 		solved_dirs.append(int(res.get("dirs", 0)))
 		_ok(not res.is_empty() and (i > 0 or int(res["dirs"]) >= 2), "b2f_chamber_%d_solvable" % (i + 1), "no solution by push search (or chamber 1 needs fewer than two push directions): %s" % [res])
+	var info := []                                     # per chamber: switch flag, the record of its first boulder on the switch, hole flag
+	for pz in chambers:
+		var f := String(pz.switch_flags[0])
+		info.append([f, "%s_b%d_%d" % [f, int(pz.boulders[0].x), int(pz.boulders[0].y)], String(pz.hole_flag)])
+	var count := chambers.size()
 	await _drop()
 	# gates: closed until the switch flag, open after it
-	for i in chambers.size():
+	for i in count:
 		var flags := {}
 		for j in i:
-			var pj = chambers[j]
-			flags[String(pj.switch_flags[0])] = true
-			flags["%s_b%d_%d" % [pj.switch_flags[0], int(pj.boulders[0].x), int(pj.boulders[0].y)]] = true
-			flags[String(pj.hole_flag)] = true
+			flags[info[j][0]] = true
+			flags[info[j][1]] = true
+			flags[info[j][2]] = true
 		await _load(B2F, flags)
 		await _wait(20)
 		var r: Node3D = _scene_root
@@ -838,13 +842,10 @@ func _b2f_chambers() -> void:
 		var um: Node3D = r.find_child("sf_b2f_up", true, false)
 		var beyond: Vector3 = pz.to_global(pz.tile_pos(Vector2i(pz.barriers[0]) + Vector2i(1, 0)))
 		var closed_reach := _reach(um.global_position, beyond, r.global_position, B2F_RECT, false, B2F_STEP)
-		var sw_flag := String(pz.switch_flags[0])
-		var boulder_key := "%s_b%d_%d" % [sw_flag, int(pz.boulders[0].x), int(pz.boulders[0].y)]
-		var hole_flag := String(pz.hole_flag)
 		await _drop()
-		flags[sw_flag] = true
-		flags[boulder_key] = true
-		flags[hole_flag] = true
+		flags[info[i][0]] = true
+		flags[info[i][1]] = true
+		flags[info[i][2]] = true
 		await _load(B2F, flags)
 		await _wait(20)
 		r = _scene_root

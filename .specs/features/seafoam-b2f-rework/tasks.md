@@ -123,7 +123,7 @@ T6 → T7 → T8
 
 ---
 
-### T4: Chamber 2
+### T4: Chamber 2 (done)
 
 **What**: Divider at column 23, chamber 2 with two boulders that depend on each other, a switch, a gate and a hole with `sf_current_1`.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -133,9 +133,9 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `b2f_chamber_2_solvable` passes: the search reaches the switch and the hole.
-- [ ] Case `b2f_gate_2_blocks_until_switch` passes (flag `sf_b2f_switch_2`).
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_chamber_2_solvable` passes: the search reaches the switch and the hole.
+- [x] Case `b2f_gate_2_blocks_until_switch` passes (flag `sf_b2f_switch_2`).
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

@@ -31,7 +31,7 @@ ALL_CHAMBERS = [
      "solid": [(20, 9), (20, 10), (21, 7), (21, 9), (21, 10), (22, 7), (22, 22), (23, 7), (23, 14), (23, 19), (23, 21), (23, 22), (24, 4), (24, 14), (24, 19),
                (24, 21), (25, 14), (26, 9), (27, 7), (27, 8), (27, 9), (27, 10), (28, 1), (28, 2), (28, 3), (28, 7), (28, 8)]},
 ]
-ACTIVE = 1                                 # how many chambers the scene holds (the rework adds them one task at a time)
+ACTIVE = 2                                 # how many chambers the scene holds (the rework adds them one task at a time)
 CHAMBERS = ALL_CHAMBERS[:ACTIVE]
 DIVIDERS = [9, 19, 29][:ACTIVE]
 OBSTACLES = [c for ch in CHAMBERS for c in ch["solid"]]
