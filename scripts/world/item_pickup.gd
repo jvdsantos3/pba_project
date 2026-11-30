@@ -48,7 +48,11 @@ func _ready() -> void :
 		return
 	if requires_flag == "" or Game.flags.get(requires_flag, false):
 		add_to_group("npc")
-	if hidden or not ball_visible:
+	if hidden:
+		_sprite = _make_glint()
+		add_child(_sprite)
+		return
+	if not ball_visible:
 		return
 	if visual != "":
 		_sprite = _make_sprite()
@@ -70,6 +74,12 @@ func _process(delta: float) -> void :
 	var e: = maxf(0.0, sin(_t * 2.2) - 0.85) * 12.0
 	if _sprite != null:
 
+		if hidden:
+			var k: = 0.55 + 0.45 * sin(_t * 3.0)
+			_sprite.position.y = 0.35 + sin(_t * 1.6) * 0.05
+			_sprite.scale = Vector3.ONE * (0.8 + 0.4 * k)
+			_sprite.modulate = Color(1, 1, 0.8, 0.5 + 0.5 * k)
+			return
 		_sprite.position.y = FLOAT_Y + sin(_t * 2.0) * 0.04
 		_sprite.modulate = Color(1.0 + e * 0.05, 0.98 + e * 0.05, 0.8 + e * 0.04)
 	else:
@@ -91,13 +101,39 @@ func _make_sprite() -> Sprite3D:
 	return s
 
 
+
+# hidden items show a small twinkling star so the player can spot them
+func _make_glint() -> Sprite3D:
+	var img: = Image.create(15, 15, false, Image.FORMAT_RGBA8)
+	for i in 15:
+		var d: = absi(i - 7)
+		var a: = clampf(1.0 - d / 7.0, 0.0, 1.0)
+		img.set_pixel(i, 7, Color(1, 1, 0.75, a))
+		img.set_pixel(7, i, Color(1, 1, 0.75, a))
+	for dx in [-1, 1]:
+		for dy in [-1, 1]:
+			img.set_pixel(7 + dx, 7 + dy, Color(1, 1, 0.85, 0.7))
+	img.set_pixel(7, 7, Color(1, 1, 1, 1))
+	var s: = Sprite3D.new()
+	s.texture = ImageTexture.create_from_image(img)
+	s.pixel_size = 0.5 / 15.0
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	s.shaded = false
+	s.transparent = true
+	s.no_depth_test = true
+	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	s.position = Vector3(0, 0.35, 0)
+	return s
+
+
 func prompt_verb() -> String:
 	return "Pick up"
 
 
 
 func prompt_hidden() -> bool:
-	return hidden or _taken
+	return _taken
 
 
 
