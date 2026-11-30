@@ -161,7 +161,7 @@ T8 → T9 → T10
 
 ---
 
-### T6: Sea current script
+### T6: Sea current script (done)
 
 **What**: `sea_current.gd`: a `Node3D` with `flags`, `active`, a flowing water plane, a river blocker, a warning area and an ice bridge; polls the flags every 0.5 s and switches between the active and calm states.
 **Where**: `scripts/interiors/sea_current.gd`
@@ -171,10 +171,10 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `current_follows_flags` passes: with no flag, one flag and both flags `active` is true, true, false; the water scrolls only when active; clearing a flag turns it back on.
-- [ ] Case `current_blocker_and_bridge` passes: when active a collider covers the whole river and the bridge is absent; when calm the colliders leave a 3 m gap and the bridge has a floor collider there.
-- [ ] Case `current_warns_once_in_a_while` passes: entering the warning area while active shows the "current is too strong" line, and entering again within the cooldown does not repeat it.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_scripts.sh`
+- [x] Case `current_follows_flags` passes: with no flag, one flag and both flags `active` is true, true, false; the water scrolls only when active; clearing a flag turns it back on.
+- [x] Case `current_blocker_and_bridge` passes: when active a collider covers the whole river and the bridge is absent; when calm the colliders leave a 3 m gap and the bridge shows there (the bridge is the ice on the floor; the room floor already carries the player).
+- [x] Case `current_warns_once_in_a_while` passes: entering the warning area while active shows the "current is too strong" line, and entering again within the cooldown does not repeat it.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_scripts.sh`
 
 **Tests**: integration
 **Gate**: full

@@ -49,6 +49,7 @@ func _ready() -> void:
 	await _stairs()
 	await _b4f()
 	await _b2f()
+	await _current()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -372,4 +373,62 @@ func _b2f() -> void:
 	if up_m != null and down_m != null:
 		open_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
 	_ok(up_m != null and not closed_reach and open_reach, "b2f_gate_blocks_until_switch", "markers ok=%s; reach with the gate closed=%s (must be false), with the switch flag set=%s (must be true)" % [up_m != null, closed_reach, open_reach])
+	await _drop()
+
+
+const CURRENT_SCRIPT := "res://scripts/interiors/sea_current.gd"
+const CURRENT_FLAGS := ["sf_current_1", "sf_current_2"]
+
+
+func _make_current(flags: Dictionary) -> Node3D:
+	Game.flags.clear()
+	for k in flags:
+		Game.flags[k] = flags[k]
+	_scene_root = Node3D.new()
+	add_child(_scene_root)
+	var c := Node3D.new()
+	c.set_script(load(CURRENT_SCRIPT))
+	c.flags = PackedStringArray(CURRENT_FLAGS)
+	c.size = Vector2(7, 14)
+	_scene_root.add_child(c)
+	await _wait(4)
+	c.refresh()
+	return c
+
+
+# The sea current: active until both flags are set; then the water stops, the river blockers leave a 3 m gap and a bridge shows.
+func _current() -> void:
+	var c := await _make_current({})
+	var none_active: bool = c.active and c.blocker_mode == "full" and c.water_flow > 0.0
+	Game.flags["sf_current_1"] = true
+	c.refresh()
+	var one_active: bool = c.active and c.blocker_mode == "full" and c.water_flow > 0.0
+	Game.flags["sf_current_2"] = true
+	c.refresh()
+	var both_calm: bool = (not c.active) and c.blocker_mode == "gap" and is_zero_approx(c.water_flow)
+	Game.flags.erase("sf_current_2")
+	c.refresh()
+	var back_on: bool = c.active and c.blocker_mode == "full"
+	_ok(none_active and one_active and both_calm and back_on, "current_follows_flags", "none active=%s one flag active=%s both calm=%s clearing one turns it back on=%s" % [none_active, one_active, both_calm, back_on])
+	await _drop()
+	# blockers and bridge, read from the real collision shapes
+	c = await _make_current({})
+	var full_ok: bool = c.blocked_length() >= 13.9 and not c.bridge_visible()
+	await _drop()
+	c = await _make_current({"sf_current_1": true, "sf_current_2": true})
+	var gap_ok: bool = absf(c.gap_length() - 3.0) < 0.01 and c.bridge_visible() and c.blocked_length() <= 11.1 and c.blocked_length() >= 10.9
+	_ok(full_ok and gap_ok, "current_blocker_and_bridge", "active: blocked %.1f m, bridge %s; calm: gap %.2f m, bridge %s, blocked %.1f m" % [c.blocked_length(), c.bridge_visible(), c.gap_length(), c.bridge_visible(), c.blocked_length()])
+	await _drop()
+	# the warning
+	c = await _make_current({})
+	var first: bool = c.try_warn()
+	var again: bool = c.try_warn()
+	c._last_warn_ms -= 10000
+	var later: bool = c.try_warn()
+	Game.flags["sf_current_1"] = true
+	Game.flags["sf_current_2"] = true
+	c.refresh()
+	c._last_warn_ms -= 10000
+	var calm: bool = c.try_warn()
+	_ok(first and not again and later and not calm, "current_warns_once_in_a_while", "first=%s repeat at once=%s after the cooldown=%s while calm=%s" % [first, again, later, calm])
 	await _drop()
