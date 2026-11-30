@@ -174,7 +174,7 @@ T5 → T6 → T7
 
 ---
 
-### T7: Walk, look and register
+### T7: Walk, look and register (done)
 
 **What**: Take the five captures again with everything in, run the whole check set, register the new script and the add-on, and update the docs.
 **Where**: `tools/corrected_scripts.txt`
@@ -184,8 +184,8 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
-- [ ] The walk prints the five `LW ok b2f_floor_black_<n>` lines and the captures are saved for the user.
+- [x] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
+- [x] The walk prints the five `LW ok b2f_floor_black_<n>` lines and the captures are saved for the user.
 
 **Tests**: none
 **Gate**: build
