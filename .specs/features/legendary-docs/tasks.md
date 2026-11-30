@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/legendary-docs/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-11-30 - user: "Vamos continuar"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
@@ -98,7 +98,7 @@ Proof: run legend | LEG ok doc_missing_count_matches_tables
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** Verifier (fresh sub-agent) at HEAD acc5fdde, not yet returned. Screens sub-agent: not needed (no screen).
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 1590c6c, returned: FAIL with 3 findings, all closed in 9b14795. Screens sub-agent: not needed (no screen).
 **Walked:** none
 
 ---

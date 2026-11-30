@@ -9,10 +9,10 @@
 ## Handoff
 
 - **Feature**: `.specs/features/legendary-events` (parent) with its four micro features
-- **Phase / Task**: `mew-quest` verification; then `legendary-docs`
-- **Completed**: `legendary-birds` (Done), `cerulean-cave-mewtwo` (Done), `mew-quest` T1-T7 (implemented, 21 proofs green at 1b82235)
-- **In-progress**: `mew-quest` Verifier was interrupted by a usage limit; no `verification.md` yet
-- **Next step**: on the other machine, run `python <skill-dir>/scripts/check_proofs.py mew-quest`, dispatch a fresh Verifier ([validate.md](references/validate.md)), close its findings, run `validate_verification.py mew-quest`; then get the user's approval of `legendary-docs` tasks and run T1 (register scripts) and T2 (update `docs/mapeamento_firered.md` with the four legendaries as "Ja feito")
-- **Blockers**: none. The walk harness needs a window and GPU; Godot windows must be closed before running checks
+- **Phase / Task**: all four micro features are Done (Verifier closed, `validate_verification.py` exits 0 for each)
+- **Completed**: `legendary-birds`, `cerulean-cave-mewtwo`, `mew-quest`, `legendary-docs`
+- **In-progress**: none
+- **Next step**: the user decides the push (see Blockers), then plays the four encounters by hand; the Cerulean Cave floors are plain (floor, ladders, lights, wild zone) and can be dressed like the Seafoam rooms
+- **Blockers**: `git push` of the commit that versions `assets/` (33e544c) was refused by the permission classifier (third-party assets); the commits after the last successful push (f0d6aef) are local only. The user must push by hand (`git push origin main`) or add a permission rule. Keep the repo PRIVATE (it was found public once)
 - **Uncommitted files**: none
 - **Branch**: main

@@ -193,5 +193,5 @@ A feature foi dividida em quatro, na ordem abaixo. Cada uma tem spec, design e t
 | - | ------------- | ---------- | ------- | ------ |
 | 1 | `legendary-birds` | LEG-01, LEG-02 | Harness de teste, Articuno e Moltres | Done (Verifier closed, gate 0 erros) |
 | 2 | `cerulean-cave-mewtwo` | LEG-03 | Terreno psíquico, Cerulean Cave, porta e guarda, Mewtwo | Done (Verifier closed, gate 0 erros) |
-| 3 | `mew-quest` | LEG-04 | Eventos, professor, 3 pistas, Mew na Pallet Woods | Implementada (7/7 tarefas, 21 provas verdes); Verifier interrompido por limite de uso, falta rodar de novo e fechar |
-| 4 | `legendary-docs` | LEG-05 | Registro dos scripts, `run_all.sh`, documento de mapeamento | Nao iniciada (tarefas aguardam aprovacao) |
+| 3 | `mew-quest` | LEG-04 | Eventos, professor, 3 pistas, Mew na Pallet Woods | Done (Verifier closed, gate 0 erros) |
+| 4 | `legendary-docs` | LEG-05 | Registro dos scripts, `run_all.sh`, documento de mapeamento | Done (Verifier closed, gate 0 erros) |
