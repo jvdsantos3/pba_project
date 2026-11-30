@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/legendary-docs/design.md`
-**Status**: Draft
-**Approved**:
+**Status**: Approved
+**Approved**: 2026-11-30 - user: "Vamos continuar"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
 
@@ -49,7 +49,7 @@ T1 → T2
 
 ## Task Breakdown
 
-### T1: Register scripts and wire the check
+### T1: Register scripts and wire the check (done)
 
 **What**: List the changed scripts in `tools/corrected_scripts.txt` (`story.gd`, `game.gd`, `finale_terrain.gd`, `mew_hunt.gd`), add `check_legendary` to `run_all.sh`, and refresh `RECOVERY_REPORT.md`.
 **Where**: `tools/corrected_scripts.txt`
@@ -59,8 +59,8 @@ T1 → T2
 
 **Done when**:
 
-- [ ] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
-- [ ] `run_all.sh` lists `check_legendary`.
+- [x] `bash tools/checks/check_report.sh` and `check_scripts.sh` pass.
+- [x] `run_all.sh` lists `check_legendary`.
 
 **Tests**: none
 **Gate**: build

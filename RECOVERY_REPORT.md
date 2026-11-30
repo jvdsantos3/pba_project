@@ -52,7 +52,7 @@ Failed conversions:                     1
 - `res://scripts/state/save_game.gd`: feature: delete_slot() removes a slot's save file
 - `res://scripts/dialogue.gd`: i18n: every dialog line is translated before {PLAYER} and {RIVAL} are filled in
 - `res://scripts/story/cutscene.gd`: i18n: received-item messages translated
-- `res://scripts/story/story.gd`: i18n: Pallet Town story texts go through tr() (Mom, starter, rival)
+- `res://scripts/story/story.gd`: i18n: Pallet Town story texts go through tr() (Mom, starter, rival); Mew quest events (mew_quest_start, mew_clue_1..3)
 - `res://scripts/hud.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
 - `res://scripts/ui/bag_panel.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
 - `res://scripts/ui/battle_hud.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
@@ -79,7 +79,7 @@ Failed conversions:                     1
 - `res://scripts/ui/ui_draw.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
 - `res://scripts/ui/wild_nameplate.gd`: i18n: menu texts translated (draw calls and format strings go through the translation server)
 - `res://scripts/world/item_pickup.gd`: hidden items show a twinkling star so they can be found (and the pick-up prompt works)
-- `res://scripts/progression.gd`: EXP rate and Lucky Egg applied to Pokemon EXP
+- `res://scripts/progression.gd`: EXP rate and Lucky Egg applied to Pokemon EXP; add_caught_mon() holds the party/PC placement of a capture
 - `res://scripts/combat/combatant.gd`: EXP rate applied to EVs
 - `res://scripts/battle.gd`: EXP rate applied to trainer EXP and prize money
 - `res://scripts/game.gd`: debug jump points for the legendary encounters (Articuno, Moltres, Mewtwo)
