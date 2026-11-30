@@ -8,11 +8,11 @@
 
 ## Handoff
 
-- **Feature**: `.specs/features/legendary-events` (parent) with its four micro features
-- **Phase / Task**: all four micro features are Done (Verifier closed, `validate_verification.py` exits 0 for each)
-- **Completed**: `legendary-birds`, `cerulean-cave-mewtwo`, `mew-quest`, `legendary-docs`
+- **Feature**: all micro features of `legendary-events` are Done; `seafoam-floors` is Done (Verifier closed, `validate_verification.py` exits 0)
+- **Phase / Task**: none open
+- **Completed**: `legendary-birds`, `cerulean-cave-mewtwo`, `mew-quest`, `legendary-docs`, `seafoam-floors`
 - **In-progress**: none
-- **Next step**: the user decides the push (see Blockers), then plays the four encounters by hand; the Cerulean Cave floors are plain (floor, ladders, lights, wild zone) and can be dressed like the Seafoam rooms
-- **Blockers**: `git push` of the commit that versions `assets/` (33e544c) was refused by the permission classifier (third-party assets); the commits after the last successful push (f0d6aef) are local only. The user must push by hand (`git push origin main`) or add a permission rule. Keep the repo PRIVATE (it was found public once)
+- **Next step**: the user plays the Seafoam (B1F ride, B2F puzzle, B3F bridge, B4F Articuno) and the other encounters by hand; the new floors are plain and can be dressed like the old Seafoam rooms; sliding ice is a future feature
+- **Blockers**: `git push` of the commit that versions `assets/` (33e544c) was refused by the permission classifier; every commit after f0d6aef is local only. The user must push by hand (`git push origin main`) or add a permission rule. Keep the repo PRIVATE
 - **Uncommitted files**: none
 - **Branch**: main
