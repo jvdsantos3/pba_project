@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/legendary-birds/design.md`
-**Status**: Draft
-**Approved**:
+**Status**: Approved
+**Approved**: 2026-11-30 - user: "Pode continuar"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
 
@@ -49,7 +49,7 @@ T1 → T2 → T3
 
 ## Task Breakdown
 
-### T1: Harness that instantiates a scene with chosen flags
+### T1: Harness that instantiates a scene with chosen flags (done)
 
 **What**: `check_legendary.sh` runs the harness; the harness instantiates a scene, reads which `Static_*` nodes survive `_ready`, and prints `LEG ok <case>` or `LEG FAIL <case>: <why>`. First cases cover the existing Zapdos.
 **Where**: `tools/checks/legendary_harness.gd`
@@ -59,10 +59,10 @@ T1 → T2 → T3
 
 **Done when**:
 
-- [ ] `check_legendary.sh` exits 1 on any `LEG FAIL` and 0 otherwise; the harness has its own `.tscn`.
-- [ ] Case `zapdos_hidden_without_flag` passes: no `Static_r10_zapdos` when `silph_finale_won` is unset.
-- [ ] Case `zapdos_spawns_with_flag` passes: the node survives with species Zapdos, level 65.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh` (2 cases)
+- [x] `check_legendary.sh` exits 1 on any `LEG FAIL` and 0 otherwise; the harness has its own `.tscn`.
+- [x] Case `zapdos_hidden_without_flag` passes: no `Static_r10_zapdos` when `silph_finale_won` is unset.
+- [x] Case `zapdos_spawns_with_flag` passes: the node survives with species Zapdos, level 65.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (2 cases)
 
 **Tests**: integration
 **Gate**: quick
