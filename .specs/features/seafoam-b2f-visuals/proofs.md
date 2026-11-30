@@ -1,6 +1,6 @@
 # seafoam-b2f-visuals proofs
 
-**HEAD**: 2060e184
+**HEAD**: 3136bc29
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 16 pass, 0 fail
@@ -29,7 +29,6 @@
 `Run seafoam` - exit 0
 
 ```
-SEA ok stair_up_keeps_flags
 SEA ok b2f_floor_has_no_band
 SEA ok proton_scatter_installed
 SEA ok b2f_wall_ring_complete
@@ -39,9 +38,10 @@ SEA ok b2f_no_flat_boxes
 SEA ok b2f_collisions_unchanged
 SEA ok b2f_scatter_count
 SEA ok b2f_scatter_outside_puzzle_cells
+SEA ok b2f_decor_skips_without_addon
 SEA ok b2f_works_without_decor
 SEA ok b2f_atmosphere_nodes
 SEA ok b2f_frame_budget
 SEA done failed=0
-PASS seafoam: 38 cases
+PASS seafoam: 39 cases
 ```
