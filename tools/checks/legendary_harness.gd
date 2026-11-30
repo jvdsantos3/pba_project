@@ -61,6 +61,7 @@ func _ready() -> void:
 	await _mewtwo()
 	await _cave_entrance()
 	_jump_points()
+	await _mew_events()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -372,3 +373,30 @@ func _jump_points() -> void:
 		if not found:
 			bad.append("%s: spawn %s not in the manifest of %s" % [key, j.get("spawn", ""), j.get("scene", "")])
 	_ok(bad.is_empty(), "jump_points_valid", str(bad))
+
+
+# The Mew quest events of story.gd: the start needs the champion title, a clue needs the quest, both are idempotent.
+func _mew_events() -> void:
+	var story: Node = get_node("/root/Story")
+	Game.flags.clear()
+	story.trigger("mew_quest_start", null)
+	_ok(not Game.flags.get("mew_quest_started", false), "mew_start_needs_champion", "the quest started without league_champion")
+	Game.flags["league_champion"] = false
+	story.trigger("mew_quest_start", null)
+	_ok(not Game.flags.get("mew_quest_started", false), "mew_start_needs_champion_flag_false", "the quest started with league_champion set to false")
+	Game.flags["league_champion"] = true
+	story.trigger("mew_quest_start", null)
+	story.trigger("mew_quest_start", null)
+	_ok(Game.flags.get("mew_quest_started", false) == true, "mew_start_sets_flag", "mew_quest_started is not true after the start with league_champion")
+	Game.flags.clear()
+	story.trigger("mew_clue_2", null)
+	_ok(not Game.flags.has("mew_clue_2") and not Game.flags.get("mew_clue_2", false), "mew_clue_needs_quest", "a clue was recorded before the quest started")
+	Game.flags["mew_quest_started"] = true
+	story.trigger("mew_clue_2", null)
+	story.trigger("mew_clue_2", null)
+	_ok(Game.flags.get("mew_clue_2", false) == true and not Game.flags.get("mew_clue_1", false) and not Game.flags.get("mew_clue_3", false), "mew_clue_idempotent",
+		"clue 2 twice must set only mew_clue_2")
+	for n in [1, 3]:
+		story.trigger("mew_clue_%d" % n, null)
+	_ok(Game.flags.get("mew_clue_1", false) and Game.flags.get("mew_clue_2", false) and Game.flags.get("mew_clue_3", false), "mew_three_clues", "the three clues were not all recorded")
+	await _wait(2)

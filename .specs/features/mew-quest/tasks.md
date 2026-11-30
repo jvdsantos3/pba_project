@@ -49,7 +49,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ## Task Breakdown
 
-### T1: Mew quest events
+### T1: Mew quest events (done)
 
 **What**: `mew_quest_start` (needs `league_champion`, sets `mew_quest_started`) and `mew_clue_1..3` (need `mew_quest_started`, set the clue once) in `story.gd`.
 **Where**: `scripts/story/story.gd`
@@ -59,8 +59,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Cases `mew_start_needs_champion`, `mew_start_sets_flag`, `mew_clue_needs_quest`, `mew_clue_idempotent` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
+- [x] Cases `mew_start_needs_champion`, `mew_start_sets_flag`, `mew_clue_needs_quest`, `mew_clue_idempotent` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
 
 **Tests**: integration
 **Gate**: full

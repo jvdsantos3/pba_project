@@ -127,6 +127,10 @@ func trigger(event: String, _source: Node) -> void :
 			var daily_room: = get_tree().get_first_node_in_group("daily_tower_room")
 			if daily_room != null:
 				daily_room.open()
+		"mew_quest_start":
+			mew_quest_start()
+		"mew_clue_1", "mew_clue_2", "mew_clue_3":
+			mew_clue(int(event.substr(9)))
 		"mew_music":
 			mew_music()
 		"mew_night":
@@ -365,6 +369,32 @@ const WAKE_FADE: = 2.5
 var _mew_music_on: = false
 const MEW_RADIUS: = 2.6
 var _mew_night_running: = false
+
+
+
+# Mew quest (after the League): the professor starts it, three NPCs each give one clue.
+func mew_quest_start() -> void :
+	if not Game.flags.get("league_champion", false):
+		return
+	Game.flags["mew_quest_started"] = true
+
+
+func mew_clue(n: int) -> void :
+	if not Game.flags.get("mew_quest_started", false):
+		return
+	var key: = "mew_clue_%d" % n
+	if Game.flags.get(key, false):
+		return
+	Game.flags[key] = true
+	Game._msg("You learned something about the MEW. (%d/3)" % _mew_clues(), 3.0, "info")
+
+
+func _mew_clues() -> int:
+	var c: = 0
+	for i in [1, 2, 3]:
+		if Game.flags.get("mew_clue_%d" % i, false):
+			c += 1
+	return c
 
 
 
