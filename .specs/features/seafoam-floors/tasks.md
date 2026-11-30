@@ -141,7 +141,7 @@ T8 → T9 → T10
 
 ---
 
-### T5: Boulder Hall on the B2F
+### T5: Boulder Hall on the B2F (done)
 
 **What**: Ice wall with a closed gate, pillars, the switch, boulders A, B and C, the two holes (flags `sf_current_1`, `sf_current_2`) with their hole props, as two `StrengthPuzzle` nodes over the same 24 x 16 grid.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -151,10 +151,10 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `b2f_puzzle_shape` passes: two puzzle nodes; the first has two boulders, one switch, one barrier on the wall gap and a hole with flag `sf_current_1`, the second one boulder and a hole with flag `sf_current_2`; the flags are exactly those.
-- [ ] Case `b2f_gate_blocks_until_switch` passes: a flood fill over the grid from the stair up reaches the stair down only after the gate barrier is open, and the gate is the only gap of the wall.
-- [ ] Case `b2f_boulders_solvable` passes: by `can_move` pushes, A reaches the switch, B (down one tile, then in line) reaches hole 1 and C (up one tile, then in line) reaches hole 2, and A on the switch does not close the way to the gate.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_puzzle_shape` passes: two puzzle nodes; the first has two boulders, one switch, one barrier on the wall gap and a hole with flag `sf_current_1`, the second one boulder and a hole with flag `sf_current_2`; the flags are exactly those.
+- [x] Case `b2f_gate_blocks_until_switch` passes: a flood fill over the grid from the stair up reaches the stair down only after the gate barrier is open, and the gate is the only gap of the wall.
+- [x] Case `b2f_boulders_solvable` passes: by `can_move` pushes, A reaches the switch, B (down one tile, then in line) reaches hole 1 and C (up one tile, then in line) reaches hole 2, and A on the switch does not close the way to the gate.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

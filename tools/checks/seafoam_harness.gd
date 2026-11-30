@@ -48,6 +48,7 @@ func _ready() -> void:
 	await _lake()
 	await _stairs()
 	await _b4f()
+	await _b2f()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -280,4 +281,95 @@ func _b4f() -> void:
 		if ball != null and arena.has_point(Vector2(ball.global_position.x, ball.global_position.z)):
 			why.append("the Ultra Ball is inside the arena")
 	_ok(why.is_empty(), "b4f_arena_large_and_inside", str(why))
+	await _drop()
+
+
+const B2F := "res://scenes/interiors/seafoam/SeafoamB2F.tscn"
+const B2F_RECT := Rect2(-10.8, -7.2, 21.6, 14.4)
+
+
+func _puzzles(root: Node) -> Array:
+	var out := []
+	var all := []
+	_walk(root, all)
+	for n in all:
+		var sc = n.get_script()
+		if sc != null and String(sc.resource_path).ends_with("/strength_puzzle.gd"):
+			out.append(n)
+	return out
+
+
+func _tile_of_local(p: Node3D, local: Vector3, puzzle: Node) -> Vector2i:
+	return Vector2i(floori((local.x - puzzle.origin.x) / puzzle.tile), floori((local.z - puzzle.origin.y) / puzzle.tile))
+
+
+# The Boulder Hall: the puzzle nodes, the closed gate (the only gap of the ice wall), and the boulders that can be pushed.
+func _b2f() -> void:
+	await _load(B2F, {})
+	await _wait(40)
+	var r: Node3D = _scene_root
+	var puz := _puzzles(r)
+	var a = null
+	var b = null
+	for pz in puz:
+		if String(pz.hole_flag) == "sf_current_1":
+			a = pz
+		elif String(pz.hole_flag) == "sf_current_2":
+			b = pz
+	var shape_ok: bool = puz.size() == 2 and a != null and b != null and a.boulders.size() == 2 and a.switches.size() == 1 and a.barriers.size() == 1 and b.boulders.size() == 1 and b.switches.size() == 0 		and a.hole != Vector2(-1, -1) and b.hole != Vector2(-1, -1) and a.hole != b.hole
+	var gap_ok := false
+	if shape_ok:
+		var col := 11
+		var gaps := []
+		for row in a.levels.size():
+			if a.level(Vector2i(col, row)) != "#":
+				gaps.append(row)
+		gap_ok = gaps.size() == 1 and Vector2i(a.barriers[0]) == Vector2i(col, gaps[0])
+	_ok(shape_ok and gap_ok, "b2f_puzzle_shape", "puzzles=%d shape ok=%s wall gap is the barrier tile=%s" % [puz.size(), shape_ok, gap_ok])
+	# solvable by pushes: every push has a free tile behind the boulder for the player and a free tile ahead
+	var solvable := false
+	var why := ""
+	if shape_ok:
+		solvable = true
+		var plans := [[a, Vector2i(a.boulders[0]), [Vector2i(1, 0)], Vector2i(a.switches[0])],
+			[a, Vector2i(a.boulders[1]), [Vector2i(0, 1), Vector2i(1, 0)], Vector2i(a.hole)],
+			[b, Vector2i(b.boulders[0]), [Vector2i(0, -1), Vector2i(1, 0)], Vector2i(b.hole)]]
+		for plan in plans:
+			var pz = plan[0]
+			var at: Vector2i = plan[1]
+			var goal: Vector2i = plan[3]
+			var steps := 0
+			for ax in plan[2]:
+				while steps < 60 and at != goal:
+					var behind: Vector2i = at - ax
+					if not pz.can_move(at, ax) or pz.level(behind) == "#":
+						break
+					at += ax
+					steps += 1
+					if at == goal or (ax.y != 0 and (at.y == goal.y)):
+						break
+			if at != goal:
+				solvable = false
+				why += " boulder from %s stops at %s (goal %s);" % [plan[1], at, goal]
+		var gate_side_free: bool = a.level(Vector2i(10, 7)) != "#" and a.level(Vector2i(10, 9)) != "#"
+		if not gate_side_free:
+			solvable = false
+			why += " the switch side of the gate is closed;"
+	_ok(solvable, "b2f_boulders_solvable", why)
+	# the gate: from the stair up the stair down cannot be reached on foot until the switch flag opens the gate
+	var up_m: Node3D = r.find_child("sf_b2f_up", true, false)
+	var down_m: Node3D = r.find_child("sf_b2f_down", true, false)
+	var closed_reach := true
+	if up_m != null and down_m != null:
+		closed_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
+	await _drop()
+	await _load(B2F, {"sf_b2f_switch_1": true})
+	await _wait(40)
+	r = _scene_root
+	up_m = r.find_child("sf_b2f_up", true, false)
+	down_m = r.find_child("sf_b2f_down", true, false)
+	var open_reach := false
+	if up_m != null and down_m != null:
+		open_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
+	_ok(up_m != null and not closed_reach and open_reach, "b2f_gate_blocks_until_switch", "markers ok=%s; reach with the gate closed=%s (must be false), with the switch flag set=%s (must be true)" % [up_m != null, closed_reach, open_reach])
 	await _drop()
