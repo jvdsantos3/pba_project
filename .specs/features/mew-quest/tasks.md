@@ -236,5 +236,5 @@ Proof: run legend | LEG ok mew_start_needs_champion_flag_false
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 7cf3429, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, Lv20 Charmander, all quest flags set, clock 22:00). Arrive in the real Pallet Woods at `woods_east`; the glowing Mew stands on the path at spot 0 (screenshot `mew_decoy.png`, label MEW Nv. 30). Walking up to it makes it flee to spot 1 and sets `mew_fled_once` (`LW ok mew_walk_first_approach_flees`); walking up again turns it into a fightable Mew with a name label (`mew_fight.png`, `LW ok mew_walk_second_approach_fights`). A real fight (`Battle.start_battle`), wounded to 3 HP and ended as `fled`, leaves Mew waiting at a new spot (`LW ok mew_walk_fled_waits_at_new_spot`); the next fight starts at full HP (`LW ok mew_walk_new_fight_at_full_hp`); ending it as `caught` sets `static_pw_mew` and the hunt clears (`LW ok mew_walk_caught_ends_the_hunt`). The three clue NPCs and the professor were checked by the harness, not walked in person. Not played: losing the fight (same `end_battle` branch as fled).
