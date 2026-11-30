@@ -16,3 +16,5 @@
 - **Blockers**: `git push` of the commit that versions `assets/` (33e544c) was refused by the permission classifier; every commit after f0d6aef is local only. The user must push by hand (`git push origin main`) or add a permission rule. Keep the repo PRIVATE
 - **Uncommitted files**: none
 - **Branch**: main
+
+- seafoam-b2f-visuals: Done (walls, ice wall/pillars from kit, floor band fix, ProtonScatter decor, atmosphere). B3F and B4F visual passes are the next micro features. Push still with the user.
