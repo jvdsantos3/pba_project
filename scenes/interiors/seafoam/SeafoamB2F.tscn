@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/spawn_zone.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/world/strength_puzzle.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/interiors/b2f_decor.gd" id="12"]
 
 [node name="SeafoamB2F" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.0, 0, 0)
@@ -1868,3 +1869,6 @@ base = "res://assets/models/"
 model = "hgss/seafoam/wall_env_nse_hi"
 model_scale = 0.9
 collide = false
+
+[node name="Decor" type="Node3D" parent="."]
+script = ExtResource("12")

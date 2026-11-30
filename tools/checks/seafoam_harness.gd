@@ -59,6 +59,7 @@ func _ready() -> void:
 	_scatter_installed()
 	await _b2f_ring()
 	await _b2f_kit_walls()
+	await _b2f_decor()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -843,4 +844,42 @@ func _b2f_kit_walls() -> void:
 	q.transform = Transform3D(Basis(), Vector3(gate_at.x, 1.3, gate_at.z))
 	var gate_closed: bool = not space.intersect_shape(q, 1).is_empty()
 	_ok(open_cells.is_empty() and gate_closed, "b2f_collisions_unchanged", "cells that no longer collide: %s; gate cell blocked while closed=%s" % [open_cells.slice(0, 6), gate_closed])
+	await _drop()
+
+
+# Scattered decoration: at least 12 instances, none on a puzzle cell, and the room works without the Decor node.
+func _b2f_decor() -> void:
+	await _load(B2F, {})
+	var decor = _scene_root.find_child("Decor", true, false)
+	for i in 200:                                      # ProtonScatter builds after the first frames
+		if decor != null and decor.transform_count() > 0:
+			break
+		await get_tree().process_frame
+	var n: int = decor.transform_count() if decor != null else 0
+	_ok(n >= 12, "b2f_scatter_count", "only %d instances scattered" % n)
+	var bad := []
+	if n > 0:
+		var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
+		var down_m: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
+		for t in decor.scatter.transforms.list:
+			var p: Vector3 = decor.scatter.global_transform * t.origin - _scene_root.global_position
+			var c := int(floor((p.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
+			var r := int(floor((p.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
+			var on_route: bool = r >= 7 and r <= 9 and (c <= 11 or c >= 20)     # push route of boulder A, gate corridor, stairs
+			var near_hole: bool = c >= 20 and c <= 22 and ((r >= 3 and r <= 5) or (r >= 10 and r <= 12))
+			var near_stair: bool = false
+			for m in [up_m, down_m]:
+				if m != null and Vector2(p.x, p.z).distance_to(Vector2(m.global_position.x - _scene_root.global_position.x, m.global_position.z - _scene_root.global_position.z)) < 2.0:
+					near_stair = true
+			if on_route or near_hole or near_stair:
+				bad.append(Vector2i(c, r))
+	_ok(bad.is_empty(), "b2f_scatter_outside_puzzle_cells", "instances on puzzle cells: %s" % [bad.slice(0, 6)])
+	if decor != null:
+		decor.queue_free()
+	await _wait(3)
+	var still := _scene_root.find_child("StrengthPuzzleA", true, false) != null and _scene_root.find_child("sf_b2f_up", true, false) != null and _scene_root.find_child("sf_b2f_down", true, false) != null
+	var up2: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
+	var dn2: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
+	var reach_ok: bool = still and _reach(up2.global_position, _scene_root.global_position + Vector3(-7.65, 0, 0.45), _scene_root.global_position, B2F_RECT, false)
+	_ok(still and reach_ok, "b2f_works_without_decor", "puzzle/stairs missing or the push spot is unreachable without Decor")
 	await _drop()

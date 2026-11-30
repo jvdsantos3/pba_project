@@ -135,7 +135,7 @@ T5 → T6 → T7
 
 ---
 
-### T5: Scattered crystals and stalagmites
+### T5: Scattered crystals and stalagmites (done)
 
 **What**: A `Decor` node with ProtonScatter: crystal and stalagmite items in box shapes along the margins, with negative shapes over the boulder routes, the push spots, the stairs and the gate corridor.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -145,10 +145,10 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Case `b2f_scatter_count` passes: at least 12 instances are built under `Decor`.
-- [ ] Case `b2f_scatter_outside_puzzle_cells` passes: no instance lies on a route, push spot, stair or gate-corridor cell.
-- [ ] Case `b2f_works_without_decor` passes: with `Decor` freed, the puzzle nodes, the stairs and the gate are still there and the reach cases still hold.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_scatter_count` passes: at least 12 instances are built under `Decor`.
+- [x] Case `b2f_scatter_outside_puzzle_cells` passes: no instance lies on a route, push spot, stair or gate-corridor cell.
+- [x] Case `b2f_works_without_decor` passes: with `Decor` freed, the puzzle nodes, the stairs and the gate are still there and the reach cases still hold.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick
