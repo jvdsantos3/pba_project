@@ -23,11 +23,11 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 | Code Layer | Required Test Type | Coverage Expectation | Location Pattern | Run Command |
 | ---------- | ------------------ | -------------------- | ---------------- | ----------- |
-| Scene / data of a floor (`.tscn`, `.json`) | integration (harness instantiates the scene with chosen flags) | Every criterion the scene decides: floors and stairs landing on the exact marker, boss placement, puzzle shape, door gating, items, wild zones | `tools/checks/seafoam_harness.gd` | `bash tools/checks/check_seafoam.sh` |
-| GDScript logic (`sea_current.gd`) | integration | Both states of the flags, one flag only, none | `tools/checks/seafoam_harness.gd` | `bash tools/checks/check_seafoam.sh` |
+| Scene / data of a floor (`.tscn`, `.json`) | integration (harness instantiates the scene with chosen flags) | Every criterion the scene decides: floors and stairs landing on the exact marker, reachability by flood fill, boss placement and arena, puzzle shape, items, wild zones | `tools/checks/seafoam_harness.gd` | `bash tools/checks/check_seafoam.sh` |
+| GDScript logic (`sea_current.gd`) | integration | Flags none, one, both; blocker, water, bridge and message in each state | `tools/checks/seafoam_harness.gd` | `bash tools/checks/check_seafoam.sh` |
 | Articuno encounter (moved) | integration | Same cases as before, now on the B4F | `tools/checks/legendary_harness.gd` | `bash tools/checks/check_legendary.sh` |
 | Generator / docs / wiring | none | build gate only | - | build gate only |
-| Boulder push and fight outcomes (engine) | walk | Played once | - | walk |
+| Boulder push, gate, bridge and fight outcomes (engine) | walk | Played once | - | walk |
 
 ## Gate Check Commands
 
@@ -41,13 +41,13 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 ## Execution Plan
 
-### Phase 1: Floors, stairs and the Articuno
+### Phase 1: Floors, stairs, water gate and the Articuno
 
 ```
 T1 → T2 → T3 → T4
 ```
 
-### Phase 2: Puzzle and current
+### Phase 2: Puzzle, current and bridge
 
 ```
 T5 → T6 → T7
@@ -84,7 +84,7 @@ T8 → T9 → T10
 
 ### T2: Generator and the three new floors
 
-**What**: A script writes `SeafoamB2F`, `SeafoamB3F` and `SeafoamB4F` (Room with the seafoam textures, lamps, stair props, stair doors, spawn markers, a wild `SpawnZone` with `seafoam.json`) following the design table. The generated scenes are committed and edited by hand afterwards.
+**What**: A script writes `SeafoamB2F`, `SeafoamB3F` and `SeafoamB4F` (Room with the seafoam textures, lamps, stair props, stair doors, spawn markers, a wild `SpawnZone` with `seafoam.json`) following the design tables. The generated scenes are committed and edited by hand afterwards.
 **Where**: `tools/gen_seafoam_floors.py`
 **Depends on**: T1
 **Reuses**: `tools/gen_cave_rooms.py`, `scenes/interiors/seafoam/SeafoamEast.tscn`
@@ -93,7 +93,7 @@ T8 → T9 → T10
 **Done when**:
 
 - [ ] Case `seafoam_new_floors_load` passes: the three scenes load, each holds the markers and doors of the design table, no node uses `trainer.gd`.
-- [ ] Case `seafoam_floors_have_wild_zones` passes: B2F, B3F and B4F each have a `SpawnZone` whose table is `seafoam.json` (B1F already has its own zones, checked in the same case).
+- [ ] Case `seafoam_floors_have_wild_zones` passes: B2F, B3F and B4F each have a `SpawnZone` whose table is `seafoam.json` (the Lake already has its own zones, checked in the same case).
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
@@ -101,18 +101,19 @@ T8 → T9 → T10
 
 ---
 
-### T3: Lake room becomes the B1F with a stair down
+### T3: Lake room becomes the B1F: stair down by water only
 
-**What**: Add the stair down (`SfStairDown` to `sf_b2f_up`) and the marker `sf_b1f_down` at a walkable spot found with a physics probe, and take `Static_sf_articuno` out of the room.
+**What**: Add the stair down (`SfStairDown` to `sf_b2f_up`) and the marker `sf_b1f_down` in the south nook, surround the nook with a 2 m water strip joined to the lake, and take `Static_sf_articuno` out of the room.
 **Where**: `scenes/interiors/seafoam/SeafoamLake.tscn`
 **Depends on**: T2
-**Reuses**: the stair doors of the same room (`SfStairEastUp`), the marker pattern
+**Reuses**: the stair doors of the same room (`SfStairEastUp`), `Room.water`
 **Requirement**: SEA-01, SEA-02
 
 **Done when**:
 
 - [ ] Case `seafoam_stairs_connect` passes: every stair between the Lake, B2F, B3F and B4F lands on its exact marker and has a way back (the table of the design).
 - [ ] Case `seafoam_old_spawns_kept` passes: `sf_east_in`, `sf_west_in`, `sf_east_stair`, `sf_west_stair` still exist and the Route 19 and Route 20 doors still target `sf_east_in` and `sf_west_in`.
+- [ ] Case `b1f_south_stair_needs_water` passes: a flood fill by physics probes from `sf_east_stair` and from `sf_west_stair` does not reach `sf_b1f_down` on foot and does reach it when water counts as passable; both old up stairs stay reachable from each other's landing.
 - [ ] Case `articuno_not_in_lake` passes: no `Static_sf_articuno` in the Lake, even with `silph_finale_won`.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
@@ -121,18 +122,18 @@ T8 → T9 → T10
 
 ---
 
-### T4: Articuno on the B4F
+### T4: Articuno on a big platform in the B4F
 
-**What**: Move `Static_sf_articuno` (same uid, fields and flag) to a large platform of `SeafoamB4F` (platform 24 x 22 m, arena 22 x 20 m, room 38 x 28 m, so a big flier has room to move), and move the Articuno cases of the legendary harness to the new scene.
+**What**: Add the 24 x 22 m ice slab, the 4 m causeway from the west shore and `Static_sf_articuno` (same uid, fields and flag, arena 22 x 20) to `SeafoamB4F`, in a 38 x 28 m room; move the Articuno cases of the legendary harness to the new scene.
 **Where**: `scenes/interiors/seafoam/SeafoamB4F.tscn`
 **Depends on**: T3
-**Reuses**: the node as it was in `SeafoamLake.tscn` (commit 3acb9f9)
+**Reuses**: the node as it was in `SeafoamLake.tscn` (commit 3acb9f9), `Prop` box colliders
 **Requirement**: SEA-02
 
 **Done when**:
 
 - [ ] Cases `articuno_hidden_without_flag`, `articuno_spawns_with_flag`, `articuno_capturable`, `articuno_hidden_when_flag_false`, `articuno_gone_after_static_flag` and `old_save_flags_enough` pass in `check_legendary.sh` against the B4F scene.
-- [ ] Case `b4f_arena_large_and_inside` passes: the arena is at least 22 x 20 m, lies inside the platform rectangle, the platform lies inside the room walls, and the stair up, the Ultra Ball and the wild zone (with its roam radius) are outside the arena.
+- [ ] Case `b4f_arena_large_and_inside` passes: the arena is at least 22 x 20 m, lies inside the platform rectangle, the platform lies inside the room walls, and the stair up, the Ultra Ball spot and the wild zone (with its roam radius) are outside the arena.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
@@ -140,18 +141,19 @@ T8 → T9 → T10
 
 ---
 
-### T5: Boulder puzzle on the B2F
+### T5: Boulder Hall on the B2F
 
-**What**: Two `StrengthPuzzle` nodes (A: boulder (5,4), hole (18,4), flag `sf_current_1`; B: boulder (5,11), hole (18,11), flag `sf_current_2`) with the 24 x 16 grid, and the hole props.
+**What**: Ice wall with a closed gate, pillars, the switch, boulders A, B and C, the two holes (flags `sf_current_1`, `sf_current_2`) with their hole props, as two `StrengthPuzzle` nodes over the same 24 x 16 grid.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
 **Depends on**: None (follows Phase 1)
-**Reuses**: `StrengthPuzzle3F` in `scenes/interiors/victory_road/VictoryRoad3F.tscn`
+**Reuses**: `StrengthPuzzle3F` in `scenes/interiors/victory_road/VictoryRoad3F.tscn` (switch, barrier, hole)
 **Requirement**: SEA-03
 
 **Done when**:
 
-- [ ] Case `b2f_two_puzzles_with_flags` passes: two puzzle nodes, one boulder and one hole each, flags exactly `sf_current_1` and `sf_current_2`.
-- [ ] Case `b2f_boulders_reach_holes` passes: pushing each boulder in a straight line with `can_move` reaches its hole, and the stair up is not blocked by a boulder.
+- [ ] Case `b2f_puzzle_shape` passes: two puzzle nodes; the first has two boulders, one switch, one barrier on the wall gap and a hole with flag `sf_current_1`, the second one boulder and a hole with flag `sf_current_2`; the flags are exactly those.
+- [ ] Case `b2f_gate_blocks_until_switch` passes: a flood fill over the grid from the stair up reaches the stair down only after the gate barrier is open, and the gate is the only gap of the wall.
+- [ ] Case `b2f_boulders_solvable` passes: by `can_move` pushes, A reaches the switch, B (down one tile, then in line) reaches hole 1 and C (up one tile, then in line) reaches hole 2, and A on the switch does not close the way to the gate.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
@@ -161,7 +163,7 @@ T8 → T9 → T10
 
 ### T6: Sea current script
 
-**What**: `sea_current.gd`: a `Node3D` with `flags`, `active` and a flowing water strip that shows only while `active`; polls the flags every 0.5 s.
+**What**: `sea_current.gd`: a `Node3D` with `flags`, `active`, a flowing water plane, a river blocker, a warning area and an ice bridge; polls the flags every 0.5 s and switches between the active and calm states.
 **Where**: `scripts/interiors/sea_current.gd`
 **Depends on**: T5
 **Reuses**: `scripts/interiors/lava_plane.gd` (animated plane), `scripts/interiors/floor_mist.gd`
@@ -169,7 +171,9 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `current_follows_flags` passes: with no flag, one flag and both flags `active` is true, true, false and the strip is visible, visible, hidden; clearing a flag turns it back on.
+- [ ] Case `current_follows_flags` passes: with no flag, one flag and both flags `active` is true, true, false; the water scrolls only when active; clearing a flag turns it back on.
+- [ ] Case `current_blocker_and_bridge` passes: when active a collider covers the whole river and the bridge is absent; when calm the colliders leave a 3 m gap and the bridge has a floor collider there.
+- [ ] Case `current_warns_once_in_a_while` passes: entering the warning area while active shows the "current is too strong" line, and entering again within the cooldown does not repeat it.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_scripts.sh`
 
 **Tests**: integration
@@ -177,18 +181,18 @@ T8 → T9 → T10
 
 ---
 
-### T7: Current and gated stair on the B3F
+### T7: River and ice bridge on the B3F
 
-**What**: Add `SeaCurrent` (flags `sf_current_1`, `sf_current_2`) to `SeafoamB3F` and set `requires_flag = "sf_current_1,sf_current_2"` and the locked line on the stair down.
+**What**: Add the `SeaCurrent` (flags `sf_current_1`, `sf_current_2`) across the 7 m river of `SeafoamB3F`, with the stair down on the east bank.
 **Where**: `scenes/interiors/seafoam/SeafoamB3F.tscn`
 **Depends on**: T6
-**Reuses**: `Door.requires_flag` / `locked_lines`
+**Reuses**: `sea_current.gd`
 **Requirement**: SEA-03
 
 **Done when**:
 
-- [ ] Case `b3f_stair_gated` passes: the stair down is closed with no flag and with one flag, open with both, and its locked line says the current is too strong.
-- [ ] Case `b3f_current_water_follows_flags` passes: the `SeaCurrent` of the B3F is active without the flags and not with both.
+- [ ] Case `b3f_river_blocked_then_bridge` passes: a flood fill by physics probes from `sf_b3f_up` does not reach `sf_b3f_down` with no flag or one flag, and reaches it with both flags.
+- [ ] Case `b3f_current_water_follows_flags` passes: the river water scrolls without the flags and not with both.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
@@ -196,9 +200,9 @@ T8 → T9 → T10
 
 ---
 
-### T8: Ultra Ball on the B4F and current water there
+### T8: Ultra Ball and current water on the B4F
 
-**What**: A hidden `item_pickup` (`ultra_ball`) on the B4F and a `SeaCurrent` on the B4F water.
+**What**: A hidden `item_pickup` (`ultra_ball`) in the north-west corner of the B4F shore and a `SeaCurrent` on the lake around the platform.
 **Where**: `scenes/interiors/seafoam/SeafoamB4F.tscn`
 **Depends on**: None (follows Phase 2)
 **Reuses**: `Item_NorthNook` of the Lake room, `item_pickup.gd` `hidden`
@@ -206,7 +210,7 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `b4f_hidden_ultra_ball` passes: an item with `item_id = ultra_ball`, `hidden = true` and a unique uid; case `lake_has_water_stone` passes: the Lake room keeps `sf_water_stone` with `item_id = water_stone`.
+- [ ] Case `b4f_hidden_ultra_ball` passes: an item with `item_id = ultra_ball`, `hidden = true` and a unique uid, outside the arena; case `lake_has_water_stone` passes: the Lake room keeps `sf_water_stone` with `item_id = water_stone`.
 - [ ] Case `b4f_current_water_follows_flags` passes.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
 
@@ -217,7 +221,7 @@ T8 → T9 → T10
 
 ### T9: Debug jump and walk harness
 
-**What**: Point the `seafoam_articuno` jump at `sf_b4f_up` with the two puzzle flags set, and update the walk harness and the jump-point test to the B4F.
+**What**: Point the `seafoam_articuno` jump at `sf_b4f_up` with the two puzzle flags and the gate flag set, and update the jump-point test and the walk harness to the B4F.
 **Where**: `scripts/game.gd`
 **Depends on**: T8
 **Reuses**: the `seafoam_articuno` entry
@@ -235,7 +239,7 @@ T8 → T9 → T10
 
 ### T10: Register scripts and update the docs
 
-**What**: List `sea_current.gd` and the `game.gd` change in `tools/corrected_scripts.txt`, add `check_seafoam` to `run_all.sh`, refresh the report and update the Articuno row of `docs/mapeamento_firered.md` (five floors, puzzle).
+**What**: List `sea_current.gd` and the `game.gd` change in `tools/corrected_scripts.txt`, add `check_seafoam` to `run_all.sh`, refresh the report and update the Articuno row of `docs/mapeamento_firered.md` (five floors, puzzle, big platform).
 **Where**: `tools/corrected_scripts.txt`
 **Depends on**: T9
 **Reuses**: the existing entries
@@ -256,68 +260,83 @@ T8 → T9 → T10
 **C1** - The Seafoam manifest lists the five floors as six rooms in order and keeps the old spawns (SEA-01, AC 1)
 Proof: run seafoam | SEA ok seafoam_manifest_floors
 
-**C2** - The three new floors load with their markers and doors, and have no trainers (SEA-01, AC 3; SEA-04, AC 1)
+**C2** - The three new floors load with their markers and doors, and have no trainers (SEA-01, AC 2; SEA-04, AC 1)
 Proof: run seafoam | SEA ok seafoam_new_floors_load
 
 **C3** - Every stair lands on its exact marker and has a way back (SEA-01, AC 2)
 Proof: run seafoam | SEA ok seafoam_stairs_connect
 
-**C4** - The Route 19 and Route 20 doors still lead to the old 1F spawns (SEA-01, AC 4)
+**C4** - The Route 19 and Route 20 doors still lead to the old 1F spawns, and the Lake keeps its old spawns so an old save still loads (SEA-01, AC 3; edge case)
 Proof: run seafoam | SEA ok seafoam_old_spawns_kept
 
-**C5** - Each of B1F to B4F has wild Pokemon from the Seafoam table (SEA-04, AC 1)
+**C5** - The B1F stair down is not reachable on foot from the stairs up and is reachable through the water (SEA-01, AC 4)
+Proof: run seafoam | SEA ok b1f_south_stair_needs_water
+
+**C6** - Each of B2F to B4F has wild Pokemon from the Seafoam table (SEA-04, AC 1)
 Proof: run seafoam | SEA ok seafoam_floors_have_wild_zones
 
-**C6** - Articuno is not placed while `silph_finale_won` is unset (SEA-02, AC 1)
+**C7** - Articuno is not placed while `silph_finale_won` is unset (SEA-02, AC 1)
 Proof: run legend | LEG ok articuno_hidden_without_flag
 
-**C7** - With the flag, Articuno Lv 65 stands on the B4F in an ice arena with 2 Dewgong (SEA-02, AC 2)
+**C8** - With the flag, Articuno Lv 65 stands on the B4F in an ice arena with 2 Dewgong (SEA-02, AC 2)
 Proof: run legend | LEG ok articuno_spawns_with_flag
 
-**C8** - The Lake room (B1F) has no Articuno (SEA-02, AC 3)
+**C9** - The Lake room (B1F) has no Articuno (SEA-02, AC 3)
 Proof: run seafoam | SEA ok articuno_not_in_lake
 
-**C9** - After `static_sf_articuno` is set, Articuno is not placed (SEA-02, AC 4)
+**C10** - After `static_sf_articuno` is set, Articuno is not placed (SEA-02, AC 4)
 Proof: run legend | LEG ok articuno_gone_after_static_flag
 
-**C10** - Fleeing from Articuno on the B4F leaves it at full HP and not marked as gone (SEA-02, AC 5)
+**C11** - Fleeing from Articuno on the B4F leaves it at full HP and not marked as gone (SEA-02, AC 5)
 Proof: walk - on the B4F start the Articuno fight, wound it, end it as fled: HP back to max and no `static_sf_articuno` flag
 
-**C11** - The B2F has two boulders and two holes in two puzzles with the flags `sf_current_1` and `sf_current_2` (SEA-03, AC 1)
-Proof: run seafoam | SEA ok b2f_two_puzzles_with_flags
-
-**C12** - Each boulder can be pushed in a straight line into its hole (SEA-03, AC 1)
-Proof: run seafoam | SEA ok b2f_boulders_reach_holes
-
-**C13** - A boulder pushed into a hole sets that hole's flag (SEA-03, AC 2)
-Proof: walk - on the B2F push the boulder of puzzle A into its hole with `push()`: `sf_current_1` is set and the boulder is gone
-
-**C14** - The B3F stair to the B4F is closed with no flag or one flag and open with both (SEA-03, AC 3, AC 4)
-Proof: run seafoam | SEA ok b3f_stair_gated
-
-**C15** - Trying the closed stair tells the player the current is too strong (SEA-03, AC 5)
-Proof: run seafoam | SEA ok b3f_stair_locked_line
-
-**C16** - The moving water shows while the flags are not both set and stops when they are, on the B3F and on the B4F (SEA-03, AC 3, AC 4)
-Proof: run seafoam | SEA ok current_follows_flags
-
-**C17** - The puzzle flags survive a save and load (SEA-03, AC 6)
-Proof: run seafoam | SEA ok puzzle_flags_survive_save
-
-**C18** - The Water Stone is in the B1F and the Ultra Ball is hidden on the B4F, each once (SEA-04, AC 2, AC 3)
-Proof: run seafoam | SEA ok b4f_hidden_ultra_ball
-
-**C19** - Leaving the B4F by the stair up does not change any puzzle flag (edge case)
-Proof: run seafoam | SEA ok stair_up_keeps_flags
-
-**C20** - The Lake keeps its old spawns so a save made in the old Lake still loads (edge case)
-Proof: run seafoam | SEA ok seafoam_old_spawns_kept
-
-**C22** - The Articuno arena is at least 22 x 20 m, lies on the platform, and the stair, the Ultra Ball and the wild zone are outside it (SEA-02, AC 2, AC 6)
+**C12** - The Articuno arena is at least 22 x 20 m, lies on the platform inside the walls, and the stair, the Ultra Ball and the wild zone are outside it (SEA-02, AC 2, AC 6)
 Proof: run seafoam | SEA ok b4f_arena_large_and_inside
 
-**C21** - A whole walk: with the two holes filled the player goes from the B2F to the B4F by the stairs and reaches the Articuno (Success Criteria)
-Proof: walk - with a Strength Pokemon in the party push both boulders, take the stairs B2F to B3F to B4F and see Articuno on its platform
+**C13** - The B2F is split by an ice wall whose only gap is closed at the start and the two puzzles have the right boulders, switch, holes and flags (SEA-03, AC 1)
+Proof: run seafoam | SEA ok b2f_puzzle_shape
+
+**C14** - From the B2F stair up the stair down is unreachable until the gate opens (SEA-03, AC 1, AC 2)
+Proof: run seafoam | SEA ok b2f_gate_blocks_until_switch
+
+**C15** - The three boulders can be pushed to the switch and to their holes (SEA-03, AC 1, AC 3)
+Proof: run seafoam | SEA ok b2f_boulders_solvable
+
+**C16** - Pushing boulder A onto the switch opens the gate, and the gate stays open after a save and load (SEA-03, AC 2)
+Proof: walk - on the B2F push boulder A onto the switch with `push()`: the gate opens; reload the room with the switch flag set: the gate is open
+
+**C17** - A boulder pushed into a hole sets that hole's flag and fills the hole (SEA-03, AC 3)
+Proof: walk - on the B2F push boulders B and C into their holes with `push()`: `sf_current_1` and `sf_current_2` are set and the boulders are gone
+
+**C18** - While the flags are not both set the current is active, the river is blocked and the water moves; with both it is calm (SEA-03, AC 4, AC 5)
+Proof: run seafoam | SEA ok current_follows_flags
+
+**C19** - With both flags an ice bridge opens a 3 m gap in the river blockers; without them the river is fully blocked (SEA-03, AC 4, AC 5)
+Proof: run seafoam | SEA ok current_blocker_and_bridge
+
+**C20** - From the B3F stair up the stair down is unreachable with no flag or one flag and reachable with both (SEA-03, AC 4, AC 5)
+Proof: run seafoam | SEA ok b3f_river_blocked_then_bridge
+
+**C21** - Entering the river edge while the current is on tells the player it is too strong, and not again at once (SEA-03, AC 6)
+Proof: run seafoam | SEA ok current_warns_once_in_a_while
+
+**C22** - The moving water of the B3F river and of the B4F lake follows the flags (SEA-03, AC 4)
+Proof: run seafoam | SEA ok b4f_current_water_follows_flags
+
+**C23** - The puzzle flags survive a save and load (SEA-03, AC 7)
+Proof: run seafoam | SEA ok puzzle_flags_survive_save
+
+**C24** - The Water Stone is in the B1F and the Ultra Ball is hidden on the B4F (SEA-04, AC 2, AC 3)
+Proof: run seafoam | SEA ok b4f_hidden_ultra_ball
+
+**C25** - Leaving the B4F by the stair up does not change any puzzle flag (edge case)
+Proof: run seafoam | SEA ok stair_up_keeps_flags
+
+**C26** - A whole walk: with a Strength Pokemon and a water ride the player goes B1F south stair, B2F puzzle, B3F bridge and reaches Articuno on its platform (Success Criteria)
+Proof: walk - with Lapras and a Strength Pokemon: ride to the B1F south stair, push boulders, cross the bridge and see Articuno on its platform
+
+**C27** - Without a water Pokemon the B1F south stair stays out of reach and the 1F doors still lead out (edge case)
+Proof: run seafoam | SEA ok b1f_south_stair_needs_water
 
 ---
 
