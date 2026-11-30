@@ -7,10 +7,10 @@ Levantamento feito em 2026-11-29 sobre o projeto (`data/world.json`, `data/inter
 | Pokémon | No FireRed | No Sky Guardians hoje |
 |---|---|---|
 | **Zapdos** | Power Plant, Nv 50, encontro fixo capturável | **Já feito.** Chefe no pátio norte da Power Plant (Route 10), Nv 65, com 2 Magneton de apoio, arena com raios; só aparece depois de `silph_finale_won`. Capturável. |
-| **Articuno** | Seafoam Islands (B4F), Nv 50, capturável | **Não obtido.** Existe só na batalha final do Silph Co., controlado pela Rocket, com `capture_blocked`; depois voa livre. Os interiores de Seafoam existem (Leste, Lago, Oeste), sem nenhum encontro fixo. |
-| **Moltres** | Mt. Ember (Sevii Islands), Nv 50, capturável | **Não obtido.** Mesmo caso do Articuno. Os Sevii Islands não existem no jogo. O interior do vulcão de Cinnabar existe (Entrada, Galeria, Nicho, Lava), sem encontro fixo. |
-| **Mewtwo** | Cerulean Cave (B1F), Nv 70, pós-jogo, só um por save | **Não obtido.** Aparece só na cena de fuga da S.S. Anne (`mewtwo_escape.gd`, flag `mewtwo_escaped`). Não há zona Cerulean Cave. |
-| **Mew** | Sem encontro normal no FireRed/LeafGreen; é Pokémon de evento | **Não obtido.** Aparece só na cena de abertura ("Mew night"), de nível 10, e some. |
+| **Articuno** | Seafoam Islands (B4F), Nv 50, capturável | **Já feito.** Chefe no centro do lago do Seafoam, Nv 65, com 2 Dewgong de apoio e arena de gelo. Aparece depois de `silph_finale_won`; capturável. A luta no Silph Co. continua como antes. |
+| **Moltres** | Mt. Ember (Sevii Islands), Nv 50, capturável | **Já feito.** Chefe na sala da lava do vulcão de Cinnabar (que faz o papel do Mt. Ember), Nv 65, com 2 Magmar de apoio e arena de fogo. Aparece depois de `silph_finale_won`; capturável. |
+| **Mewtwo** | Cerulean Cave (B1F), Nv 70, pós-jogo, só um por save | **Já feito.** Cerulean Cave nova (1F, 2F, B1F), aberta depois da Liga (`league_champion`): o guarda de Cerulean City libera a passagem. Mewtwo Nv 80 sozinho na B1F, arena psíquica; capturável. A fuga na S.S. Anne continua como antes. |
+| **Mew** | Sem encontro normal no FireRed/LeafGreen; é Pokémon de evento | **Já feito.** Missão depois da Liga: o Prof. Oak (Carvalho) conta da noite do Mew, três NPCs (Cerulean, Lavender, Pallet) dão pistas e, à noite, o Mew aparece na Pallet Woods, foge uma vez e depois pode ser lutado e capturado (Nv 30). Não volta se a Pokédex já o marca como capturado. |
 
 Pontos que já existem e ajudam:
 - Os cinco têm dados completos em `data/species.json` e aura própria (`scripts/world/legendary_aura.gd`, só Mew não tem aura).
@@ -22,7 +22,7 @@ Pontos que já existem e ajudam:
 | Conteúdo | No FireRed | No Sky Guardians |
 |---|---|---|
 | Sevii Islands (One a Seven Island) | Pós-jogo: Mt. Ember, Icefall Cave, Berry Forest, Rocket Warehouse, Lost Cave, Tanoby Ruins, Navel Rock, Birth Island | **Ausente.** Nenhum cenário nem menção, a não ser um texto de Leroy em `league.json`. |
-| Cerulean Cave | Dungeon pós-jogo com Mewtwo | **Ausente.** |
+| Cerulean Cave | Dungeon pós-jogo com Mewtwo | **Já feita** (versão simples: 3 andares, aberta só pela Liga, sem Sevii nem Rede de Celio). Falta o acabamento visual do Seafoam. |
 | Rede de Celio / Network Machine | Requisito para abrir a Cerulean Cave | **Ausente** (só aparece em `league_hall.gd`, não como missão). |
 | Pokédex Nacional | Liberada no pós-jogo | Não verificado. |
 | Pokémon Mansion (Cinnabar) | Dungeon com Grimer/Muk e a Secret Key | **Ausente**: o Cinnabar usa o Vulcão no lugar (não verificado se é substituição intencional). |
@@ -31,9 +31,9 @@ Pontos que já existem e ajudam:
 
 Já existem: as 8 insígnias e a Liga, Hall of Fame, Silph Co., Rocket Hideout, Pokémon Tower, Mt. Moon, Rock Tunnel, Diglett's Cave, Power Plant, Seafoam, Victory Road, Safari Zone, S.S. Anne, Day Care, Cycling Road, Game Corner, Battle Tower (desativado).
 
-## 3. Pokémon de Kanto que o jogo ainda não entrega (10 de 151)
+## 3. Pokémon de Kanto que o jogo ainda não entrega (6 de 151)
 
-Jigglypuff, Wigglytuff, Grimer, Muk, Hitmonlee, Hitmonchan, Articuno, Moltres, Mewtwo, Mew. Detalhe em `_mods/docs/pokemon_disponiveis.md`.
+Jigglypuff, Wigglytuff, Grimer, Muk, Hitmonlee e Hitmonchan (eram 10; Articuno, Moltres, Mewtwo e Mew passaram a ser obtíveis). Detalhe em `_mods/docs/pokemon_disponiveis.md`.
 
 ## Fontes
 

@@ -67,6 +67,7 @@ func _ready() -> void:
 	await _mew_hunt()
 	await _woods()
 	await _mew_edges()
+	_doc()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -641,3 +642,17 @@ func _mew_edges() -> void:
 	Game.state.box = box_before
 	Game.state.dex_caught.erase("Mew")
 	_ok(free_ok and full_ok, "mew_capture_goes_to_party_or_box", "free party ok=%s, full party ok=%s" % [free_ok, full_ok])
+
+
+# docs/mapeamento_firered.md lists the five legendaries and marks each shipped one as done ("feito").
+func _doc() -> void:
+	var text := FileAccess.get_file_as_string("res://docs/mapeamento_firered.md")
+	var bad := []
+	for name in ["Zapdos", "Articuno", "Moltres", "Mewtwo", "Mew"]:
+		var row := ""
+		for line in text.split(char(10)):
+			if line.begins_with("| **%s**" % name):
+				row = line
+		if row == "" or row.findn("feito") < 0 or row.findn("nao obtido") >= 0 or row.findn("não obtido") >= 0:
+			bad.append(name)
+	_ok(bad.is_empty(), "doc_lists_legendaries", "rows missing or not marked done: %s" % [bad])

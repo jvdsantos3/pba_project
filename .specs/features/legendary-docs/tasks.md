@@ -67,7 +67,7 @@ T1 → T2
 
 ---
 
-### T2: Update the FireRed mapping document
+### T2: Update the FireRed mapping document (done)
 
 **What**: Mark Articuno, Moltres, Mewtwo and Mew as "Já feito" in the table, with where and when each one appears.
 **Where**: `docs/mapeamento_firered.md`
@@ -77,8 +77,8 @@ T1 → T2
 
 **Done when**:
 
-- [ ] The document lists the five legendaries and shows each shipped one as "Já feito" (case `doc_lists_legendaries`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh`
+- [x] The document lists the five legendaries and shows each shipped one as "Já feito" (case `doc_lists_legendaries`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
 **Gate**: quick
