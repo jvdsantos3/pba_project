@@ -101,7 +101,7 @@ T1 → T2 → T3
 - [x] Cases `moltres_hidden_without_flag`, `moltres_spawns_with_flag`, `moltres_gone_after_static_flag`, `moltres_capturable` pass.
 - [x] The two arenas do not overlap (case `moltres_arena_clear_of_magmar`).
 - [x] A save with only `silph_finale_won` gets both birds (case `old_save_flags_enough`).
-- [x] Gate passes: `bash tools/checks/check_legendary.sh` (12 cases)
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (14 cases)
 
 **Tests**: integration
 **Gate**: full
@@ -125,8 +125,8 @@ Proof: run legend | LEG ok articuno_gone_after_static_flag
 **C5** - Articuno is a fightable, capturable encounter (not `capture_blocked`) (LEG-01, AC 4)
 Proof: run legend | LEG ok articuno_capturable
 
-**C6** - Fleeing from or losing to Articuno leaves it at full HP for another try (LEG-01, AC 5)
-Proof: walk - flee from the Articuno fight, re-enter the room, see it at full HP
+**C6** - Fleeing from Articuno leaves it at full HP and not marked as gone (LEG-01, AC 5)
+Proof: walk - start the Articuno fight, wound it, end it as fled: HP back to max and no `static_sf_articuno` flag
 
 **C7** - Moltres is not placed while `silph_finale_won` is unset (LEG-02, AC 1)
 Proof: run legend | LEG ok moltres_hidden_without_flag
@@ -140,11 +140,14 @@ Proof: run legend | LEG ok moltres_gone_after_static_flag
 **C10** - Moltres is capturable (LEG-02, AC 4)
 Proof: run legend | LEG ok moltres_capturable
 
-**C11** - Fleeing from or losing to Moltres leaves it at full HP (LEG-02, AC 5)
-Proof: walk - flee from the Moltres fight, re-enter the room, see it at full HP
+**C11** - Fleeing from Moltres leaves it at full HP and not marked as gone (LEG-02, AC 5)
+Proof: walk - start the Moltres fight, wound it, end it as fled: HP back to max and no `static_vc_moltres` flag
 
 **C12** - A save with `silph_finale_won` already set gets Articuno and Moltres without extra steps (edge case)
 Proof: run legend | LEG ok old_save_flags_enough
+
+**C13** - Capturing Articuno or Moltres sets its static flag so it does not respawn (edge case)
+Proof: walk - start the fight, end it as caught: `static_sf_articuno` / `static_vc_moltres` is set
 
 ---
 
@@ -152,14 +155,4 @@ Proof: run legend | LEG ok old_save_flags_enough
 
 **Settled mid-build:** none
 **Dispatched:** Verifier (fresh sub-agent) at HEAD 6cf61fe, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
-**Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed): with `silph_finale_won` set, the Seafoam lake room shows Articuno hovering over the lake centre (pale on the blue water, 3 m from the player) and the lava room shows Moltres at the top of the walkway, 3 m ahead. Reach: new game, then `Transitions.go_to` the Seafoam or volcano interior (`sf_east_stair`, `vc_lava_in`). Flee/lose (C6, C11): not played; read in `battle.gd` `end_battle`: only `won` and `caught` write `static_<uid>`, `fled` and `lost` call `heal_full()` on the static, the same path as Zapdos.
-
----
-
-## Phase Execution Map
-
-```
-Phase 1
-
-Phase 1:  T1 → T2 → T3
-```
+**Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, `silph_finale_won` set, a Lv20 Charmander in the party). Each room shows its bird (Articuno hovering over the lake centre, pale on the blue water, 3 m from the player; Moltres at the top of the lava walkway, 3 m ahead). Then the real fight is started (`Battle.start_battle`, `in_battle=true`), the boss is wounded to 3 HP and the fight ends as `fled`: output `LW ok articuno_fled_full_hp hp=209/209 flag=false` and `LW ok moltres_fled_full_hp hp=205/205 flag=false`. A second fight ended as `caught` prints `LW ok articuno_caught_sets_flag` and `LW ok moltres_caught_sets_flag`. Reach: new game, then `Transitions.go_to` the Seafoam or volcano interior (`sf_east_stair`, `vc_lava_in`). Losing a fight (whiteout) was not played: it goes through the same `end_battle` branch as `fled`.

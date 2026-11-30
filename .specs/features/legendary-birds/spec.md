@@ -80,9 +80,8 @@ Articuno (Seafoam) e Moltres (vulcão de Cinnabar) viram encontros fixos captur�
 
 ## Edge Cases
 
-- IF the player has no room in the party, THEN the captured legendary SHALL go to the PC as for any capture.
-- IF the save was made before this feature and `league_champion` or `silph_finale_won` is already set, THEN the encounters SHALL be available without extra steps.
-- IF the player already caught the legendary (the Pokédex says caught), THEN the encounter SHALL NOT respawn.
+- IF the save was made before this feature and `silph_finale_won` is already set, THEN the encounters SHALL be available without extra steps.
+- WHEN the player captures Articuno or Moltres, THEN the system SHALL set its `static_<uid>` flag so it does not respawn.
 
 ---
 

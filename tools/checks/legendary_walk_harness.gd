@@ -47,6 +47,8 @@ func _ready() -> void:
 	Game.flags["night_prologue_done"] = true
 	await _shot("0_start")
 	Game.flags["silph_finale_won"] = true
+	if Game.party.is_empty():
+		Game.receive_starter("Charmander", 20, null)
 	Game.flags["league_champion"] = true
 	var targets := [
 		["articuno", "res://scenes/interiors/seafoam_interiors.tscn", "sf_east_stair", Vector3(3.4, 0, 1.6)],
@@ -63,5 +65,26 @@ func _ready() -> void:
 			print("LW pet ", tg[0], " pos ", room_stat._pet.global_position, " player ", Game.get_player().global_position, " visible ", room_stat._pet.visible, " scale ", room_stat._pet.sprite.scale)
 		get_viewport().get_texture().get_image().save_png(out.path_join(tg[0] + ".png"))
 		print("LW shot ", tg[0])
+		await _fight_outcomes(tg[0], room_stat)
 	print("LW done")
 	get_tree().quit(0)
+
+
+# Starts the real fight with the static, wounds it, ends it as "fled": it must be back at full HP and not marked as
+# gone. Then a second fight ended as "caught" must set the static flag (so it never respawns).
+func _fight_outcomes(label: String, stat: Node) -> void:
+	var pet = stat._pet
+	var key: String = "static_" + String(stat.uid)
+	Battle.start_battle(pet)
+	await _wait(120)
+	print("LW ", label, " in_battle=", Battle.in_battle)
+	pet.mon.hp = 3
+	pet.sync_from_mon()
+	Battle.end_battle("fled")
+	await _wait(150)
+	print("LW ", "ok " if (pet.mon.hp == pet.mon.max_hp and not Game.flags.get(key, false)) else "FAIL ", label, "_fled_full_hp hp=", pet.mon.hp, "/", pet.mon.max_hp, " flag=", Game.flags.get(key, false))
+	Battle.start_battle(pet)
+	await _wait(120)
+	Battle.end_battle("caught")
+	await _wait(60)
+	print("LW ", "ok " if Game.flags.get(key, false) else "FAIL ", label, "_caught_sets_flag")
