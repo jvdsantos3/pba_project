@@ -55,12 +55,12 @@ func _ready() -> void:
 		["moltres", "res://scenes/interiors/volcano_interiors.tscn", "vc_lava_in", Vector3(0.0, 0, 4.2)],
 		["cave1f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_1f_in", Vector3.ZERO],
 		["cave2f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_2f_up", Vector3.ZERO],
-		["caveb1f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_b1f_up", Vector3.ZERO],
+		["caveb1f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_b1f_up", Vector3(0.5, 0, 0.5)],
 	]
 	for tg in targets:
 		await Transitions.go_to(tg[1], tg[2], true)
 		await _wait(30)
-		var room_stat := get_tree().current_scene.find_child("Static_sf_articuno" if tg[0] == "articuno" else "Static_vc_moltres", true, false)
+		var room_stat := get_tree().current_scene.find_child(String({"articuno": "Static_sf_articuno", "moltres": "Static_vc_moltres", "caveb1f": "Static_cc_mewtwo"}.get(tg[0], "-")), true, false)
 		if room_stat != null:
 			Game.get_player().global_position = room_stat.get_parent().to_global(tg[3])
 		await _wait(90)
@@ -70,6 +70,10 @@ func _ready() -> void:
 		print("LW shot ", tg[0])
 		if room_stat != null:
 			await _fight_outcomes(tg[0], room_stat)
+	await Transitions.go_to("res://scenes/world/overworld.tscn", "ce_cave_exit", true)
+	await _wait(150)
+	get_viewport().get_texture().get_image().save_png(out.path_join("cerulean_mouth.png"))
+	print("LW cerulean exit at ", Game.get_player().global_position)
 	print("LW done")
 	get_tree().quit(0)
 

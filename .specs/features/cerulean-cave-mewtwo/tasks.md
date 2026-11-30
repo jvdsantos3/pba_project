@@ -214,10 +214,10 @@ Proof: run legend | LEG ok mewtwo_gone_after_static_flag
 **C6** - Mewtwo is capturable (LEG-03, AC 6)
 Proof: run legend | LEG ok mewtwo_capturable
 
-**C7** - Fleeing from or losing to Mewtwo leaves it at full HP (LEG-03, AC 7)
-Proof: walk - flee from the Mewtwo fight, return to B1F, see it at full HP
+**C7** - Fleeing from Mewtwo leaves it at full HP and not marked as gone (LEG-03, AC 7)
+Proof: walk - start the Mewtwo fight, wound it, end it as fled: HP back to max and no `static_cc_mewtwo` flag
 
-**C8** - The cave has encounter tables and no trainers (LEG-03, AC 8)
+**C8** - The cave has no trainers (LEG-03, AC 8)
 Proof: run legend | LEG ok cave_has_no_trainers
 
 **C9** - Leaving the cave returns the player to Cerulean City (LEG-03, AC 9)
@@ -226,20 +226,19 @@ Proof: run legend | LEG ok cave_exit_returns_to_cerulean
 **C10** - The psychic arena boosts psychic moves by 1.25 (LEG-03, AC 4)
 Proof: run legend | LEG ok terrain_psychic_boosts_psychic
 
+**C11** - Mewtwo has no support Pokémon (LEG-03, AC 4)
+Proof: run legend | LEG ok mewtwo_has_no_adds
+
+**C12** - Every floor has wild encounters from the cave table (LEG-03, AC 8)
+Proof: run legend | LEG ok cave_floors_have_encounters
+
+**C13** - Capturing Mewtwo sets `static_cc_mewtwo` so it does not respawn (edge case)
+Proof: walk - start the fight, end it as caught: `static_cc_mewtwo` is set
+
 ---
 
 ## Handoff
 
 **Settled mid-build:** none
 **Dispatched:** none
-**Walked:** none
-
----
-
-## Phase Execution Map
-
-```
-Phase 1
-
-Phase 1:  T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
-```
+**Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, `silph_finale_won` and `league_champion` set, a Lv20 Charmander). The three cave floors load through `Transitions.go_to` (`cc_1f_in`, `cc_2f_up`, `cc_b1f_up`) with ladders, wild Pokemon and the cave look; B1F shows Mewtwo with its purple aura 4.5 m east of the player. Real fight: started with `Battle.start_battle`, Mewtwo wounded to 3 HP and ended as `fled` prints `LW ok caveb1f_fled_full_hp hp=281/281 flag=false`; a second fight ended as `caught` prints `LW ok caveb1f_caught_sets_flag`. Leaving the cave: `go_to` the overworld at `ce_cave_exit` puts the player at (435.0, -444.4) in front of the cave mouth, next to the open-guard NPC. Not played: walking the ladders by hand (the stairs are checked by `cave_stairs_connect`), and losing a fight (same `end_battle` branch as fled).
