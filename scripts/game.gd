@@ -943,7 +943,7 @@ const CHECKPOINTS: = {
 	"seafoam_articuno": {"label": "Seafoam Islands B4F (Articuno, puzzle solved)", "spawn": "sf_b4f_up", "trainer_level": 15, 
 		"scene": "res://scenes/interiors/seafoam_interiors.tscn", 
 		"party": [["Blastoise", 62], ["Golem", 61], ["Venusaur", 61], ["Lapras", 60], ["Alakazam", 60]], 
-		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "soul_badge", "cascade_badge", "thunder_badge", "silph_finale_won", "sf_current_1", "sf_current_2", "sf_b2f_switch_1"], 
+		"flags": ["has_parcel", "parcel_delivered", "has_pokedex", "boulder_badge", "soul_badge", "cascade_badge", "thunder_badge", "silph_finale_won", "sf_current_1", "sf_current_2", "sf_b2f_switch_1", "sf_b2f_switch_2", "sf_b2f_switch_3", "sf_b2f_hole_1"], 
 		"bag": {"ultra_ball": 20, "full_restore": 5, "max_revive": 2}}, 
 	"seafoam_boulder_hall": {"label": "Seafoam Islands B2F (Boulder Hall puzzle)", "spawn": "sf_b2f_up", "trainer_level": 15, 
 		"scene": "res://scenes/interiors/seafoam_interiors.tscn", 

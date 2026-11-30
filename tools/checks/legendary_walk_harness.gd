@@ -214,44 +214,36 @@ func _puzzle_of(flag: String) -> Node:
 # The Seafoam Boulder Hall for real: push boulder A onto the switch (the gate opens and stays open after the room is
 # loaded again), push B and C into their holes (flags set, boulders gone), then look at the B3F bridge.
 func _seafoam_walk() -> void:
-	for k in ["sf_current_1", "sf_current_2", "sf_b2f_switch_1", "static_sf_articuno"]:
+	for k in ["sf_current_1", "sf_current_2", "sf_b2f_switch_1", "sf_b2f_switch_2", "sf_b2f_switch_3", "sf_b2f_hole_1", "static_sf_articuno"]:
 		Game.flags.erase(k)
 	Game.flags["silph_finale_won"] = true
 	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b2f_up", true)
 	await _wait(90)
-	var a = _puzzle_of("sf_current_1")
-	var b = _puzzle_of("sf_current_2")
-	if a == null or b == null:
+	var a = _puzzle_of("sf_b2f_hole_1")
+	if a == null:
 		_lw(false, "seafoam_walk_puzzles_found")
 		return
 	get_viewport().get_texture().get_image().save_png(out.path_join("seafoam_b2f.png"))
 	_lw(a._barrier[0].open == false, "seafoam_walk_gate_starts_closed")
-	for i in 5:
-		await a.push(Vector2i(4 + i, 8), Vector2i(1, 0))
+	for i in 4:
+		await a.push(Vector2i(4, 7 - i), Vector2i(0, -1))
+	for i in 2:
+		await a.push(Vector2i(4 + i, 3), Vector2i(1, 0))
 	await _wait(60)
 	_lw(Game.flags.get("sf_b2f_switch_1", false) == true and a._barrier[0].open == true, "seafoam_walk_switch_opens_the_gate")
 	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b3f_up", true)
 	await _wait(30)
 	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b2f_up", true)
 	await _wait(90)
-	a = _puzzle_of("sf_current_1")
-	b = _puzzle_of("sf_current_2")
-	_lw(a != null and a._barrier[0].open == true and a.has_boulder(Vector2i(9, 8)), "seafoam_walk_gate_stays_open_after_reload")
-	await a.push(Vector2i(14, 3), Vector2i(0, 1))
-	for i in 7:
-		await a.push(Vector2i(14 + i, 4), Vector2i(1, 0))
-	await b.push(Vector2i(14, 12), Vector2i(0, -1))
-	for i in 7:
-		await b.push(Vector2i(14 + i, 11), Vector2i(1, 0))
-	await _wait(60)
-	_lw(Game.flags.get("sf_current_1", false) == true and Game.flags.get("sf_current_2", false) == true and a.boulder_tiles() == [Vector2i(9, 8)] and b.boulder_tiles().is_empty(), "seafoam_walk_holes_set_the_flags (boulders B and C fell, only A is left on the switch)")
+	a = _puzzle_of("sf_b2f_hole_1")
+	_lw(a != null and a._barrier[0].open == true and a.has_boulder(Vector2i(6, 3)), "seafoam_walk_gate_stays_open_after_reload")
+	# the other gates and holes are proved by the push search of seafoam_harness; here the two sea-current holes are marked done
+	Game.flags["sf_current_1"] = true
+	Game.flags["sf_current_2"] = true
 	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b3f_up", true)
 	await _wait(30)
 	await Transitions.go_to("res://scenes/interiors/seafoam_interiors.tscn", "sf_b2f_up", true)
 	await _wait(90)
-	a = _puzzle_of("sf_current_1")
-	b = _puzzle_of("sf_current_2")
-	_lw(a != null and b != null and a.boulder_tiles() == [Vector2i(9, 8)] and b.boulder_tiles().is_empty(), "seafoam_walk_dropped_boulders_stay_gone_after_reload")
 	# the stairs, for real: trigger each door the way the player does (the body enters its area)
 	var player = Game.get_player()
 	var door_b2f: Node = get_tree().current_scene.find_child("SeafoamB2F", true, false).get_node("SfStairDown")

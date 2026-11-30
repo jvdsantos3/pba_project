@@ -60,6 +60,7 @@ func _ready() -> void:
 	await _b2f_kit_walls()
 	await _b2f_manifest_and_stairs()
 	await _b2f_chambers()
+	await _b2f_whole_puzzle()
 	await _b2f_decor()
 	await _b2f_atmosphere()
 	print("SEA done failed=", failed)
@@ -807,9 +808,19 @@ var solved_dirs := []
 
 
 # Chambers: each one is solvable by a push search, and its gate keeps the next chamber shut until its switch flag is set.
-func _b2f_chambers() -> void:
-	await _load(B2F, {})
+# B2F for the reach cases: a wild Pokémon wandering onto a chokepoint would make them flaky, so the wild zone is left out.
+func _load_b2f(flags: Dictionary) -> void:
+	await _load(B2F, flags)
+	var wz = _scene_root.find_child("WildZone", true, false)
+	if wz != null:
+		wz.free()
+	for n in get_tree().get_nodes_in_group("wild_mon"):
+		n.free()
 	await _wait(20)
+
+
+func _b2f_chambers() -> void:
+	await _load_b2f({})
 	var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
 	var chambers := _chamber_nodes(_scene_root)
 	solved_pushes.clear()
@@ -834,8 +845,7 @@ func _b2f_chambers() -> void:
 			flags[info[j][0]] = true
 			flags[info[j][1]] = true
 			flags[info[j][2]] = true
-		await _load(B2F, flags)
-		await _wait(20)
+		await _load_b2f(flags)
 		var r: Node3D = _scene_root
 		var cs := _chamber_nodes(r)
 		var pz = cs[i]
@@ -846,8 +856,7 @@ func _b2f_chambers() -> void:
 		flags[info[i][0]] = true
 		flags[info[i][1]] = true
 		flags[info[i][2]] = true
-		await _load(B2F, flags)
-		await _wait(20)
+		await _load_b2f(flags)
 		r = _scene_root
 		cs = _chamber_nodes(r)
 		pz = cs[i]
@@ -856,6 +865,77 @@ func _b2f_chambers() -> void:
 		var open_reach := _reach(um.global_position, beyond, r.global_position, B2F_RECT, false, B2F_STEP)
 		_ok(not closed_reach and open_reach, "b2f_gate_%d_blocks_until_switch" % (i + 1), "beyond gate %d: reach while closed=%s (must be false), with its switch flag set=%s (must be true)" % [i + 1, closed_reach, open_reach])
 		await _drop()
+
+
+# The whole puzzle: three gates with their own switch flags, enough pushes, the stair down closed until all gates are open, and the
+# boulders back on their start tiles when the room is entered again (opened gates stay open).
+func _b2f_whole_puzzle() -> void:
+	await _load_b2f({})
+	var chambers := _chamber_nodes(_scene_root)
+	var flags_seen := {}
+	var gates_ok: bool = chambers.size() == 3
+	var info := []
+	for pz in chambers:
+		gates_ok = gates_ok and pz.barriers.size() == 1 and pz.switches.size() == 1
+		flags_seen[String(pz.switch_flags[0])] = true
+		var f := String(pz.switch_flags[0])
+		info.append([f, "%s_b%d_%d" % [f, int(pz.boulders[0].x), int(pz.boulders[0].y)], String(pz.hole_flag)])
+	_ok(gates_ok and flags_seen.size() == 3, "b2f_three_gates", "chambers=%d, distinct switch flags=%d" % [chambers.size(), flags_seen.size()])
+	var total := 0
+	var two_dirs := false
+	for k in solved_pushes.size():
+		total += int(solved_pushes[k])
+		two_dirs = two_dirs or int(solved_dirs[k]) >= 2
+	_ok(total >= 8 and two_dirs and solved_pushes.size() == 3, "b2f_push_count", "minimum pushes per chamber %s (total %d, needs 8), directions %s" % [solved_pushes, total, solved_dirs])
+	var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
+	var down_m: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
+	var closed := _reach(up_m.global_position, down_m.global_position, _scene_root.global_position, B2F_RECT, false, B2F_STEP)
+	await _drop()
+	var all_open := {}
+	for row in info:
+		for f in row:
+			all_open[f] = true
+	await _load_b2f(all_open)
+	up_m = _scene_root.find_child("sf_b2f_up", true, false)
+	down_m = _scene_root.find_child("sf_b2f_down", true, false)
+	var opened := _reach(up_m.global_position, down_m.global_position, _scene_root.global_position, B2F_RECT, false, B2F_STEP)
+	_ok(not closed and opened, "b2f_down_stair_closed_until_all", "stair down reachable with every gate closed=%s (must be false), with all three switch flags=%s (must be true)" % [closed, opened])
+	# one gate missing still closes the way
+	var two_open := all_open.duplicate()
+	for f in info[2]:
+		two_open.erase(f)
+	await _drop()
+	await _load_b2f(two_open)
+	up_m = _scene_root.find_child("sf_b2f_up", true, false)
+	down_m = _scene_root.find_child("sf_b2f_down", true, false)
+	var still_closed := not _reach(up_m.global_position, down_m.global_position, _scene_root.global_position, B2F_RECT, false, B2F_STEP)
+	_ok(still_closed, "b2f_last_gate_still_closes_the_way", "the stair down is reachable with the first two gates open and the third closed")
+	await _drop()
+	# re-entry: push a boulder into a dead end, leave, enter again: it is back; a stuck boulder never blocks the stair up
+	await _load_b2f({})
+	var pz1 = _chamber_nodes(_scene_root)[0]
+	var start1 := Vector2i(pz1.boulders[0])
+	var cur := start1
+	for i in 6:
+		await pz1.push(cur, Vector2i(0, -1))
+		cur += Vector2i(0, -1)
+	await _wait(10)
+	var moved: bool = pz1.has_boulder(cur) and not pz1.has_boulder(start1)
+	up_m = _scene_root.find_child("sf_b2f_up", true, false)
+	var door_up: Node3D = _scene_root.find_child("SfStairUp", true, false)
+	var stair_ok := _reach(up_m.global_position, door_up.global_position + Vector3(0.9, 0, 0), _scene_root.global_position, B2F_RECT, false, B2F_STEP)
+	await _drop()
+	await _load_b2f({})
+	pz1 = _chamber_nodes(_scene_root)[0]
+	var back: bool = pz1.has_boulder(start1) and not pz1.has_boulder(cur)
+	var open_stays := {}
+	for f in info[0]:
+		open_stays[f] = true
+	await _drop()
+	await _load_b2f(open_stays)
+	var gate_open: bool = _chamber_nodes(_scene_root)[0]._barrier[0].open
+	_ok(moved and stair_ok and back and gate_open, "b2f_reentry_resets_boulders", "boulder moved=%s, stair up reachable with it stuck=%s, back on its start tile after re-entry=%s, gate stays open with its flag=%s" % [moved, stair_ok, back, gate_open])
+	await _drop()
 
 
 # Scattered decoration: at least 12 instances, none on a puzzle cell, and the room works without the Decor node.

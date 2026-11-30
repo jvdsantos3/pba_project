@@ -142,7 +142,7 @@ T6 → T7 → T8
 
 ---
 
-### T5: Chamber 3 and the whole puzzle
+### T5: Chamber 3 and the whole puzzle (done)
 
 **What**: Chamber 3 with three boulders, a switch, the last gate toward the down stair and a hole with `sf_current_2`; whole-room cases.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -152,11 +152,11 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `b2f_chamber_3_solvable` passes and `b2f_three_gates` passes: exactly three gates, each tied to its own switch flag.
-- [ ] Case `b2f_push_count` passes: the minimum pushes over the chambers sum to at least 8.
-- [ ] Case `b2f_down_stair_closed_until_all` passes: the down stair is unreachable with any gate closed, reachable with all three open.
-- [ ] Case `b2f_reentry_resets_boulders` passes: boulders of chambers with no switch flag are back at their starts after leaving and entering again, and opened gates stay open; the up stair is reachable with a boulder stuck.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_chamber_3_solvable` passes and `b2f_three_gates` passes: exactly three gates, each tied to its own switch flag.
+- [x] Case `b2f_push_count` passes: the minimum pushes over the chambers sum to at least 8.
+- [x] Case `b2f_down_stair_closed_until_all` passes: the down stair is unreachable with any gate closed, reachable with all three open.
+- [x] Case `b2f_reentry_resets_boulders` passes: boulders of chambers with no switch flag are back at their starts after leaving and entering again, and opened gates stay open; the up stair is reachable with a boulder stuck.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick
