@@ -5,15 +5,17 @@ cd "$PROJECT_DIR" || exit 2
 analytics() {
   local bad=0
   # analytics URLs and the personal endpoint/key; identifiers such as MIXPANEL_ONLY are not endpoints
-  grep -rniE 'https?://[^" ]*(mixpanel|ts\.net)|jetson-xavier|dpk_' scripts data addons project.godot 2>/dev/null | head -5 | grep . && bad=1
+  grep -rniE 'mixpanel\.com|ts\.net|jetson-xavier|dpk_' scripts data addons project.godot 2>/dev/null | head -5 | grep . && bad=1
   [ "$(tr -d ' \t\r\n' < data/analytics.json)" = "{}" ] || { echo "  data/analytics.json is not {}"; bad=1; }
   grep -q 'if true:' scripts/analytics.gd || { echo "  analytics.gd is not locked off"; bad=1; }
   grep -q 'return # PBA_PRIVACY' addons/duckpanel/duckpanel.gd || { echo "  duckpanel not locked off"; bad=1; }
   [ $bad -eq 0 ] && echo "PASS analytics: no Mixpanel or personal endpoint; analytics and Duckpanel locked off" || { echo "FAIL analytics"; return 1; }
 }
 discord() {
+  local out; out="$("$GODOT" --headless --path "$(cygpath -w "$PROJECT_DIR")" res://tools/checks/network_harness.tscn 2>&1)"
   [ ! -e addons/discord-rpc-gd ] && grep -q 'set_process(false) # PBA_PRIVACY' scripts/discord_presence.gd && ! ls addons/*/*.gdextension 2>/dev/null | grep -qi discord \
-    && echo "PASS discord: addon removed and discord_presence.gd offline" || { echo "FAIL discord"; return 1; }
+    && echo "$out" | grep -q '^discord ok: DiscordPresence is not processing' \
+    && echo "PASS discord: addon removed, discord_presence.gd offline and idle at runtime" || { echo "FAIL discord"; echo "$out" | grep -i discord; return 1; }
 }
 network() {
   local bad=0

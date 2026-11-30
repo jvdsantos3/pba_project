@@ -15,6 +15,16 @@ listed() {
   [ -f "$R" ] || { echo "FAIL listed: report missing"; return 1; }
   [ -f "$PROJECT_DIR/tools/corrected_scripts.txt" ] || { echo "FAIL listed: tools/corrected_scripts.txt missing"; return 1; }
   while IFS= read -r line; do f="${line%% | *}"; [ -z "$f" ] && continue; grep -qF "$f" "$R" || { echo "FAIL listed: $f not in report"; missing=1; }; done < "$PROJECT_DIR/tools/corrected_scripts.txt"
+  # completeness: every .gd/addon change since the recovery commit that is not a privacy edit must be on the list
+  local base changed; base="$(git -C "$PROJECT_DIR" log --format=%H --grep='recover the Godot project' | tail -1)"
+  [ -n "$base" ] || { echo "FAIL listed: recovery commit not found"; return 1; }
+  while IFS= read -r path; do
+    case "$path" in tools/*|.specs/*) continue;; esac
+    [ -f "$PROJECT_DIR/$path" ] && grep -q 'PBA_PRIVACY' "$PROJECT_DIR/$path" && continue
+    case "$path" in scripts/analytics.gd|scripts/ui/options_screen.gd|scripts/net/net.gd|scripts/ui/cable_club/cable_club_panel.gd) continue;; esac
+    local hit=0 entry; while IFS= read -r line; do entry="${line%% | *}"; [[ "res://$path" == "$entry"* ]] && hit=1; done < "$PROJECT_DIR/tools/corrected_scripts.txt"
+    [ $hit -eq 1 ] || { echo "FAIL listed: $path changed since recovery but is not in corrected_scripts.txt"; missing=1; }
+  done < <(git -C "$PROJECT_DIR" diff --name-only "$base" -- '*.gd')
   [ $missing -eq 0 ] && echo "PASS listed: every corrected script ($(grep -c . "$PROJECT_DIR/tools/corrected_scripts.txt")) is in the report"; return $missing
 }
 case "${1:-all}" in

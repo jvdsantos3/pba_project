@@ -21,5 +21,9 @@ func _ready() -> void:
 	if await daily_up.submit("x", {}) != {}: print("daily upload fail"); fails += 1
 	if gift != {"ok": false, "error": "offline"}: print("gift fail ", gift); fails += 1
 	if league != {"_status": 0}: print("league fail ", league); fails += 1
+	if DiscordPresence.is_processing():
+		print("discord fail: DiscordPresence is processing"); fails += 1
+	else:
+		print("discord ok: DiscordPresence is not processing")
 	if fails == 0: print("offline ok: tower, daily upload, gift, league")
 	get_tree().quit(1 if fails > 0 else 0)
