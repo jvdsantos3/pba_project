@@ -1,86 +1,91 @@
 # AGENTS.md
 
-Guide for people and AI agents working on **Pokémon Sky Guardians**, the editable Godot project recovered from
-Pokémon Battle Advanced v0.6.2a. Language of the project: Portuguese (pt-BR) for conversation, commits and docs;
-code identifiers in English, as in the game. Read this before changing anything.
+Guia para pessoas e agentes de IA que trabalham no **Pokémon Sky Guardians**, o projeto Godot editável recuperado
+do Pokémon Battle Advanced v0.6.2a. Idioma do projeto: **português (pt-BR)** para conversa, commits e docs;
+identificadores de código em inglês, como no jogo. Leia tudo antes de mexer em qualquer coisa.
 
-## What this is
+## O que é
 
-A real-time 3D (HD-2D) Pokémon game made with **Godot 4.7** (recovered with GDRE Tools from the exported
-package; edited with Godot 4.7.2). It is a private, non-commercial fan project.
+Um jogo Pokémon 3D (HD-2D) em tempo real, feito com **Godot 4.7** (recuperado do pacote exportado com o GDRE
+Tools; editado com o Godot 4.7.2). É um projeto de fãs, privado e sem fins comerciais.
 
-- Project folder: `C:\dev\pba_project` (outside OneDrive on purpose; assets are large).
-- The original game and its mod repository live in `C:\Users\<user>\OneDrive\Documentos\sky-guardians` and are
-  **read-only** here: never edit the original `.pck`, never touch the player's real saves.
-- Git: local repository, no remote. Assets (`assets/`, `*.png`, `.godot/`, DLLs) are not versioned.
+- Pasta do projeto: `C:\dev\pba_project` (fora do OneDrive de propósito; os assets são grandes).
+- O jogo original e o repositório de mods ficam em `C:\Users\<usuário>\OneDrive\Documentos\sky-guardians` e são
+  **somente leitura** aqui: nunca edite o `.pck` original e nunca toque nos saves reais do jogador.
+- Git: repositório local, sem remoto. Os assets (`assets/`, `*.png`, `.godot/`, DLLs) não são versionados.
 
-## How to start the game (game preview in Godot)
+## Como iniciar o jogo (preview do jogo no Godot)
 
-Godot 4.7.2 is installed with winget. The `godot` command may **not** be on the PATH (winget only creates the
-alias with administrator rights), so use one of these:
+O Godot 4.7.2 está instalado pelo winget. O comando `godot` pode **não** estar no PATH (o winget só cria o
+atalho com permissão de administrador), então use uma destas formas:
 
-1. **From the editor (the usual way)**
-   - Open the editor: double-click `tools\open_editor.cmd`, or in a terminal:
+1. **Pelo editor (o jeito de sempre)**
+   - Abra o editor: dê dois cliques em `tools\open_editor.cmd`, ou num terminal:
      `& "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64.exe" --path C:\dev\pba_project -e`
-   - The first open imports the assets (a few minutes). Close other Godot windows on the same project first.
-   - Press **F5** to run the game (preview). **F6** runs only the open scene. **F8** stops.
-2. **Straight into the game, without the editor** (same exe, no `-e`):
-   `& "<path to Godot_v4.7.2-stable_win64.exe>" --path C:\dev\pba_project`
-3. **Headless / scripted** use the console exe (`Godot_v4.7.2-stable_win64_console.exe`) with `--headless`; the
-   checks in `tools/checks/` resolve it for you through `tools/checks/env.sh`.
+   - A primeira abertura importa os assets (alguns minutos). Feche antes qualquer outra janela do Godot no mesmo
+     projeto.
+   - Aperte **F5** para rodar o jogo (preview). **F6** roda só a cena aberta. **F8** para.
+2. **Direto no jogo, sem o editor** (mesmo executável, sem o `-e`):
+   `& "<caminho do Godot_v4.7.2-stable_win64.exe>" --path C:\dev\pba_project`
+3. **Sem janela / por script:** use o executável de console (`Godot_v4.7.2-stable_win64_console.exe`) com
+   `--headless`. As checagens em `tools/checks/` já o localizam por `tools/checks/env.sh`.
 
-What you see: engine splash (`splash.png`) → "Ares Games presents" → title screen (animated sunset) → save
-menu. Choose **NEW GAME** in a slot; the intro can be skipped with the back key; the player appears in Pallet Town.
+O que aparece: splash da engine (`splash.png`) → "Ares Games presents" → tela de título (pôr do sol animado) →
+menu de saves. Escolha **NOVO JOGO** num slot; dá para pular a introdução com a tecla de voltar; o jogador surge
+em Pallet Town.
 
-The run uses its **own save folder**, `%APPDATA%\Godot\app_userdata\PBA_dev` (set in `project.godot`), so the real
-game's saves are never read or written. To start clean, delete `%APPDATA%\PBA_dev\save.json`.
-The debug text at the top-left of the window only exists when running from the editor.
+O jogo usa a **própria pasta de saves**, `%APPDATA%\Godot\app_userdata\PBA_dev` (definida no `project.godot`),
+então os saves do jogo original nunca são lidos nem gravados. Para começar do zero, apague
+`%APPDATA%\PBA_dev\save.json`. O texto de depuração no canto superior esquerdo da janela só existe quando o jogo
+roda pelo editor.
 
-## Layout
+## Estrutura
 
-| Path | What |
+| Caminho | O que é |
 |---|---|
-| `scripts/` | GDScript (decompiled by GDRE; our changes are listed in `RECOVERY_REPORT.md`) |
-| `scenes/` | Scenes; zones in `scenes/world/zones/`, interiors in `scenes/interiors/` |
-| `data/` | JSON data: `species.json`, `moves.json`, `world.json`, maps in `data/maps/`, texts in `data/i18n/` |
-| `assets/` | Sprites, models, audio (not in git). `assets/pokemon/<species>/pmd/` are the PMD animation sheets; `assets/title/` the title art |
-| `art/` | Python scripts that generate our art (icon, splash, title background and logo). Run with `python art/<script>.py` |
-| `tools/` | `recover.sh`, `report.sh`, `apply_privacy.sh`, `open_editor.cmd` and `tools/checks/` |
-| `docs/maps.md` | How the maps work |
-| `.specs/` | Specs and tasks of the spec-driven features |
+| `scripts/` | GDScript (decompilado pelo GDRE; o que mudamos está listado no `RECOVERY_REPORT.md`) |
+| `scenes/` | Cenas; zonas em `scenes/world/zones/`, interiores em `scenes/interiors/` |
+| `data/` | Dados em JSON: `species.json`, `moves.json`, `world.json`, mapas em `data/maps/`, textos em `data/i18n/` |
+| `assets/` | Sprites, modelos, áudio (fora do git). `assets/pokemon/<espécie>/pmd/` são as folhas de animação PMD; `assets/title/` a arte do título |
+| `art/` | Scripts Python que geram a nossa arte (ícone, splash, fundo e logo do título). Rode com `python art/<script>.py` |
+| `tools/` | `recover.sh`, `report.sh`, `apply_privacy.sh`, `open_editor.cmd` e `tools/checks/` |
+| `docs/maps.md` | Como os mapas funcionam |
+| `.specs/` | Specs e tarefas das features feitas com o método spec-driven |
 
-## Languages
+## Idiomas
 
-`Settings.language` (Options → LANGUAGE) selects English or Português (BR). The English text written in the
-scripts is the translation key; translations live in `data/i18n/pt_BR.json`. Add lines there to translate more.
+`Settings.language` (Opções → IDIOMA) escolhe entre English e Português (BR). O texto em inglês escrito nos
+scripts é a chave da tradução; as traduções ficam em `data/i18n/pt_BR.json`. Acrescente linhas ali para traduzir
+mais telas. Texto sem entrada continua em inglês.
 
-## Checks (run before committing)
+## Checagens (rode antes de commitar)
 
-Git Bash, from the project folder. Close the editor first (it can lock the import).
+No Git Bash, a partir da pasta do projeto. Feche o editor antes (ele pode travar o import).
 
 ```
-bash tools/checks/run_all.sh          # every headless check
-bash tools/checks/check_walk.sh       # windowed: menu → new game → first map (needs a GPU)
+bash tools/checks/run_all.sh          # todas as checagens sem janela
+bash tools/checks/check_walk.sh       # com janela: menu → novo jogo → primeiro mapa (precisa de GPU)
 ```
 
-Individual checks: `check_import.sh`, `check_scripts.sh`, `check_boot.sh`, `check_title_sky.sh`,
+Checagens individuais: `check_import.sh`, `check_scripts.sh`, `check_boot.sh`, `check_title_sky.sh`,
 `check_options_fit.sh`, `check_privacy.sh`, `check_assets.sh`, `check_git.sh`.
 
-## Rules that must not be broken
+## Regras que não podem ser quebradas
 
-1. **Privacy: no analytics, no new network.** Analytics, Discord, Battle/Daily Tower, gifts and the online league
-   are switched off; the **only** allowed connection is the Cable Club trade. `check_privacy.sh` enforces it.
-2. **Never touch the real saves** (`%APPDATA%\Godot\app_userdata\Pokémon Battle Advanced\`). The project uses
+1. **Privacidade: sem analytics e sem rede nova.** Analytics, Discord, Battle/Daily Tower, presentes e a liga
+   online estão desligados; a **única** conexão permitida é a troca (trade) do Cable Club. O `check_privacy.sh`
+   garante isso.
+2. **Nunca toque nos saves reais** (`%APPDATA%\Godot\app_userdata\Pokémon Battle Advanced\`). O projeto usa
    `PBA_dev`.
-3. **Never commit secrets, personal data or third-party assets.** `data/analytics.json` is `{}` on purpose.
-4. **Never reintroduce Patreon, Discord or Daigan references** (the studio is "Ares Games").
-5. **Every script you change goes into `tools/corrected_scripts.txt`** (`path | reason`), then run
-   `bash tools/report.sh`; `check_scripts.sh` fails otherwise.
-6. **Do not weaken a check to make it pass.** Fix the code, or ask.
+3. **Nunca commite segredos, dados pessoais nem assets de terceiros.** O `data/analytics.json` é `{}` de propósito.
+4. **Nunca reintroduza referências a Patreon, Discord ou Daigan** (o estúdio é "Ares Games").
+5. **Todo script que você alterar entra em `tools/corrected_scripts.txt`** (`caminho | motivo`); depois rode
+   `bash tools/report.sh`. Sem isso o `check_scripts.sh` falha.
+6. **Não enfraqueça uma checagem para fazê-la passar.** Corrija o código, ou pergunte.
 
-## Working notes
+## Notas de trabalho
 
-- Python 3.12 (winget) is available for `art/` scripts and the skill's gates; Pillow is installed.
-- Tools installed for editing: Godot 4.7.2, GDRE Tools (`gdre_tools`), `gdtoolkit` (`gdlint`, `gdformat`),
-  Pixelorama, Beckett Lite (MCP plugin inside the editor, listens on 127.0.0.1 only).
-- Shell: use Git Bash for the scripts; PowerShell for starting Godot.
+- O Python 3.12 (winget) serve para os scripts de `art/` e para as verificações do skill; o Pillow está instalado.
+- Ferramentas instaladas para editar: Godot 4.7.2, GDRE Tools (`gdre_tools`), `gdtoolkit` (`gdlint`, `gdformat`),
+  Pixelorama e Beckett Lite (plugin MCP dentro do editor, escuta só em 127.0.0.1).
+- Shell: Git Bash para os scripts; PowerShell para abrir o Godot.
