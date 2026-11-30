@@ -37,7 +37,7 @@ func apply(new_kind: String, _origin: = Vector3(7, 0.1, 0)) -> void :
 	_generation += 1
 	kind = new_kind
 	if floor_material != null:
-		floor_material.set_shader_parameter("weather_kind", ["", "ice", "thunder", "fire"].find(kind))
+		floor_material.set_shader_parameter("weather_kind", maxi(["", "ice", "thunder", "fire"].find(kind), 0))
 	zones.clear()
 	weather.warnings.clear()
 	weather.casting = false
@@ -54,6 +54,8 @@ func apply(new_kind: String, _origin: = Vector3(7, 0.1, 0)) -> void :
 			Battle.ally_acc_mult = 0.8
 		"thunder":
 			Battle.field_type_mult = {"electric": 1.25}
+		"psychic":
+			Battle.field_type_mult = {"psychic": 1.25}
 		"fire":
 			Battle.field_type_mult = {"fire": 1.25, "water": 0.5}
 			for i in ZONE_COUNT:

@@ -52,6 +52,7 @@ func _ready() -> void:
 	await _articuno()
 	await _moltres()
 	await _old_save()
+	await _terrain()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -132,3 +133,17 @@ func _old_save() -> void:
 	var m_ok := m != null
 	await _drop()
 	_ok(a_ok and m_ok, "old_save_flags_enough", "with only silph_finale_won Articuno placed=%s, Moltres placed=%s" % [a_ok, m_ok])
+
+
+# Mewtwo's arena: the psychic terrain boosts psychic moves by 1.25 and clear() takes it off again.
+func _terrain() -> void:
+	var t: Node3D = preload("res://scripts/story/finale_terrain.gd").new()
+	add_child(t)
+	await _wait(3)
+	t.apply("psychic")
+	var on: Dictionary = Battle.field_type_mult.duplicate()
+	t.clear()
+	var off: Dictionary = Battle.field_type_mult.duplicate()
+	_ok(on.size() == 1 and is_equal_approx(float(on.get("psychic", 0.0)), 1.25) and off.is_empty(), "terrain_psychic_boosts_psychic", "multiplier while on=%s, after clear=%s" % [on, off])
+	t.queue_free()
+	await _wait(2)

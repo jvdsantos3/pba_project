@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/cerulean-cave-mewtwo/design.md`
-**Status**: Draft
-**Approved**:
+**Status**: Approved
+**Approved**: 2026-11-30 - user: "Pode commitar, fazer o push, e continuar"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
 
@@ -49,7 +49,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ## Task Breakdown
 
-### T1: Psychic arena terrain
+### T1: Psychic arena terrain (done)
 
 **What**: `finale_terrain.gd` accepts kind `psychic`: `Battle.field_type_mult = {"psychic": 1.25}`, shader index 0.
 **Where**: `scripts/story/finale_terrain.gd`
@@ -59,8 +59,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `terrain_psychic_boosts_psychic` passes: after `apply("psychic")` the multiplier is 1.25 for `psychic`, and `clear()` empties it.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh` (12 cases)
+- [x] Case `terrain_psychic_boosts_psychic` passes: after `apply("psychic")` the multiplier is 1.25 for `psychic`, and `clear()` empties it.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh` (12 cases)
 
 **Tests**: integration
 **Gate**: full
