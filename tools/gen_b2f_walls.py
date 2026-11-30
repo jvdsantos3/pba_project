@@ -7,6 +7,7 @@ are separated by inner walls with one gate each; every chamber is a strength_puz
 Run: python tools/gen_b2f_walls.py   (rewrites the whole scene)
 """
 import os
+import random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCENE = os.path.join(ROOT, "scenes", "interiors", "seafoam", "SeafoamB2F.tscn")
@@ -63,6 +64,50 @@ def ring_model(c, r):
     if west:
         return "wall_env_e" + hi
     return "wall_env_w" + hi
+
+
+SEED = 20261130
+# Kit pieces that can stand in for a straight wall piece of the same exposure (same footprint and side).
+ALTERNATIVES = {
+    "wall_env_n": ["wall_tier_n", "wall_env_n"], "wall_env_s": ["wall_tier_s", "wall_env_s"],
+    "wall_env_e": ["wall_tier_e", "wall_env_e"], "wall_env_w": ["wall_tier_w", "wall_env_w"],
+    "wall_env_n_hi": ["rock_fill", "wall_env_n_hi"], "wall_env_s_hi": ["rock_fill", "wall_env_s_hi"],
+    "wall_env_e_hi": ["rock_fill", "wall_env_e_hi"], "wall_env_w_hi": ["rock_fill", "wall_env_w_hi"],
+    "wall_env_ew_hi": ["wall_env_ew", "rock_fill", "wall_env_ew_hi"], "wall_env_ns_hi": ["wall_env_ns", "rock_fill", "wall_env_ns_hi"],
+}
+
+
+def vary(models, line_of):
+    """models: {cell: model}; line_of(cell) -> (line id, position along the line). Swaps pieces for kit alternatives by a fixed
+    seed, then breaks every run of more than three identical neighbours on a line."""
+    rng = random.Random(SEED)
+    out = dict(models)
+    for cell in sorted(out):
+        options = ALTERNATIVES.get(out[cell])
+        if options and rng.random() < 0.45:
+            out[cell] = rng.choice(options)
+    lines = {}
+    for cell in out:
+        line, pos = line_of(cell)
+        lines.setdefault(line, []).append((pos, cell))
+    for line, items in lines.items():
+        items.sort()
+        run = 0
+        prev = None
+        for pos, cell in items:
+            if out[cell] == prev:
+                run += 1
+            else:
+                run = 1
+            prev = out[cell]
+            if run > 3:
+                base = models[cell]
+                options = [m for m in ALTERNATIVES.get(base, []) if m != out[cell]]
+                if options:
+                    out[cell] = options[0]
+                    prev = out[cell]
+                    run = 1
+    return out
 
 
 def gates():
@@ -197,17 +242,23 @@ def build_scene():
     for i, ch in enumerate(CHAMBERS):
         s += build_puzzle(i, ch)
     s += '\n[node name="WallRing" type="Node3D" parent="."]\n'
+    ring = {}
     for c in range(-2, COLS + 2):
         for r in range(-2, ROWS + 2):
-            if 0 <= c < COLS and 0 <= r < ROWS:
-                continue
-            x, z = centre(c, r)
-            s += model_prop("Wall_%d_%d" % (c + 2, r + 2), x, 0, z, "hgss/seafoam/" + ring_model(c, r), 0.9, parent="WallRing")
+            if not (0 <= c < COLS and 0 <= r < ROWS):
+                ring[(c, r)] = ring_model(c, r)
+    # straight runs: top and bottom rows run along x, left and right columns along z
+    ring = vary(ring, lambda cell: (("h", cell[1]), cell[0]) if (cell[1] < 0 or cell[1] >= ROWS) else (("v", cell[0]), cell[1]))
+    for (c, r), model in sorted(ring.items()):
+        x, z = centre(c, r)
+        s += model_prop("Wall_%d_%d" % (c + 2, r + 2), x, 0, z, "hgss/seafoam/" + model, 0.9, parent="WallRing")
     s += '\n[node name="IceWall" type="Node3D" parent="."]\n'
     walls = solid_cells()
+    inner = {cell: exposure_model(cell, walls) for cell in walls}
+    inner = vary(inner, lambda cell: (("v", cell[0]), cell[1]))
     for cell in sorted(walls):
         x, z = centre(*cell)
-        s += model_prop("Cell_%d_%d" % cell, x, 0, z, "hgss/seafoam/" + exposure_model(cell, walls), 0.9, parent="IceWall")
+        s += model_prop("Cell_%d_%d" % cell, x, 0, z, "hgss/seafoam/" + inner[cell], 0.9, parent="IceWall")
     s += '\n[node name="Decor" type="Node3D" parent="."]\nscript = ExtResource("12")\n'
     return s
 

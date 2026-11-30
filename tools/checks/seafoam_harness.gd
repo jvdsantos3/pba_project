@@ -61,6 +61,7 @@ func _ready() -> void:
 	await _b2f_manifest_and_stairs()
 	await _b2f_chambers()
 	await _b2f_whole_puzzle()
+	await _b2f_wall_variety()
 	await _b2f_decor()
 	await _b2f_atmosphere()
 	print("SEA done failed=", failed)
@@ -208,6 +209,13 @@ func _lake() -> void:
 	await _load(LAKE, {"silph_finale_won": true})
 	await _wait(60)
 	var r: Node3D = _scene_root
+	var every := []
+	_walk(r, every)
+	for n in every:                                    # a wild Pokémon standing on a marker made this case flaky
+		var sc = n.get_script()
+		if is_instance_valid(n) and sc != null and String(sc.resource_path).ends_with("/spawn_zone.gd"):
+			n.free()
+	await _wait(5)
 	var down: Node3D = r.find_child("sf_b1f_down", true, false)
 	var down_door: Node3D = r.find_child("SfStairDown", true, false)
 	var east: Node3D = r.find_child("sf_east_stair", true, false)
@@ -621,7 +629,7 @@ const B2F_ROWS := 24
 
 
 func _is_kit_wall(model: String) -> bool:
-	return model.begins_with("hgss/seafoam/wall_env") or model == "hgss/seafoam/rock_fill"
+	return model.begins_with("hgss/seafoam/wall_env") or model.begins_with("hgss/seafoam/wall_tier") or model == "hgss/seafoam/rock_fill"
 
 
 # The wall ring: two cells thick, on every cell just outside the room rectangle, one kit piece per cell, none inside.
@@ -935,6 +943,46 @@ func _b2f_whole_puzzle() -> void:
 	await _load_b2f(open_stays)
 	var gate_open: bool = _chamber_nodes(_scene_root)[0]._barrier[0].open
 	_ok(moved and stair_ok and back and gate_open, "b2f_reentry_resets_boulders", "boulder moved=%s, stair up reachable with it stuck=%s, back on its start tile after re-entry=%s, gate stays open with its flag=%s" % [moved, stair_ok, back, gate_open])
+	await _drop()
+
+
+# Wall variety: at least four distinct kit models across the ring and the inner walls, and no straight run of more than three
+# identical neighbouring pieces (rows of the ring along x, columns of the ring and of the inner walls along z).
+func _b2f_wall_variety() -> void:
+	await _load(B2F, {})
+	var models := {}
+	var lines := {}                                    # line id -> {position along the line: model}
+	for group_name in ["WallRing", "IceWall"]:
+		var group = _scene_root.find_child(group_name, true, false)
+		if group == null:
+			continue
+		for n in group.get_children():
+			var model := String(n.get("model"))
+			models[model] = true
+			var c := int(floor((n.position.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
+			var r := int(floor((n.position.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
+			var horizontal: bool = group_name == "WallRing" and (r < 0 or r >= B2F_ROWS)
+			var line := "%s h%d" % [group_name, r] if horizontal else "%s v%d" % [group_name, c]
+			if not lines.has(line):
+				lines[line] = {}
+			lines[line][c if horizontal else r] = model
+	var worst := 0
+	var worst_line := ""
+	for line in lines:
+		var keys: Array = lines[line].keys()
+		keys.sort()
+		var run := 0
+		var prev := ""
+		var last := -100
+		for k in keys:
+			var m: String = lines[line][k]
+			run = run + 1 if (m == prev and k == last + 1) else 1
+			prev = m
+			last = k
+			if run > worst:
+				worst = run
+				worst_line = line
+	_ok(models.size() >= 4 and worst <= 3, "b2f_wall_variety", "%d distinct models (needs 4); longest run of identical pieces is %d on %s (max 3)" % [models.size(), worst, worst_line])
 	await _drop()
 
 

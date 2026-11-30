@@ -163,7 +163,7 @@ T6 → T7 → T8
 
 ---
 
-### T6: Varied walls
+### T6: Varied walls (done)
 
 **What**: The generator picks wall models by a fixed seed from several kit models and breaks runs of identical neighbours.
 **Where**: `tools/gen_b2f_walls.py`
@@ -173,9 +173,9 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `b2f_wall_variety` passes: at least four distinct models across the ring and inner walls, and no straight run of more than three identical neighbouring pieces.
-- [ ] The ring and puzzle cases still pass.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_wall_variety` passes: at least four distinct models across the ring and inner walls, and no straight run of more than three identical neighbouring pieces.
+- [x] The ring and puzzle cases still pass.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick
