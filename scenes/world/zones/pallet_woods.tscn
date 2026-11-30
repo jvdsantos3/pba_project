@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/world/mew_hunt.gd" id="mew_hunt"]
 [ext_resource type="Script" uid="uid://cqrhwq541w4b0" path="res://scripts/world/zone.gd" id="1"]
 [ext_resource type="Script" uid="uid://dsrisntadms64" path="res://scripts/world/world_builder.gd" id="2"]
 [ext_resource type="Script" uid="uid://cibt6yy1jdrfe" path="res://scripts/spawn_point.gd" id="3"]
@@ -123,3 +124,8 @@ event = "mew_night"
 requires_flags = PackedStringArray()
 blocks_flags = PackedStringArray("night_prologue_done")
 size = Vector3(5, 3, 5)
+
+[node name="MewHunt" type="Node3D" parent="."]
+script = ExtResource("mew_hunt")
+spots = PackedVector3Array(-52, 0, -1, -34, 0, -4, -60, 0, 12)
+level = 30

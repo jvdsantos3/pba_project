@@ -157,7 +157,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ---
 
-### T7: Place the Mew hunt in Pallet Woods
+### T7: Place the Mew hunt in Pallet Woods (done)
 
 **What**: A `MewHunt` node in the woods scene with its spots.
 **Where**: `scenes/world/zones/pallet_woods.tscn`
@@ -167,8 +167,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Case `woods_has_mew_hunt` passes.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_boot.sh`
+- [x] Case `woods_has_mew_hunt` passes.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_boot.sh`
 
 **Tests**: integration
 **Gate**: full

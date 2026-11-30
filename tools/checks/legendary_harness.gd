@@ -65,6 +65,7 @@ func _ready() -> void:
 	await _professor()
 	await _clues()
 	await _mew_hunt()
+	await _woods()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -513,3 +514,15 @@ func _settle(hunt: Node) -> void:
 	var t0 := Time.get_ticks_msec()
 	while hunt._moving and Time.get_ticks_msec() - t0 < 6000:
 		await _wait(5)
+
+
+# The Pallet Woods zone carries the hunt, with at least three spots, all inside the zone rectangle.
+func _woods() -> void:
+	var n := await _load("res://scenes/world/zones/pallet_woods.tscn", {}, "MewHunt")
+	var inside: bool = n != null and n.spots.size() >= 3
+	if inside:
+		for sp in n.spots:
+			var g: Vector3 = n.to_global(sp)
+			inside = inside and g.x > -82.0 and g.x < -22.0 and g.z > -19.5 and g.z < 20.5
+	_ok(n != null and String(n.get_script().resource_path).ends_with("/mew_hunt.gd") and inside, "woods_has_mew_hunt", "the woods scene has no MewHunt with three spots inside the zone")
+	await _drop()
