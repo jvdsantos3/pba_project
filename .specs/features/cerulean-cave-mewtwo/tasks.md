@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/cerulean-cave-mewtwo/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-11-30 - user: "Pode commitar, fazer o push, e continuar"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
@@ -246,5 +246,6 @@ Proof: run legend | LEG ok mewtwo_terrain_kind_is_supported
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** Verifier (fresh sub-agent) at HEAD 4c73ba5, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 7f07a53, returned: FAIL with 4 findings, all closed in 0c1ed93. Screens sub-agent: not needed (no criterion cites a capture).
+**Settled mid-build:** none. Deviations: `data/world.json` and `tools/corrected_scripts.txt` were also touched (the exit marker had to be listed; the repo check requires changed scripts to be registered).
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, `silph_finale_won` and `league_champion` set, a Lv20 Charmander). The three cave floors load through `Transitions.go_to` (`cc_1f_in`, `cc_2f_up`, `cc_b1f_up`) with ladders, wild Pokemon and the cave look; B1F shows Mewtwo with its purple aura 4.5 m east of the player. Real fight: started with `Battle.start_battle`, Mewtwo wounded to 3 HP and ended as `fled` prints `LW ok caveb1f_fled_full_hp hp=281/281 flag=false`; a second fight ended as `caught` prints `LW ok caveb1f_caught_sets_flag`. Leaving the cave: `go_to` the overworld at `ce_cave_exit` puts the player at (435.0, -444.4) in front of the cave mouth, next to the open-guard NPC. Not played: walking the ladders by hand (the stairs are checked by `cave_stairs_connect`), and losing a fight (same `end_battle` branch as fled).
