@@ -140,7 +140,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T6: Mewtwo in the B1F room
+### T6: Mewtwo in the B1F room (done)
 
 **What**: Add `Static_cc_mewtwo` (uid `cc_mewtwo`, Lv 80, `league_champion`, `terrain = psychic`, no adds, its moves) with a psychic arena.
 **Where**: `scenes/interiors/cerulean_cave/CeruleanCaveB1F.tscn`
@@ -150,8 +150,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Cases `mewtwo_hidden_without_champion`, `mewtwo_spawns_with_champion`, `mewtwo_has_no_adds`, `mewtwo_gone_after_static_flag`, `mewtwo_capturable` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh`
+- [x] Cases `mewtwo_hidden_without_champion`, `mewtwo_spawns_with_champion`, `mewtwo_has_no_adds`, `mewtwo_gone_after_static_flag`, `mewtwo_capturable` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
 **Gate**: quick

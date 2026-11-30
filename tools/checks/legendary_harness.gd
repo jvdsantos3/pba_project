@@ -57,6 +57,7 @@ func _ready() -> void:
 	_cave_manifest()
 	_cave_set_scene()
 	_cave_rooms()
+	await _mewtwo()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -258,3 +259,21 @@ func _cave_rooms() -> void:
 	_ok(loaded and linked and stairs == 4, "cave_stairs_connect", "loaded=%s stairs=%d unlinked=%s" % [loaded, stairs, bad])
 	_ok(loaded and no_trainers, "cave_has_no_trainers", "a floor holds a Trainer node or did not load")
 	_ok(floors_with_enc == 3, "cave_floors_have_encounters", "%d of 3 floors have a SpawnZone using the cave table" % floors_with_enc)
+
+
+const CAVE_B1F := "res://scenes/interiors/cerulean_cave/CeruleanCaveB1F.tscn"
+
+
+func _mewtwo() -> void:
+	var n := await _load(CAVE_B1F, {}, "Static_cc_mewtwo")
+	_ok(n == null, "mewtwo_hidden_without_champion", "Mewtwo was placed with league_champion unset")
+	await _drop()
+	n = await _load(CAVE_B1F, {"league_champion": true}, "Static_cc_mewtwo")
+	_ok(n != null and n.species == "Mewtwo" and n.level == 80 and n.terrain == "psychic", "mewtwo_spawns_with_champion", "node missing or not Mewtwo Lv80 in a psychic arena")
+	_ok(n != null and n.adds.is_empty(), "mewtwo_has_no_adds", "Mewtwo has support Pokémon")
+	_ok(n != null and n.uid == "cc_mewtwo" and n.battle and not n.hidden and n._pet != null and n._pet.mon != null and n._pet.static_uid == "cc_mewtwo" and not n._pet.get_meta("capture_blocked", false),
+		"mewtwo_capturable", "the placed creature is missing, has no mon, has the wrong static uid or is capture_blocked")
+	await _drop()
+	n = await _load(CAVE_B1F, {"league_champion": true, "static_cc_mewtwo": true}, "Static_cc_mewtwo")
+	_ok(n == null, "mewtwo_gone_after_static_flag", "Mewtwo was placed although static_cc_mewtwo is set")
+	await _drop()

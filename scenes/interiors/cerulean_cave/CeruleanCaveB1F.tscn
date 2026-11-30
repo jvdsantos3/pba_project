@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="7"]
 [ext_resource type="Script" path="res://scripts/spawn_point.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/spawn_zone.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/world/static_mon.gd" id="10"]
 
 [node name="CeruleanCaveB1F" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.0, 0, 0)
@@ -69,3 +70,25 @@ target_spawn = "cc_2f_down"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -2.9)
 script = ExtResource("8")
 facing = 3
+
+[node name="Static_cc_mewtwo" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+script = ExtResource("10")
+uid = "cc_mewtwo"
+species = "Mewtwo"
+level = 80
+arena_center = Vector3(4, 0, 0)
+arena_size = Vector2(12, 12)
+requires_flag = "league_champion"
+terrain = "psychic"
+moves = PackedStringArray("psychic", "recover", "swift", "shadow_ball")
+specimen = {
+"evs": {
+"hp": 6,
+"spa": 252,
+"spe": 252
+},
+"ivs_min": 25,
+"nature": "timid"
+}
+ai_tier = "high"
