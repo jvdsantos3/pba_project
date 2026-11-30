@@ -431,6 +431,7 @@ func _professor() -> void:
 const CLUES := [
 	["res://scenes/world/zones/cerulean_city.tscn", "NPC_MewClue1", "mew_clue_1", "clue1"],
 	["res://scenes/world/zones/lavender_town.tscn", "NPC_MewClue2", "mew_clue_2", "clue2"],
+	["res://scenes/world/zones/pallet_town.tscn", "NPC_MewClue3", "mew_clue_3", "clue3"],
 ]
 
 

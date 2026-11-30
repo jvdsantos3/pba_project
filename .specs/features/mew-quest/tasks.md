@@ -121,7 +121,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ---
 
-### T5: Clue NPC in Pallet Town
+### T5: Clue NPC in Pallet Town (done)
 
 **What**: Same pattern with `mew_clue_3`.
 **Where**: `scenes/world/zones/pallet_town.tscn`
@@ -131,8 +131,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Cases `clue3_hidden_without_quest`, `clue3_gives_clue` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh`
+- [x] Cases `clue3_hidden_without_quest`, `clue3_gives_clue` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
 **Gate**: quick
