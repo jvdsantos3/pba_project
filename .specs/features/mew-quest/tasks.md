@@ -85,7 +85,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ---
 
-### T3: Clue NPC in Cerulean City
+### T3: Clue NPC in Cerulean City (done)
 
 **What**: NPC with `requires_flag = mew_quest_started`, `story_event = mew_clue_1` and her clue lines.
 **Where**: `scenes/world/zones/cerulean_city.tscn`
@@ -95,8 +95,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Cases `clue1_hidden_without_quest`, `clue1_gives_clue` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh`
+- [x] Cases `clue1_hidden_without_quest`, `clue1_gives_clue` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
 **Gate**: quick

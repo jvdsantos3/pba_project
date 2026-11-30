@@ -634,6 +634,15 @@ sight = 5.0
 sprite_sheet = ExtResource("29")
 hidden_by_flag = "cerulean_tm_recovered"
 
+[node name="NPC_MewClue1" parent="NPCs" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 465, 0, -428)
+npc_name = "Old Angler"
+sprite_sheet = ExtResource("8")
+lines = PackedStringArray("I was fishing at the pier last winter. A pink glow slid over the water, then it went toward PALLET TOWN.", "Whatever it was, it did not make a sound.")
+start_facing = 1
+requires_flag = "mew_quest_started"
+story_event = "mew_clue_1"
+
 [node name="Signs" type="Node3D" parent="." unique_id=1683161519]
 
 [node name="CommunityBoard" type="Node3D" parent="Signs" unique_id=108758889]

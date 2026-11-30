@@ -63,6 +63,7 @@ func _ready() -> void:
 	_jump_points()
 	await _mew_events()
 	await _professor()
+	await _clues()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -424,3 +425,22 @@ func _professor() -> void:
 	r = _scene_root.find_child("NPC_OakMewReminder", true, false)
 	_ok(n == null and r != null and not r.is_queued_for_deletion(), "professor_reminds_after_start", "after the start the start NPC must go and the reminder must stand")
 	await _drop()
+
+
+# The three clue NPCs of the Mew quest: [zone scene, node name, event, flag]
+const CLUES := [
+	["res://scenes/world/zones/cerulean_city.tscn", "NPC_MewClue1", "mew_clue_1", "clue1"],
+]
+
+
+func _clues() -> void:
+	for c in CLUES:
+		var n := await _load(c[0], {}, c[1])
+		_ok(n == null, c[3] + "_hidden_without_quest", "%s is placed before the quest started" % c[1])
+		await _drop()
+		n = await _load(c[0], {"mew_quest_started": true}, c[1])
+		var wired: bool = n != null and n.story_event == c[2] and n.lines.size() >= 2
+		if wired:
+			get_node("/root/Story").trigger(n.story_event, n)
+		_ok(wired and Game.flags.get(c[2], false) == true, c[3] + "_gives_clue", "%s is missing, not wired to %s, or talking to it does not record the clue" % [c[1], c[2]])
+		await _drop()
