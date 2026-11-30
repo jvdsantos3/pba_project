@@ -1002,6 +1002,20 @@ func _b2f_wall_variety() -> void:
 	await _drop()
 
 
+func _model_min_y(path: String) -> float:
+	var m: Node = (load(path) as PackedScene).instantiate()
+	var low := 0.0
+	for mi in m.find_children("*", "MeshInstance3D", true, false):
+		var xf: Transform3D = mi.transform
+		var q = mi.get_parent()
+		while q != m and q is Node3D:
+			xf = q.transform * xf
+			q = q.get_parent()
+		low = minf(low, (xf * mi.get_aabb()).position.y)
+	m.free()
+	return low
+
+
 # Scattered decoration: at least 12 instances, none on a puzzle cell, and the room works without the Decor node.
 func _b2f_decor() -> void:
 	await _load(B2F, {})
@@ -1044,8 +1058,12 @@ func _b2f_decor() -> void:
 	# grounded: the lowest vertex of each instance (both source models have their base at y=0) sits on the floor
 	var floating := []
 	if n > 0:
+		var base_y := 0.0                              # lowest point of the source models above their own origin, measured from the .glb files
+		for path in ["res://assets/models/cave_kit/cave-crystals.glb", "res://assets/models/cave_kit/cave-rocks.glb"]:
+			base_y = minf(base_y, _model_min_y(path))
 		for tr in decor.scatter.transforms.list:
-			var low: float = (decor.scatter.global_transform * tr).origin.y - _scene_root.global_position.y
+			var xf: Transform3D = decor.scatter.global_transform * tr
+			var low: float = xf.origin.y + base_y * xf.basis.get_scale().y - _scene_root.global_position.y
 			if absf(low) > 0.05:
 				floating.append(snappedf(low, 0.01))
 	_ok(n > 0 and floating.is_empty(), "b2f_decor_grounded", "instances off the floor by (m): %s" % [floating.slice(0, 8)])
