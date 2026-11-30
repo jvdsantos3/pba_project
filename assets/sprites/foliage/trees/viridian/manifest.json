@@ -1,0 +1,224 @@
+{
+  "trees": [
+    {
+      "id": "vf_beech",
+      "name": "Faggio",
+      "height_m": 5.2,
+      "texture": "res://assets/sprites/foliage/trees/viridian/vf_beech.png",
+      "pixels": [
+        1087,
+        1446
+      ],
+      "opaque_rect": [
+        109,
+        95,
+        863,
+        1233
+      ],
+      "uv": [
+        0.10027598896044158,
+        0.0656984785615491,
+        0.8942042318307267,
+        0.9183955739972337
+      ],
+      "sha256": "96d9155f50bedb7ac4e5831ca55bbe6f6e811c9dfbb6a01196a036989c859752",
+      "normal_profile": {
+        "lobes": [
+          [
+            0.5,
+            0.32,
+            0.46,
+            0.3
+          ],
+          [
+            0.3,
+            0.53,
+            0.3,
+            0.28
+          ],
+          [
+            0.72,
+            0.5,
+            0.28,
+            0.28
+          ]
+        ],
+        "depths": [
+          0.2,
+          0.22,
+          0.2
+        ],
+        "crown_bottom": 0.82,
+        "trunk": [
+          0.5,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "vf_hornbeam",
+      "name": "Carpino",
+      "height_m": 4.8,
+      "texture": "res://assets/sprites/foliage/trees/viridian/vf_hornbeam.png",
+      "pixels": [
+        1312,
+        1199
+      ],
+      "opaque_rect": [
+        51,
+        97,
+        1204,
+        1030
+      ],
+      "uv": [
+        0.038871951219512195,
+        0.08090075062552127,
+        0.9565548780487805,
+        0.9399499582985822
+      ],
+      "sha256": "0f775f067e6ad54b5f22cf6ef334e469927e61200e99f1e6b883d5ccab0580a2",
+      "normal_profile": {
+        "lobes": [
+          [
+            0.5,
+            0.32,
+            0.46,
+            0.3
+          ],
+          [
+            0.3,
+            0.53,
+            0.3,
+            0.28
+          ],
+          [
+            0.72,
+            0.5,
+            0.28,
+            0.28
+          ]
+        ],
+        "depths": [
+          0.2,
+          0.22,
+          0.2
+        ],
+        "crown_bottom": 0.82,
+        "trunk": [
+          0.5,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "vf_birch",
+      "name": "Betulla",
+      "height_m": 5.4,
+      "texture": "res://assets/sprites/foliage/trees/viridian/vf_birch.png",
+      "pixels": [
+        1153,
+        1364
+      ],
+      "opaque_rect": [
+        141,
+        114,
+        872,
+        1096
+      ],
+      "uv": [
+        0.1222896790980052,
+        0.08357771260997067,
+        0.8785776235906332,
+        0.8870967741935484
+      ],
+      "sha256": "06fee65404fe377ccaad8173629caf2e4c387f420e1ed604b919162d5dc67496",
+      "normal_profile": {
+        "lobes": [
+          [
+            0.5,
+            0.32,
+            0.46,
+            0.3
+          ],
+          [
+            0.3,
+            0.53,
+            0.3,
+            0.28
+          ],
+          [
+            0.72,
+            0.5,
+            0.28,
+            0.28
+          ]
+        ],
+        "depths": [
+          0.2,
+          0.22,
+          0.2
+        ],
+        "crown_bottom": 0.82,
+        "trunk": [
+          0.5,
+          0.16
+        ]
+      }
+    },
+    {
+      "id": "vf_hollow",
+      "name": "Patriarca cavo",
+      "height_m": 5.6,
+      "texture": "res://assets/sprites/foliage/trees/viridian/vf_hollow.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "opaque_rect": [
+        113,
+        47,
+        1312,
+        934
+      ],
+      "uv": [
+        0.07356770833333333,
+        0.0458984375,
+        0.927734375,
+        0.9580078125
+      ],
+      "sha256": "9e476bf4172254075ea43a9690694497fb1faaf285da99490fce8c6c41eaeaf0",
+      "normal_profile": {
+        "lobes": [
+          [
+            0.5,
+            0.32,
+            0.46,
+            0.3
+          ],
+          [
+            0.3,
+            0.53,
+            0.3,
+            0.28
+          ],
+          [
+            0.72,
+            0.5,
+            0.28,
+            0.28
+          ]
+        ],
+        "depths": [
+          0.2,
+          0.22,
+          0.2
+        ],
+        "crown_bottom": 0.82,
+        "trunk": [
+          0.5,
+          0.16
+        ]
+      }
+    }
+  ]
+}

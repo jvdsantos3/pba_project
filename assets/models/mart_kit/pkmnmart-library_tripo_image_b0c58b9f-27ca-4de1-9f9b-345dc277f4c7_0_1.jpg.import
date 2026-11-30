@@ -1,0 +1,44 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dj2e046e3kffa"
+path.s3tc="res://.godot/imported/pkmnmart-library_tripo_image_b0c58b9f-27ca-4de1-9f9b-345dc277f4c7_0_1.jpg-6a95f204ef19b33c2d4508b4e4171521.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "65c2f020edd565fa85c4572b9a013d61"
+}
+
+[deps]
+
+source_file="res://assets/models/mart_kit/pkmnmart-library_tripo_image_b0c58b9f-27ca-4de1-9f9b-345dc277f4c7_0_1.jpg"
+dest_files=["res://.godot/imported/pkmnmart-library_tripo_image_b0c58b9f-27ca-4de1-9f9b-345dc277f4c7_0_1.jpg-6a95f204ef19b33c2d4508b4e4171521.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=1.0
+compress/uastc_level=2
+compress/rdo_quality_loss=0
+compress/hdr_compression=0
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

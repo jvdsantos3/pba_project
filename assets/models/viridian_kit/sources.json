@@ -1,0 +1,41 @@
+{
+  "source": "Tripo; user-supplied Viridian kit",
+  "operation": "Moved, not copied; original filenames recorded below.",
+  "models": [
+    {
+      "original": "viridian-house-1.glb",
+      "file": "house_1.glb",
+      "sha256": "d4bbb6a7644b3d0e7f038a4d2c357fb35a36576d159974167ade466fc404e426"
+    },
+    {
+      "original": "viridian-house-2.glb",
+      "file": "house_2.glb",
+      "sha256": "31c7790f15b5cdd2ea849be366e90df0c34b7746abddce00da6f7dc83e54de42"
+    },
+    {
+      "original": "viridian-house-3-large.glb",
+      "file": "house_3_large.glb",
+      "sha256": "1c3fb185b822c3f55febaa85016a3dc711afee1b6371098d6ddd9fa9ba4ad5af"
+    },
+    {
+      "original": "viridna-lamp-post.glb",
+      "file": "lamp.glb",
+      "sha256": "dd0a7da9e607333f12dad1e42358858f079ddc7f5df551e233298dd8a75cd54d"
+    },
+    {
+      "original": "viridian-bull-board.glb",
+      "file": "notice_board.glb",
+      "sha256": "40d35c8e92b2405ee995ea9593539ff2e3abc269490e4fe4074c902c100fa34a"
+    },
+    {
+      "original": "viridian-direction.glb",
+      "file": "direction_sign.glb",
+      "sha256": "949490bbc0f1d99d0149e3a74f387f7a0f52fafc743ba5d6412acfd09a5152d8"
+    },
+    {
+      "original": "viridian-stall-1.glb",
+      "file": "market_stall.glb",
+      "sha256": "50328daef316f318825efe9fea78599b863717e521ba3002f665984467641f0a"
+    }
+  ]
+}

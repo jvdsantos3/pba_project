@@ -1,0 +1,28 @@
+{
+  "house_height_m": 4.40097665786743,
+  "trees": [
+    {
+      "id": "01_oak_v2",
+      "name": "Quercia \u2014 prospettiva v2",
+      "height_m": 6.4,
+      "texture": "res://assets/sprites/foliage/trees/v2/01_oak.png",
+      "pixels": [
+        1278,
+        1230
+      ],
+      "opaque_rect": [
+        105,
+        84,
+        1067,
+        1052
+      ],
+      "uv": [
+        0.08215962441314555,
+        0.06829268292682927,
+        0.917057902973396,
+        0.9235772357723577
+      ],
+      "sha256": "ecbb45564dfe891c2b7a33742ac44506feee44829dac6f3934160c1d57ecdcfe"
+    }
+  ]
+}

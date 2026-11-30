@@ -1,0 +1,44 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bn0qh8p8jirt1"
+path.s3tc="res://.godot/imported/turnstile_arms_tripo_image_e856d489-365a-4c89-8e9a-ed43b65fe053_0_1.jpg-080f5322a9fac8ce33b4c64a83c58035.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "439b377a53f73f0f23f2b4894f286a90"
+}
+
+[deps]
+
+source_file="res://assets/models/indigo_kit/turnstile_arms_tripo_image_e856d489-365a-4c89-8e9a-ed43b65fe053_0_1.jpg"
+dest_files=["res://.godot/imported/turnstile_arms_tripo_image_e856d489-365a-4c89-8e9a-ed43b65fe053_0_1.jpg-080f5322a9fac8ce33b4c64a83c58035.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=1.0
+compress/uastc_level=2
+compress/rdo_quality_loss=0
+compress/hdr_compression=0
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

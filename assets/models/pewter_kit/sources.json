@@ -1,0 +1,27 @@
+[
+  {
+    "source": "new 3d assets/pewter_lamp.glb",
+    "target": "assets/models/pewter_kit/lamp.glb",
+    "sha256": "1bc9e25000fcedcce1a214372fdf8f3d1fae4d22209a0055c6b9e51c63f704ef"
+  },
+  {
+    "source": "new 3d assets/pewter_museum.glb",
+    "target": "assets/models/pewter_kit/museum.glb",
+    "sha256": "a2b6dba87429db128abc93fdc84b6c1717fc8a6b25cfd4f68d56738f92cd5347"
+  },
+  {
+    "source": "new 3d assets/pewter_statue.glb",
+    "target": "assets/models/pewter_kit/monument.glb",
+    "sha256": "eed23b2dafe040c52a39dbbdfedec322694fedfd3eae50725c7eb60c5aa45432"
+  },
+  {
+    "source": "new 3d assets/pewter_bench.glb",
+    "target": "assets/models/pewter_kit/bench.glb",
+    "sha256": "75f98ec62fac2f0800bd6e52eb7307745d28b052a2aa305c55a94d17b9736708"
+  },
+  {
+    "source": "new 3d assets/pewter-city-signpost.glb",
+    "target": "assets/models/pewter_kit/signpost.glb",
+    "sha256": "cfea05c4d419100cc3ea200c3b784a63e392c14f16991906cf1ec700220a2b79"
+  }
+]

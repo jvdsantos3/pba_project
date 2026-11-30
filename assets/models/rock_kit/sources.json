@@ -1,0 +1,32 @@
+[
+  {
+    "file": "rock-arch.glb",
+    "sha256": "f0f9b154c138148fc1d43ffbac9fcc33948bab60f3adeb9c53f442d39ab573f5",
+    "triangles": 3212,
+    "source": "user / rocks"
+  },
+  {
+    "file": "rock-flat-1.glb",
+    "sha256": "742653e8cfd7a2932b24d2f2081d0efd98bf9b90830ce8b0daace5d6a2381ceb",
+    "triangles": 1080,
+    "source": "user / rocks"
+  },
+  {
+    "file": "rock-flat-2.glb",
+    "sha256": "93179cd568e07fc81f73d87146d48e36d8f44ec7f1470d93cb1f1c294efd6903",
+    "triangles": 2078,
+    "source": "user / rocks"
+  },
+  {
+    "file": "rock-group-1.glb",
+    "sha256": "ffd3780933059d1bf1205dcb9a10895bbc0b92a777074785db0064eb4c00d3dc",
+    "triangles": 1096,
+    "source": "user / rocks"
+  },
+  {
+    "file": "rock-group-2.glb",
+    "sha256": "b3489478568fd7fc205f99073566f358d1a408733da2ff699cb58ad0431e08fd",
+    "triangles": 2043,
+    "source": "user / rocks"
+  }
+]

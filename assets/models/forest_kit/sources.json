@@ -1,0 +1,5 @@
+[
+  {"source": "new 3d assets/viridian-forest-signpost-1.glb", "target": "assets/models/forest_kit/tips_sign_1.glb", "sha256": "9f16385192281b5e2fa76c670e16ca20bfc9ad60286281c7c1250e818733bbe0"},
+  {"source": "new 3d assets/viridian-forest-signpost-2.glb", "target": "assets/models/forest_kit/tips_sign_2.glb", "sha256": "c98ba0e3d17197949c2f889557d925fbb93251e63c43d00ea8c5cab6fc1e9229"},
+  {"source": "new 3d assets/viridian-forest-signpost-3.glb", "target": "assets/models/forest_kit/tips_sign_3.glb", "sha256": "2d52caba1831df594f4aed0bbf3a48d2ef69250bdd201103fa96170289446b48"}
+]

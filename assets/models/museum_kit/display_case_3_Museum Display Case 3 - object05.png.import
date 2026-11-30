@@ -1,0 +1,43 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://d1oonaj1pj2p7"
+path="res://.godot/imported/display_case_3_Museum Display Case 3 - object05.png-10353d1dd698f205074d14ab944f5346.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "f81d6f271c0e9dfcd4b1e98501822a36"
+}
+
+[deps]
+
+source_file="res://assets/models/museum_kit/display_case_3_Museum Display Case 3 - object05.png"
+dest_files=["res://.godot/imported/display_case_3_Museum Display Case 3 - object05.png-10353d1dd698f205074d14ab944f5346.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=1.0
+compress/uastc_level=2
+compress/rdo_quality_loss=0
+compress/hdr_compression=0
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

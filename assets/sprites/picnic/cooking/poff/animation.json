@@ -1,0 +1,27 @@
+{
+  "sheet": "poff_sheet.png",
+  "columns": 4,
+  "rows": 2,
+  "frame_size": [
+    128,
+    128
+  ],
+  "durations_ms": [
+    50,
+    50,
+    70,
+    80,
+    80,
+    80,
+    80,
+    70
+  ],
+  "loop": false,
+  "duration_ms": 560,
+  "anchor_px": [
+    64,
+    64
+  ],
+  "plate_visible_from_frame": 2,
+  "last_frame_empty": true
+}

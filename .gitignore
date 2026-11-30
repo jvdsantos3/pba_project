@@ -1,23 +1,14 @@
-assets/
 .godot/
 tools/*.log
 .autoconverted/
 .assets/
 new 3d assets/
 gdre_export.log
-*.png
-*.jpg
-*.webp
-*.glb
-*.ogg
-*.wav
-*.mp3
 *.dll
 *.so
 *.dylib
 *.TMP
 .mcp.json
-!art/src/*.png
 
 # generated / third-party / personal
 __pycache__/
@@ -29,3 +20,4 @@ docs/img/
 *.exe
 PBA_dev/
 
+art/out/

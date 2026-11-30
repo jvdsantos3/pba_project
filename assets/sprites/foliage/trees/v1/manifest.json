@@ -1,0 +1,235 @@
+{
+  "house_height_m": 4.40097665786743,
+  "trees": [
+    {
+      "id": "01_oak",
+      "name": "Quercia",
+      "height_m": 6.8,
+      "texture": "res://assets/sprites/foliage/trees/v1/01_oak.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        79,
+        63,
+        1103,
+        1097
+      ],
+      "uv": [
+        0.06299840510366826,
+        0.050239234449760764,
+        0.9425837320574163,
+        0.9250398724082934
+      ],
+      "sha256": "b76403650a646427ba25318465e76f32d329a90fe4541f38eb2237f78b9e5969"
+    },
+    {
+      "id": "02_linden",
+      "name": "Tiglio",
+      "height_m": 7.4,
+      "texture": "res://assets/sprites/foliage/trees/v1/02_linden.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        195,
+        45,
+        868,
+        1160
+      ],
+      "uv": [
+        0.15550239234449761,
+        0.03588516746411483,
+        0.8476874003189793,
+        0.9609250398724083
+      ],
+      "sha256": "2a2f6a0a7960a3208be8a9daa236723144288d5ff07973f4ea0a5840ef1b776e"
+    },
+    {
+      "id": "03_elm",
+      "name": "Olmo",
+      "height_m": 7,
+      "texture": "res://assets/sprites/foliage/trees/v1/03_elm.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        38,
+        37,
+        1171,
+        1170
+      ],
+      "uv": [
+        0.030303030303030304,
+        0.029505582137161084,
+        0.9641148325358851,
+        0.9625199362041468
+      ],
+      "sha256": "88186af338c8ee843708dbec5384e4a244d3e1c1c35b09795ef9a1219a4b117e"
+    },
+    {
+      "id": "04_maple",
+      "name": "Acero verde",
+      "height_m": 6.4,
+      "texture": "res://assets/sprites/foliage/trees/v1/04_maple.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        119,
+        21,
+        1026,
+        1183
+      ],
+      "uv": [
+        0.094896331738437,
+        0.01674641148325359,
+        0.9130781499202552,
+        0.960127591706539
+      ],
+      "sha256": "e3b9ffe06853727a9825b3c16923ef50c63229880e12f4623ec73d0d3ee4de9e"
+    },
+    {
+      "id": "05_birch",
+      "name": "Betulla",
+      "height_m": 8,
+      "texture": "res://assets/sprites/foliage/trees/v1/05_birch.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        145,
+        22,
+        975,
+        1180
+      ],
+      "uv": [
+        0.11562998405103668,
+        0.017543859649122806,
+        0.8931419457735247,
+        0.9585326953748007
+      ],
+      "sha256": "66540abb9c124e7f9d8f11486d89b1ded6d1f5b38db010d9633aeab5c91c0d86"
+    },
+    {
+      "id": "06_chestnut",
+      "name": "Castagno",
+      "height_m": 6.8,
+      "texture": "res://assets/sprites/foliage/trees/v1/06_chestnut.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        20,
+        99,
+        1214,
+        1017
+      ],
+      "uv": [
+        0.01594896331738437,
+        0.07894736842105263,
+        0.9840510366826156,
+        0.8899521531100478
+      ],
+      "sha256": "69fbf08dde5fd8c847785f70642f4dd8f8c9d059ef489b13b2e56fd71ce3b791"
+    },
+    {
+      "id": "07_poplar",
+      "name": "Pioppo",
+      "height_m": 8.8,
+      "texture": "res://assets/sprites/foliage/trees/v1/07_poplar.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        336,
+        22,
+        556,
+        1202
+      ],
+      "uv": [
+        0.2679425837320574,
+        0.017543859649122806,
+        0.7113237639553429,
+        0.9760765550239234
+      ],
+      "sha256": "897f1ec8081d5333163b3e28ca19d663f8fc83126d06ebb11011bcfcebc8ae26"
+    },
+    {
+      "id": "08_willow",
+      "name": "Salice",
+      "height_m": 7.2,
+      "texture": "res://assets/sprites/foliage/trees/v1/08_willow.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        69,
+        34,
+        1113,
+        1154
+      ],
+      "uv": [
+        0.05502392344497608,
+        0.02711323763955343,
+        0.9425837320574163,
+        0.9473684210526315
+      ],
+      "sha256": "49bc4c6ccd0a1a5865a9632f8ff1509fc7a3862b75c320492c43577a1fc35b0d"
+    },
+    {
+      "id": "09_apple",
+      "name": "Melo",
+      "height_m": 6,
+      "texture": "res://assets/sprites/foliage/trees/v1/09_apple.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        133,
+        16,
+        985,
+        1183
+      ],
+      "uv": [
+        0.10606060606060606,
+        0.012759170653907496,
+        0.8915470494417863,
+        0.956140350877193
+      ],
+      "sha256": "df79967d728ffdfff9630876a71e522a1a6111fbabdd6c491bd7053bbce5a32c"
+    },
+    {
+      "id": "10_white_blossom",
+      "name": "Albero a fiori bianchi",
+      "height_m": 6.2,
+      "texture": "res://assets/sprites/foliage/trees/v1/10_white_blossom.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "opaque_rect": [
+        86,
+        47,
+        1070,
+        1142
+      ],
+      "uv": [
+        0.0685805422647528,
+        0.037480063795853266,
+        0.9218500797448166,
+        0.9481658692185008
+      ],
+      "sha256": "7364a37510e37500a269e4e44154ed7ae85378b6c7badb71c589a1fd57b26915"
+    }
+  ]
+}
