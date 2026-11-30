@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/legendary-birds/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-11-30 - user: "Pode continuar"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
@@ -153,6 +153,6 @@ Proof: walk - start the fight, end it as caught: `static_sf_articuno` / `static_
 
 ## Handoff
 
-**Settled mid-build:** none
-**Dispatched:** Verifier (fresh sub-agent) at HEAD 6cf61fe, not yet returned. Screens sub-agent: not needed (no criterion cites a capture).
+**Dispatched:** Verifier (fresh sub-agent) at HEAD 6873004, returned: FAIL with 6 findings, all closed in 564e1a1. Screens sub-agent: not needed (no criterion cites a capture).
+**Settled mid-build:** the birds spec edge cases were restated after finding 3-5 (`silph_finale_won` only; capture sets the static flag; party-full removed as shared engine behaviour). The user had approved the spec as a whole.
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, `silph_finale_won` set, a Lv20 Charmander in the party). Each room shows its bird (Articuno hovering over the lake centre, pale on the blue water, 3 m from the player; Moltres at the top of the lava walkway, 3 m ahead). Then the real fight is started (`Battle.start_battle`, `in_battle=true`), the boss is wounded to 3 HP and the fight ends as `fled`: output `LW ok articuno_fled_full_hp hp=209/209 flag=false` and `LW ok moltres_fled_full_hp hp=205/205 flag=false`. A second fight ended as `caught` prints `LW ok articuno_caught_sets_flag` and `LW ok moltres_caught_sets_flag`. Reach: new game, then `Transitions.go_to` the Seafoam or volcano interior (`sf_east_stair`, `vc_lava_in`). Losing a fight (whiteout) was not played: it goes through the same `end_battle` branch as `fled`.
