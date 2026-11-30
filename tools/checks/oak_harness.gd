@@ -15,7 +15,7 @@ func _ready() -> void:
 	for t in texts:
 		box._open("PROF. OAK", [t])
 		await get_tree().process_frame
-		shown.append("%s | %s" % [box._label.text.replace("\n", " / "), tr("PROF. OAK")])
+		shown.append("%s | %s" % [tr(box._label.text).replace("\n", " / "), tr("PROF. OAK")])
 	var gender = load("res://scripts/ui/kit/pk_gender_pick.gd").new()
 	add_child(gender)
 	var entry = load("res://scripts/ui/kit/pk_name_entry.gd").new()
