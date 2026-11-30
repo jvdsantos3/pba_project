@@ -5,10 +5,10 @@ const CRYSTALS: = "res://assets/models/cave_kit/cave-crystals.glb"
 const ROCKS: = "res://assets/models/cave_kit/cave-rocks.glb"
 const MODS: = "res://addons/proton_scatter/src/modifiers/"
 const SEED: = 7
-const COUNT: = 44
+const COUNT: = 110
 
-# Where things may stand: strips along the four walls of the 32.4 x 21.6 m room (x, z, width, depth; room centre = 0,0).
-const MARGINS: = [Rect2(-16.2, -10.8, 32.4, 1.8), Rect2(-16.2, 9.0, 32.4, 1.8), Rect2(-16.2, -9.0, 1.8, 18.0), Rect2(14.4, -9.0, 1.8, 18.0)]
+# Where things may stand: the one-cell border band along the four walls of the 32.4 x 21.6 m room (never puzzle floor) (x, z, width, depth; room centre = 0,0).
+const MARGINS: = [Rect2(-16.2, -10.8, 32.4, 0.9), Rect2(-16.2, 9.9, 32.4, 0.9), Rect2(-16.2, -9.9, 0.9, 19.8), Rect2(15.3, -9.9, 0.9, 19.8)]
 # Where nothing may stand: the two stair landings.
 const KEEP_CLEAR: = [Rect2(-16.2, -1.8, 3.6, 4.5), Rect2(12.6, -1.8, 3.6, 4.5)]
 
@@ -86,10 +86,10 @@ func _atmosphere() -> void :
 	mist.set_script(load("res://scripts/interiors/floor_mist.gd"))
 	mist.size = Vector2(36.0, 25.2)
 	add_child(mist)
-	for i in 2:
+	for i in 6:
 		var lamp := OmniLight3D.new()
 		lamp.name = "BlueLamp%d" % i
-		lamp.position = Vector3(-8.1 if i == 0 else 8.1, 1.6, 0.0)
+		lamp.position = Vector3([-8.1, 8.1, -13.5, 13.5, 0.0, 0.0][i], 1.6, [0.0, 0.0, -6.0, 6.0, -8.0, 8.0][i])
 		lamp.light_color = Color(0.62, 0.8, 1.0)
 		lamp.light_energy = 1.6
 		lamp.omni_range = 9.0

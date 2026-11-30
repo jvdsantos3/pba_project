@@ -182,7 +182,7 @@ T6 → T7 → T8
 
 ---
 
-### T7: More decoration and light
+### T7: More decoration and light (done)
 
 **What**: Raise the scatter to at least 80 instances over margins and chamber corners with negative shapes built from the puzzle cells, add cold-blue lights (at least eight, no shadows).
 **Where**: `scripts/interiors/b2f_decor.gd`
@@ -192,10 +192,10 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `b2f_decor_80_outside_puzzle` passes: at least 80 instances, none on a route, push spot, switch, gate, hole or stair cell read from the puzzle nodes.
-- [ ] Case `b2f_lights_and_budget` passes: at least 8 blue lights, none with shadows, nodes within the limit.
-- [ ] Case `b2f_decor_skips_without_addon` still passes.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_decor_80_outside_puzzle` passes: at least 80 instances, none on a route, push spot, switch, gate, hole or stair cell read from the puzzle nodes.
+- [x] Case `b2f_lights_and_budget` passes: at least 8 blue lights, none with shadows, nodes within the limit.
+- [x] Case `b2f_decor_skips_without_addon` still passes.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

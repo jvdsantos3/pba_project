@@ -996,22 +996,26 @@ func _b2f_decor() -> void:
 		await get_tree().process_frame
 	var n: int = decor.transform_count() if decor != null else 0
 	_ok(n >= 12, "b2f_scatter_count", "only %d instances scattered" % n)
+	# no instance on a puzzle cell: the cell must not be walkable puzzle floor of any chamber, nor hold a boulder start, switch, gate or hole,
+	# and the stair landings stay clear (the cells are read from the chamber nodes themselves)
 	var bad := []
 	if n > 0:
+		var chambers := _chamber_nodes(_scene_root)
 		var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
 		var down_m: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
 		for t in decor.scatter.transforms.list:
-			var p: Vector3 = decor.scatter.global_transform * t.origin - _scene_root.global_position
-			var c := int(floor((p.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
-			var r := int(floor((p.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
-			var on_route: bool = r >= 11 and r <= 13 and (c <= 3 or c >= 32)     # push route of boulder A, gate corridor, stairs
-			var near_hole: bool = false
-			var near_stair: bool = false
+			var p: Vector3 = decor.scatter.global_transform * t.origin
+			var cell: Vector2i = chambers[0].tile_of(p)
+			var special := false
+			for pz in chambers:
+				special = special or pz.level(cell) != "#" or Vector2i(pz.switches[0]) == cell or Vector2i(pz.barriers[0]) == cell or Vector2i(pz.hole) == cell
+				for bt in pz.boulders:
+					special = special or Vector2i(bt) == cell
 			for m in [up_m, down_m]:
-				if m != null and Vector2(p.x, p.z).distance_to(Vector2(m.global_position.x - _scene_root.global_position.x, m.global_position.z - _scene_root.global_position.z)) < 2.0:
-					near_stair = true
-			if on_route or near_hole or near_stair:
-				bad.append(Vector2i(c, r))
+				if m != null and Vector2(p.x, p.z).distance_to(Vector2(m.global_position.x, m.global_position.z)) < 2.0:
+					special = true
+			if special:
+				bad.append(cell)
 	# grounded: the lowest vertex of each instance (both source models have their base at y=0) sits on the floor
 	var floating := []
 	if n > 0:
@@ -1020,7 +1024,7 @@ func _b2f_decor() -> void:
 			if absf(low) > 0.05:
 				floating.append(snappedf(low, 0.01))
 	_ok(n > 0 and floating.is_empty(), "b2f_decor_grounded", "instances off the floor by (m): %s" % [floating.slice(0, 8)])
-	_ok(bad.is_empty(), "b2f_scatter_outside_puzzle_cells", "instances on puzzle cells: %s" % [bad.slice(0, 6)])
+	_ok(n >= 80 and bad.is_empty(), "b2f_decor_80_outside_puzzle", "%d instances (needs 80); on puzzle cells: %s" % [n, bad.slice(0, 6)])
 	var bare = load("res://scripts/interiors/b2f_decor.gd").new()
 	bare.addon_path = "res://addons/proton_scatter/missing.gd"
 	_scene_root.add_child(bare)
@@ -1079,5 +1083,5 @@ func _b2f_atmosphere() -> void:
 	await _wait(120)
 	without = Time.get_ticks_usec() - without
 	# headless draws nothing, so the render cost is bounded by structure too: few lights, none casting shadows, a few hundred nodes
-	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0 and lights <= 6 and shadows == 0 and nodes <= 400, "b2f_frame_budget", "120 frames: %d us with Decor, %d us without; lights=%d shadows=%d nodes=%d" % [with_decor, without, lights, shadows, nodes])
+	_ok(float(with_decor) <= float(without) * 1.3 + 50000.0 and lights >= 8 and lights <= 12 and shadows == 0 and nodes <= 400, "b2f_lights_and_budget", "120 frames: %d us with Decor, %d us without; lights=%d shadows=%d nodes=%d" % [with_decor, without, lights, shadows, nodes])
 	await _drop()
