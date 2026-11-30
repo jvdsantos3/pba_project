@@ -53,6 +53,9 @@ func _ready() -> void:
 	var targets := [
 		["articuno", "res://scenes/interiors/seafoam_interiors.tscn", "sf_east_stair", Vector3(3.4, 0, 1.6)],
 		["moltres", "res://scenes/interiors/volcano_interiors.tscn", "vc_lava_in", Vector3(0.0, 0, 4.2)],
+		["cave1f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_1f_in", Vector3.ZERO],
+		["cave2f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_2f_up", Vector3.ZERO],
+		["caveb1f", "res://scenes/interiors/cerulean_cave_interiors.tscn", "cc_b1f_up", Vector3.ZERO],
 	]
 	for tg in targets:
 		await Transitions.go_to(tg[1], tg[2], true)
@@ -65,7 +68,8 @@ func _ready() -> void:
 			print("LW pet ", tg[0], " pos ", room_stat._pet.global_position, " player ", Game.get_player().global_position, " visible ", room_stat._pet.visible, " scale ", room_stat._pet.sprite.scale)
 		get_viewport().get_texture().get_image().save_png(out.path_join(tg[0] + ".png"))
 		print("LW shot ", tg[0])
-		await _fight_outcomes(tg[0], room_stat)
+		if room_stat != null:
+			await _fight_outcomes(tg[0], room_stat)
 	print("LW done")
 	get_tree().quit(0)
 

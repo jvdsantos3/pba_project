@@ -121,7 +121,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T5: Room generator and the three floors
+### T5: Room generator and the three floors (done)
 
 **What**: A script that writes `CeruleanCave1F/2F/B1F.tscn` from the Seafoam room pattern: `Room`, rock props, lamps, a `SpawnZone` using the cave table, stair `Door`s between floors and the spawn markers. The generated scenes are committed; the generator is scaffolding that is not run again.
 **Where**: `tools/gen_cave_rooms.py`
@@ -131,9 +131,9 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Three room scenes exist under `scenes/interiors/cerulean_cave/` and load.
-- [ ] Every stair `Door` points at a spawn marker that exists in the other room, in both directions (case `cave_stairs_connect`); no node of class `Trainer` in any floor (case `cave_has_no_trainers`); each floor has a `SpawnZone` using the cave table (case `cave_floors_have_encounters`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
+- [x] Three room scenes exist under `scenes/interiors/cerulean_cave/` and load.
+- [x] Every stair `Door` points at a spawn marker that exists in the other room, in both directions (case `cave_stairs_connect`); no node of class `Trainer` in any floor (case `cave_has_no_trainers`); each floor has a `SpawnZone` using the cave table (case `cave_floors_have_encounters`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full

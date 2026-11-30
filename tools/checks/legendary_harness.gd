@@ -56,6 +56,7 @@ func _ready() -> void:
 	_cave_table()
 	_cave_manifest()
 	_cave_set_scene()
+	_cave_rooms()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -197,3 +198,63 @@ func _cave_set_scene() -> void:
 	_ok(ok, "cave_set_scene_loads", "the set scene did not load or does not point at the cave manifest")
 	if inst != null:
 		inst.free()
+
+
+const CAVE_DIR := "res://scenes/interiors/cerulean_cave/"
+
+
+func _walk(n: Node, out: Array) -> void:
+	out.append(n)
+	for c in n.get_children():
+		_walk(c, out)
+
+
+# The three floors: stairs connect both ways, no trainers, every floor has wild encounters from the cave table.
+func _cave_rooms() -> void:
+	var markers := {}                                   # spawn name -> room
+	var doors := []                                     # [room, target_spawn, target_scene]
+	var no_trainers := true
+	var floors_with_enc := 0
+	var loaded := true
+	for room in CAVE_ROOMS:
+		var ps := load(CAVE_DIR + room + ".tscn") as PackedScene
+		if ps == null:
+			loaded = false
+			continue
+		var root: Node = ps.instantiate()
+		var all := []
+		_walk(root, all)
+		var has_enc := false
+		for n in all:
+			if n is Marker3D:
+				markers[String(n.name)] = room
+			if "target_spawn" in n and "target_scene" in n:
+				doors.append([room, String(n.target_spawn), String(n.target_scene)])
+			var sc = n.get_script()
+			if sc != null and String(sc.resource_path).ends_with("/trainer.gd"):
+				no_trainers = false
+			if sc != null and String(sc.resource_path).ends_with("/spawn_zone.gd") and String(n.get("encounter_table")) == CAVE_TABLE:
+				has_enc = true
+		if has_enc:
+			floors_with_enc += 1
+		root.free()
+	var linked := loaded
+	var bad := []
+	for d in doors:
+		if d[2] != "res://scenes/interiors/cerulean_cave_interiors.tscn":
+			continue
+		var target_room = markers.get(d[1], "")
+		var back := false
+		for e in doors:
+			if e[0] == target_room and markers.get(e[1], "") == d[0] and e[2] == d[2]:
+				back = true
+		if target_room == "" or target_room == d[0] or not back:
+			linked = false
+			bad.append("%s->%s" % [d[0], d[1]])
+	var stairs := 0
+	for d in doors:
+		if d[2] == "res://scenes/interiors/cerulean_cave_interiors.tscn":
+			stairs += 1
+	_ok(loaded and linked and stairs == 4, "cave_stairs_connect", "loaded=%s stairs=%d unlinked=%s" % [loaded, stairs, bad])
+	_ok(loaded and no_trainers, "cave_has_no_trainers", "a floor holds a Trainer node or did not load")
+	_ok(floors_with_enc == 3, "cave_floors_have_encounters", "%d of 3 floors have a SpawnZone using the cave table" % floors_with_enc)

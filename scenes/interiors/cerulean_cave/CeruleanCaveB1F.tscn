@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/cave_floor_slate.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/cave_band_b2f.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior/cave_wall.png" id="4"]
+[ext_resource type="Script" path="res://scripts/prop.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/interiors/prop_model.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/spawn_point.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/spawn_zone.gd" id="9"]
+
+[node name="CeruleanCaveB1F" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112.0, 0, 0)
+metadata/music = "music/indoors"
+metadata/env = "res://resources/look/cave_env.tres"
+metadata/sun_scale = 0.0
+metadata/field = "rock"
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("1")
+size = Vector2(24.0, 16.0)
+floor_texture = ExtResource("2")
+floor_band_texture = ExtResource("3")
+wall_texture = ExtResource("4")
+wall_tint = Color(0, 0, 0, 1)
+exit_width = 0.0
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="StairUpLadder" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+script = ExtResource("6")
+base = "res://assets/models/"
+model = "hgss/seafoam/ladder_up"
+model_scale = 0.45
+collide = false
+
+[node name="Lamp0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.8, 0)
+light_color = Color(0.78, 0.84, 1, 1)
+light_energy = 2.0
+light_size = 0.5
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Lamp1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.8, 0)
+light_color = Color(0.78, 0.84, 1, 1)
+light_energy = 2.0
+light_size = 0.5
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="CaveZone" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 3.5)
+script = ExtResource("9")
+encounter_table = "res://data/encounters/cerulean_cave.json"
+size = Vector2(8, 6)
+max_alive = 2
+roam_radius = 4.0
+
+[node name="CcStairUp" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+target_scene = "res://scenes/interiors/cerulean_cave_interiors.tscn"
+target_spawn = "cc_2f_down"
+
+[node name="cc_b1f_up" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -2.9)
+script = ExtResource("8")
+facing = 3
