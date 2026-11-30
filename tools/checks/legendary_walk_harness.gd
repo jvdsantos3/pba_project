@@ -88,7 +88,8 @@ func _fight_outcomes(label: String, stat: Node) -> void:
 	var pet = stat._pet
 	var key: String = "static_" + String(stat.uid)
 	Battle.start_battle(pet)
-	await _wait(120)
+	await _wait(30)
+	await _intro_done()
 	print("LW ", label, " in_battle=", Battle.in_battle)
 	pet.mon.hp = 3
 	pet.sync_from_mon()
@@ -152,12 +153,15 @@ func _mew_walk() -> void:
 	await _wait(60)
 	get_viewport().get_texture().get_image().save_png(out.path_join("mew_fight.png"))
 	var pet = hunt.fighter._pet
+	var wounded_mon = pet.mon
 	Battle.start_battle(pet)
-	await _wait(120)
+	await _wait(30)
+	await _intro_done()
 	pet.mon.hp = 3
 	pet.sync_from_mon()
 	Battle.end_battle("fled")
 	await _wait(150)
+	_lw(wounded_mon.hp == wounded_mon.max_hp, "mew_walk_same_mew_healed_after_fled hp=%d/%d" % [wounded_mon.hp, wounded_mon.max_hp])
 	var first_spot: int = 1
 	_lw(hunt.stage == "fled" and hunt.spot != first_spot and hunt.decoy != null and not Game.flags.get("static_pw_mew", false), "mew_walk_fled_waits_at_new_spot")
 	await _settle_walk(hunt)
@@ -167,14 +171,20 @@ func _mew_walk() -> void:
 	_lw(pet2 != null and pet2.mon.hp == pet2.mon.max_hp, "mew_walk_new_fight_at_full_hp")
 	Battle.start_battle(pet2)
 	await _wait(120)
+	var fighting = hunt.fighter
 	Battle.end_battle("caught")
-	await _wait(60)
-	hunt.refresh()
-	await _wait(10)
-	_lw(Game.flags.get("static_pw_mew", false) == true and hunt.stage == "none", "mew_walk_caught_ends_the_hunt")
+	await _wait(90)
+	_lw(Game.flags.get("static_pw_mew", false) == true and hunt.stage == "none" and hunt.fighter == null and hunt.decoy == null and not is_instance_valid(fighting), "mew_walk_caught_ends_the_hunt (cleared by the hunt itself, before any refresh)")
 
 
 func _settle_walk(hunt: Node) -> void:
 	var t0 := Time.get_ticks_msec()
 	while hunt._moving and Time.get_ticks_msec() - t0 < 6000:
+		await _wait(5)
+
+
+# A fight cannot be ended while its intro is still running (the intro would resume on freed nodes): wait it out.
+func _intro_done() -> void:
+	var t0 := Time.get_ticks_msec()
+	while Battle._intro and Time.get_ticks_msec() - t0 < 10000:
 		await _wait(5)

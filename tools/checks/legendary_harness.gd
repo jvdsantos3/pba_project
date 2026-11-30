@@ -66,6 +66,7 @@ func _ready() -> void:
 	await _clues()
 	await _mew_hunt()
 	await _woods()
+	await _mew_edges()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -398,6 +399,10 @@ func _mew_events() -> void:
 	Game.flags["mew_quest_started"] = true
 	story.trigger("mew_clue_2", null)
 	story.trigger("mew_clue_2", null)
+	Game.flags.erase("mew_clue_2")
+	var first_new: bool = story.mew_clue(2)
+	var second_new: bool = story.mew_clue(2)
+	_ok(first_new and not second_new, "mew_clue_reports_once", "the first talk must record the clue (true) and the second must not (false): got %s then %s" % [first_new, second_new])
 	_ok(Game.flags.get("mew_clue_2", false) == true and not Game.flags.get("mew_clue_1", false) and not Game.flags.get("mew_clue_3", false), "mew_clue_idempotent",
 		"clue 2 twice must set only mew_clue_2")
 	for n in [1, 3]:
@@ -455,11 +460,11 @@ const ALL_CLUES := {"league_champion": true, "mew_quest_started": true, "mew_clu
 
 
 # Builds a root with a MewHunt (spots at 0,0 / 15,0 / 0,15), sets the clock and the flags, and refreshes it.
-func _make_hunt(flags: Dictionary, hour: int) -> Node:
+func _make_hunt(flags: Dictionary, hour: int, minute: int = 0) -> Node:
 	Game.flags.clear()
 	for k in flags:
 		Game.flags[k] = flags[k]
-	get_node("/root/Clock").set_time(0, hour, 0)
+	get_node("/root/Clock").set_time(0, hour, minute)
 	_scene_root = Node3D.new()
 	add_child(_scene_root)
 	var hunt := Node3D.new()
@@ -526,3 +531,113 @@ func _woods() -> void:
 			inside = inside and g.x > -82.0 and g.x < -22.0 and g.z > -19.5 and g.z < 20.5
 	_ok(n != null and String(n.get_script().resource_path).ends_with("/mew_hunt.gd") and inside, "woods_has_mew_hunt", "the woods scene has no MewHunt with three spots inside the zone")
 	await _drop()
+
+
+func _mew_edges() -> void:
+	# the night is 19:00-05:59: the boundaries
+	var res := []
+	for hm in [[18, 59, "none"], [19, 0, "decoy"], [5, 59, "decoy"], [6, 0, "none"]]:
+		var h := await _make_hunt(ALL_CLUES, hm[0], hm[1])
+		res.append(h.stage == hm[2])
+		await _drop()
+	_ok(not res.has(false), "mew_night_boundary", "stage wrong at 18:59, 19:00, 05:59 or 06:00: %s" % [res])
+	var false_clue := ALL_CLUES.duplicate()
+	false_clue["mew_clue_3"] = false
+	var hunt := await _make_hunt(false_clue, 22)
+	_ok(hunt.stage == "none", "mew_absent_when_a_clue_is_false", "Mew appeared with mew_clue_3 set to false")
+	await _drop()
+	# the quest itself must have started, the clues alone are not enough
+	var clues_only := ALL_CLUES.duplicate()
+	clues_only.erase("mew_quest_started")
+	hunt = await _make_hunt(clues_only, 22)
+	_ok(hunt.stage == "none", "mew_needs_quest_started", "Mew appeared with the three clues but without mew_quest_started")
+	await _drop()
+	# a Mew already in the Pokedex does not come back
+	Game.state.dex_caught["Mew"] = true
+	hunt = await _make_hunt(ALL_CLUES, 22)
+	var dex_stage: String = hunt.stage
+	await _drop()
+	Game.state.dex_caught.erase("Mew")
+	_ok(dex_stage == "none", "mew_absent_when_dex_caught", "Mew appeared although the Pokedex says it is caught (stage=%s)" % dex_stage)
+	# after the first flee, later nights find Mew already waiting at the second spot, ready to be fought
+	var after := ALL_CLUES.duplicate()
+	after["mew_fled_once"] = true
+	hunt = await _make_hunt(after, 22)
+	var waits: bool = hunt.stage == "fled" and hunt.spot == 1
+	hunt.step(Vector3(15, 0, 1.0))
+	await _settle(hunt)
+	hunt.step(Vector3(15, 0, 1.0))
+	await _wait(5)
+	_ok(waits and hunt.stage == "fight", "mew_after_first_flee_waits_fightable", "later nights must start at spot 1 and fight on approach (waits=%s stage=%s)" % [waits, hunt.stage])
+	await _drop()
+	# fled and lost fights: Mew moves to another spot, no second Mew is left behind
+	var moved := []
+	var leftovers := []
+	for result in ["fled", "lost"]:
+		hunt = await _make_hunt(ALL_CLUES, 22)
+		hunt.step(Vector3(1.5, 0, 0))
+		await _settle(hunt)
+		hunt.step(Vector3(15, 0, 1.0))
+		await _wait(8)
+		var old_spot: int = hunt.spot
+		var old_pet = hunt.fighter._pet if hunt.fighter != null else null
+		hunt._on_battle_ended(result)
+		await _wait(8)
+		moved.append(hunt.stage == "fled" and hunt.spot != old_spot and hunt.decoy != null)
+		leftovers.append(old_pet != null and is_instance_valid(old_pet) and not old_pet.is_queued_for_deletion())
+		await _drop()
+	_ok(not moved.has(false), "mew_fled_and_lost_move_to_new_spot", "after fled or lost Mew must wait at a different spot: %s" % [moved])
+	_ok(not leftovers.has(true), "mew_fled_leaves_no_second_mew", "the Mew of the finished fight was left in the world: %s" % [leftovers])
+	# caught or won ends the hunt at once and frees both nodes
+	for result in ["caught", "won"]:
+		hunt = await _make_hunt(ALL_CLUES, 22)
+		hunt.step(Vector3(1.5, 0, 0))
+		await _settle(hunt)
+		hunt.step(Vector3(15, 0, 1.0))
+		await _wait(8)
+		var pet_before = hunt.fighter._pet if hunt.fighter != null else null
+		hunt._on_battle_ended(result)
+		await _wait(8)
+		leftovers.append(hunt.stage == "none" and hunt.fighter == null and hunt.decoy == null and (pet_before == null or not is_instance_valid(pet_before) or pet_before.is_queued_for_deletion()))
+		await _drop()
+	_ok(leftovers.slice(2).has(true) and not leftovers.slice(2).has(false), "mew_caught_clears_hunt", "caught or won did not clear the hunt: %s" % [leftovers.slice(2)])
+	# dawn breaks during the fight stage: the hunt clears
+	hunt = await _make_hunt(ALL_CLUES, 22)
+	hunt.step(Vector3(1.5, 0, 0))
+	await _settle(hunt)
+	hunt.step(Vector3(15, 0, 1.0))
+	await _wait(8)
+	get_node("/root/Clock").set_time(0, 7, 0)
+	hunt.refresh()
+	await _wait(5)
+	_ok(hunt.stage == "none" and hunt.fighter == null and hunt.decoy == null, "mew_dawn_clears_hunt", "Mew stayed after dawn (stage=%s)" % hunt.stage)
+	await _drop()
+	# a save made with the quest half done keeps the flags
+	Game.flags.clear()
+	Game.flags["league_champion"] = true
+	Game.flags["mew_quest_started"] = true
+	Game.flags["mew_clue_1"] = true
+	var text := JSON.stringify(Game.state.to_dict())
+	Game.flags.clear()
+	Game.state.from_dict(JSON.parse_string(text))
+	_ok(Game.flags.get("mew_quest_started", false) == true and Game.flags.get("mew_clue_1", false) == true and not Game.flags.get("mew_clue_2", false), "mew_half_done_quest_survives_save",
+		"quest flags after a save round trip: %s" % [Game.flags])
+	# the capture puts Mew in the party, or in the box when the party is full, and marks the Pokedex
+	var prog: Node = get_node("/root/Progression")
+	var party_before: Array = Game.state.party.duplicate()
+	var box_before: Array = Game.state.box.duplicate()
+	Game.state.party.clear()
+	Game.state.box.clear()
+	Game.state.dex_caught.erase("Mew")
+	var mon_a = preload("res://scripts/stats/mon.gd").create("Mew", 30)
+	var line_a: String = prog.add_caught_mon(mon_a, "master_ball")
+	var free_ok: bool = line_a == "" and Game.state.party.size() == 1 and Game.state.box.is_empty() and Game.state.dex_caught.has("Mew")
+	while Game.state.party.size() < Game.MAX_PARTY:
+		Game.state.party.append(preload("res://scripts/stats/mon.gd").create("Rattata", 5))
+	var mon_b = preload("res://scripts/stats/mon.gd").create("Mew", 30)
+	var line_b: String = prog.add_caught_mon(mon_b, "master_ball")
+	var full_ok: bool = line_b.contains("PC box") and Game.state.party.size() == Game.MAX_PARTY and Game.state.box.size() == 1 and Game.state.box[0] == mon_b
+	Game.state.party = party_before
+	Game.state.box = box_before
+	Game.state.dex_caught.erase("Mew")
+	_ok(free_ok and full_ok, "mew_capture_goes_to_party_or_box", "free party ok=%s, full party ok=%s" % [free_ok, full_ok])

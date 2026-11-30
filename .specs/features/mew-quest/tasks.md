@@ -183,8 +183,8 @@ Proof: run legend | LEG ok clue1_hidden_without_quest
 **C2** - The quest start event needs `league_champion` (LEG-04, AC 2)
 Proof: run legend | LEG ok mew_start_needs_champion
 
-**C3** - A clue is recorded once, however many times the NPC is talked to (LEG-04, AC 3)
-Proof: run legend | LEG ok mew_clue_idempotent
+**C3** - A clue is recorded once: the first talk reports a new clue, the second does not (LEG-04, AC 3)
+Proof: run legend | LEG ok mew_clue_reports_once
 
 **C4** - Mew is present at night with 3 clues (LEG-04, AC 4)
 Proof: run legend | LEG ok mew_present_at_night_with_clues
@@ -201,8 +201,8 @@ Proof: run legend | LEG ok mew_gone_after_static_flag
 **C8** - Mew is capturable (LEG-04, AC 8)
 Proof: run legend | LEG ok mew_capturable
 
-**C9** - A Mew fight that ends as fled sends Mew to a new spot, and the next fight starts at full HP (LEG-04, AC 9)
-Proof: walk - in the real woods at night with three clues: fight Mew, wound it, end the fight as fled; Mew waits at another spot, and fighting it again shows full HP
+**C9** - A Mew fight that ends as fled heals the same Mew to full HP and sends it to a new spot (LEG-04, AC 9)
+Proof: walk - in the real woods at night with three clues: fight Mew, wound it to 3 HP, end the fight as fled; that same Mew's HP is back to max and Mew waits at another spot
 
 **C10** - The professor NPC is not placed before `league_champion` (LEG-04, AC 2)
 Proof: run legend | LEG ok professor_hidden_without_champion
@@ -222,14 +222,47 @@ Proof: run legend | LEG ok clue3_gives_clue
 **C15** - The Pallet Woods scene carries the hunt with three spots inside the zone (LEG-04, AC 4)
 Proof: run legend | LEG ok woods_has_mew_hunt
 
-**C16** - A Mew fight that ends as caught sets `static_pw_mew` and ends the hunt (LEG-04, AC 8)
-Proof: walk - end the real fight as caught: `static_pw_mew` is set and the hunt clears
+**C16** - A Mew fight that ends as caught sets `static_pw_mew` and the hunt clears itself, freeing the Mew, before any refresh (LEG-04, AC 8)
+Proof: walk - end the real fight as caught: `static_pw_mew` is set, the hunt is `none`, fighter and decoy are gone
 
-**C17** - After a fled fight Mew waits at a different spot than before (LEG-04, AC 9)
-Proof: run legend | LEG ok mew_flees_again_after_fled
+**C17** - After a fled or a lost fight Mew waits at a different spot than before (LEG-04, AC 9)
+Proof: run legend | LEG ok mew_fled_and_lost_move_to_new_spot
 
 **C18** - The start event does nothing when `league_champion` is false (not just unset) (LEG-04, AC 2)
 Proof: run legend | LEG ok mew_start_needs_champion_flag_false
+
+**C19** - After the quest starts the professor is replaced by a reminder NPC (LEG-04, AC 2)
+Proof: run legend | LEG ok professor_reminds_after_start
+
+**C20** - Mew appears from 19:00 to 05:59 and not at 18:59 or 06:00 (LEG-04, AC 4)
+Proof: run legend | LEG ok mew_night_boundary
+
+**C21** - A fight that ends as caught or won clears the hunt at once and leaves no Mew behind (LEG-04, AC 7, AC 8)
+Proof: run legend | LEG ok mew_caught_clears_hunt
+
+**C22** - A caught Mew goes to the party, or to the PC box when the party is full, and the Pokedex marks it caught (LEG-04, AC 8, edge case)
+Proof: run legend | LEG ok mew_capture_goes_to_party_or_box
+
+**C23** - Mew does not appear when the Pokedex already says it is caught (edge case)
+Proof: run legend | LEG ok mew_absent_when_dex_caught
+
+**C24** - The three clues alone do not start the hunt: `mew_quest_started` is required (LEG-04, AC 4)
+Proof: run legend | LEG ok mew_needs_quest_started
+
+**C25** - After the first flee, later nights find Mew waiting at the second spot and a single approach fights (LEG-04, AC 5, AC 6)
+Proof: run legend | LEG ok mew_after_first_flee_waits_fightable
+
+**C26** - When day breaks during the fight stage the hunt clears (LEG-04, AC 4)
+Proof: run legend | LEG ok mew_dawn_clears_hunt
+
+**C27** - A save made with the quest half done keeps `mew_quest_started` and the clues found (edge case)
+Proof: run legend | LEG ok mew_half_done_quest_survives_save
+
+**C28** - A finished fled or lost fight leaves no second Mew in the world (LEG-04, AC 9)
+Proof: run legend | LEG ok mew_fled_leaves_no_second_mew
+
+**C29** - Mew is absent when a clue flag is set to false, not just unset (LEG-04, AC 4)
+Proof: run legend | LEG ok mew_absent_when_a_clue_is_false
 
 ---
 
@@ -237,4 +270,4 @@ Proof: run legend | LEG ok mew_start_needs_champion_flag_false
 
 **Settled mid-build:** none
 **Dispatched:** Verifier (fresh sub-agent), attempt 2, at HEAD 33e544c, not yet returned (attempt 1 was interrupted by a usage limit). Screens sub-agent: not needed (no criterion cites a capture).
-**Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, Lv20 Charmander, all quest flags set, clock 22:00). Arrive in the real Pallet Woods at `woods_east`; the glowing Mew stands on the path at spot 0 (screenshot `mew_decoy.png`, label MEW Nv. 30). Walking up to it makes it flee to spot 1 and sets `mew_fled_once` (`LW ok mew_walk_first_approach_flees`); walking up again turns it into a fightable Mew with a name label (`mew_fight.png`, `LW ok mew_walk_second_approach_fights`). A real fight (`Battle.start_battle`), wounded to 3 HP and ended as `fled`, leaves Mew waiting at a new spot (`LW ok mew_walk_fled_waits_at_new_spot`); the next fight starts at full HP (`LW ok mew_walk_new_fight_at_full_hp`); ending it as `caught` sets `static_pw_mew` and the hunt clears (`LW ok mew_walk_caught_ends_the_hunt`). The three clue NPCs and the professor were checked by the harness, not walked in person. Not played: losing the fight (same `end_battle` branch as fled).
+**Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, Lv20 Charmander, all quest flags set, clock 22:00). Arrive in the real Pallet Woods at `woods_east`; the glowing Mew stands on the path at spot 0 (screenshot `mew_decoy.png`, label MEW Nv. 30). Walking up to it makes it flee to spot 1 and sets `mew_fled_once` (`LW ok mew_walk_first_approach_flees`); walking up again turns it into a fightable Mew with a name label (`mew_fight.png`, `LW ok mew_walk_second_approach_fights`). A real fight (`Battle.start_battle`), wounded to 3 HP and ended as `fled`, leaves Mew waiting at a new spot (`LW ok mew_walk_fled_waits_at_new_spot`); the next fight starts at full HP (`LW ok mew_walk_new_fight_at_full_hp`); ending it as `caught` sets `static_pw_mew` and the hunt clears (`LW ok mew_walk_caught_ends_the_hunt`). The three clue NPCs and the professor were checked by the harness, not walked in person. Round 2 additions: the walk reads the same wounded Mew after the fled end (healed), and checks the hunt clears itself on caught. The walk calls `Battle.end_battle` directly, which leaves one `_intro_ok` freed-object error in the log (a harness artifact: the real capture frees the creature itself). Not played: losing the fight in the walk (the harness case `mew_fled_and_lost_move_to_new_spot` covers `lost`).

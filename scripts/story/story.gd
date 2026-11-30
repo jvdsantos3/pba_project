@@ -379,14 +379,15 @@ func mew_quest_start() -> void :
 	Game.flags["mew_quest_started"] = true
 
 
-func mew_clue(n: int) -> void :
+func mew_clue(n: int) -> bool:
 	if not Game.flags.get("mew_quest_started", false):
-		return
+		return false
 	var key: = "mew_clue_%d" % n
 	if Game.flags.get(key, false):
-		return
+		return false
 	Game.flags[key] = true
 	Game._msg("You learned something about the MEW. (%d/3)" % _mew_clues(), 3.0, "info")
+	return true
 
 
 func _mew_clues() -> int:

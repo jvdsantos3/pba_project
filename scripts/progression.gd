@@ -121,18 +121,7 @@ func throw_capture(ball_id: = "") -> void :
 			for st in m.evs:
 				m.evs[st] = 0
 			m.recalc()
-		m.owner = "player"
-		m.ball = ball_id
-		m.met_level = m.level
-		m.met_zone = SaveGame.location_name()
-		m.set_friend(MonScript.FRIEND_START)
-		Game.state.mark_caught(m.species)
-		var where: = ""
-		if Game.state.party.size() < Game.MAX_PARTY:
-			Game.state.party.append(m)
-		else:
-			Game.state.box.append(m)
-			where = "\n%s was sent to the PC box." % m.species
+		var where: = add_caught_mon(m, ball_id)
 		Game._msg("Gotcha! %s was caught!%s" % [m.species, where], 3.0, "catch")
 		Audio.clear_jingles()
 		Audio.jingle("music/caught")
@@ -157,6 +146,20 @@ func throw_capture(ball_id: = "") -> void :
 					a.mode = frozen[a]
 
 
+# Puts a freshly caught Pokemon in the party (or the PC box when the party is full) and marks it caught in the Pokedex.
+# Returns the extra line for the catch message ("" when it joined the party).
+func add_caught_mon(m: RefCounted, ball_id: String) -> String:
+	m.owner = "player"
+	m.ball = ball_id
+	m.met_level = m.level
+	m.met_zone = SaveGame.location_name()
+	m.set_friend(MonScript.FRIEND_START)
+	Game.state.mark_caught(m.species)
+	if Game.state.party.size() < Game.MAX_PARTY:
+		Game.state.party.append(m)
+		return ""
+	Game.state.box.append(m)
+	return "\n%s was sent to the PC box." % m.species
 
 
 func _resolve_foe_gone(foe_mon: RefCounted) -> void :

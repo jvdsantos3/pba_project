@@ -41,7 +41,9 @@ func _process(delta: float) -> void :
 
 
 func active() -> bool:
-	if spots.size() < 2 or Game.flags.get("static_" + UID, false):
+	if spots.size() < 2 or Game.flags.get("static_" + UID, false) or not Game.flags.get("mew_quest_started", false):
+		return false
+	if Game.state != null and Game.state.dex_caught.has("Mew"):
 		return false
 	for i in [1, 2, 3]:
 		if not Game.flags.get("mew_clue_%d" % i, false):
@@ -55,9 +57,11 @@ func refresh() -> void :
 		return
 	if active():
 		if stage == "none":
-			spot = 0
+			# Mew only flees the very first time: on later nights it waits at the second spot, ready to be fought.
+			var fled_before: bool = Game.flags.get("mew_fled_once", false)
+			spot = 1 if fled_before else 0
 			_spawn_decoy(spot)
-			stage = "decoy"
+			stage = "fled" if fled_before else "decoy"
 	elif stage != "none":
 		_clear()
 
@@ -138,6 +142,9 @@ func _start_fight() -> void :
 func _on_battle_ended(result: String) -> void :
 	if stage != "fight":
 		return
+	if result == "won" or result == "caught":
+		_clear()
+		return
 	if result == "fled" or result == "lost":
 		_free_fighter()
 		var options: Array = []
@@ -157,6 +164,9 @@ func _free_decoy() -> void :
 
 func _free_fighter() -> void :
 	if fighter != null and is_instance_valid(fighter):
+		var pet = fighter.get("_pet")
+		if pet != null and is_instance_valid(pet):
+			pet.queue_free()
 		fighter.queue_free()
 	fighter = null
 
