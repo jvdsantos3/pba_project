@@ -1,22 +1,29 @@
-"""Writes the wall ring of the Seafoam B2F (feature seafoam-b2f-visuals) into scenes/interiors/seafoam/SeafoamB2F.tscn.
+"""Writes scenes/interiors/seafoam/SeafoamB2F.tscn (features seafoam-b2f-visuals and seafoam-b2f-rework).
 
-Two layers of kit pieces (assets/models/hgss/seafoam/wall_env_*) on the cells just outside the room rectangle
-(24 x 16 cells of 0.9 m, centred on the room origin). The name of a piece lists the sides it shows: wall_env_s is a wall of
-the north side (open to the south), wall_env_ew is seen from both sides, wall_env_nsew is an isolated pillar; _hi is the tall
-back layer. The pieces do not collide: the Room walls close the room. Re-running replaces the previous WallRing and its
-divider/pillar companions.
-Run: python tools/gen_b2f_walls.py
+The room is COLS x ROWS cells of 0.9 m centred on the room origin, with a two-cell ring of kit wall pieces just outside it
+(wall_env_<exposed sides n,s,e,w>[_hi], wall_envd_* corners, rock_fill). The ring and the inner walls do not collide:
+the Room walls, the invisible Edge blocks and the invisible Solid blocks do. Three chambers (CHAMBERS) side by side
+are separated by inner walls with one gate each; every chamber is a strength_puzzle.gd node.
+Run: python tools/gen_b2f_walls.py   (rewrites the whole scene)
 """
 import os
-import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCENE = os.path.join(ROOT, "scenes", "interiors", "seafoam", "SeafoamB2F.tscn")
-COLS, ROWS, T = 24, 16, 0.9
+COLS, ROWS, T = 36, 24, 0.9
+HALF_X, HALF_Z = COLS * T / 2, ROWS * T / 2
+STAIR_ROW = ROWS // 2                      # the stairs sit on this row, 1.5 cells from the west / east wall
+STAIR_X = HALF_X - 1.5 * T
+
+# Inner walls: columns that split the room into chambers. Cells listed in OBSTACLES are extra solid cells (pillars, ledges).
+DIVIDERS = []
+OBSTACLES = []
+# One dict per chamber, see build_puzzle(): switch, flag, gate, boulders (cell, rule), hole, hole_flag
+CHAMBERS = []
 
 
 def centre(c, r):
-    return (-COLS * T / 2 + (c + 0.5) * T, -ROWS * T / 2 + (r + 0.5) * T)
+    return (-HALF_X + (c + 0.5) * T, -HALF_Z + (r + 0.5) * T)
 
 
 def ring_model(c, r):
@@ -43,25 +50,25 @@ def ring_model(c, r):
     return "wall_env_w" + hi
 
 
-def node(name, x, z, model):
-    return ('\n[node name="%s" type="Node3D" parent="WallRing"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\n'
-            'script = ExtResource("6")\nbase = "res://assets/models/"\nmodel = "hgss/seafoam/%s"\nmodel_scale = 0.9\ncollide = false\n') % (name, x, z, model)
+def gates():
+    return [tuple(ch["gate"]) for ch in CHAMBERS]
 
 
-PILLARS = [(5, 3), (5, 4), (6, 3), (16, 7), (17, 7), (16, 9), (17, 9), (8, 12), (9, 12)]
-GATE = (11, 8)
-
-
-def ice_cells():
-    cells = set((11, r) for r in range(ROWS) if (11, r) != GATE)
-    cells |= set(PILLARS)
-    return cells
+def solid_cells():
+    """Cells of the inner walls (gates excluded) and of the extra obstacles."""
+    out = set()
+    for col in DIVIDERS:
+        for r in range(ROWS):
+            out.add((col, r))
+    out -= set(gates())
+    out |= set(tuple(o) for o in OBSTACLES)
+    return out
 
 
 def exposure_model(cell, walls):
-    """wall_env_<exposed sides>_hi for a cell of the divider or a pillar; a side is exposed when its neighbour is not a wall."""
+    """wall_env_<exposed sides>_hi for a solid cell; a side is exposed when its neighbour is not a wall (the ring counts as wall)."""
     c, r = cell
-    ring = lambda cc, rr: not (0 <= cc < COLS and 0 <= rr < ROWS)          # the ring counts as wall
+    ring = lambda cc, rr: not (0 <= cc < COLS and 0 <= rr < ROWS)
     letters = ""
     for letter, (dc, dr) in (("n", (0, -1)), ("s", (0, 1)), ("e", (1, 0)), ("w", (-1, 0))):
         nc, nr = c + dc, r + dr
@@ -70,42 +77,126 @@ def exposure_model(cell, walls):
     return ("wall_env_%s_hi" % letters) if letters else "rock_fill"
 
 
-def ice_node(cell, x, z, model):
-    return (
-        "\n[node name=%sCell_%d_%d%s type=%sNode3D%s parent=%sIceWall%s]\n" % (chr(34), cell[0], cell[1], chr(34), chr(34), chr(34), chr(34), chr(34))
-        + "transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\n" % (x, z)
-        + 'script = ExtResource(%s6%s)\n' % (chr(34), chr(34))
-        + 'base = %sres://assets/models/%s\n' % (chr(34), chr(34))
-        + 'model = %shgss/seafoam/%s%s\n' % (chr(34), model, chr(34))
-        + "model_scale = 0.9\ncollide = false\n")
+def levels():
+    rows = []
+    walls = solid_cells()
+    for r in range(ROWS):
+        row = ""
+        for c in range(COLS):
+            row += "#" if (c in (0, COLS - 1) or r in (0, ROWS - 1) or (c, r) in walls) else "3"
+        rows.append(row)
+    return rows
 
 
-def build_ice():
-    walls = ice_cells()
-    out = "\n[node name=%sIceWall%s type=%sNode3D%s parent=%s.%s]\n" % (chr(34), chr(34), chr(34), chr(34), chr(34), chr(34))
-    for cell in sorted(walls):
-        x, z = centre(*cell)
-        out += ice_node(cell, x, z, exposure_model(cell, walls))
+def prop_box(name, x, y, z, sx, sy, sz, visible=False, color="Color(0, 0, 0, 1)", parent="Props"):
+    return ('\n[node name="%s" type="Node3D" parent="%s"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, %g, %g)\n%sscript = ExtResource("5")\n'
+            'size = Vector3(%g, %g, %g)\ncolor = %s\n') % (name, parent, x, y, z, "" if visible else "visible = false\n", sx, sy, sz, color)
+
+
+def model_prop(name, x, y, z, model, scale, parent="Props", extra=""):
+    return ('\n[node name="%s" type="Node3D" parent="%s"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, %g, %g)\nscript = ExtResource("6")\n'
+            'base = "res://assets/models/"\nmodel = "%s"\nmodel_scale = %g\n%scollide = false\n') % (name, parent, x, y, z, model, scale, extra)
+
+
+def hole_props(tag, c, r):
+    x, z = centre(c, r)
+    return (('\n[node name="%sShadow" type="Node3D" parent="Props"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0.01, %g)\nscript = ExtResource("5")\n'
+             'shape = 1\nsize = Vector3(1.3, 0.02, 1.3)\ncolor = Color(0.04, 0.04, 0.045, 1)\ncollide = false\n') % (tag, x, z)
+            + model_prop(tag + "Pit", x, -0.48, z, "hgss/seafoam/stair_hole", 0.9, extra="model_stretch = Vector3(1, 0.35, 1)\n"))
+
+
+def solid_blocks():
+    """Invisible collision blocks for the solid cells: vertical runs of one column merged into one box."""
+    out = ""
+    walls = solid_cells()
+    for c in range(COLS):
+        r = 0
+        while r < ROWS:
+            if (c, r) in walls and 0 < c < COLS - 1 and 0 < r < ROWS - 1:
+                r2 = r
+                while (c, r2 + 1) in walls and r2 + 1 < ROWS - 1:
+                    r2 += 1
+                x, z0 = centre(c, r)
+                _, z1 = centre(c, r2)
+                out += prop_box("Solid_%d_%d_%d" % (c, r, r2), x, 1.1, (z0 + z1) / 2, T, 2.2, (r2 - r + 1) * T)
+                r = r2 + 1
+            else:
+                r += 1
     return out
 
 
-def build():
-    out = '\n[node name="WallRing" type="Node3D" parent="."]\n'
+def build_puzzle(i, ch):
+    out = '\n[node name="StrengthPuzzle%s" type="Node3D" parent="."]\nscript = ExtResource("10")\norigin = Vector2(%g, %g)\n' % (chr(ord("A") + i), -HALF_X, -HALF_Z)
+    out += "levels = PackedStringArray(%s)\n" % ", ".join('"%s"' % row for row in levels())
+    boulders = ch.get("boulders", [])
+    if boulders:
+        out += "boulders = PackedVector2Array(%s)\n" % ", ".join("%d, %d" % (b[0][0], b[0][1]) for b in boulders)
+        out += "boulder_rules = PackedStringArray(%s)\n" % ", ".join('"%s"' % b[1] for b in boulders)
+    out += "switches = PackedVector2Array(%d, %d)\nswitch_flags = PackedStringArray(\"%s\")\n" % (ch["switch"][0], ch["switch"][1], ch["flag"])
+    out += "barriers = PackedVector2Array(%d, %d)\nbarrier_switch = PackedInt32Array(0)\n" % (ch["gate"][0], ch["gate"][1])
+    out += 'hole = Vector2(%d, %d)\nhole_flag = "%s"\n' % (ch["hole"][0], ch["hole"][1], ch["hole_flag"])
+    return out
+
+
+def build_scene():
+    s = '[gd_scene format=3]\n\n'
+    resources = [(1, "Script", "res://scripts/room.gd"), (2, "Texture2D", "res://assets/textures/interior/cave_floor_ice.png"),
+                 (4, "Texture2D", "res://assets/textures/interior/cave_wall.png"), (5, "Script", "res://scripts/prop.gd"),
+                 (6, "Script", "res://scripts/interiors/prop_model.gd"), (7, "PackedScene", "res://scenes/door.tscn"),
+                 (8, "Script", "res://scripts/spawn_point.gd"), (9, "Script", "res://scripts/spawn_zone.gd"),
+                 (10, "Script", "res://scripts/world/strength_puzzle.gd"), (12, "Script", "res://scripts/interiors/b2f_decor.gd")]
+    for rid, kind, path in resources:
+        s += '[ext_resource type="%s" path="%s" id="%d"]\n' % (kind, path, rid)
+    s += ('\n[node name="SeafoamB2F" type="Node3D"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 0, 0)\n'
+          'metadata/music = "music/viridian_forest"\nmetadata/env = "res://resources/look/seafoam_env.tres"\nmetadata/sun_scale = 0.0\nmetadata/field = "rock"\n')
+    s += ('\n[node name="Room" type="Node3D" parent="."]\nscript = ExtResource("1")\nsize = Vector2(%g, %g)\nfloor_texture = ExtResource("2")\n'
+          'wall_texture = ExtResource("4")\nwall_tint = Color(0, 0, 0, 1)\nexit_width = 0.0\n') % (COLS * T + 3.6, ROWS * T + 3.6)
+    s += '\n[node name="Props" type="Node3D" parent="."]\n'
+    sz = STAIR_ROW
+    zc = centre(0, sz)[1]
+    s += ('\n[node name="StairDownShadow" type="Node3D" parent="Props"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0.01, %g)\nscript = ExtResource("5")\n'
+          'shape = 1\nsize = Vector3(1.3, 0.02, 1.3)\ncolor = Color(0.04, 0.04, 0.045, 1)\ncollide = false\n') % (STAIR_X, zc)
+    s += model_prop("StairDownHole", STAIR_X, -0.48, zc, "hgss/seafoam/stair_hole", 0.9, extra="model_stretch = Vector3(1, 0.35, 1)\n")
+    s += model_prop("StairDownDown", STAIR_X, -0.4, zc, "hgss/seafoam/ladder_down", 0.45)
+    s += model_prop("StairUpLadder", -STAIR_X, 0, zc, "hgss/seafoam/ladder_up", 0.45)
+    for i, ch in enumerate(CHAMBERS):
+        s += hole_props("Hole%d" % (i + 1), ch["hole"][0], ch["hole"][1])
+    ex, ez = HALF_X + 0.9, HALF_Z + 0.9
+    s += prop_box("EdgeNorth", 0, 0.9, -ez, COLS * T + 3.6, 1.8, 1.8)
+    s += prop_box("EdgeSouth", 0, 0.9, ez, COLS * T + 3.6, 1.8, 1.8)
+    s += prop_box("EdgeWest", -ex, 0.9, 0, 1.8, 1.8, ROWS * T + 3.6)
+    s += prop_box("EdgeEast", ex, 0.9, 0, 1.8, 1.8, ROWS * T + 3.6)
+    s += solid_blocks()
+    for i, (x, shadow) in enumerate([(-HALF_X * 0.65, True), (0.0, False), (HALF_X * 0.65, True)]):
+        s += ('\n[node name="Lamp%d" type="OmniLight3D" parent="."]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 1.8, 0)\nlight_color = Color(0.82, 0.88, 1, 1)\n'
+              'light_energy = 2.2\nlight_size = 0.5\n%somni_range = 12\n') % (i, x, "shadow_enabled = true\n" if shadow else "")
+    s += ('\n[node name="WildZone" type="Node3D" parent="."]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\nscript = ExtResource("9")\n'
+          'encounter_table = "res://data/encounters/seafoam.json"\nsize = Vector2(5, 4)\nmax_alive = 2\nroam_radius = 2.0\n') % (-HALF_X + 6.5, HALF_Z - 3.2)
+    s += ('\n[node name="SfStairUp" parent="." instance=ExtResource("7")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\n'
+          'target_scene = "res://scenes/interiors/seafoam_interiors.tscn"\ntarget_spawn = "sf_b1f_down"\n') % (-STAIR_X, zc)
+    s += ('\n[node name="SfStairDown" parent="." instance=ExtResource("7")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\n'
+          'target_scene = "res://scenes/interiors/seafoam_interiors.tscn"\ntarget_spawn = "sf_b3f_up"\n') % (STAIR_X, zc)
+    s += ('\n[node name="sf_b2f_up" type="Marker3D" parent="."]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\nscript = ExtResource("8")\nfacing = 2\n') % (-STAIR_X + 1.3, zc)
+    s += ('\n[node name="sf_b2f_down" type="Marker3D" parent="."]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\nscript = ExtResource("8")\nfacing = 1\n') % (STAIR_X - 1.3, zc)
+    for i, ch in enumerate(CHAMBERS):
+        s += build_puzzle(i, ch)
+    s += '\n[node name="WallRing" type="Node3D" parent="."]\n'
     for c in range(-2, COLS + 2):
         for r in range(-2, ROWS + 2):
             if 0 <= c < COLS and 0 <= r < ROWS:
                 continue
             x, z = centre(c, r)
-            out += node("Wall_%d_%d" % (c + 2, r + 2), x, z, ring_model(c, r))
-    return out
+            s += model_prop("Wall_%d_%d" % (c + 2, r + 2), x, 0, z, "hgss/seafoam/" + ring_model(c, r), 0.9, parent="WallRing")
+    s += '\n[node name="IceWall" type="Node3D" parent="."]\n'
+    walls = solid_cells()
+    for cell in sorted(walls):
+        x, z = centre(*cell)
+        s += model_prop("Cell_%d_%d" % cell, x, 0, z, "hgss/seafoam/" + exposure_model(cell, walls), 0.9, parent="IceWall")
+    s += '\n[node name="Decor" type="Node3D" parent="."]\nscript = ExtResource("12")\n'
+    return s
 
 
 if __name__ == "__main__":
-    with open(SCENE, encoding="utf-8", newline="") as fh:
-        s = fh.read()
-    s = re.sub(r'\n\[node name="WallRing" type="Node3D" parent="\."\]\n.*?(?=\n\[node name="(?!Wall_)|\Z)', "\n", s, flags=re.S)
-    s = re.sub(r'\n\[node name="IceWall" type="Node3D" parent="\."\]\n.*?(?=\n\[node name="(?!Cell_)|\Z)', "\n", s, flags=re.S)
-    s = s.rstrip("\n") + "\n" + build() + build_ice()
     with open(SCENE, "w", encoding="utf-8", newline="") as fh:
-        fh.write(s)
-    print("wrote WallRing with", (COLS + 4) * (ROWS + 4) - COLS * ROWS, "pieces and IceWall with", len(ice_cells()), "pieces")
+        fh.write(build_scene())
+    print("wrote", SCENE, "ring", (COLS + 4) * (ROWS + 4) - COLS * ROWS, "inner", len(solid_cells()))

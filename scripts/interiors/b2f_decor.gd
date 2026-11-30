@@ -7,10 +7,10 @@ const MODS: = "res://addons/proton_scatter/src/modifiers/"
 const SEED: = 7
 const COUNT: = 44
 
-# Where things may stand: strips along the four walls of the 21.6 x 14.4 m room (x, z, width, depth; room centre = 0,0).
-const MARGINS: = [Rect2(-10.8, -7.2, 21.6, 1.8), Rect2(-10.8, 5.4, 21.6, 1.8), Rect2(-10.8, -5.4, 1.8, 10.8), Rect2(9.0, -5.4, 1.8, 10.8)]
-# Where nothing may stand: the stairs, the push route of boulder A and the gate corridor, the routes of boulders B and C and the holes.
-const KEEP_CLEAR: = [Rect2(-10.8, -1.8, 3.6, 4.5), Rect2(7.2, -1.8, 3.6, 4.5), Rect2(-8.55, -0.9, 9.9, 2.7), Rect2(0.9, -5.4, 9.0, 2.7), Rect2(0.9, 2.7, 9.0, 2.7)]
+# Where things may stand: strips along the four walls of the 32.4 x 21.6 m room (x, z, width, depth; room centre = 0,0).
+const MARGINS: = [Rect2(-16.2, -10.8, 32.4, 1.8), Rect2(-16.2, 9.0, 32.4, 1.8), Rect2(-16.2, -9.0, 1.8, 18.0), Rect2(14.4, -9.0, 1.8, 18.0)]
+# Where nothing may stand: the two stair landings.
+const KEEP_CLEAR: = [Rect2(-16.2, -1.8, 3.6, 4.5), Rect2(12.6, -1.8, 3.6, 4.5)]
 
 @export var addon_path: = "res://addons/proton_scatter/src/scatter.gd"
 var scatter: Node3D
@@ -84,12 +84,12 @@ func _atmosphere() -> void :
 	var mist := MeshInstance3D.new()
 	mist.name = "FloorMist"
 	mist.set_script(load("res://scripts/interiors/floor_mist.gd"))
-	mist.size = Vector2(25.2, 18.0)
+	mist.size = Vector2(36.0, 25.2)
 	add_child(mist)
 	for i in 2:
 		var lamp := OmniLight3D.new()
 		lamp.name = "BlueLamp%d" % i
-		lamp.position = Vector3(-5.4 if i == 0 else 5.4, 1.6, 0.0)
+		lamp.position = Vector3(-8.1 if i == 0 else 8.1, 1.6, 0.0)
 		lamp.light_color = Color(0.62, 0.8, 1.0)
 		lamp.light_energy = 1.6
 		lamp.omni_range = 9.0
@@ -108,7 +108,7 @@ func _atmosphere() -> void :
 		cone.height = 0.9
 		crystal.mesh = cone
 		crystal.material_override = glow
-		crystal.position = Vector3([-9.4, 9.4, -9.4, 9.4][i], 0.45, [-6.2, -6.2, 6.2, 6.2][i])
+		crystal.position = Vector3([-15.0, 15.0, -15.0, 15.0][i], 0.45, [-9.8, -9.8, 9.8, 9.8][i])
 		crystal.rotation = Vector3(0, i * 1.3, 0.08)
 		add_child(crystal)
 		if i < 2:
@@ -122,7 +122,7 @@ func _atmosphere() -> void :
 	for i in 4:
 		var drip := CPUParticles3D.new()
 		drip.name = "Drip%d" % i
-		drip.position = Vector3([-6.0, 6.0, -2.0, 3.0][i], 2.2, [-6.4, -6.4, 6.4, 6.4][i])
+		drip.position = Vector3([-10.0, 10.0, -3.0, 4.0][i], 2.2, [-10.2, -10.2, 10.2, 10.2][i])
 		drip.amount = 6
 		drip.lifetime = 1.1
 		drip.direction = Vector3(0, -1, 0)

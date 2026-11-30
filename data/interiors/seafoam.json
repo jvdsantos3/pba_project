@@ -65,10 +65,10 @@
    "node": "SeafoamB2F",
    "scene": "res://scenes/interiors/seafoam/SeafoamB2F.tscn",
    "rect": [
-    155.4,
-    -9.0,
-    25.2,
-    18.0
+    150.0,
+    -12.6,
+    36.0,
+    25.2
    ],
    "spawns": [
     "sf_b2f_up",

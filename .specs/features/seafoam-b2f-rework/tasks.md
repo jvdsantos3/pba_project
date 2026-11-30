@@ -84,7 +84,7 @@ T6 → T7 → T8
 
 ---
 
-### T2: Room at 36 x 24 cells, ring and stairs
+### T2: Room at 36 x 24 cells, ring and stairs (done)
 
 **What**: Generalise the wall generator to 36 x 24 cells, enlarge the Room, the invisible edge blocks, the wild zone and the manifest rectangle, move the stairs (up on the west side, down on the east side), and replace the old puzzle nodes with the empty chamber skeleton (outer walls only). The reach and ring cases are rewritten for the new size.
 **Where**: `tools/gen_b2f_walls.py`
@@ -94,10 +94,10 @@ T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Case `b2f_size_and_ring` passes: ring of two cells on every cell outside 36 x 24, none inside.
-- [ ] Case `b2f_manifest_rect_no_overlap` passes: the manifest rectangle matches the room and overlaps no other Seafoam room.
-- [ ] Case `b2f_stairs_sides` passes: the up stair west of the room centre, the down stair east of it.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_size_and_ring` passes: ring of two cells on every cell outside 36 x 24, none inside.
+- [x] Case `b2f_manifest_rect_no_overlap` passes: the manifest rectangle matches the room and overlaps no other Seafoam room.
+- [x] Case `b2f_stairs_sides` passes: the up stair west of the room centre, the down stair east of it.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

@@ -50,7 +50,6 @@ func _ready() -> void:
 	await _lake()
 	await _stairs()
 	await _b4f()
-	await _b2f()
 	await _current()
 	await _b3f()
 	await _items_and_b4f_water()
@@ -59,6 +58,7 @@ func _ready() -> void:
 	_scatter_installed()
 	await _b2f_ring()
 	await _b2f_kit_walls()
+	await _b2f_manifest_and_stairs()
 	await _b2f_decor()
 	await _b2f_atmosphere()
 	print("SEA done failed=", failed)
@@ -395,7 +395,7 @@ func _b4f() -> void:
 
 const B2F := "res://scenes/interiors/seafoam/SeafoamB2F.tscn"
 # the probe grid is aligned so that a cell centre falls in the middle of the 0.9 m gate (z 0.45)
-const B2F_RECT := Rect2(-12.6, -9.2, 25.2, 18.4)
+const B2F_RECT := Rect2(-18.0, -12.4, 36.0, 24.8)
 
 
 func _puzzles(root: Node) -> Array:
@@ -411,122 +411,6 @@ func _puzzles(root: Node) -> Array:
 
 func _tile_of_local(p: Node3D, local: Vector3, puzzle: Node) -> Vector2i:
 	return Vector2i(floori((local.x - puzzle.origin.x) / puzzle.tile), floori((local.z - puzzle.origin.y) / puzzle.tile))
-
-
-# The Boulder Hall: the puzzle nodes, the closed gate (the only gap of the ice wall), and the boulders that can be pushed.
-func _b2f() -> void:
-	await _load(B2F, {})
-	await _wait(40)
-	var r: Node3D = _scene_root
-	var puz := _puzzles(r)
-	var a = null
-	var b = null
-	for pz in puz:
-		if String(pz.hole_flag) == "sf_current_1":
-			a = pz
-		elif String(pz.hole_flag) == "sf_current_2":
-			b = pz
-	var shape_ok: bool = puz.size() == 2 and a != null and b != null and a.boulders.size() == 2 and a.switches.size() == 1 and a.barriers.size() == 1 and b.boulders.size() == 1 and b.switches.size() == 0 		and a.hole != Vector2(-1, -1) and b.hole != Vector2(-1, -1) and a.hole != b.hole
-	var gap_ok := false
-	if shape_ok:
-		var col := 11
-		var gaps := []
-		for row in a.levels.size():
-			if a.level(Vector2i(col, row)) != "#":
-				gaps.append(row)
-		gap_ok = gaps.size() == 1 and Vector2i(a.barriers[0]) == Vector2i(col, gaps[0])
-	_ok(shape_ok and gap_ok, "b2f_puzzle_shape", "puzzles=%d shape ok=%s wall gap is the barrier tile=%s" % [puz.size(), shape_ok, gap_ok])
-	# solvable by pushes: every push has a free tile behind the boulder for the player and a free tile ahead
-	var solvable := false
-	var why := ""
-	if shape_ok:
-		solvable = true
-		var plans := [[a, Vector2i(a.boulders[0]), [Vector2i(1, 0)], Vector2i(a.switches[0])],
-			[a, Vector2i(a.boulders[1]), [Vector2i(0, 1), Vector2i(1, 0)], Vector2i(a.hole)],
-			[b, Vector2i(b.boulders[0]), [Vector2i(0, -1), Vector2i(1, 0)], Vector2i(b.hole)]]
-		for plan in plans:
-			var pz = plan[0]
-			var at: Vector2i = plan[1]
-			var goal: Vector2i = plan[3]
-			var steps := 0
-			for ax in plan[2]:
-				while steps < 60 and at != goal:
-					var behind: Vector2i = at - ax
-					if not pz.can_move(at, ax) or pz.level(behind) == "#":
-						break
-					at += ax
-					steps += 1
-					if at == goal or (ax.y != 0 and (at.y == goal.y)):
-						break
-			if at != goal:
-				solvable = false
-				why += " boulder from %s stops at %s (goal %s);" % [plan[1], at, goal]
-		var gate_side_free: bool = a.level(Vector2i(10, 7)) != "#" and a.level(Vector2i(10, 9)) != "#"
-		if not gate_side_free:
-			solvable = false
-			why += " the switch side of the gate is closed;"
-	_ok(solvable, "b2f_boulders_solvable", why)
-	# the routes of the two puzzle nodes never touch the other node's boulders (they cannot see each other)
-	var routes_ok := shape_ok
-	if shape_ok:
-		var tiles_a := []
-		var tiles_b := []
-		for t in range(4, 10):
-			tiles_a.append(Vector2i(t, 8))
-		for t in range(14, 22):
-			tiles_a.append(Vector2i(t, 4))
-		tiles_a.append(Vector2i(14, 3))
-		tiles_a.append(Vector2i(14, 2))
-		tiles_a.append(Vector2i(13, 4))
-		for t in range(14, 22):
-			tiles_b.append(Vector2i(t, 11))
-		tiles_b.append(Vector2i(14, 12))
-		tiles_b.append(Vector2i(14, 13))
-		tiles_b.append(Vector2i(13, 11))
-		for t in tiles_a:
-			if tiles_b.has(t):
-				routes_ok = false
-		for bt in a.boulders:
-			if tiles_b.has(Vector2i(bt)):
-				routes_ok = false
-		for bt in b.boulders:
-			if tiles_a.has(Vector2i(bt)):
-				routes_ok = false
-	_ok(routes_ok, "b2f_routes_do_not_cross", "a route or a start tile of one puzzle node overlaps the other node")
-	# the gate: from the stair up the stair down cannot be reached on foot until the switch flag opens the gate
-	var up_m: Node3D = r.find_child("sf_b2f_up", true, false)
-	var down_m: Node3D = r.find_child("sf_b2f_down", true, false)
-	var closed_reach := true
-	if up_m != null and down_m != null:
-		closed_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
-	await _drop()
-	# the holes stay filled: with both hole flags set the two dropped boulders do not come back
-	await _load(B2F, {"sf_current_1": true, "sf_current_2": true, "sf_b2f_switch_1": true, "sf_b2f_switch_1_b4_8": true})
-	await _wait(40)
-	var pa = null
-	var pb = null
-	for pz in _puzzles(_scene_root):
-		if String(pz.hole_flag) == "sf_current_1":
-			pa = pz
-		elif String(pz.hole_flag) == "sf_current_2":
-			pb = pz
-	_ok(pa != null and pb != null and pa.boulder_tiles() == [Vector2i(9, 8)] and pb.boulder_tiles().is_empty(), "b2f_filled_holes_stay_gone",
-		"after both holes were used A holds %s (expected only the one on the switch) and B holds %s (expected none)" % [pa.boulder_tiles() if pa != null else "?", pb.boulder_tiles() if pb != null else "?"])
-	await _drop()
-	await _load(B2F, {"sf_b2f_switch_1": true})
-	await _wait(40)
-	r = _scene_root
-	up_m = r.find_child("sf_b2f_up", true, false)
-	down_m = r.find_child("sf_b2f_down", true, false)
-	var open_reach := false
-	if up_m != null and down_m != null:
-		open_reach = _reach(up_m.global_position, down_m.global_position, r.global_position, B2F_RECT, false)
-	var push_spot_ok := false
-	if up_m != null:
-		push_spot_ok = _reach(up_m.global_position, r.global_position + Vector3(-7.65, 0, 0.45), r.global_position, B2F_RECT, false)
-	_ok(push_spot_ok, "b2f_start_area_reachable", "the tile behind boulder A is not reachable on foot from the stair up")
-	_ok(up_m != null and not closed_reach and open_reach, "b2f_gate_blocks_until_switch", "markers ok=%s; reach with the gate closed=%s (must be false), with the switch flag set=%s (must be true)" % [up_m != null, closed_reach, open_reach])
-	await _drop()
 
 
 const CURRENT_SCRIPT := "res://scripts/interiors/sea_current.gd"
@@ -729,8 +613,8 @@ func _scatter_installed() -> void:
 
 
 const B2F_TILE := 0.9
-const B2F_COLS := 24
-const B2F_ROWS := 16
+const B2F_COLS := 36
+const B2F_ROWS := 24
 
 
 func _is_kit_wall(model: String) -> bool:
@@ -768,88 +652,58 @@ func _b2f_ring() -> void:
 					missing += 1
 		if missing > 0:
 			why.append("%d ring cells have no piece" % missing)
-	_ok(why.is_empty(), "b2f_wall_ring_complete", str(why.slice(0, 6)))
+	_ok(why.is_empty(), "b2f_size_and_ring", str(why.slice(0, 6)))
 	# the ring is scenery: the invisible blocks at the old edge keep the player on the original floor
 	var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
 	var edge_ok := up_m != null
 	if edge_ok:
-		for off in [Vector3(-10.8 - 0.45, 0, 0.45), Vector3(10.8 + 0.45, 0, 0.45), Vector3(0.45, 0, -7.2 - 0.45), Vector3(0.45, 0, 7.2 + 0.45)]:
+		for off in [Vector3(-16.2 - 0.45, 0, 0.45), Vector3(16.2 + 0.45, 0, 0.45), Vector3(0.45, 0, -10.8 - 0.45), Vector3(0.45, 0, 10.8 + 0.45)]:
 			if _reach(up_m.global_position, _scene_root.global_position + off, _scene_root.global_position, B2F_RECT, false):
 				edge_ok = false
 	_ok(edge_ok, "b2f_ring_not_walkable", "a ring cell next to the old room edge can be reached on foot")
 	await _drop()
 
 
-const B2F_PILLARS := [Vector2i(5, 3), Vector2i(5, 4), Vector2i(6, 3), Vector2i(16, 7), Vector2i(17, 7), Vector2i(16, 9), Vector2i(17, 9), Vector2i(8, 12), Vector2i(9, 12)]
-
-
 func _b2f_cell_centre(c: int, r: int) -> Vector3:
 	return Vector3(-B2F_COLS * B2F_TILE * 0.5 + (c + 0.5) * B2F_TILE, 0.0, -B2F_ROWS * B2F_TILE * 0.5 + (r + 0.5) * B2F_TILE)
 
 
-# The divider (column 11, gate excluded) and the nine pillars are kit models on their cells, no visible flat box is left, and
-# the cells still collide where they did (the gate cell is the only way through, closed until the switch flag).
+# No visible flat prop box is left in the room.
 func _b2f_kit_walls() -> void:
 	await _load(B2F, {})
-	var r: Node3D = _scene_root
-	var group = r.find_child("IceWall", true, false)
-	var want := {}
-	for row in B2F_ROWS:
-		if row != 8:
-			want[Vector2i(11, row)] = true
-	for cell in B2F_PILLARS:
-		want[cell] = true
-	var why := []
-	if group == null:
-		why.append("no IceWall node")
-	else:
-		var seen := {}
-		for n in group.get_children():
-			var model := String(n.get("model")) if "model" in n else ""
-			var c := int(floor((n.position.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
-			var rr := int(floor((n.position.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
-			if not _is_kit_wall(model):
-				why.append("%s is not a kit piece (%s)" % [n.name, model])
-			seen[Vector2i(c, rr)] = true
-		for n in group.get_children():
-			var pc := Vector2i(int(floor((n.position.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE)), int(floor((n.position.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE)))
-			var pm := String(n.get("model"))
-			if B2F_PILLARS.has(pc) and not (pm == "hgss/seafoam/rock_fill" or (pm.begins_with("hgss/seafoam/wall_env") and pm.ends_with("_hi"))):
-				why.append("pillar %s is not a rock block (%s)" % [pc, pm])
-		for cell in want:
-			if not seen.has(cell):
-				why.append("no kit piece on cell %s" % [cell])
-		for cell in seen:
-			if not want.has(cell):
-				why.append("a kit piece on cell %s that is neither divider nor pillar" % [cell])
-	_ok(why.is_empty(), "b2f_divider_and_pillars_from_kit", str(why.slice(0, 6)))
-	# no flat box is visible in the room
 	var boxes := []
 	var all := []
-	_walk(r, all)
+	_walk(_scene_root, all)
 	for n in all:
 		var sc = n.get_script()
 		if sc != null and String(sc.resource_path).ends_with("/prop.gd") and int(n.get("shape")) == 0 and n.is_visible_in_tree():
 			boxes.append(String(n.name))
 	_ok(boxes.is_empty(), "b2f_no_flat_boxes", "visible flat boxes: %s" % [boxes.slice(0, 6)])
-	# the same cells still collide
-	var space := get_viewport().world_3d.direct_space_state
-	var cap := CapsuleShape3D.new()
-	cap.radius = 0.3
-	cap.height = 1.4
-	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = cap
-	q.collision_mask = SOLID | WATER
-	var open_cells := []
-	for cell in want:
-		var at: Vector3 = r.global_position + _b2f_cell_centre(cell.x, cell.y)
-		q.transform = Transform3D(Basis(), Vector3(at.x, 1.3, at.z))
-		if space.intersect_shape(q, 1).is_empty():
-			open_cells.append(cell)
-	var gate_at: Vector3 = r.global_position + _b2f_cell_centre(11, 8)
-	q.transform = Transform3D(Basis(), Vector3(gate_at.x, 1.3, gate_at.z))
-	var gate_closed: bool = not space.intersect_shape(q, 1).is_empty()
-	_ok(open_cells.is_empty() and gate_closed, "b2f_collisions_unchanged", "cells that no longer collide: %s; gate cell blocked while closed=%s" % [open_cells.slice(0, 6), gate_closed])
+	await _drop()
+
+
+# The manifest rectangle of the B2F is the room (36 x 24 cells plus the ring side) and overlaps no other Seafoam room; the stairs
+# sit on the sides: up stair west of the room centre, down stair east of it.
+func _b2f_manifest_and_stairs() -> void:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	var rects := {}
+	for room in data.get("rooms", []):
+		var rc: Array = room.get("rect", [])
+		rects[String(room.get("node", ""))] = Rect2(rc[0], rc[1], rc[2], rc[3])
+	var me: Rect2 = rects.get("SeafoamB2F", Rect2())
+	var want := Rect2(168.0 - B2F_COLS * B2F_TILE * 0.5 - 1.8, -B2F_ROWS * B2F_TILE * 0.5 - 1.8, B2F_COLS * B2F_TILE + 3.6, B2F_ROWS * B2F_TILE + 3.6)
+	var overlap := []
+	for k in rects:
+		if k != "SeafoamB2F" and me.intersects(rects[k]):
+			overlap.append(k)
+	_ok(me.position.is_equal_approx(want.position) and me.size.is_equal_approx(want.size) and overlap.is_empty(), "b2f_manifest_rect_no_overlap", "rect %s, want %s, overlaps %s" % [me, want, overlap])
+	await _load(B2F, {})
+	var up_m: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
+	var down_m: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
+	var up_d: Node3D = _scene_root.find_child("SfStairUp", true, false)
+	var down_d: Node3D = _scene_root.find_child("SfStairDown", true, false)
+	var ok: bool = up_m != null and down_m != null and up_d != null and down_d != null and up_d.position.x < -10.0 and down_d.position.x > 10.0 and up_m.position.x < -10.0 and down_m.position.x > 10.0
+	_ok(ok, "b2f_stairs_sides", "the up stair must be west and the down stair east of the room centre (door x %s / %s)" % [up_d.position.x if up_d != null else "?", down_d.position.x if down_d != null else "?"])
 	await _drop()
 
 
@@ -871,8 +725,8 @@ func _b2f_decor() -> void:
 			var p: Vector3 = decor.scatter.global_transform * t.origin - _scene_root.global_position
 			var c := int(floor((p.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
 			var r := int(floor((p.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
-			var on_route: bool = (r >= 7 and r <= 9) or (r >= 2 and r <= 4 and c >= 13 and c <= 21) or (r >= 11 and r <= 13 and c >= 13 and c <= 21)     # push route of boulder A, gate corridor, stairs
-			var near_hole: bool = c >= 20 and c <= 22 and ((r >= 3 and r <= 5) or (r >= 10 and r <= 12))
+			var on_route: bool = r >= 11 and r <= 13 and (c <= 3 or c >= 32)     # push route of boulder A, gate corridor, stairs
+			var near_hole: bool = false
 			var near_stair: bool = false
 			for m in [up_m, down_m]:
 				if m != null and Vector2(p.x, p.z).distance_to(Vector2(m.global_position.x - _scene_root.global_position.x, m.global_position.z - _scene_root.global_position.z)) < 2.0:
@@ -897,11 +751,11 @@ func _b2f_decor() -> void:
 	if decor != null:
 		decor.queue_free()
 	await _wait(3)
-	var still := _scene_root.find_child("StrengthPuzzleA", true, false) != null and _scene_root.find_child("sf_b2f_up", true, false) != null and _scene_root.find_child("sf_b2f_down", true, false) != null
 	var up2: Node3D = _scene_root.find_child("sf_b2f_up", true, false)
 	var dn2: Node3D = _scene_root.find_child("sf_b2f_down", true, false)
-	var reach_ok: bool = still and _reach(up2.global_position, _scene_root.global_position + Vector3(-7.65, 0, 0.45), _scene_root.global_position, B2F_RECT, false)
-	_ok(still and reach_ok, "b2f_works_without_decor", "puzzle/stairs missing or the push spot is unreachable without Decor")
+	var still: bool = up2 != null and dn2 != null and _scene_root.find_child("SfStairDown", true, false) != null
+	var reach_ok: bool = still and _reach(up2.global_position, dn2.global_position, _scene_root.global_position, B2F_RECT, false)
+	_ok(still and reach_ok, "b2f_works_without_decor", "stairs missing or the down stair is unreachable without Decor")
 	await _drop()
 
 
