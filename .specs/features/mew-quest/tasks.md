@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/mew-quest/design.md`
-**Status**: In Progress (all 7 tasks done; verification pending)
+**Status**: Done
 **Approved**: 2026-11-30 - user: "Pode fazer o push e continuar para o proximo passo"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
@@ -269,5 +269,5 @@ Proof: run legend | LEG ok mew_absent_when_a_clue_is_false
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** Verifier (fresh sub-agent), attempt 2, at HEAD 33e544c, not yet returned (attempt 1 was interrupted by a usage limit). Screens sub-agent: not needed (no criterion cites a capture).
+**Dispatched:** Verifier (fresh sub-agent), attempt 2, at HEAD 33e544c, returned: FAIL with 10 findings, all closed (678e004 and the commit after it). Attempt 1 was interrupted by a usage limit. Screens sub-agent: not needed (no criterion cites a capture).
 **Walked:** 2026-11-30, `tools/checks/legendary_walk_harness.tscn` (windowed, new game, Lv20 Charmander, all quest flags set, clock 22:00). Arrive in the real Pallet Woods at `woods_east`; the glowing Mew stands on the path at spot 0 (screenshot `mew_decoy.png`, label MEW Nv. 30). Walking up to it makes it flee to spot 1 and sets `mew_fled_once` (`LW ok mew_walk_first_approach_flees`); walking up again turns it into a fightable Mew with a name label (`mew_fight.png`, `LW ok mew_walk_second_approach_fights`). A real fight (`Battle.start_battle`), wounded to 3 HP and ended as `fled`, leaves Mew waiting at a new spot (`LW ok mew_walk_fled_waits_at_new_spot`); the next fight starts at full HP (`LW ok mew_walk_new_fight_at_full_hp`); ending it as `caught` sets `static_pw_mew` and the hunt clears (`LW ok mew_walk_caught_ends_the_hunt`). The three clue NPCs and the professor were checked by the harness, not walked in person. Round 2 additions: the walk reads the same wounded Mew after the fled end (healed), and checks the hunt clears itself on caught. The walk calls `Battle.end_battle` directly, which leaves one `_intro_ok` freed-object error in the log (a harness artifact: the real capture frees the creature itself). Not played: losing the fight in the walk (the harness case `mew_fled_and_lost_move_to_new_spot` covers `lost`).
