@@ -196,7 +196,7 @@ func _fly_ball(t: float, to: Vector2) -> void :
 func play_after_player(player_name: String) -> void :
 	if _skip:
 		return
-	await _say([LINE_AFTER_NAME % player_name])
+	await _say([tr(LINE_AFTER_NAME) % player_name])
 	if _skip:
 		return
 	await stage("rival")

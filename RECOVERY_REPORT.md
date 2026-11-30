@@ -48,6 +48,7 @@ Failed conversions:                     1
 - `res://scripts/ui/kit/pk_hint_bar.gd`: i18n: hint labels translated and rebuilt on a language change
 - `res://scripts/ui/kit/pk_loading.gd`: i18n: loading label translated
 - `res://scripts/ui/options_screen.gd`: i18n: LANGUAGE row; rows shrink to keep the window inside the 720 px screen
+- `res://scripts/front/oak_welcome.gd`: i18n: the line after the player name goes through tr()
 
 <!-- manual sections -->
 
