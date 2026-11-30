@@ -77,6 +77,7 @@ func _ready() -> void:
 	await _wait(150)
 	get_viewport().get_texture().get_image().save_png(out.path_join("cerulean_mouth.png"))
 	print("LW cerulean exit at ", Game.get_player().global_position)
+	await _mew_walk()
 	print("LW done failed=", _walk_failed)
 	get_tree().quit(1 if _walk_failed > 0 else 0)
 
@@ -103,3 +104,77 @@ func _fight_outcomes(label: String, stat: Node) -> void:
 	var caught_ok: bool = Game.flags.get(key, false)
 	_walk_failed += 0 if caught_ok else 1
 	print("LW ", "ok " if caught_ok else "FAIL ", label, "_caught_sets_flag")
+
+
+func _lw(ok: bool, what: String) -> void:
+	_walk_failed += 0 if ok else 1
+	print("LW ", "ok " if ok else "FAIL ", what)
+
+
+# The Mew hunt in the real Pallet Woods at night with the three clues: it shows up glowing, flees on the first
+# approach, can be fought on the second, waits at a new spot after a fled fight (full HP), and is gone once caught.
+func _mew_walk() -> void:
+	for k in ["league_champion", "mew_quest_started", "mew_clue_1", "mew_clue_2", "mew_clue_3"]:
+		Game.flags[k] = true
+	Game.flags.erase("static_pw_mew")
+	Game.flags.erase("mew_fled_once")
+	get_node("/root/Clock").set_time(0, 22, 0)
+	await Transitions.go_to("res://scenes/world/overworld.tscn", "woods_east", true)
+	var hunt: Node = null
+	var t_find := Time.get_ticks_msec()
+	while hunt == null and Time.get_ticks_msec() - t_find < 20000:
+		await _wait(10)
+		hunt = get_tree().root.find_child("MewHunt", true, false)
+	print("LW player at ", Game.get_player().global_position, " hunt ", hunt)
+	if hunt == null:
+		_lw(false, "mew_walk_hunt_found")
+		return
+	var p = Game.get_player()
+	p.global_position = Vector3(-70.0, 0, 12.0)
+	await _wait(5)
+	hunt.refresh()
+	await _wait(10)
+	_lw(hunt.stage == "decoy" and hunt.decoy != null, "mew_walk_decoy_shows_at_night")
+	p.global_position = hunt.to_global(hunt.spots[0]) + Vector3(5.0, 0, 0)
+	await _wait(60)
+	get_viewport().get_texture().get_image().save_png(out.path_join("mew_decoy.png"))
+	p.global_position = hunt.to_global(hunt.spots[0]) + Vector3(2.5, 0, 0)
+	await _wait(10)
+	var t0 := Time.get_ticks_msec()
+	while (hunt.stage != "fled" or hunt._moving) and Time.get_ticks_msec() - t0 < 8000:
+		await _wait(5)
+	_lw(hunt.stage == "fled" and Game.flags.get("mew_fled_once", false) == true and hunt.spot == 1, "mew_walk_first_approach_flees")
+	p.global_position = hunt.to_global(hunt.spots[1]) + Vector3(2.0, 0, 0)
+	await _wait(30)
+	_lw(hunt.stage == "fight" and hunt.fighter != null, "mew_walk_second_approach_fights")
+	if hunt.fighter == null:
+		return
+	await _wait(60)
+	get_viewport().get_texture().get_image().save_png(out.path_join("mew_fight.png"))
+	var pet = hunt.fighter._pet
+	Battle.start_battle(pet)
+	await _wait(120)
+	pet.mon.hp = 3
+	pet.sync_from_mon()
+	Battle.end_battle("fled")
+	await _wait(150)
+	var first_spot: int = 1
+	_lw(hunt.stage == "fled" and hunt.spot != first_spot and hunt.decoy != null and not Game.flags.get("static_pw_mew", false), "mew_walk_fled_waits_at_new_spot")
+	await _settle_walk(hunt)
+	p.global_position = hunt.to_global(hunt.spots[hunt.spot]) + Vector3(2.0, 0, 0)
+	await _wait(30)
+	var pet2 = hunt.fighter._pet if hunt.fighter != null else null
+	_lw(pet2 != null and pet2.mon.hp == pet2.mon.max_hp, "mew_walk_new_fight_at_full_hp")
+	Battle.start_battle(pet2)
+	await _wait(120)
+	Battle.end_battle("caught")
+	await _wait(60)
+	hunt.refresh()
+	await _wait(10)
+	_lw(Game.flags.get("static_pw_mew", false) == true and hunt.stage == "none", "mew_walk_caught_ends_the_hunt")
+
+
+func _settle_walk(hunt: Node) -> void:
+	var t0 := Time.get_ticks_msec()
+	while hunt._moving and Time.get_ticks_msec() - t0 < 6000:
+		await _wait(5)
