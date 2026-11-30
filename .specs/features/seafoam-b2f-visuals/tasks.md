@@ -115,7 +115,7 @@ T5 → T6 → T7
 
 ---
 
-### T4: Ice wall and pillars from the kit
+### T4: Ice wall and pillars from the kit (done)
 
 **What**: Rebuild the inner wall (column 11, gate excluded) and the nine pillars from kit pieces, and make the blue boxes invisible collision helpers.
 **Where**: `scenes/interiors/seafoam/SeafoamB2F.tscn`
@@ -125,10 +125,10 @@ T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Case `b2f_divider_and_pillars_from_kit` passes: every divider cell but the gate and each of the nine pillar cells has a kit model, and the model nodes sit on those cells.
-- [ ] Case `b2f_no_flat_boxes` passes: no visible `prop.gd` box in the room.
-- [ ] Case `b2f_collisions_unchanged` passes: the reach cases still hold with the new nodes (gate blocked, push spots reachable, routes free).
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `b2f_divider_and_pillars_from_kit` passes: every divider cell but the gate and each of the nine pillar cells has a kit model, and the model nodes sit on those cells.
+- [x] Case `b2f_no_flat_boxes` passes: no visible `prop.gd` box in the room.
+- [x] Case `b2f_collisions_unchanged` passes: the reach cases still hold with the new nodes (gate blocked, push spots reachable, routes free).
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

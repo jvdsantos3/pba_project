@@ -48,6 +48,47 @@ def node(name, x, z, model):
             'script = ExtResource("6")\nbase = "res://assets/models/"\nmodel = "hgss/seafoam/%s"\nmodel_scale = 0.9\ncollide = false\n') % (name, x, z, model)
 
 
+PILLARS = [(5, 3), (5, 4), (6, 3), (16, 7), (17, 7), (16, 9), (17, 9), (8, 12), (9, 12)]
+GATE = (11, 8)
+
+
+def ice_cells():
+    cells = set((11, r) for r in range(ROWS) if (11, r) != GATE)
+    cells |= set(PILLARS)
+    return cells
+
+
+def exposure_model(cell, walls):
+    """wall_env_<exposed sides>_hi for a cell of the divider or a pillar; a side is exposed when its neighbour is not a wall."""
+    c, r = cell
+    ring = lambda cc, rr: not (0 <= cc < COLS and 0 <= rr < ROWS)          # the ring counts as wall
+    letters = ""
+    for letter, (dc, dr) in (("n", (0, -1)), ("s", (0, 1)), ("e", (1, 0)), ("w", (-1, 0))):
+        nc, nr = c + dc, r + dr
+        if not (ring(nc, nr) or (nc, nr) in walls):
+            letters += letter
+    return ("wall_env_%s_hi" % letters) if letters else "rock_fill"
+
+
+def ice_node(cell, x, z, model):
+    return (
+        "\n[node name=%sCell_%d_%d%s type=%sNode3D%s parent=%sIceWall%s]\n" % (chr(34), cell[0], cell[1], chr(34), chr(34), chr(34), chr(34), chr(34))
+        + "transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %g, 0, %g)\n" % (x, z)
+        + 'script = ExtResource(%s6%s)\n' % (chr(34), chr(34))
+        + 'base = %sres://assets/models/%s\n' % (chr(34), chr(34))
+        + 'model = %shgss/seafoam/%s%s\n' % (chr(34), model, chr(34))
+        + "model_scale = 0.9\ncollide = false\n")
+
+
+def build_ice():
+    walls = ice_cells()
+    out = "\n[node name=%sIceWall%s type=%sNode3D%s parent=%s.%s]\n" % (chr(34), chr(34), chr(34), chr(34), chr(34), chr(34))
+    for cell in sorted(walls):
+        x, z = centre(*cell)
+        out += ice_node(cell, x, z, exposure_model(cell, walls))
+    return out
+
+
 def build():
     out = '\n[node name="WallRing" type="Node3D" parent="."]\n'
     for c in range(-2, COLS + 2):
@@ -63,7 +104,8 @@ if __name__ == "__main__":
     with open(SCENE, encoding="utf-8", newline="") as fh:
         s = fh.read()
     s = re.sub(r'\n\[node name="WallRing" type="Node3D" parent="\."\]\n.*?(?=\n\[node name="(?!Wall_)|\Z)', "\n", s, flags=re.S)
-    s = s.rstrip("\n") + "\n" + build()
+    s = re.sub(r'\n\[node name="IceWall" type="Node3D" parent="\."\]\n.*?(?=\n\[node name="(?!Cell_)|\Z)', "\n", s, flags=re.S)
+    s = s.rstrip("\n") + "\n" + build() + build_ice()
     with open(SCENE, "w", encoding="utf-8", newline="") as fh:
         fh.write(s)
-    print("wrote WallRing with", (COLS + 4) * (ROWS + 4) - COLS * ROWS, "pieces")
+    print("wrote WallRing with", (COLS + 4) * (ROWS + 4) - COLS * ROWS, "pieces and IceWall with", len(ice_cells()), "pieces")

@@ -58,6 +58,7 @@ func _ready() -> void:
 	await _b2f_visuals()
 	_scatter_installed()
 	await _b2f_ring()
+	await _b2f_kit_walls()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -774,4 +775,72 @@ func _b2f_ring() -> void:
 			if _reach(up_m.global_position, _scene_root.global_position + off, _scene_root.global_position, B2F_RECT, false):
 				edge_ok = false
 	_ok(edge_ok, "b2f_ring_not_walkable", "a ring cell next to the old room edge can be reached on foot")
+	await _drop()
+
+
+const B2F_PILLARS := [Vector2i(5, 3), Vector2i(5, 4), Vector2i(6, 3), Vector2i(16, 7), Vector2i(17, 7), Vector2i(16, 9), Vector2i(17, 9), Vector2i(8, 12), Vector2i(9, 12)]
+
+
+func _b2f_cell_centre(c: int, r: int) -> Vector3:
+	return Vector3(-B2F_COLS * B2F_TILE * 0.5 + (c + 0.5) * B2F_TILE, 0.0, -B2F_ROWS * B2F_TILE * 0.5 + (r + 0.5) * B2F_TILE)
+
+
+# The divider (column 11, gate excluded) and the nine pillars are kit models on their cells, no visible flat box is left, and
+# the cells still collide where they did (the gate cell is the only way through, closed until the switch flag).
+func _b2f_kit_walls() -> void:
+	await _load(B2F, {})
+	var r: Node3D = _scene_root
+	var group = r.find_child("IceWall", true, false)
+	var want := {}
+	for row in B2F_ROWS:
+		if row != 8:
+			want[Vector2i(11, row)] = true
+	for cell in B2F_PILLARS:
+		want[cell] = true
+	var why := []
+	if group == null:
+		why.append("no IceWall node")
+	else:
+		var seen := {}
+		for n in group.get_children():
+			var model := String(n.get("model")) if "model" in n else ""
+			var c := int(floor((n.position.x + B2F_COLS * B2F_TILE * 0.5) / B2F_TILE))
+			var rr := int(floor((n.position.z + B2F_ROWS * B2F_TILE * 0.5) / B2F_TILE))
+			if not _is_kit_wall(model):
+				why.append("%s is not a kit piece (%s)" % [n.name, model])
+			seen[Vector2i(c, rr)] = true
+		for cell in want:
+			if not seen.has(cell):
+				why.append("no kit piece on cell %s" % [cell])
+		for cell in seen:
+			if not want.has(cell):
+				why.append("a kit piece on cell %s that is neither divider nor pillar" % [cell])
+	_ok(why.is_empty(), "b2f_divider_and_pillars_from_kit", str(why.slice(0, 6)))
+	# no flat box is visible in the room
+	var boxes := []
+	var all := []
+	_walk(r, all)
+	for n in all:
+		var sc = n.get_script()
+		if sc != null and String(sc.resource_path).ends_with("/prop.gd") and int(n.get("shape")) == 0 and n.is_visible_in_tree():
+			boxes.append(String(n.name))
+	_ok(boxes.is_empty(), "b2f_no_flat_boxes", "visible flat boxes: %s" % [boxes.slice(0, 6)])
+	# the same cells still collide
+	var space := get_viewport().world_3d.direct_space_state
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.3
+	cap.height = 1.4
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cap
+	q.collision_mask = SOLID | WATER
+	var open_cells := []
+	for cell in want:
+		var at: Vector3 = r.global_position + _b2f_cell_centre(cell.x, cell.y)
+		q.transform = Transform3D(Basis(), Vector3(at.x, 1.3, at.z))
+		if space.intersect_shape(q, 1).is_empty():
+			open_cells.append(cell)
+	var gate_at: Vector3 = r.global_position + _b2f_cell_centre(11, 8)
+	q.transform = Transform3D(Basis(), Vector3(gate_at.x, 1.3, gate_at.z))
+	var gate_closed: bool = not space.intersect_shape(q, 1).is_empty()
+	_ok(open_cells.is_empty() and gate_closed, "b2f_collisions_unchanged", "cells that no longer collide: %s; gate cell blocked while closed=%s" % [open_cells.slice(0, 6), gate_closed])
 	await _drop()
