@@ -158,7 +158,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T7: Cave door and guard in Cerulean City
+### T7: Cave door and guard in Cerulean City (done)
 
 **What**: A `Door_cerulean_cave` with `requires_flag = league_champion` leading to `cc_1f_in`, the closed-cave guard (hidden once champion), a second guard that lets the player through, and an exit door from 1F back to a Cerulean spawn.
 **Where**: `scenes/world/zones/cerulean_city.tscn`
@@ -168,8 +168,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] Cases `guard_blocks_without_champion`, `door_opens_with_champion`, `cave_exit_returns_to_cerulean` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
+- [x] Cases `guard_blocks_without_champion`, `door_opens_with_champion`, `cave_exit_returns_to_cerulean` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full

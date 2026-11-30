@@ -197,6 +197,16 @@ script = ExtResource("4")
 [node name="ce_cave" type="Marker3D" parent="Doors" unique_id=1887354862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 438, 0, -437.5)
 script = ExtResource("4")
+[node name="Door_cerulean_cave" parent="Doors" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 435, 0, -445.8)
+target_scene = "res://scenes/interiors/cerulean_cave_interiors.tscn"
+target_spawn = "cc_1f_in"
+requires_flag = "league_champion"
+locked_lines = PackedStringArray("The CERULEAN CAVE has collapsed.")
+
+[node name="ce_cave_exit" type="Marker3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 435, 0, -444.4)
+script = ExtResource("4")
 
 [node name="Markers" type="Node3D" parent="." unique_id=1904906232]
 
@@ -368,11 +378,20 @@ sprite_sheet = ExtResource("11")
 lines = PackedStringArray("I want a bright red bicycle.", "The shop down the street sells them, but they\'re so expensive!")
 
 [node name="NPC_CaveGuard" parent="NPCs" unique_id=157807871 instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 451, 0, -443.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 435, 0, -444.6)
 npc_name = "Cave Guard"
 sprite_sheet = ExtResource("16")
 lines = PackedStringArray("Whoa there! The CERULEAN CAVE has collapsed.", "Some powerful Pokémon live in there — it\'s no place for a kid.")
+start_facing = 3
+hidden_by_flag = "league_champion"
+
+[node name="NPC_CaveGuardOpen" parent="NPCs" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 437.4, 0, -444.6)
+npc_name = "Cave Guard"
+sprite_sheet = ExtResource("16")
+lines = PackedStringArray("So you are the new CHAMPION!", "The CERULEAN CAVE is open to you now.", "The strongest wild POKéMON live down there. Be careful.")
 start_facing = 1
+requires_flag = "league_champion"
 
 [node name="NPC_WaterCampCoordinator" parent="NPCs" unique_id=1324191324 instance=ExtResource("6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 466.8, 0, -401.4)

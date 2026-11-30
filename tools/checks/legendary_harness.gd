@@ -58,6 +58,7 @@ func _ready() -> void:
 	_cave_set_scene()
 	_cave_rooms()
 	await _mewtwo()
+	await _cave_entrance()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -277,3 +278,38 @@ func _mewtwo() -> void:
 	n = await _load(CAVE_B1F, {"league_champion": true, "static_cc_mewtwo": true}, "Static_cc_mewtwo")
 	_ok(n == null, "mewtwo_gone_after_static_flag", "Mewtwo was placed although static_cc_mewtwo is set")
 	await _drop()
+
+
+const CERULEAN_ZONE := "res://scenes/world/zones/cerulean_city.tscn"
+const CAVE_SET := "res://scenes/interiors/cerulean_cave_interiors.tscn"
+
+
+# Cerulean City side of the cave: the guard blocks until the player is champion, then the door leads to 1F, and the
+# way out of 1F lands on a marker that exists in Cerulean City.
+func _cave_entrance() -> void:
+	var guard := await _load(CERULEAN_ZONE, {}, "NPC_CaveGuard")
+	var open_guard := _scene_root.find_child("NPC_CaveGuardOpen", true, false)
+	var door := _scene_root.find_child("Door_cerulean_cave", true, false)
+	var said_closed: bool = guard != null and guard.lines.size() > 0 and String(guard.lines[0]).findn("CERULEAN CAVE") >= 0
+	_ok(guard != null and said_closed and open_guard == null and door != null and not door._flags_met(), "guard_blocks_without_champion",
+		"guard=%s says closed=%s open guard=%s door=%s door open=%s" % [guard != null, said_closed, open_guard != null, door != null, door != null and door._flags_met()])
+	await _drop()
+	guard = await _load(CERULEAN_ZONE, {"league_champion": true}, "NPC_CaveGuard")
+	open_guard = _scene_root.find_child("NPC_CaveGuardOpen", true, false)
+	door = _scene_root.find_child("Door_cerulean_cave", true, false)
+	_ok(guard == null and open_guard != null and not open_guard.is_queued_for_deletion() and door != null and door._flags_met() and door.target_scene == CAVE_SET and door.target_spawn == "cc_1f_in",
+		"door_opens_with_champion", "closed guard gone=%s open guard=%s door open=%s target=%s/%s" % [guard == null, open_guard != null, door != null and door._flags_met(), door.target_scene if door != null else "", door.target_spawn if door != null else ""])
+	await _drop()
+	var one_f: Node = (load(CAVE_DIR + "CeruleanCave1F.tscn") as PackedScene).instantiate()
+	var exit_door := one_f.find_child("ExitDoor", true, false)
+	var zone: Node = (load(CERULEAN_ZONE) as PackedScene).instantiate()
+	var spawn_marker := zone.find_child(String(exit_door.target_spawn) if exit_door != null else "-", true, false)
+	var world = JSON.parse_string(FileAccess.get_file_as_string("res://data/world.json"))
+	var listed := false
+	for z in world.get("zones", []):
+		if z.get("id", "") == "cerulean_city" and exit_door != null and z.get("spawns", []).has(String(exit_door.target_spawn)):
+			listed = true
+	_ok(exit_door != null and exit_door.target_scene == "res://scenes/world/overworld.tscn" and spawn_marker is Marker3D and listed, "cave_exit_returns_to_cerulean",
+		"exit door=%s marker in Cerulean=%s listed in world.json=%s" % [exit_door != null, spawn_marker != null, listed])
+	one_f.free()
+	zone.free()
