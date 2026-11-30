@@ -267,6 +267,18 @@ Proof: run seafoam | SEA ok b2f_lights_and_budget
 **C15** - The room loads and skips the decoration when ProtonScatter is missing (B2R-04, AC 4)
 Proof: run seafoam | SEA ok b2f_decor_skips_without_addon
 
+**C16** - Gate 2 opens with its switch flag and not before (B2R-02, AC 1, AC 2)
+Proof: run seafoam | SEA ok b2f_gate_2_blocks_until_switch
+
+**C17** - Gate 3 opens with its switch flag and not before (B2R-02, AC 1, AC 2)
+Proof: run seafoam | SEA ok b2f_gate_3_blocks_until_switch
+
+**C18** - Chamber 1 is solvable by search and needs two push directions (B2R-02, AC 3, AC 4)
+Proof: run seafoam | SEA ok b2f_chamber_1_solvable
+
+**C19** - Chamber 2 is solvable by search (B2R-02, AC 4)
+Proof: run seafoam | SEA ok b2f_chamber_2_solvable
+
 ---
 
 ## Handoff
