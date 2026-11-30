@@ -644,8 +644,10 @@ func _mew_edges() -> void:
 	_ok(free_ok and full_ok, "mew_capture_goes_to_party_or_box", "free party ok=%s, full party ok=%s" % [free_ok, full_ok])
 
 
-# docs/mapeamento_firered.md lists the five legendaries and marks each shipped one as done ("feito").
+# docs/mapeamento_firered.md lists the five legendaries, marks each shipped one as done (the words "J" + a-acute + " feito")
+# and its count of Kanto Pokemon still not delivered matches the encounter tables.
 func _doc() -> void:
+	var done_word := "J" + char(0xE1) + " feito"
 	var text := FileAccess.get_file_as_string("res://docs/mapeamento_firered.md")
 	var bad := []
 	for name in ["Zapdos", "Articuno", "Moltres", "Mewtwo", "Mew"]:
@@ -653,6 +655,18 @@ func _doc() -> void:
 		for line in text.split(char(10)):
 			if line.begins_with("| **%s**" % name):
 				row = line
-		if row == "" or row.findn("feito") < 0 or row.findn("nao obtido") >= 0 or row.findn("não obtido") >= 0:
+		if row == "" or row.find(done_word) < 0:
 			bad.append(name)
-	_ok(bad.is_empty(), "doc_lists_legendaries", "rows missing or not marked done: %s" % [bad])
+	_ok(bad.is_empty(), "doc_lists_legendaries", "rows missing or not marked with the done wording: %s" % [bad])
+	var in_tables := {}
+	for f in DirAccess.get_files_at("res://data/encounters"):
+		if f.ends_with(".json"):
+			var t := FileAccess.get_file_as_string("res://data/encounters/" + f)
+			for sp in ["Jigglypuff", "Wigglytuff", "Grimer", "Muk", "Hitmonlee", "Hitmonchan"]:
+				if t.find('"%s"' % sp) >= 0:
+					in_tables[sp] = true
+	var missing := []
+	for sp in ["Jigglypuff", "Wigglytuff", "Grimer", "Muk", "Hitmonlee", "Hitmonchan"]:
+		if not in_tables.has(sp):
+			missing.append(sp)
+	_ok(text.find("(%d de 151)" % missing.size()) >= 0, "doc_missing_count_matches_tables", "the document count does not match the %d of the six not in any encounter table: %s" % [missing.size(), missing])

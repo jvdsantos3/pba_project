@@ -90,6 +90,9 @@ T1 → T2
 **C1** - The mapping document lists the five legendaries and shows the shipped ones as done (LEG-05, AC 1 and 2)
 Proof: run legend | LEG ok doc_lists_legendaries
 
+**C2** - The document's count of Kanto Pokemon still not delivered matches the encounter tables (LEG-05, AC 1)
+Proof: run legend | LEG ok doc_missing_count_matches_tables
+
 ---
 
 ## Handoff

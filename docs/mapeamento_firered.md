@@ -31,9 +31,9 @@ Pontos que já existem e ajudam:
 
 Já existem: as 8 insígnias e a Liga, Hall of Fame, Silph Co., Rocket Hideout, Pokémon Tower, Mt. Moon, Rock Tunnel, Diglett's Cave, Power Plant, Seafoam, Victory Road, Safari Zone, S.S. Anne, Day Care, Cycling Road, Game Corner, Battle Tower (desativado).
 
-## 3. Pokémon de Kanto que o jogo ainda não entrega (6 de 151)
+## 3. Pokémon de Kanto que o jogo ainda não entrega (5 de 151)
 
-Jigglypuff, Wigglytuff, Grimer, Muk, Hitmonlee e Hitmonchan (eram 10; Articuno, Moltres, Mewtwo e Mew passaram a ser obtíveis). Detalhe em `_mods/docs/pokemon_disponiveis.md`.
+Jigglypuff, Grimer, Muk, Hitmonlee e Hitmonchan (eram 10; Articuno, Moltres, Mewtwo e Mew passaram a ser obtíveis, e o Wigglytuff aparece, raro, na Cerulean Cave). Detalhe em `_mods/docs/pokemon_disponiveis.md`.
 
 ## Fontes
 
