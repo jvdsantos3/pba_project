@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/seafoam-floors/design.md`
-**Status**: Draft
-**Approved**:
+**Status**: Approved
+**Approved**: 2026-11-30 - user: "Aprovo"
 **Build**: `bash tools/checks/check_scripts.sh; bash tools/checks/check_boot.sh; bash tools/checks/check_import.sh`
 **Run seafoam**: `bash tools/checks/check_seafoam.sh`
 **Run legend**: `bash tools/checks/check_legendary.sh`
@@ -63,7 +63,7 @@ T8 → T9 → T10
 
 ## Task Breakdown
 
-### T1: Manifest with six rooms and the test harness
+### T1: Manifest with six rooms and the test harness (done)
 
 **What**: `seafoam.json` lists `SeafoamEast`, `SeafoamLake`, `SeafoamWest`, `SeafoamB2F`, `SeafoamB3F`, `SeafoamB4F` with rects (centres x 168, 224, 280), the spawns of the design and `next` links; the Lake keeps `sf_east_stair` and `sf_west_stair` and gains `sf_b1f_down`. Creates `seafoam_harness.gd` (+ `.tscn`) and `check_seafoam.sh` with the first case.
 **Where**: `data/interiors/seafoam.json`
@@ -73,9 +73,9 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Case `seafoam_manifest_floors` passes: the six nodes in order, each scene path `res://scenes/interiors/seafoam/<node>.tscn`, the Lake spawns `sf_east_stair`, `sf_west_stair`, `sf_b1f_down`, the old East and West spawns unchanged.
-- [ ] `check_seafoam.sh` fails on any `SEA FAIL` and has a timeout.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh`
+- [x] Case `seafoam_manifest_floors` passes: the six nodes in order, each scene path `res://scenes/interiors/seafoam/<node>.tscn`, the Lake spawns `sf_east_stair`, `sf_west_stair`, `sf_b1f_down`, the old East and West spawns unchanged.
+- [x] `check_seafoam.sh` fails on any `SEA FAIL` and has a timeout.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh`
 
 **Tests**: integration
 **Gate**: quick

@@ -33,11 +33,13 @@
    "spawns": [
     "sf_east_stair",
     "sf_east_stair",
-    "sf_west_stair"
+    "sf_west_stair",
+    "sf_b1f_down"
    ],
    "next": [
     "SeafoamEast",
-    "SeafoamWest"
+    "SeafoamWest",
+    "SeafoamB2F"
    ],
    "field": "rock"
   },
@@ -56,6 +58,61 @@
    ],
    "next": [
     "SeafoamLake"
+   ],
+   "field": "rock"
+  },
+  {
+   "node": "SeafoamB2F",
+   "scene": "res://scenes/interiors/seafoam/SeafoamB2F.tscn",
+   "rect": [
+    157.2,
+    -7.2,
+    21.6,
+    14.4
+   ],
+   "spawns": [
+    "sf_b2f_up",
+    "sf_b2f_down"
+   ],
+   "next": [
+    "SeafoamLake",
+    "SeafoamB3F"
+   ],
+   "field": "rock"
+  },
+  {
+   "node": "SeafoamB3F",
+   "scene": "res://scenes/interiors/seafoam/SeafoamB3F.tscn",
+   "rect": [
+    213.0,
+    -7.0,
+    22.0,
+    14.0
+   ],
+   "spawns": [
+    "sf_b3f_up",
+    "sf_b3f_down"
+   ],
+   "next": [
+    "SeafoamB2F",
+    "SeafoamB4F"
+   ],
+   "field": "rock"
+  },
+  {
+   "node": "SeafoamB4F",
+   "scene": "res://scenes/interiors/seafoam/SeafoamB4F.tscn",
+   "rect": [
+    261.0,
+    -14.0,
+    38.0,
+    28.0
+   ],
+   "spawns": [
+    "sf_b4f_up"
+   ],
+   "next": [
+    "SeafoamB3F"
    ],
    "field": "rock"
   }
