@@ -64,6 +64,7 @@ func _ready() -> void:
 	await _mew_events()
 	await _professor()
 	await _clues()
+	await _mew_hunt()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -446,3 +447,69 @@ func _clues() -> void:
 			get_node("/root/Story").trigger(n.story_event, n)
 		_ok(wired and Game.flags.get(c[2], false) == true, c[3] + "_gives_clue", "%s is missing, not wired to %s, or talking to it does not record the clue" % [c[1], c[2]])
 		await _drop()
+
+
+const HUNT_SCRIPT := "res://scripts/world/mew_hunt.gd"
+const ALL_CLUES := {"league_champion": true, "mew_quest_started": true, "mew_clue_1": true, "mew_clue_2": true, "mew_clue_3": true}
+
+
+# Builds a root with a MewHunt (spots at 0,0 / 15,0 / 0,15), sets the clock and the flags, and refreshes it.
+func _make_hunt(flags: Dictionary, hour: int) -> Node:
+	Game.flags.clear()
+	for k in flags:
+		Game.flags[k] = flags[k]
+	get_node("/root/Clock").set_time(0, hour, 0)
+	_scene_root = Node3D.new()
+	add_child(_scene_root)
+	var hunt := Node3D.new()
+	hunt.set_script(load(HUNT_SCRIPT))
+	hunt.spots = PackedVector3Array([Vector3(0, 0, 0), Vector3(15, 0, 0), Vector3(0, 0, 15)])
+	_scene_root.add_child(hunt)
+	await _wait(4)
+	hunt.refresh()
+	await _wait(4)
+	return hunt
+
+
+func _mew_hunt() -> void:
+	var hunt := await _make_hunt(ALL_CLUES, 12)
+	_ok(hunt.stage == "none" and hunt.decoy == null, "mew_absent_by_day", "Mew appeared at noon (stage=%s)" % hunt.stage)
+	await _drop()
+	var two := ALL_CLUES.duplicate()
+	two.erase("mew_clue_3")
+	hunt = await _make_hunt(two, 22)
+	_ok(hunt.stage == "none" and hunt.decoy == null, "mew_absent_with_two_clues", "Mew appeared with only two clues (stage=%s)" % hunt.stage)
+	await _drop()
+	hunt = await _make_hunt(ALL_CLUES, 22)
+	_ok(hunt.stage == "decoy" and hunt.decoy != null and hunt.decoy.species == "Mew" and hunt.decoy.level == 30, "mew_present_at_night_with_clues", "no glowing Mew Lv30 at night with three clues (stage=%s)" % hunt.stage)
+	hunt.step(Vector3(40, 0, 40))
+	var far_ok: bool = hunt.stage == "decoy" and not Game.flags.get("mew_fled_once", false)
+	hunt.step(Vector3(1.5, 0, 0))
+	await _wait(5)
+	await _settle(hunt)
+	_ok(far_ok and hunt.stage == "fled" and Game.flags.get("mew_fled_once", false) == true and hunt.spot == 1 and hunt.decoy != null and hunt.decoy.global_position.distance_to(Vector3(15, 0, 0)) < 1.0 and hunt.fighter == null,
+		"mew_first_approach_flees", "far=%s stage=%s fled flag=%s spot=%d fighter=%s" % [far_ok, hunt.stage, Game.flags.get("mew_fled_once", false), hunt.spot, hunt.fighter != null])
+	hunt.step(Vector3(15, 0, 1.0))
+	await _wait(10)
+	var f = hunt.fighter
+	_ok(hunt.stage == "fight" and f != null and f.uid == "pw_mew" and f.species == "Mew" and f.level == 30 and f.battle and f.touch, "mew_second_approach_fights",
+		"stage=%s fighter=%s moving=%s dist=%s" % [hunt.stage, f != null, hunt._moving, hunt._flat(Vector3(15, 0, 1.0), hunt.spots[hunt.spot])])
+	_ok(f != null and f._pet != null and f._pet.mon != null and f._pet.static_uid == "pw_mew" and not f._pet.get_meta("capture_blocked", false) and f._pet.mon.catch_rate() > 0
+		and bool(CaptureRules.throw_ball(f._pet.max_hp, 1, f._pet.mon.catch_rate(), "master_ball", "", f._pet.level).get("caught", false)),
+		"mew_capturable", "the fighting Mew is missing, has no mon, wrong static uid, is capture_blocked, has no catch rate or a Master Ball does not catch it")
+	hunt._on_battle_ended("fled")
+	await _wait(10)
+	_ok(hunt.stage == "fled" and hunt.spot != 1 and hunt.fighter == null and hunt.decoy != null and hunt.decoy.global_position.distance_to(hunt.to_global(hunt.spots[hunt.spot])) < 1.0,
+		"mew_flees_again_after_fled", "after a fled fight Mew must wait at a new spot (stage=%s spot=%d)" % [hunt.stage, hunt.spot])
+	Game.flags["static_pw_mew"] = true
+	hunt.refresh()
+	await _wait(4)
+	_ok(hunt.stage == "none" and hunt.decoy == null and hunt.fighter == null, "mew_gone_after_static_flag", "Mew stayed although static_pw_mew is set (stage=%s)" % hunt.stage)
+	await _drop()
+
+
+# Waits (in real time, up to 6 s) until the hunt's Mew has finished its leap.
+func _settle(hunt: Node) -> void:
+	var t0 := Time.get_ticks_msec()
+	while hunt._moving and Time.get_ticks_msec() - t0 < 6000:
+		await _wait(5)

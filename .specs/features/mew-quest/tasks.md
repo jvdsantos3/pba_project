@@ -139,7 +139,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ---
 
-### T6: Mew hunt script
+### T6: Mew hunt script (done)
 
 **What**: `MewHunt` node script: acts only at night, with the 3 clues and without `static_pw_mew`; spawns a glowing Mew at `SPOTS[0]`; first approach flees to `SPOTS[1]` and sets `mew_fled_once`; second approach becomes a fightable `StaticMon` (uid `pw_mew`, Lv 30, capturable).
 **Where**: `scripts/world/mew_hunt.gd`
@@ -149,8 +149,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Cases `mew_absent_by_day`, `mew_absent_with_two_clues`, `mew_present_at_night_with_clues`, `mew_first_approach_flees`, `mew_second_approach_fights`, `mew_gone_after_static_flag`, `mew_capturable` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
+- [x] Cases `mew_absent_by_day`, `mew_absent_with_two_clues`, `mew_present_at_night_with_clues`, `mew_first_approach_flees`, `mew_second_approach_fights`, `mew_gone_after_static_flag`, `mew_capturable` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_scripts.sh`
 
 **Tests**: integration
 **Gate**: full
