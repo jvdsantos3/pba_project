@@ -122,7 +122,7 @@ T8 → T9 → T10
 
 ---
 
-### T4: Articuno on a big platform in the B4F
+### T4: Articuno on a big platform in the B4F (done)
 
 **What**: Add the 24 x 22 m ice slab, the 4 m causeway from the west shore and `Static_sf_articuno` (same uid, fields and flag, arena 22 x 20) to `SeafoamB4F`, in a 38 x 28 m room; move the Articuno cases of the legendary harness to the new scene.
 **Where**: `scenes/interiors/seafoam/SeafoamB4F.tscn`
@@ -132,9 +132,9 @@ T8 → T9 → T10
 
 **Done when**:
 
-- [ ] Cases `articuno_hidden_without_flag`, `articuno_spawns_with_flag`, `articuno_capturable`, `articuno_hidden_when_flag_false`, `articuno_gone_after_static_flag` and `old_save_flags_enough` pass in `check_legendary.sh` against the B4F scene.
-- [ ] Case `b4f_arena_large_and_inside` passes: the arena is at least 22 x 20 m, lies inside the platform rectangle, the platform lies inside the room walls, and the stair up, the Ultra Ball spot and the wild zone (with its roam radius) are outside the arena.
-- [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_legendary.sh`
+- [x] Cases `articuno_hidden_without_flag`, `articuno_spawns_with_flag`, `articuno_capturable`, `articuno_hidden_when_flag_false`, `articuno_gone_after_static_flag` and `old_save_flags_enough` pass in `check_legendary.sh` against the B4F scene.
+- [x] Case `b4f_arena_large_and_inside` passes: the arena is at least 22 x 20 m, lies inside the platform rectangle, the platform lies inside the room walls, and the stair up, the Ultra Ball spot and the wild zone (with its roam radius) are outside the arena.
+- [x] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
 **Gate**: full

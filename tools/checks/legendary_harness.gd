@@ -84,7 +84,7 @@ func _zapdos() -> void:
 	await _drop()
 
 
-const SEAFOAM_LAKE := "res://scenes/interiors/seafoam/SeafoamLake.tscn"
+const SEAFOAM_LAKE := "res://scenes/interiors/seafoam/SeafoamB4F.tscn"   # Articuno lives on the B4F since the Seafoam got five floors
 
 
 func _adds_of(n: Node, species: String) -> int:

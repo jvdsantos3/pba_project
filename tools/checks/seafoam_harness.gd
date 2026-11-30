@@ -47,6 +47,7 @@ func _ready() -> void:
 	_new_floors()
 	await _lake()
 	await _stairs()
+	await _b4f()
 	print("SEA done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -235,3 +236,48 @@ func _stairs() -> void:
 		if String(dd.get("id", "")).begins_with("seafoam"):
 			targets[String(dd["id"])] = String(dd.get("target_spawn", ""))
 	_ok(old_ok and targets.get("seafoam_east", "") == "sf_east_in" and targets.get("seafoam_west", "") == "sf_west_in", "seafoam_old_spawns_kept", "old markers ok=%s route 20 door targets=%s" % [old_ok, targets])
+
+
+const B4F := "res://scenes/interiors/seafoam/SeafoamB4F.tscn"
+
+
+func _rect_of(n: Node3D, size_x: float, size_z: float) -> Rect2:
+	var g: Vector3 = n.global_position
+	return Rect2(g.x - size_x * 0.5, g.z - size_z * 0.5, size_x, size_z)
+
+
+# The Articuno arena is big (22 x 20 m), lies on the platform, the platform lies inside the room and the stair, the Ultra Ball
+# and the wild zone are outside the arena.
+func _b4f() -> void:
+	await _load(B4F, {"silph_finale_won": true})
+	await _wait(30)
+	var r: Node3D = _scene_root
+	var art = r.find_child("Static_sf_articuno", true, false)
+	var platform = r.find_child("Platform", true, false)
+	var room = r.find_child("Room", true, false)
+	var stair: Node3D = r.find_child("SfStairUp", true, false)
+	var zone = r.find_child("WildZone", true, false)
+	var ball = r.find_child("Item_UltraBall", true, false)
+	var why := []
+	if art == null or platform == null or room == null or stair == null or zone == null:
+		why.append("a node is missing (articuno=%s platform=%s room=%s stair=%s zone=%s)" % [art != null, platform != null, room != null, stair != null, zone != null])
+	else:
+		var arena := Rect2(r.to_global(art.arena_center).x - art.arena_size.x * 0.5, r.to_global(art.arena_center).z - art.arena_size.y * 0.5, art.arena_size.x, art.arena_size.y)
+		var plat := _rect_of(platform, platform.size.x, platform.size.z)
+		var walls := _rect_of(room, room.size.x, room.size.y)
+		if arena.size.x < 22.0 or arena.size.y < 20.0:
+			why.append("arena %s is smaller than 22 x 20" % [arena.size])
+		if not plat.encloses(arena):
+			why.append("arena not inside the platform")
+		if not walls.encloses(plat):
+			why.append("platform not inside the room walls")
+		if arena.has_point(Vector2(stair.global_position.x, stair.global_position.z)):
+			why.append("the stair up is inside the arena")
+		var zc: Vector3 = zone.global_position
+		var reach: float = float(zone.roam_radius)
+		if Rect2(zc.x - zone.size.x * 0.5 - reach, zc.z - zone.size.y * 0.5 - reach, zone.size.x + 2.0 * reach, zone.size.y + 2.0 * reach).intersects(arena):
+			why.append("the wild zone reaches the arena")
+		if ball != null and arena.has_point(Vector2(ball.global_position.x, ball.global_position.z)):
+			why.append("the Ultra Ball is inside the arena")
+	_ok(why.is_empty(), "b4f_arena_large_and_inside", str(why))
+	await _drop()
