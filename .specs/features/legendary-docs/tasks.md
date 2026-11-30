@@ -95,7 +95,7 @@ Proof: run legend | LEG ok doc_lists_legendaries
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** Verifier (fresh sub-agent) at HEAD acc5fdde, not yet returned. Screens sub-agent: not needed (no screen).
 **Walked:** none
 
 ---
