@@ -1,0 +1,45 @@
+# legendary-birds proofs
+
+**HEAD**: 78a708b
+**Tree**: dirty - tools/checks/legendary_harness.gd.uid, tools/checks/legendary_walk_harness.gd.uid
+**Shell**: C:/Program Files/Git\bin\bash.exe
+**Result**: 15 pass, 0 fail
+
+| Check | Proof | Result |
+| --- | --- | --- |
+| C1 | `run legend / LEG ok zapdos_hidden_without_flag` | pass |
+| C2 | `run legend / LEG ok articuno_hidden_without_flag` | pass |
+| C3 | `run legend / LEG ok articuno_spawns_with_flag` | pass |
+| C4 | `run legend / LEG ok articuno_gone_after_static_flag` | pass |
+| C5 | `run legend / LEG ok articuno_capturable` | pass |
+| C6 | `walk - flee from the Articuno fight, re-enter the room, see it at full HP` | pass (Walked) |
+| C7 | `run legend / LEG ok moltres_hidden_without_flag` | pass |
+| C8 | `run legend / LEG ok moltres_spawns_with_flag` | pass |
+| C9 | `run legend / LEG ok moltres_gone_after_static_flag` | pass |
+| C10 | `run legend / LEG ok moltres_capturable` | pass |
+| C11 | `walk - flee from the Moltres fight, re-enter the room, see it at full HP` | pass (Walked) |
+| C12 | `run legend / LEG ok old_save_flags_enough` | pass |
+| Build | `bash tools/checks/check_scripts.sh` | pass |
+| Build | `bash tools/checks/check_boot.sh` | pass |
+| Build | `bash tools/checks/check_import.sh` | pass |
+
+## Output
+
+`Run legend` - exit 0
+
+```
+LEG ok zapdos_hidden_without_flag
+LEG ok zapdos_spawns_with_flag
+LEG ok articuno_hidden_without_flag
+LEG ok articuno_spawns_with_flag
+LEG ok articuno_capturable
+LEG ok articuno_gone_after_static_flag
+LEG ok moltres_hidden_without_flag
+LEG ok moltres_spawns_with_flag
+LEG ok moltres_capturable
+LEG ok moltres_arena_clear_of_magmar
+LEG ok moltres_gone_after_static_flag
+LEG ok old_save_flags_enough
+LEG done failed=0
+PASS legendary: 12 cases
+```
