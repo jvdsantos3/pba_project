@@ -133,6 +133,11 @@ func _unhandled_input(e: InputEvent) -> void :
 	elif e.is_action_pressed("pk_right"):
 		_set_pane(1)
 		get_viewport().set_input_as_handled()
+	elif e.is_action_pressed("pk_stats") and pane == 0:
+		var d: int = slots.index
+		if d < SLOTS and d < _saves.size() and not (_saves[d] as Dictionary).is_empty():
+			picked.emit("delete", d)
+		get_viewport().set_input_as_handled()
 	elif e.is_action_pressed("pk_alt") and pane == 0:
 
 		var i: int = slots.index

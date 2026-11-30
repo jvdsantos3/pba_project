@@ -32,8 +32,8 @@ Failed conversions:                     1
 - `res://addons/discord-rpc-gd`: removed: its native library is not in the package and Discord stays off
 - `res://scripts/front/splash.gd`: branding: the studio splash reads "Ares Games presents"
 - `res://scripts/front/game_links.gd`: branding: Patreon and Discord links removed
-- `res://scripts/front/front_end.gd`: branding: Patreon, Discord and Mystery Gift actions removed; i18n: new-game warning and load errors translated
-- `res://scripts/front/save_slots_menu.gd`: branding: Patreon, Discord and Mystery Gift entries removed; i18n: slot rows translated
+- `res://scripts/front/front_end.gd`: branding: Patreon, Discord and Mystery Gift actions removed; i18n: new-game warning and load errors translated; feature: delete a saved game (confirmation, then SaveGame.delete_slot)
+- `res://scripts/front/save_slots_menu.gd`: branding: Patreon, Discord and Mystery Gift entries removed; i18n: slot rows translated; feature: the Z key asks to delete the highlighted save
 - `res://scripts/front/main_menu.gd`: branding: Patreon and Discord link entries removed
 - `res://scripts/challenges/crowd.gd`: branding: arena banner reads @AresGames
 - `res://scripts/ui/daily_share_card.gd`: branding: share card reads @aresgames and SKY GUARDIANS
@@ -49,6 +49,7 @@ Failed conversions:                     1
 - `res://scripts/ui/kit/pk_loading.gd`: i18n: loading label translated
 - `res://scripts/ui/options_screen.gd`: i18n: LANGUAGE row; rows shrink to keep the window inside the 720 px screen
 - `res://scripts/front/oak_welcome.gd`: i18n: the line after the player name goes through tr()
+- `res://scripts/state/save_game.gd`: feature: delete_slot() removes a slot's save file
 
 <!-- manual sections -->
 

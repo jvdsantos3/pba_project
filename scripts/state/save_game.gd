@@ -65,6 +65,20 @@ static func has_file_slot(i: int) -> bool:
 	return FileAccess.file_exists(read_path_for(i))
 
 
+# Deletes the save file of slot i (and its legacy copy for slot 0, the unfinished write and the backup).
+# Returns true when no save is left in that slot.
+static func delete_slot(i: int) -> bool:
+	var paths: Array = [slot_path(i), slot_path(i) + ".tmp", slot_path(i) + OLD_SUFFIX]
+	if i == 0 and legacy_path != "":
+		paths.append(legacy_path)
+	for p in paths:
+		if FileAccess.file_exists(String(p)):
+			var err: = DirAccess.remove_absolute(ProjectSettings.globalize_path(String(p)))
+			if err != OK:
+				push_warning("[save] cannot delete %s: %s" % [p, error_string(err)])
+	return not has_file_slot(i)
+
+
 
 static var enabled: = false
 

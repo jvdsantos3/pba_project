@@ -59,7 +59,7 @@ func _ready() -> void :
 	add_child(_menu)
 	_hints = PkHintBar.new()
 	_hints.position = Vector2(80, 552)
-	_hints.set_hints([["pk_ok", "Continue"], ["pk_alt", "New Game"], [["pk_left", "pk_right"], "Panel"]])
+	_hints.set_hints([["pk_ok", "Continue"], ["pk_alt", "New Game"], ["pk_stats", "Delete"], [["pk_left", "pk_right"], "Panel"]])
 	_hints.visible = false
 	add_child(_hints)
 	_dialog = PkDialogBox.new()
@@ -205,6 +205,8 @@ func _on_menu(id: String, slot: int) -> void :
 			continue_game(slot)
 		"new_game":
 			new_game(slot)
+		"delete":
+			delete_game(slot)
 		"options":
 			_open_options()
 		"credits":
@@ -240,12 +242,38 @@ func new_game(slot: = 0) -> void :
 
 
 
-func _confirm_erase(slot: = 0) -> bool:
+# "RED's saved game (0:12 played)", or a generic phrase when the slot cannot be read
+func _describe_save(slot: int) -> String:
 	var what: = tr("a saved game")
 	var d: = SaveGame.peek_slot(slot)
 	if not d.is_empty():
 		var rows: = SaveGame.summary_rows(d)
 		what = tr("%s's saved game (%s played)") % [rows[0][1], rows[1][1]]
+	return what
+
+
+# Deletes a save after asking. The answer defaults to NO, and the save is only removed on YES.
+func delete_game(slot: int) -> void :
+	state = S.BUSY
+	_menu.slots.active = false
+	_menu.side.active = false
+	_hints.visible = false
+	var yes: = await _confirm_delete(slot)
+	if yes:
+		var ok: = SaveGame.delete_slot(slot)
+		await _dialog.say("", [tr("Saved game deleted.") if ok else tr("The saved game could not be deleted.")])
+	_hints.visible = true
+	_open_menu()
+
+
+func _confirm_delete(slot: int) -> bool:
+	var id: String = await _dialog.ask_choice("", tr("DELETE %s?\nThis erases it for good and CANNOT be undone.") % _describe_save(slot),
+		[{"id": "no", "label": tr("NO, KEEP MY GAME")}, {"id": "yes", "label": tr("YES, ERASE IT")}])
+	return id == "yes"
+
+
+func _confirm_erase(slot: = 0) -> bool:
+	var what: = _describe_save(slot)
 	var id: String = await _dialog.ask_choice("", tr("WARNING! There is already %s.\nStarting a new game ERASES it for good. Erase it and start over?") % what, 
 		[{"id": "no", "label": tr("NO, KEEP MY GAME")}, {"id": "yes", "label": tr("YES, ERASE IT")}])
 	return id == "yes"
