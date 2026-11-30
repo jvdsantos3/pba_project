@@ -58,3 +58,5 @@ python art/map_annotate.py <saida.png> docs/img/mapa_<zona>.png "<TÍTULO>" <zon
 ```
 
 O retângulo de cada zona está em `data/world.json` (`rect` = x, z, largura, altura).
+
+As imagens em `docs/img/` não vão para o git (são renders de modelos de terceiros, como os assets); elas ficam só na máquina e se refazem com os comandos acima.

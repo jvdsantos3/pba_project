@@ -18,3 +18,14 @@ gdre_export.log
 *.TMP
 .mcp.json
 !art/src/*.png
+
+# generated / third-party / personal
+__pycache__/
+*.pyc
+art/src/*_original.png
+docs/img/
+.claude/settings.local.json
+*.pck
+*.exe
+PBA_dev/
+
