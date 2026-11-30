@@ -40,3 +40,21 @@ Coordenadas são em metros no plano XZ (`pos: [x, z]`, altura em `y`).
 - O `world_builder.gd` é grande e foi decompilado: mudar a lógica de construção é arriscado. Preferir mudar dados.
 - Mapas grandes carregam por streaming; uma zona nova mal posicionada pode sobrepor as vizinhas.
 - Os modelos `hgss` e `kenney` são assets de terceiros: não podem ir para o git, e um mapa novo só pode usar modelos que já existem ou que você tenha direito de usar.
+
+## Imagens dos mapas (com colisão)
+
+`docs/img/mapa_<zona>.png`: vista de cima da zona, com NPCs, placas, itens, prédios/portas, Pokémon fixos, gatilhos e áreas selvagens desenhados por cima dos dados de `data/maps/<zona>.json`.
+
+- **Pallet Town, Pallet Woods e Route 1:** sem linha de colisão.
+- **Celadon City, Route 7 e Route 16** (os vizinhos de Celadon) **têm também a linha de colisão:** linha vermelha em volta de tudo que o jogador não atravessa (prédios, cercas, árvores, rochas e as paredes invisíveis dos limites do mapa) e linha ciano em volta da água. Onde há linha vermelha sem nada visível por baixo, é parede invisível.
+- A colisão não é desenhada à mão: `tools/map_render.gd --collide=<máscara.png>` instancia a zona, consulta a física com uma cápsula do tamanho do jogador a cada meio metro e salva onde ela esbarra. `art/map_annotate.py` desenha o contorno.
+- Limite: a sondagem usa a altura de uma cápsula a partir de 0,6 m, então degraus e meios-fios baixos (até 0,5 m) não contam como parede. Rotas além de Route 17 não foram geradas.
+
+Como gerar (feche as janelas do Godot antes):
+
+```
+godot --path . res://tools/map_render.tscn -- <saida.png> <x0,z0,x1,z1> <px por metro> <zona> --collide=<mascara.png>
+python art/map_annotate.py <saida.png> docs/img/mapa_<zona>.png "<TÍTULO>" <zona> <x0,z0,x1,z1> <px por metro> <mascara.png>
+```
+
+O retângulo de cada zona está em `data/world.json` (`rect` = x, z, largura, altura).

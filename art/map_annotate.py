@@ -1,6 +1,8 @@
 """Annotated top-down maps of zones: the game's own render (tools/map_render.tscn) cleaned up, with buildings,
 NPCs, signs, items, static Pokemon, story triggers and wild-encounter areas drawn on top from data/maps/*.json.
-Run: python art/map_annotate.py <render.png> <out.png> <title> <zone_id,...> <x0,z0,x1,z1> <px per metre>
+Run: python art/map_annotate.py <render.png> <out.png> <title> <zone_id,...> <x0,z0,x1,z1> <px per metre> [<collision mask.png>]
+With a mask (tools/map_render.gd --collide=) the places where the player cannot walk are outlined: a red line around
+solid collision (buildings, fences, trees and the invisible walls) and a cyan line around water.
 The render must cover exactly that box at that scale (see tools/map_render.gd)."""
 import json
 import os
@@ -30,11 +32,26 @@ def label(d, xy, text, font, fill, bg=(0, 0, 0, 170), anchor="mm"):
     d.text(xy, text, font=font, fill=fill, anchor=anchor)
 
 
-def main(src, dst, title, zones, box, ppm):
+def draw_collision(over, mask_path):
+    m = np.asarray(Image.open(mask_path).convert("RGB"))
+    solid = Image.fromarray(((m[..., 0] > 0) * 255).astype(np.uint8)).resize(over.size, Image.NEAREST)
+    water = Image.fromarray(((m[..., 1] > 0) * 255).astype(np.uint8)).resize(over.size, Image.NEAREST)
+    for mk, col, fill in ((water, (40, 210, 255), 0), (solid, (255, 30, 60), 46)):
+        inner = mk.filter(ImageFilter.MinFilter(7))
+        edge = np.asarray(mk).astype(int) - np.asarray(inner).astype(int) > 0
+        layer = np.zeros((over.height, over.width, 4), dtype=np.uint8)
+        layer[np.asarray(mk) > 0] = (*col, fill)
+        layer[edge] = (*col, 255)
+        over.alpha_composite(Image.fromarray(layer, "RGBA"))
+
+
+def main(src, dst, title, zones, box, ppm, mask=None):
     x0, z0, x1, z1 = box
     px = lambda p: ((p[0] - x0) * ppm, (p[1] - z0) * ppm)   # noqa: E731
     im = dehaze(Image.open(src)).convert("RGBA")
     over = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    if mask:
+        draw_collision(over, mask)
     d = ImageDraw.Draw(over)
     f_big = ImageFont.truetype(FONT, 46)
     f = ImageFont.truetype(FONT, 17)
@@ -50,7 +67,10 @@ def main(src, dst, title, zones, box, ppm):
         for b in m.get("buildings", []):
             cx, cz = px(b["pos"])
             d.ellipse([cx - 9, cz - 9, cx + 9, cz + 9], fill=(235, 70, 60, 235), outline=(255, 255, 255, 255), width=2)
-            label(d, (cx, cz - 26), b["id"].replace("_", " ").upper(), f, (255, 255, 255, 255), (150, 30, 30, 215))
+            name = b["id"].replace("_", " ").upper()
+            if name.startswith("SHOP "):
+                name = name[5:]                                  # numbered facades: keep the label short
+            label(d, (cx, cz - 26 - 22 * (n["building"] % 2)), name, f_small, (255, 255, 255, 255), (150, 30, 30, 215))
             n["building"] += 1
         for t in m.get("triggers", []):
             cx, cz = px(t["pos"])
@@ -79,10 +99,12 @@ def main(src, dst, title, zones, box, ppm):
     label(d, (30, 40), title, f_big, (255, 255, 255, 255), (30, 40, 70, 225), anchor="lm")
     out = Image.alpha_composite(im, over).convert("RGB")
 
-    strip = Image.new("RGB", (out.width, 195), (24, 28, 44))
+    strip = Image.new("RGB", (out.width, 240), (24, 28, 44))
     sd = ImageDraw.Draw(strip)
     items = [("NPC", (60, 140, 255), "c"), ("Placa", (250, 250, 250), "s"), ("Item", (255, 215, 40), "t"), ("Prédio / porta", (235, 70, 60), "c"),
              ("Pokémon fixo", (190, 90, 240), "d"), ("Gatilho de história", (255, 170, 40), "r"), ("Área selvagem", (80, 220, 80), "r")]
+    if mask:
+        items += [("Colisão / parede invisível", (255, 30, 60), "l"), ("Água (bloqueia sem Surf)", (40, 210, 255), "l")]
     fb = ImageFont.truetype(FONT, 24)
     x, y = 24, 30
     for name, col, shape in items:
@@ -95,6 +117,8 @@ def main(src, dst, title, zones, box, ppm):
             sd.rectangle([x, y, x + 24, y + 24], fill=col, outline=(30, 30, 30), width=2)
         elif shape == "t":
             sd.polygon([(x + 12, y - 2), (x + 25, y + 26), (x - 1, y + 26)], fill=col)
+        elif shape == "l":
+            sd.rectangle([x, y + 9, x + 24, y + 14], fill=col)
         elif shape == "d":
             sd.polygon([(x + 12, y - 2), (x + 26, y + 12), (x + 12, y + 26), (x - 2, y + 12)], fill=col, outline="white")
         else:
@@ -103,7 +127,9 @@ def main(src, dst, title, zones, box, ppm):
         x += need
     summary = [f"{n['npc']} NPCs", f"{n['sign']} placas", f"{n['item']} itens", f"{n['building']} prédios", f"{n['static']} Pokémon fixos",
                f"{n['trigger']} gatilhos", f"{n['wild']} áreas selvagens"]
-    sd.text((24, 160), f"Escala: {int(ppm)} px = 1 m · norte para cima · " + ", ".join(summary), font=ImageFont.truetype(FONT, 18), fill=(190, 200, 225), anchor="lm")
+    fs = ImageFont.truetype(FONT, 18)
+    sd.text((24, 170), f"Escala: {int(ppm)} px = 1 m · norte para cima", font=fs, fill=(190, 200, 225), anchor="lm")
+    sd.text((24, 200), ", ".join(summary), font=fs, fill=(190, 200, 225), anchor="lm")
     final = Image.new("RGB", (out.width, out.height + strip.height), (24, 28, 44))
     final.paste(out, (0, 0))
     final.paste(strip, (0, out.height))
@@ -113,4 +139,4 @@ def main(src, dst, title, zones, box, ppm):
 
 if __name__ == "__main__":
     a = sys.argv
-    main(a[1], a[2], a[3], a[4].split(","), [float(v) for v in a[5].split(",")], float(a[6]))
+    main(a[1], a[2], a[3], a[4].split(","), [float(v) for v in a[5].split(",")], float(a[6]), a[7] if len(a) > 7 else None)
