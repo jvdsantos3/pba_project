@@ -55,6 +55,7 @@ func _ready() -> void:
 	await _terrain()
 	_cave_table()
 	_cave_manifest()
+	_cave_set_scene()
 	print("LEG done failed=", failed)
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -187,3 +188,12 @@ func _cave_manifest() -> void:
 	for sp in CAVE_SPAWNS:
 		spawns_ok = spawns_ok and spawns.has(sp)
 	_ok(names == CAVE_ROOMS and scenes_ok and spawns_ok and spawns.size() == CAVE_SPAWNS.size(), "cave_manifest_rooms", "rooms=%s spawns=%s scene paths ok=%s" % [names, spawns, scenes_ok])
+
+
+func _cave_set_scene() -> void:
+	var ps := load("res://scenes/interiors/cerulean_cave_interiors.tscn") as PackedScene
+	var inst: Node = ps.instantiate() if ps != null else null
+	var ok: bool = inst != null and String(inst.get("manifest")) == CAVE_MANIFEST and inst.get_node_or_null("Player") != null and inst.get_node_or_null("HUD") != null
+	_ok(ok, "cave_set_scene_loads", "the set scene did not load or does not point at the cave manifest")
+	if inst != null:
+		inst.free()

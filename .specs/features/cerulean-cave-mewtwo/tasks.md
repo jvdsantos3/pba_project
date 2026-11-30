@@ -103,7 +103,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 ---
 
-### T4: Cerulean Cave interior set scene
+### T4: Cerulean Cave interior set scene (done)
 
 **What**: Interior set scene for the cave (player, camera, HUD, environment) pointing at the new manifest.
 **Where**: `scenes/interiors/cerulean_cave_interiors.tscn`
@@ -113,8 +113,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8
 
 **Done when**:
 
-- [ ] The scene loads and its `manifest` is `res://data/interiors/cerulean_cave.json` (case `cave_set_scene_loads`).
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
+- [x] The scene loads and its `manifest` is `res://data/interiors/cerulean_cave.json` (case `cave_set_scene_loads`).
+- [x] Gate passes: `bash tools/checks/check_legendary.sh; bash tools/checks/check_import.sh`
 
 **Tests**: integration
 **Gate**: full
