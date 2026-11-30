@@ -103,7 +103,7 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 ---
 
-### T4: Clue NPC in Lavender Town
+### T4: Clue NPC in Lavender Town (done)
 
 **What**: Same pattern with `mew_clue_2`.
 **Where**: `scenes/world/zones/lavender_town.tscn`
@@ -113,8 +113,8 @@ T1 → T2 → T3 → T4 → T5 → T6 → T7
 
 **Done when**:
 
-- [ ] Cases `clue2_hidden_without_quest`, `clue2_gives_clue` pass.
-- [ ] Gate passes: `bash tools/checks/check_legendary.sh`
+- [x] Cases `clue2_hidden_without_quest`, `clue2_gives_clue` pass.
+- [x] Gate passes: `bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
 **Gate**: quick

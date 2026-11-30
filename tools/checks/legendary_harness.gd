@@ -430,6 +430,7 @@ func _professor() -> void:
 # The three clue NPCs of the Mew quest: [zone scene, node name, event, flag]
 const CLUES := [
 	["res://scenes/world/zones/cerulean_city.tscn", "NPC_MewClue1", "mew_clue_1", "clue1"],
+	["res://scenes/world/zones/lavender_town.tscn", "NPC_MewClue2", "mew_clue_2", "clue2"],
 ]
 
 
