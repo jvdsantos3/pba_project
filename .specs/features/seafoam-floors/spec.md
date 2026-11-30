@@ -37,6 +37,7 @@ No FireRed, o Articuno fica no fundo do Seafoam Islands: 5 andares (1F, B1F, B2F
 | Onde fica o puzzle | Na B2F: duas pedras e dois buracos (dois nós `strength_puzzle`), flags `sf_current_1` e `sf_current_2` | O FireRed tem pedras e buracos em andares acima da correnteza; dois buracos mantêm o puzzle curto | n |
 | Onde fica a correnteza | Na B3F: uma barreira entre a escada que chega da B2F e a escada que desce para a B4F, aberta quando as duas flags estão ligadas | Segue o FireRed (a correnteza bloqueia a descida) | n |
 | Articuno | Mesmo nó `Static_sf_articuno`, movido para uma plataforma na B4F, mesma flag (`silph_finale_won`), mesmo nível e apoio | Só muda o lugar | y |
+| Tamanho da plataforma | Arena de luta de 22 x 20 m (o Zapdos tem 13 x 13) dentro de uma plataforma de 24 x 22 m, numa sala B4F de 32 x 28 m | user: "Faça uma plataforma para o articuno grande, como é um pokemon grande, se a plataforma de batalha dele for pequena vai ser difícil"; os números são meus | n |
 | Quem já derrotou o Articuno | A flag `static_sf_articuno` continua valendo: ele não volta | Saves existentes não mudam | y |
 | Quem salvou dentro do Lago | A sala do Lago vira a B1F e o save continua válido | O nome do nó `SeafoamLake` e os spawns do Lago não mudam | n |
 | Estrelinha da Ultra Ball | O item escondido usa a estrelinha dos itens escondidos já existente | Feature anterior do jogo | y |
@@ -74,10 +75,11 @@ No FireRed, o Articuno fica no fundo do Seafoam Islands: 5 andares (1F, B1F, B2F
 **Acceptance Criteria**:
 
 1. WHILE `silph_finale_won` is not set, the system SHALL NOT place Articuno in the Seafoam Islands.
-2. WHEN `silph_finale_won` is set and the player is on the B4F, THEN the system SHALL place Articuno (Lv 65) on a platform in an ice arena with 2 Dewgong as support.
+2. WHEN `silph_finale_won` is set and the player is on the B4F, THEN the system SHALL place Articuno (Lv 65) on a platform in an ice arena of at least 22 x 20 m with 2 Dewgong as support.
 3. The B1F Lake room SHALL NOT contain Articuno.
 4. WHEN the player defeats or captures Articuno, THEN the system SHALL set `static_sf_articuno` and SHALL NOT place it again.
 5. IF the player flees from or loses to Articuno, THEN the system SHALL keep it in place at full HP for another try.
+6. The Articuno arena SHALL lie entirely on the platform floor, the platform SHALL lie inside the B4F walls, and the stair up, the hidden Ultra Ball and the wild zone SHALL be outside the arena.
 
 **Independent Test**: Com a flag, chegar à B4F e lutar com o Articuno.
 

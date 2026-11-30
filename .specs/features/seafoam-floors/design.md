@@ -26,7 +26,7 @@ O Seafoam já é um conjunto de interiores (`data/interiors/seafoam.json` + `sce
 | ---- | -------- | ------- | -------- |
 | `SeafoamB2F` | 168 | 21,6 x 14,4 | escada para cima (oeste), escada para baixo (leste), dois `StrengthPuzzle`, zona selvagem |
 | `SeafoamB3F` | 224 | 22 x 14 | escada para cima (oeste), escada para baixo (leste, com `requires_flag`), `SeaCurrent`, zona selvagem |
-| `SeafoamB4F` | 280 | 20 x 16 | escada para cima (oeste), plataforma com `Static_sf_articuno`, Ultra Ball escondida, `SeaCurrent`, zona selvagem |
+| `SeafoamB4F` | 280 | 32 x 28 | escada para cima (oeste), plataforma grande de 24 x 22 m no centro-leste com `Static_sf_articuno` e arena de 22 x 20 m, Ultra Ball escondida e zona selvagem fora da arena, `SeaCurrent` |
 
 Spawns e escadas (nome da escada -> spawn de destino):
 

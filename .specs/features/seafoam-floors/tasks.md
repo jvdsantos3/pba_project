@@ -123,7 +123,7 @@ T8 → T9 → T10
 
 ### T4: Articuno on the B4F
 
-**What**: Move `Static_sf_articuno` (same uid, fields and flag) to a platform of `SeafoamB4F` with its ice arena, and move the Articuno cases of the legendary harness to the new scene.
+**What**: Move `Static_sf_articuno` (same uid, fields and flag) to a large platform of `SeafoamB4F` (platform 24 x 22 m, arena 22 x 20 m, room 32 x 28 m, so a big flier has room to move), and move the Articuno cases of the legendary harness to the new scene.
 **Where**: `scenes/interiors/seafoam/SeafoamB4F.tscn`
 **Depends on**: T3
 **Reuses**: the node as it was in `SeafoamLake.tscn` (commit 3acb9f9)
@@ -132,6 +132,7 @@ T8 → T9 → T10
 **Done when**:
 
 - [ ] Cases `articuno_hidden_without_flag`, `articuno_spawns_with_flag`, `articuno_capturable`, `articuno_hidden_when_flag_false`, `articuno_gone_after_static_flag` and `old_save_flags_enough` pass in `check_legendary.sh` against the B4F scene.
+- [ ] Case `b4f_arena_large_and_inside` passes: the arena is at least 22 x 20 m, lies inside the platform rectangle, the platform lies inside the room walls, and the stair up, the Ultra Ball and the wild zone (with its roam radius) are outside the arena.
 - [ ] Gate passes: `bash tools/checks/check_seafoam.sh; bash tools/checks/check_legendary.sh`
 
 **Tests**: integration
@@ -311,6 +312,9 @@ Proof: run seafoam | SEA ok stair_up_keeps_flags
 
 **C20** - The Lake keeps its old spawns so a save made in the old Lake still loads (edge case)
 Proof: run seafoam | SEA ok seafoam_old_spawns_kept
+
+**C22** - The Articuno arena is at least 22 x 20 m, lies on the platform, and the stair, the Ultra Ball and the wild zone are outside it (SEA-02, AC 2, AC 6)
+Proof: run seafoam | SEA ok b4f_arena_large_and_inside
 
 **C21** - A whole walk: with the two holes filled the player goes from the B2F to the B4F by the stairs and reaches the Articuno (Success Criteria)
 Proof: walk - with a Strength Pokemon in the party push both boulders, take the stairs B2F to B3F to B4F and see Articuno on its platform
